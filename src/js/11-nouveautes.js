@@ -3,6 +3,10 @@
    À chaque publication : APP_VERSION +1, mettre à jour APP_SEMVER, et ajouter une entrée ici (v = APP_VERSION, s = APP_SEMVER).
    ========================================================= */
 const NEWS=[
+ {v:64,s:'4.0.0',d:'9 décembre 2026',items:[
+  {t:"Trois espaces, un accueil",p:"Le carnet s'ouvre sur Aujourd'hui : tes repères, les personnes à relancer, ta prochaine action et trois portes. Les neuf onglets sont rangés en trois espaces : Piloter (tableau de bord, suivi d'activité, mes saisies), Relations (personnes, à relancer, réseau) et Progresser (compétences, XP de pratique, supervision). Sous l'en-tête, le fil dit toujours où tu es.",go:'today',b:"Voir Aujourd'hui"},
+  {t:"Mon profil, derrière ton avatar",p:"L'onglet Coach devient Mon profil : ton avatar en haut à droite, ou ton logo, l'ouvrent. L'essentiel de ton activité tient en une ligne au-dessus de ton niveau, et tes victoires passent au premier plan, pour présenter ton activité avec fierté ; tes hauts faits s'affichent à la demande. Le stylo modifie ta fiche.",go:'coach',b:"Voir mon profil"},
+  {t:"Réglages rangés",p:"Paramètres, À propos et les exports passent dans le menu ⚙. Le thème de la fiche (Professionnel ou Jeu vidéo) et la langue se choisissent dans « Mon carnet » ; le thème du jeu habille aussi ta boussole et tes XP de pratique. La boussole tient à l'écran sans défiler, et tes statistiques détaillées sont en bas du Suivi d'activité."}]},
  {v:63,s:'3.5.3',d:'9 décembre 2026',items:[
   {t:"Ton dossier renommé ou déplacé, retrouvé",p:"Si tu renommes ou déplaces le dossier de ton carnet, un bandeau te le dit et te propose de le choisir à son nouvel emplacement, au lieu de redemander l'autorisation sans fin. Le bandeau de reconnexion propose aussi « Choisir un autre dossier »."}]},
  {v:62,s:'3.5.2',d:'20 novembre 2026',items:[

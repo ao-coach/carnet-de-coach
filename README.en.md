@@ -30,25 +30,26 @@ The app opens from its web address and installs on your computer like an app. Th
 
 1. [Getting started](#1-getting-started)
 2. [First launch: the welcome and the roadmap](#2-first-launch-the-welcome-and-the-roadmap)
-3. [Logging time](#3-logging-time)
-4. [Deliberate practice](#4-deliberate-practice)
-5. [Coach: your profile](#5-coach-your-profile)
-6. [Dashboard](#6-dashboard)
-7. [Activity](#7-activity)
-8. [My entries](#8-my-entries)
-9. [People](#9-people)
-10. [Proposals and contracts](#10-proposals-and-contracts)
-11. [Costs and real hourly rate](#11-costs-and-real-hourly-rate)
-12. [Settings](#12-settings)
-13. [Security and encryption](#13-security-and-encryption)
-14. [Your data: saving, backups, recovery](#14-your-data-saving-backups-recovery)
-15. [What's new and versions](#15-whats-new-and-versions)
-16. [Sharing with a peer](#16-sharing-with-a-peer)
-17. [Troubleshooting](#17-troubleshooting)
-18. [Licence and use](#18-licence-and-use)
-19. [Version history](#19-version-history)
-20. [About](#20-about)
-21. [How the tool is built](#21-how-the-tool-is-built)
+3. [Today and the three spaces](#3-today-and-the-three-spaces)
+4. [Logging time](#4-logging-time)
+5. [Steer: dashboard](#5-steer-dashboard)
+6. [Steer: activity](#6-steer-activity)
+7. [Steer: my entries](#7-steer-my-entries)
+8. [Relationships: people, follow-ups, network](#8-relationships-people-follow-ups-network)
+9. [Proposals and contracts](#9-proposals-and-contracts)
+10. [Grow: deliberate practice](#10-grow-deliberate-practice)
+11. [My profile: your coach profile](#11-my-profile-your-coach-profile)
+12. [Costs and real hourly rate](#12-costs-and-real-hourly-rate)
+13. [Settings (⚙ menu)](#13-settings--menu)
+14. [Security and encryption](#14-security-and-encryption)
+15. [Your data: saving, backups, recovery](#15-your-data-saving-backups-recovery)
+16. [What's new and versions](#16-whats-new-and-versions)
+17. [Sharing with a peer](#17-sharing-with-a-peer)
+18. [Troubleshooting](#18-troubleshooting)
+19. [Licence and use](#19-licence-and-use)
+20. [Version history](#20-version-history)
+21. [About](#21-about)
+22. [How the tool is built](#22-how-the-tool-is-built)
 
 ---
 
@@ -62,7 +63,7 @@ The app opens from its web address and installs on your computer like an app. Th
 
 **Icons.** The installed app's icon (Start menu, taskbar, Dock) is the same for everyone. The tab and title-bar icon uses your notebook's logo, if you added one (Settings > Appearance).
 
-**Updates are automatic.** On the next launch, a “New version available” banner offers to reload, then a screen presents what's new (see [part 15](#15-whats-new-and-versions)).
+**Updates are automatic.** On the next launch, a “New version available” banner offers to reload, then a screen presents what's new (see [part 16](#16-whats-new-and-versions)).
 
 ### Choose where to keep your notebook
 
@@ -75,7 +76,7 @@ When the browser asks for access to the folder, choose **“Allow on every visit
 
 ### Change language
 
-The **FR / EN** button, top right (and the “Français / English” link on the welcome screen), switches the whole app to English or French, instantly: nothing reloads, and an encrypted notebook stays unlocked. The choice is specific to each computer and browser. By default, the app follows the browser's language.
+The **FR / EN** choice in the **My notebook** menu, top right (and the “Français / English” link on the welcome screen), switches the whole app to English or French, instantly: nothing reloads, and an encrypted notebook stays unlocked. The choice is specific to each computer and browser. By default, the app follows the browser's language.
 
 - Only the tool's own texts are translated: your entries, your type names and your skills stay as you wrote them.
 - A notebook created in English starts with English labels (types, suggested skills).
@@ -131,9 +132,9 @@ The rest is discovered by using it. The **roadmap**, at the bottom right, sugges
 The “Understand your pipeline” mission opens two pages, available at any time with the **“? The stages”** button in the People tab.
 
 1. **The approach.** Coaches are often advised to use social media, content and marketing: a legitimate path, with its price. This notebook follows that of coaches who have been making a living from it for years: coaching sells through coaching, and you create your clients one conversation at a time. Six principles, each with the entry type that goes with it: meet people every day, help with no strings attached, let people experience coaching, choose your clients, make the offer and ask for referrals, work in a cycle of set length at a fair price. With the notebook's benchmarks for one signed contract: about 13 invitations, 4 people in conversation, 10 conversations, 2 proposals.
-2. **The stages.** A person's path, from first meeting to contract, and for each stage **the entry that moves it forward** (see [part 9](#9-people)).
+2. **The stages.** A person's path, from first meeting to contract, and for each stage **the entry that moves it forward** (see [part 8](#8-relationships-people-follow-ups-network)).
 
-In between, **the foundation: keeping your network alive.** Meeting people does not stop at the first coffee: the people you already know are your most fertile ground. Give each of them a contact frequency, and the notebook brings them back in “To follow up” when the time comes; with module ③, the Network tab shows your circles, the bridges between them and the groups to warm up.
+In between, **the foundation: keeping your network alive.** Meeting people does not stop at the first coffee: the people you already know are your most fertile ground. Give each of them a contact frequency, and the notebook brings them back in “To follow up” when the time comes; with module ③, the Network page (Relationships) shows your circles, the bridges between them and the groups to warm up.
 
 ### Celebrations
 
@@ -174,7 +175,23 @@ In **Essentials** (the former simple mode):
 ---
 
 
-## 3. Logging time
+## 3. Today and the three spaces
+
+The notebook opens on **Today**. At the top, a dark bar gathers the **three spaces**; under the header, the breadcrumb (“Steer › Activity”) and the sub-tabs always tell you where you are.
+
+| Where | What you find there |
+|---|---|
+| **Today** | Your three markers (coaching hours, deliberate practice, conversations), the first people to follow up with “Handle”, your priority goal, your next action, your latest entry, and three doors to the spaces. |
+| **Steer** | [Dashboard](#5-steer-dashboard) (module ①), [Activity](#6-steer-activity) with the funnel (module ③) and your detailed statistics (module ④), [My entries](#7-steer-my-entries). |
+| **Relationships** | [People](#8-relationships-people-follow-ups-network) and their pipeline, To follow up (the full list), Network (module ③). |
+| **Grow** | [Skills](#10-grow-deliberate-practice) (compass, focus, actions), Practice XP, Supervision (module ②). |
+| **My profile** | Your avatar top right, or your logo: [your coach profile](#11-my-profile-your-coach-profile). |
+| **⚙** | [Settings](#13-settings--menu), About and help, What's new, website, folder, exports. |
+| **My notebook** | The modules on display, the profile theme (Professional or Video game) and the language. |
+
+Hiding a module hides its pages: in **Essentials**, the bar keeps Today, Steer (Activity, My entries) and Relationships (People, To follow up).
+
+## 4. Logging time
 
 This is the everyday gesture: after each meeting, click **“+ Log time”**, top right. It takes less than 30 seconds.
 
@@ -189,7 +206,7 @@ This is the everyday gesture: after each meeting, click **“+ Log time”**, to
   - For anyone else, type a few letters in the “Search or create a person…” field: names show up as you type, ignoring accents and capitals. Matches at the start of a first or last name come first, then the people you have seen recently. Archived people are included too, marked “archived”.
   - Pick with the mouse, or with the arrow keys then Enter. Escape closes the list.
   - “+ Create”, at the bottom of the list, followed by the name you typed, creates a new person.
-  - It is **required** for a meeting, an invitation, a conversation, a proposal, a session or a debrief; optional for a supervision and for the types you add. The setting can be changed type by type (see [Settings](#12-settings), “Person” column).
+  - It is **required** for a meeting, an invitation, a conversation, a proposal, a session or a debrief; optional for a supervision and for the types you add. The setting can be changed type by type (see [Settings](#13-settings--menu), “Person” column).
 - **What came up.** One line: theme, insight, pattern spotted. For a networking entry, the area takes several lines (who, in what context, what was said, what's next) and grows with your text.
 - **Meeting notes.** A large optional area, for anything you want to remember. It shows up in the entry card (My entries, “Notes” button), in the CSV export and in the CSV import (“Notes” column).
 - **Follow-up.** “Notes sent” and “Summary written” boxes, for face-to-face meetings.
@@ -204,13 +221,284 @@ This is the everyday gesture: after each meeting, click **“+ Log time”**, to
 - **Sales skills** (module ③). After a networking meeting, an invitation or a proposal: **0 to 5 XP** depending on how at ease you were, and **what was easy, what was hard**. This comment is required, even at 0 XP; without module ③ the block does not appear and nothing is required.
 - **Focus.** For each of your focus skills, a large **“What I noticed”** area and a **“Keep for the next supervision”** box. Everything is optional.
 - **Notes · other skills.** “+ Note” opens a note area for one of your other skills.
-- **Proposal.** Amount, number of planned sessions, commitment length. A proposal is saved as “Pending” (see [part 10](#10-proposals-and-contracts)).
+- **Proposal.** Amount, number of planned sessions, commitment length. A proposal is saved as “Pending” (see [part 9](#9-proposals-and-contracts)).
 - **Supervision.** Cost of this session. Leave the field empty to count the average price set in Settings (shown greyed out), or enter the actual amount: it takes precedence over the average price. If you later change the average price, all sessions without a custom amount follow. Tick **“Unpaid supervision”** for a session offered or included elsewhere: it is then not counted in your costs.
-  - If notes are kept for supervision, they show below with what you take from them (see [part 4](#4-deliberate-practice)). Untick “Attach the notes…” for an unrelated supervision.
+  - If notes are kept for supervision, they show below with what you take from them (see [part 10](#10-grow-deliberate-practice)). Untick “Attach the notes…” for an unrelated supervision.
 
 ---
 
-## 4. Deliberate practice
+## 5. Steer: dashboard
+
+This is your direction: look at it once a week.
+
+### Main indicators
+
+These are the first 3 indicators you chose (see [part 6](#6-steer-activity)). They show the value for the year, that of the last 31 days and a trend line. To change them, click “Change my indicators”.
+
+### To follow up
+
+Since 4.0.0, this block is no longer on the dashboard: the first four people are on **Today**, the full list in **Relationships › To follow up**. The list of what needs action, most urgent first.
+
+| Alert | When it appears | Buttons |
+|---|---|---|
+| **Action linked to a person** | It is overdue or due within 7 days. | Handle |
+| **Pending proposal** | A proposal is awaiting an answer and no action is planned for the person. The waiting time turns red from 14 days. | Accepted · Refused (can be undone) · Handle |
+| **Engagement ending** | The contract ends within 21 days, ended less than 45 days ago, or the last planned session has been reached. Only once per contract: once the review is planned, it does not come back, even when the action is done; a new contract (renewal) brings it back. | Plan the review · Handle |
+| **No contact** | The person is in conversation or awaiting an answer, with no action planned, and no contact for the chosen threshold (30 days by default, no alert beyond 365 days). | Handle |
+| **Regular follow-up** | The last exchange with the person is older than their contact frequency (every 3 months by default), with no action planned and no other alert for them. Applies to everyone, network contacts included, except people marked “No follow-up”. The line shows their circles, their frequency and, if filled in, “To pick up:” followed by the next topic to raise. | Prepare · Handle |
+
+A person appears only once in the list. Click a name to open the person's profile.
+
+A **debrief** is not an exchange with the person: it counts neither as the last contact (regular follow-up, “No contact”, profile, people list, Network), nor as the first contact, nor in the size of Network dots.
+
+**Prepare** opens the profile on the Notes tab, with the cursor in “Next topic to raise”: a way to reread what to keep in mind before getting back in touch.
+
+**Handle** opens a small window:
+
+- **Done?** For an action: “Done” or “Cancelled”. For a regular follow-up or a person with no contact: “Done: log the exchange…” opens “Log time” prefilled (Networking or Conversation, the person, today).
+- **Reschedule**: +2 days, +1 week, +1 month or the date of your choice. For an action, it is its new date; for a regular follow-up or a person with no contact, a “Follow up with …” action is created on that date; for a proposal or an engagement ending, the reminder is postponed to that date.
+- **Later**: postpones the reminder by the length set in Settings > People tracking (14 days by default), without changing the frequency.
+- **Comment**: for an action, it is added, dated (“11/14: …”), to its “Result”; for a person, it replaces their “Next topic to raise”.
+- At the bottom: “Delete the action” (can be undone), “Stop following up” (the frequency becomes “No follow-up”) or “Mark as no follow-up”.
+
+Choose an outcome (or just write a comment), then “Save”.
+
+### Priority goal
+
+Your current priorities, each with its objective and what it means for you. You can reorder them with the arrows or by drag and drop.
+
+### Action plan
+
+This block is open by default. Click its title to collapse it: it then shows a summary, with the number of actions in progress and overdue.
+
+Each action has a goal or a category, a description, a person (optional), a due date, a result and a status: In progress, Paused, Done or Cancelled. A click on the person opens the same search field as in the entry form; “— No person” removes it.
+
+- An overdue action is shown in red.
+- The “In progress”, “Paused”, “Done” and “Cancelled” pills filter the list.
+- The first column offers your priority goals, then two **categories** that are always there: **Network** and **Deliberate practice** (with module ②). “Other…” opens a free field that **suggests** the values you have already typed, so you reuse the same words.
+- **Deliberate practice**: an action in this category is the same as in the action library (“↔ library” and its skill, under the text). Text and status are shared: In progress ↔ in progress, Paused ↔ paused, Done ↔ acquired; Cancelled pauses it in the library. At most three actions can be in progress. Choosing this category for a plan action adds it to the library. Deleting the action on one side deletes it on the other, unless it has already been used in entries: it then stays in the library, paused. The category of a linked action cannot be changed.
+- Actions created from a profile or a follow-up have “Follow-up” as their goal.
+- The ✕ at the end of the row deletes the action, without confirmation: “Cancel”, in the message that appears, brings it back.
+- On a screen narrower than 1200 px, each action takes two lines: the full action, then the goal, the person, the date, the result and the status.
+
+### Indicator tracking
+
+Your targets per quarter, half-year and year: coaching hours, conversations, people coached, deliberate practice, accepted revenue. Each period has an ambition sentence. A bar shows progress. The menu at the top right selects the period.
+
+This block is collapsed by default. Click its title to open it: collapsed, it shows the period and the progress of the quarter's targets. Your open/closed choice is remembered on your computer.
+
+> On a wide screen (1700 px and more), “To follow up” and “Priority goal” sit side by side.
+
+---
+
+## 6. Steer: activity
+
+The tab was called “Metrics” until version 1.7.
+
+### My indicators
+
+You choose up to 6 indicators. The first 3 are **main** ones: they are shown large, also on the dashboard. The next ones are secondary.
+
+In the top right corner of a main banner: the statistic's **level** (the same as in your coach profile: coaching hours, conversations, people coached, deliberate practice, invitations, revenue), and below it your **all-time total** (“412 h”). Indicators that add up without a level (new people, people seen, referrals) show only their total.
+
+- To swap two indicators, drag one onto the other.
+- To change them, open “Choose my indicators”. The catalogue shows your actual value to date for each one.
+
+The catalogue has 23 indicators, in 4 pillars:
+
+- **Coach a lot:**
+  - coaching hours;
+  - conversations;
+  - people coached;
+  - consistency (active weeks out of the last 12);
+  - new people;
+  - active clients (31 days).
+- **Practise deliberately:**
+  - deliberate practice;
+  - post-session discipline (notes, summary and XP assigned, over 90 rolling days);
+  - practice XP (XP earned over 90 days, compared with the previous 90 days; level and total at the top right of the banner).
+- **Grow the practice:**
+  - revenue accepted / proposed;
+  - conversion rate;
+  - pending proposals;
+  - acceptance rate;
+  - average deal;
+  - real hourly rate;
+  - invitations;
+  - network kept alive: people with a contact frequency, contacted on time (“16 / 20”);
+  - people seen: different people over 90 days, compared with the previous 90 days;
+  - referrals: people “referred or introduced by” during the year, and how many became clients.
+- **Steer:**
+  - overdue actions;
+  - progress on the quarter's targets;
+  - share of coaching in your total time.
+
+### Charts
+
+- **Year.** The 2024, 2025, 2026… buttons select the year shown.
+- **Time spent per month.** One stacked bar per month, with your number 1 type at the base. Hover a bar to see the detail. A year that is only declared (dotted chip) shows a hatched block with its volumes, with no monthly detail; the year you started the tool has, before January, a hatched “Before” column for the declared hours. The year's indicators only count your entries. Under “Grow your practice”, a line recalls the invitations, proposals, contracts and revenue declared for the year.
+- **Grow your practice.** Two views, for the selected year:
+  - **Funnel**: invitations, people in conversation, people with a proposal, clients signed. Between each stage, the **conversion rate** (and that of the previous year). The stages read from left to right, in columns of proportional height. Below, on one row: the overall conversion rate, revenue signed (compared with the previous year), the average deal, your **Sales skills** (the year's XP on your networking meetings, invitations and proposals, with the number of rated entries and the average per rating) and your **noes received** (declined invitations and refused proposals): those who get the most noes often get the most yeses. Rates compare distinct people; “—” when the previous stage is not filled in (for example as long as you do not log your invitations).
+  - **By month**: invitations, conversations, proposals and signatures, month by month, to see your pace.
+- Practice XP are read on the practice compass and in the XP panel of the Deliberate practice tab.
+
+---
+
+## 7. Steer: my entries
+
+The detail of all your meetings, filterable and editable directly in the table.
+
+- **Filters.**
+  - Click a year, a type or one or more people. Click again to remove the filter.
+  - Archived people are in a drop-down list, “Archived people”.
+- **Summary.** Number of entries, total time, of which coaching, deliberate practice, and percentages of notes and summaries done.
+- **Person tile.** When you select a person, their tile shows to the right of the filters. If you select several, one tab per person lets you switch between them.
+  - **Left:** their pipeline stage (Met, In conversation, Client…), role and website, dates, figures, and the Profile and Archive buttons.
+  - **Right:** the XP invested with this person, skill by skill.
+  - **Below:** the timeline of their interactions, with the date (dd/mm) above each one and the year in the middle of its period.
+- **Years.** Sorted from most recent to oldest.
+- **Table.** The columns are, in order: Person, Date, Type, Length, Notes, Summ., the Info / Notes / XP buttons, What came up.
+  - **Sorting.** By default, from the most recent to the oldest. A click on a column heading sorts by it (alphabetical or ascending order), a second click reverses the order; a ▲ or ▼ arrow shows the sorted column and the direction. Empty cells always go last.
+  - **Person**: a click on the name opens a search field (recent people first) to change an entry's person, create one, or remove it (“— No person”) on a type where it is optional. An entry missing a required person is outlined in red; “Deleted person” marks an entry whose person was deleted. The small magnifier next to it filters the table on that person.
+  - **Length**: “Other…”, at the bottom of the list, lets you type any length (`2,5`, `2h30`, `150min`), then Enter.
+  - Every change is saved immediately.
+  - **Info**, **Notes** and **XP** open the **entry card**, a wide window in collapsible sections, shown according to your modules: **Info** (date, type, length, person, report and summary), **Notes** (“What came up” and meeting notes, with no cramped scrollbar), **Practice XP** (module ②: action answers, XP assignment, remarks, supervision feedback; with ③, Sales skills and their comment) and **Contract and cost** (status, amount, commitment length and sessions of a proposal; “They said no” for an invitation; a supervision's cost with ③). Each button expands only its own section (Contract and cost expands with a click); a click on a heading expands or collapses its section, with a summary when collapsed. Everything can be edited there, then **Save**. ✕ (or Esc) closes the card; if you changed it without saving, the notebook asks for confirmation (“Back to the card” or “Leave without saving”), and likewise if you close or reload the page.
+  - **Notes** turns green with ✓ when the Notes field is filled in. **XP** (module ②, absent for an entry that earns no XP) turns green with ✓ when all its XP are assigned; otherwise it stays neutral. In the card, if you shorten the length or change the type of an entry already assigned, the budget is recalculated: there may be more XP assigned than the entry earns: the notebook immediately asks you to **correct the assignment** (in the table as in the card), and the card cannot be saved until you do. If you answer “Later”, a **red dot** on “XP” reminds you, and the entry waits in “Assign pending XP” (see Deliberate practice). Sales skills go from 0 to 5.
+  - ✕ deletes an entry, after confirmation (the window shows its type and date). You can still undo for a few seconds.
+- **Export CSV** (bottom of the page). A spreadsheet of all your entries.
+
+---
+
+## 8. Relationships: people, follow-ups, network
+
+### To follow up
+
+**Relationships › To follow up** gives the full list, with the same buttons as on Today (see [part 5](#5-steer-dashboard)).
+
+### Views
+
+- **Pipeline** (default): one column per stage, with its number of people and totals (pending proposals, contracts in progress).
+  - **Network contacts** (networking only) and people **with no entry at all** are not in the pipeline. A line below the pipeline counts them; “Show them as a list” opens the List view filtered on them. A search that finds them shows them below that line.
+  - Each card shows the photo and name, then, across the full width: role, pending amount or contract progress, next action or last contact. An icon opens the person's website.
+  - Drag a card into another column to change its stage by hand.
+  - Setting “Automatic” again on the profile clears that manual choice.
+- **List**: compact tiles, with photo, name, stage, source, role, website, last contact, contract and next action.
+  - Stage filters show the number of people in each.
+  - Tiles are sorted by next action, then by last contact.
+- **Search**: on name, role, circles, source, notes and website.
+- **Archived people**: a checkbox to show them.
+
+### The stages
+
+The stage is calculated on its own from your entries. The **“? The stages”** button recalls the approach and what to log at each stage (see [part 2](#create-your-clients-through-relationships)).
+
+The pipeline starts with the **invitation**. Before that, someone you have met (Networking) is a **network contact**: outside the pipeline, they have their profile, circles and contact frequency, and come back in “To follow up” when that frequency is overdue.
+
+| Stage | Automatic rule |
+|---|---|
+| Network contact (outside the pipeline) | No invitation, conversation, session, proposal or supervision: networking only, or no entry. |
+| Invited | At least one invitation, with no conversation or session. |
+| In conversation | At least one conversation or session, with no pending proposal. |
+| Proposal sent | At least one “Pending” proposal. |
+| Client | A contract in progress, or a session after the end of the contract. |
+| Engagement ended | The contract has expired. With no commitment length, the person moves to this stage after 120 days without contact. |
+| No follow-up | All proposals were refused and there has been no contact since, or it is a manual choice. |
+| Supervisor | At least one supervision with this person, and no accepted proposal. |
+
+A stage chosen by hand, on the profile or by drag and drop, holds until the next entry concerning the person.
+
+### The person profile
+
+To open a profile, click a card, a name in “To follow up”, a dot on the Network page, or “Profile” in a person's tile in My entries. You can also create a person with “+ New person”.
+
+**At the top, always visible:**
+
+- **Photo.**
+  - Click the circle: without a photo, you choose an image; with a photo, a small menu offers “Change photo…” or “Remove photo”. Frame the image in the disc: drag to centre, then zoom with the slider or the mouse wheel.
+  - The photo is compressed (about 5 KB) and stored in your notebook, so it is encrypted with it.
+- **Name** and **role**, in one line: role and organisation.
+- **Phone, email, website**, to the right of the name, in wide fields. The icon in front of each field becomes active once it is filled in: the envelope opens your email app, the globe opens the website, the handset starts the call (only on a phone or tablet). Phone numbers are spaced automatically (French format): `0123456789` becomes `01 23 45 67 89`, and `+33123456789` becomes `+33 1 23 45 67 89`.
+- **Exchanges.** A timeline with one dot per exchange, in its type's colour, **without debriefs** (they are not exchanges with the person). Above, the number of exchanges; below, the legend of the types present with their count. When dots overlap, those of the types ranked highest in Settings > Activity types come on top. The date (dd/mm) is above each dot and the year in the middle of its period. Hover a dot to see the detail.
+
+Then four tabs. The profile opens on **Overview**; “Prepare”, in “To follow up”, opens it on **Notes**.
+
+**Overview**
+
+- **Indicators**, on the left: last contact, coaching hours, conversations, sessions, contract, first contact.
+- **XP invested with this person**, on the right, skill by skill (module ②).
+- **Action plan**, below: the actions linked to the person. You can add some with a date and tick them once done. They also appear in the dashboard's action plan.
+
+**Contact**
+
+- At the top, on two rows of aligned boxes:
+  - **Stage**: automatic or chosen by hand.
+  - **Closeness** (module ③): Close, Regular (default) or Occasional. Independent of circles.
+  - **Contact frequency**: every month, every 3 months (default), every 6 months, once a year or no follow-up.
+  - **Circles**: the groups the person belongs to (entrepreneurs club, former colleagues, coaching school…), as many as you like. “+ circle” suggests the circles already used, the largest first; type a new name to create one. The ✕ on a pill removes it.
+  - **Audience** (module ③): which audience the person belongs to. The small ▾ lists the values already used; a new value is added to the list.
+  - **Topic** (module ③): what the person comes to work on, **one or several**. “+ topic” suggests the ones already used, most frequent first, or creates one; “Legitimacy; Leadership” adds two at once. The ✕ on a pill removes it. Audience and topics feed the **affinities** of your coach profile (see [part 11](#11-my-profile-your-coach-profile)) and the Network tab views.
+- Below, the date of the last contact (debriefs excluded) and the **suggested next contact** (“2 November 2026 · 12 days overdue”, “15 January 2027 (in 2 months)”).
+- Then two columns:
+  - **Referred or introduced by**: the person who put you in touch, searched by name (same field as in the entry form), then “Referred” or “Introduced”. With the **source** (where the person comes from when nobody introduced them: fair, LinkedIn, workshop…) and the “Came through a referral” box (you were recommended to them).
+  - **Has referred or introduced**: the people they put you in touch with. “+ Add a person” links a new one; the ✕ removes the link. With the “I asked them for a referral” box.
+
+**Notes** (in the tab title, the number of entries with at least one note)
+
+- **Keep in mind**: context, stakes, what to know (the former “Description”).
+- **Next topic to raise**: shown in “To follow up” (“To pick up: …”).
+- **Notes from your exchanges**: one card per entry, with its “What we covered” and its “Notes”, newest first, with date and type.
+  - **Filters by type**: only the types present for this person, with their count (“Session 8”, “Debrief 3”…); “All” shows them all again.
+  - **Collapse a note**: click its dot. Collapsed, it keeps its date and type, and its dot becomes a ring; another click expands it. “Collapse all / Expand all” acts on the notes shown. Handy to prepare a summary by keeping only the useful notes open. This state is kept **by this browser**: it is not in your notebook, so it does not follow you to another computer.
+
+**Contract** (only for a person with at least one proposal)
+
+- **Current contract**, if there is one: amount, length and progress, with the start, planned sessions and length, all editable.
+- **Proposals**: every proposal made to the person, newest first, with sessions, length, amount and status (pending, accepted, declined). A click opens the entry card (amount, status, sessions); once saved, the person's profile updates.
+
+**Bottom:**
+
+- **Archive / Reactivate.** An archived person leaves the entry buttons and filters, but keeps their whole history.
+- **Delete.** Removes the person from your notebook, after confirmation. Their entries remain (your hours and statistics do not change), marked “Deleted person”. This is final.
+- **See their entries.** Opens My entries, filtered on them.
+- **Done.** Closes the profile.
+
+Everything is saved as you type.
+
+### The Network tab (module ③)
+
+The **Network** tab draws the people in your notebook and what links them. It is hidden without module ③ “Build my practice”. Nothing is entered there: everything comes from the profiles (circles, closeness, audience, topic, “Referred or introduced by”) and from your entries.
+
+- **Four views.** **Circles**, **Audience** and **Topic** group people around hubs: one disc per group, with its number of members, and each person linked to their groups. A person with no group is linked to the grey “No circle” (or “Not specified”) hub. **Orbits** puts you in the centre (your logo, chosen in Settings > Appearance, or your initials without a logo): the rings show closeness (close, regular, occasional), the slices of the disc the circles, in proportion to their number of members. A person in several circles is placed in the first one, with short strokes towards the others. In the Topic view, a person with several topics is linked to each and becomes a bridge between them.
+- **What each dot shows.** **Colour** shows the stage (network contact, invited, in conversation, proposal sent, client, engagement ended, supervisor); **size**, the number of exchanges. A **pale dot circled with red dots** needs a follow-up (contact frequency overdue, or no news for a while). A **gold outline** marks a **bridge**: a person in several groups. **Gold arrows** go from the person who referred to the person referred (dashed: introduced).
+- **Options.** “Referrals” shows or hides the arrows; “Flag people to follow up”, the red dots; “Include archived and no follow-up” adds, in grey, archived people and those marked “No follow-up”, otherwise left out.
+- **Hover and click.** Hover a dot: name, stage, number of exchanges, last contact, groups, follow-up, referred by. Click: their profile opens. Click a group: its members are highlighted, the rest fades; “Show all”, or a click on an empty area, brings everything back. You can drag a dot with the mouse while you look: nothing is saved, and the drawing is recomputed identically each time it opens.
+- **Zoom and view.** The wheel (around the pointer) or the **+** and **−** buttons, top right of the graph, zoom; dragging the background moves the view; **⟲** resets it. Group names and first names move apart so they don't overlap, and big groups spread out more. Each time you open the tab, the zoom and any dragged dots go back to the original drawing.
+- **On a large screen**, the graph takes the height of the window, without scrolling the page; the right-hand panel scrolls on its own, with the legend at the top; the notebook title steps aside to make room, and “+ Log time” moves to the top of the panel.
+- **Large notebooks.** Beyond about sixty people, only the first names of bridges, people to follow up and the largest dots are written; the others appear on hover.
+- **What your network shows.** The right-hand panel (below the graph on a narrow screen) draws four leads from the chosen grouping: **bridges** (“Ben links Entrepreneurs club and Former colleagues network”), groups **to warm up** (at least half of their members to follow up), **growth leads** (groups where nobody has yet experienced a coaching conversation: an invitation?) and **referral chains** (James → Anthony → Roman). A name opens the profile, a group highlights it.
+
+---
+
+## 9. Proposals and contracts
+
+**Nothing is automatic**: you are the one who says whether a proposal is accepted.
+
+1. Log a **proposal** (amount, planned sessions, commitment length). It is “Pending”.
+2. It appears in **To follow up** as long as no action is planned for the person.
+3. Change its status:
+   - in **To follow up**, with the Accepted or Refused buttons;
+   - or in **My entries**, entry card, Contract and cost section, Status: Pending, Accepted or Refused.
+4. A person's **contract** is their **last accepted proposal**:
+   - start: by default the proposal's date, editable on the profile;
+   - end: the start plus the commitment length;
+   - sessions done: the sessions between start and end.
+5. As the end approaches, or at the last planned session, “To follow up” suggests you **plan the review**, once per contract.
+
+Only proposals above €0 count in the commercial indicators: proposals, acceptance rate, revenue, average deal.
+
+---
+
+## 10. Grow: deliberate practice
 
 The **Deliberate practice** tab is for choosing what you are working on right now, checking you are really doing it, and preparing your supervisions.
 
@@ -278,13 +566,13 @@ By clicking a skill (compass, focus, or profile):
 
 ---
 
-## 5. Coach: your profile
+## 11. My profile: your coach profile
 
-The **Coach** tab (or a click on your logo, top left) shows your coach profile. It is your own page, the one you can show.
+**My profile** (your avatar top right, or a click on your logo top left) shows your coach profile; it was the Coach tab before 4.0.0. It is your own page, the one you can show: above your level, one line sums up the gist of your practice (coaching hours, deliberate practice, conversations), and your **victories** come first.
 
 ### Your profile
 
-**Edit my profile** (or a click on your photo, or on a small +) opens your profile:
+The **pen**, top right of the profile (or a click on your photo, or on a small +), opens your profile:
 
 - photo (cropped round), name, title (e.g. “Leadership coach”), date of birth (for age);
 - **coaching since**: leave empty to use the date of your first logged session;
@@ -331,11 +619,11 @@ The header shows your title, your age and your seniority (“2.7 years of coachi
 
 ### Practice compass, focus and actions
 
-The same compass as in the Deliberate practice tab, with your focus and actions in progress on the right (see [part 4](#4-deliberate-practice)).
+Since 4.0.0, the compass is no longer on the profile: it is in **Grow › Skills**, with your focus and actions in progress (see [part 10](#10-grow-deliberate-practice)).
 
 ### Statistics
 
-Three columns, since the start of your practice. **Each statistic has its level**, up to 100, on the scale above:
+Since 4.0.0, they are at the bottom of **Steer › Activity** (module ④); the profile only keeps the one-line summary above your level. Three columns, since the start of your practice. **Each statistic has its level**, up to 100, on the scale above:
 
 - **Coach a lot**: coaching hours, conversations, sessions, people coached;
 - **Practise deliberately**: deliberate practice hours, supervision hours;
@@ -345,7 +633,7 @@ Under each statistic: its bar towards the next level, and the value to reach. Th
 
 ### Achievements
 
-Under the statistics, your **achievements**:
+In **Accomplishments**, your victories come first, as cards: the successes you proudly show to present your practice. Your **achievements**, more for your own motivation, show on demand (“Also show my achievements”):
 
 - **automatic**: first session, steps of sessions, coaching hours (10 h, 50 h, 100 h… 10,000 h), people coached, paying clients (including the first contract), revenue signed, weeks in a row with at least one coaching meeting, deliberate practice hours, supervisions, invitations, **noes received** (“First no”, 10, 25, 50, 100), **practice XP** (100, 500, 1,000, 5,000, 10,000 XP), the **first level 5, 10 and 20** reached in a skill, and your “mastered” deliberate practice actions;
 - **also automatic**: one achievement per completed roadmap chapter;
@@ -386,286 +674,15 @@ The Settings card brings the CSV import and the declaration together. No entry i
 - **A single total**: one row and an “Up to” date. Your levels and XP are right, but Activity cannot show anything year by year. Switching from one to the other loses nothing.
 - **Just starting**: as long as nothing is declared, “I'm just starting” says there is nothing to bring in.
 
-These volumes count in your levels, rank, achievements (dated “before the tool”) and the banner totals; declared years show hatched in [Activity](#7-activity). The hours earn XP by the rule for entries (10 min = 1 XP, × 2 for coaching, × 1 for deliberate practice, × 3 for supervision): they wait for you on the “Before the tool” line of “XP to assign”. At the bottom of the card, the gold shield and the share of your hours recorded in entries.
+These volumes count in your levels, rank, achievements (dated “before the tool”) and the banner totals; declared years show hatched in [Activity](#6-steer-activity). The hours earn XP by the rule for entries (10 min = 1 XP, × 2 for coaching, × 1 for deliberate practice, × 3 for supervision): they wait for you on the “Before the tool” line of “XP to assign”. At the bottom of the card, the gold shield and the share of your hours recorded in entries.
 
 ### Two themes
 
-At the top of the tab: **Professional** (sober, light) or **Video game** (dark, progress ring around the photo, stars, glowing bars). Profile colours are the same for every coach: all profiles read the same way.
+In **My notebook** (top right): **Professional** (sober, light) or **Video game** (dark, progress ring around the photo, stars, glowing bars). Profile colours are the same for every coach: all profiles read the same way.
 
 ---
 
-## 6. Dashboard
-
-This is your direction: look at it once a week.
-
-### Main indicators
-
-These are the first 3 indicators you chose (see [part 7](#7-activity)). They show the value for the year, that of the last 31 days and a trend line. To change them, click “Change my indicators”.
-
-### To follow up
-
-The list of what needs action, most urgent first.
-
-| Alert | When it appears | Buttons |
-|---|---|---|
-| **Action linked to a person** | It is overdue or due within 7 days. | Handle |
-| **Pending proposal** | A proposal is awaiting an answer and no action is planned for the person. The waiting time turns red from 14 days. | Accepted · Refused (can be undone) · Handle |
-| **Engagement ending** | The contract ends within 21 days, ended less than 45 days ago, or the last planned session has been reached. Only once per contract: once the review is planned, it does not come back, even when the action is done; a new contract (renewal) brings it back. | Plan the review · Handle |
-| **No contact** | The person is in conversation or awaiting an answer, with no action planned, and no contact for the chosen threshold (30 days by default, no alert beyond 365 days). | Handle |
-| **Regular follow-up** | The last exchange with the person is older than their contact frequency (every 3 months by default), with no action planned and no other alert for them. Applies to everyone, network contacts included, except people marked “No follow-up”. The line shows their circles, their frequency and, if filled in, “To pick up:” followed by the next topic to raise. | Prepare · Handle |
-
-A person appears only once in the list. Click a name to open the person's profile.
-
-A **debrief** is not an exchange with the person: it counts neither as the last contact (regular follow-up, “No contact”, profile, people list, Network), nor as the first contact, nor in the size of Network dots.
-
-**Prepare** opens the profile on the Notes tab, with the cursor in “Next topic to raise”: a way to reread what to keep in mind before getting back in touch.
-
-**Handle** opens a small window:
-
-- **Done?** For an action: “Done” or “Cancelled”. For a regular follow-up or a person with no contact: “Done: log the exchange…” opens “Log time” prefilled (Networking or Conversation, the person, today).
-- **Reschedule**: +2 days, +1 week, +1 month or the date of your choice. For an action, it is its new date; for a regular follow-up or a person with no contact, a “Follow up with …” action is created on that date; for a proposal or an engagement ending, the reminder is postponed to that date.
-- **Later**: postpones the reminder by the length set in Settings > People tracking (14 days by default), without changing the frequency.
-- **Comment**: for an action, it is added, dated (“11/14: …”), to its “Result”; for a person, it replaces their “Next topic to raise”.
-- At the bottom: “Delete the action” (can be undone), “Stop following up” (the frequency becomes “No follow-up”) or “Mark as no follow-up”.
-
-Choose an outcome (or just write a comment), then “Save”.
-
-### Priority goal
-
-Your current priorities, each with its objective and what it means for you. You can reorder them with the arrows or by drag and drop.
-
-### Action plan
-
-This block is open by default. Click its title to collapse it: it then shows a summary, with the number of actions in progress and overdue.
-
-Each action has a goal or a category, a description, a person (optional), a due date, a result and a status: In progress, Paused, Done or Cancelled. A click on the person opens the same search field as in the entry form; “— No person” removes it.
-
-- An overdue action is shown in red.
-- The “In progress”, “Paused”, “Done” and “Cancelled” pills filter the list.
-- The first column offers your priority goals, then two **categories** that are always there: **Network** and **Deliberate practice** (with module ②). “Other…” opens a free field that **suggests** the values you have already typed, so you reuse the same words.
-- **Deliberate practice**: an action in this category is the same as in the action library (“↔ library” and its skill, under the text). Text and status are shared: In progress ↔ in progress, Paused ↔ paused, Done ↔ acquired; Cancelled pauses it in the library. At most three actions can be in progress. Choosing this category for a plan action adds it to the library. Deleting the action on one side deletes it on the other, unless it has already been used in entries: it then stays in the library, paused. The category of a linked action cannot be changed.
-- Actions created from a profile or a follow-up have “Follow-up” as their goal.
-- The ✕ at the end of the row deletes the action, without confirmation: “Cancel”, in the message that appears, brings it back.
-- On a screen narrower than 1200 px, each action takes two lines: the full action, then the goal, the person, the date, the result and the status.
-
-### Indicator tracking
-
-Your targets per quarter, half-year and year: coaching hours, conversations, people coached, deliberate practice, accepted revenue. Each period has an ambition sentence. A bar shows progress. The menu at the top right selects the period.
-
-This block is collapsed by default. Click its title to open it: collapsed, it shows the period and the progress of the quarter's targets. Your open/closed choice is remembered on your computer.
-
-> On a wide screen (1700 px and more), “To follow up” and “Priority goal” sit side by side.
-
----
-
-## 7. Activity
-
-The tab was called “Metrics” until version 1.7.
-
-### My indicators
-
-You choose up to 6 indicators. The first 3 are **main** ones: they are shown large, also on the dashboard. The next ones are secondary.
-
-In the top right corner of a main banner: the statistic's **level** (the same as in your coach profile: coaching hours, conversations, people coached, deliberate practice, invitations, revenue), and below it your **all-time total** (“412 h”). Indicators that add up without a level (new people, people seen, referrals) show only their total.
-
-- To swap two indicators, drag one onto the other.
-- To change them, open “Choose my indicators”. The catalogue shows your actual value to date for each one.
-
-The catalogue has 23 indicators, in 4 pillars:
-
-- **Coach a lot:**
-  - coaching hours;
-  - conversations;
-  - people coached;
-  - consistency (active weeks out of the last 12);
-  - new people;
-  - active clients (31 days).
-- **Practise deliberately:**
-  - deliberate practice;
-  - post-session discipline (notes, summary and XP assigned, over 90 rolling days);
-  - practice XP (XP earned over 90 days, compared with the previous 90 days; level and total at the top right of the banner).
-- **Grow the practice:**
-  - revenue accepted / proposed;
-  - conversion rate;
-  - pending proposals;
-  - acceptance rate;
-  - average deal;
-  - real hourly rate;
-  - invitations;
-  - network kept alive: people with a contact frequency, contacted on time (“16 / 20”);
-  - people seen: different people over 90 days, compared with the previous 90 days;
-  - referrals: people “referred or introduced by” during the year, and how many became clients.
-- **Steer:**
-  - overdue actions;
-  - progress on the quarter's targets;
-  - share of coaching in your total time.
-
-### Charts
-
-- **Year.** The 2024, 2025, 2026… buttons select the year shown.
-- **Time spent per month.** One stacked bar per month, with your number 1 type at the base. Hover a bar to see the detail. A year that is only declared (dotted chip) shows a hatched block with its volumes, with no monthly detail; the year you started the tool has, before January, a hatched “Before” column for the declared hours. The year's indicators only count your entries. Under “Grow your practice”, a line recalls the invitations, proposals, contracts and revenue declared for the year.
-- **Grow your practice.** Two views, for the selected year:
-  - **Funnel**: invitations, people in conversation, people with a proposal, clients signed. Between each stage, the **conversion rate** (and that of the previous year). The stages read from left to right, in columns of proportional height. Below, on one row: the overall conversion rate, revenue signed (compared with the previous year), the average deal, your **Sales skills** (the year's XP on your networking meetings, invitations and proposals, with the number of rated entries and the average per rating) and your **noes received** (declined invitations and refused proposals): those who get the most noes often get the most yeses. Rates compare distinct people; “—” when the previous stage is not filled in (for example as long as you do not log your invitations).
-  - **By month**: invitations, conversations, proposals and signatures, month by month, to see your pace.
-- Practice XP are read on the practice compass and in the XP panel of the Deliberate practice tab.
-
----
-
-## 8. My entries
-
-The detail of all your meetings, filterable and editable directly in the table.
-
-- **Filters.**
-  - Click a year, a type or one or more people. Click again to remove the filter.
-  - Archived people are in a drop-down list, “Archived people”.
-- **Summary.** Number of entries, total time, of which coaching, deliberate practice, and percentages of notes and summaries done.
-- **Person tile.** When you select a person, their tile shows to the right of the filters. If you select several, one tab per person lets you switch between them.
-  - **Left:** their pipeline stage (Met, In conversation, Client…), role and website, dates, figures, and the Profile and Archive buttons.
-  - **Right:** the XP invested with this person, skill by skill.
-  - **Below:** the timeline of their interactions, with the date (dd/mm) above each one and the year in the middle of its period.
-- **Years.** Sorted from most recent to oldest.
-- **Table.** The columns are, in order: Person, Date, Type, Length, Notes, Summ., the Info / Notes / XP buttons, What came up.
-  - **Sorting.** By default, from the most recent to the oldest. A click on a column heading sorts by it (alphabetical or ascending order), a second click reverses the order; a ▲ or ▼ arrow shows the sorted column and the direction. Empty cells always go last.
-  - **Person**: a click on the name opens a search field (recent people first) to change an entry's person, create one, or remove it (“— No person”) on a type where it is optional. An entry missing a required person is outlined in red; “Deleted person” marks an entry whose person was deleted. The small magnifier next to it filters the table on that person.
-  - **Length**: “Other…”, at the bottom of the list, lets you type any length (`2,5`, `2h30`, `150min`), then Enter.
-  - Every change is saved immediately.
-  - **Info**, **Notes** and **XP** open the **entry card**, a wide window in collapsible sections, shown according to your modules: **Info** (date, type, length, person, report and summary), **Notes** (“What came up” and meeting notes, with no cramped scrollbar), **Practice XP** (module ②: action answers, XP assignment, remarks, supervision feedback; with ③, Sales skills and their comment) and **Contract and cost** (status, amount, commitment length and sessions of a proposal; “They said no” for an invitation; a supervision's cost with ③). Each button expands only its own section (Contract and cost expands with a click); a click on a heading expands or collapses its section, with a summary when collapsed. Everything can be edited there, then **Save**. ✕ (or Esc) closes the card; if you changed it without saving, the notebook asks for confirmation (“Back to the card” or “Leave without saving”), and likewise if you close or reload the page.
-  - **Notes** turns green with ✓ when the Notes field is filled in. **XP** (module ②, absent for an entry that earns no XP) turns green with ✓ when all its XP are assigned; otherwise it stays neutral. In the card, if you shorten the length or change the type of an entry already assigned, the budget is recalculated: there may be more XP assigned than the entry earns: the notebook immediately asks you to **correct the assignment** (in the table as in the card), and the card cannot be saved until you do. If you answer “Later”, a **red dot** on “XP” reminds you, and the entry waits in “Assign pending XP” (see Deliberate practice). Sales skills go from 0 to 5.
-  - ✕ deletes an entry, after confirmation (the window shows its type and date). You can still undo for a few seconds.
-- **Export CSV** (bottom of the page). A spreadsheet of all your entries.
-
----
-
-## 9. People
-
-### To follow up
-
-The dashboard's **To follow up** block is also at the top of the People tab, with the same buttons (see [part 6](#6-dashboard)). Click its title to collapse it.
-
-### Views
-
-- **Pipeline** (default): one column per stage, with its number of people and totals (pending proposals, contracts in progress).
-  - **Network contacts** (networking only) and people **with no entry at all** are not in the pipeline. A line below the pipeline counts them; “Show them as a list” opens the List view filtered on them. A search that finds them shows them below that line.
-  - Each card shows the photo and name, then, across the full width: role, pending amount or contract progress, next action or last contact. An icon opens the person's website.
-  - Drag a card into another column to change its stage by hand.
-  - Setting “Automatic” again on the profile clears that manual choice.
-- **List**: compact tiles, with photo, name, stage, source, role, website, last contact, contract and next action.
-  - Stage filters show the number of people in each.
-  - Tiles are sorted by next action, then by last contact.
-- **Search**: on name, role, circles, source, notes and website.
-- **Archived people**: a checkbox to show them.
-
-### The stages
-
-The stage is calculated on its own from your entries. The **“? The stages”** button recalls the approach and what to log at each stage (see [part 2](#create-your-clients-through-relationships)).
-
-The pipeline starts with the **invitation**. Before that, someone you have met (Networking) is a **network contact**: outside the pipeline, they have their profile, circles and contact frequency, and come back in “To follow up” when that frequency is overdue.
-
-| Stage | Automatic rule |
-|---|---|
-| Network contact (outside the pipeline) | No invitation, conversation, session, proposal or supervision: networking only, or no entry. |
-| Invited | At least one invitation, with no conversation or session. |
-| In conversation | At least one conversation or session, with no pending proposal. |
-| Proposal sent | At least one “Pending” proposal. |
-| Client | A contract in progress, or a session after the end of the contract. |
-| Engagement ended | The contract has expired. With no commitment length, the person moves to this stage after 120 days without contact. |
-| No follow-up | All proposals were refused and there has been no contact since, or it is a manual choice. |
-| Supervisor | At least one supervision with this person, and no accepted proposal. |
-
-A stage chosen by hand, on the profile or by drag and drop, holds until the next entry concerning the person.
-
-### The person profile
-
-To open a profile, click a card, a name in “To follow up”, a dot in the Network tab, or “Profile” in a person's tile in My entries. You can also create a person with “+ New person”.
-
-**At the top, always visible:**
-
-- **Photo.**
-  - Click the circle: without a photo, you choose an image; with a photo, a small menu offers “Change photo…” or “Remove photo”. Frame the image in the disc: drag to centre, then zoom with the slider or the mouse wheel.
-  - The photo is compressed (about 5 KB) and stored in your notebook, so it is encrypted with it.
-- **Name** and **role**, in one line: role and organisation.
-- **Phone, email, website**, to the right of the name, in wide fields. The icon in front of each field becomes active once it is filled in: the envelope opens your email app, the globe opens the website, the handset starts the call (only on a phone or tablet). Phone numbers are spaced automatically (French format): `0123456789` becomes `01 23 45 67 89`, and `+33123456789` becomes `+33 1 23 45 67 89`.
-- **Exchanges.** A timeline with one dot per exchange, in its type's colour, **without debriefs** (they are not exchanges with the person). Above, the number of exchanges; below, the legend of the types present with their count. When dots overlap, those of the types ranked highest in Settings > Activity types come on top. The date (dd/mm) is above each dot and the year in the middle of its period. Hover a dot to see the detail.
-
-Then four tabs. The profile opens on **Overview**; “Prepare”, in “To follow up”, opens it on **Notes**.
-
-**Overview**
-
-- **Indicators**, on the left: last contact, coaching hours, conversations, sessions, contract, first contact.
-- **XP invested with this person**, on the right, skill by skill (module ②).
-- **Action plan**, below: the actions linked to the person. You can add some with a date and tick them once done. They also appear in the dashboard's action plan.
-
-**Contact**
-
-- At the top, on two rows of aligned boxes:
-  - **Stage**: automatic or chosen by hand.
-  - **Closeness** (module ③): Close, Regular (default) or Occasional. Independent of circles.
-  - **Contact frequency**: every month, every 3 months (default), every 6 months, once a year or no follow-up.
-  - **Circles**: the groups the person belongs to (entrepreneurs club, former colleagues, coaching school…), as many as you like. “+ circle” suggests the circles already used, the largest first; type a new name to create one. The ✕ on a pill removes it.
-  - **Audience** (module ③): which audience the person belongs to. The small ▾ lists the values already used; a new value is added to the list.
-  - **Topic** (module ③): what the person comes to work on, **one or several**. “+ topic” suggests the ones already used, most frequent first, or creates one; “Legitimacy; Leadership” adds two at once. The ✕ on a pill removes it. Audience and topics feed the **affinities** of your coach profile (see [part 5](#5-coach-your-profile)) and the Network tab views.
-- Below, the date of the last contact (debriefs excluded) and the **suggested next contact** (“2 November 2026 · 12 days overdue”, “15 January 2027 (in 2 months)”).
-- Then two columns:
-  - **Referred or introduced by**: the person who put you in touch, searched by name (same field as in the entry form), then “Referred” or “Introduced”. With the **source** (where the person comes from when nobody introduced them: fair, LinkedIn, workshop…) and the “Came through a referral” box (you were recommended to them).
-  - **Has referred or introduced**: the people they put you in touch with. “+ Add a person” links a new one; the ✕ removes the link. With the “I asked them for a referral” box.
-
-**Notes** (in the tab title, the number of entries with at least one note)
-
-- **Keep in mind**: context, stakes, what to know (the former “Description”).
-- **Next topic to raise**: shown in “To follow up” (“To pick up: …”).
-- **Notes from your exchanges**: one card per entry, with its “What we covered” and its “Notes”, newest first, with date and type.
-  - **Filters by type**: only the types present for this person, with their count (“Session 8”, “Debrief 3”…); “All” shows them all again.
-  - **Collapse a note**: click its dot. Collapsed, it keeps its date and type, and its dot becomes a ring; another click expands it. “Collapse all / Expand all” acts on the notes shown. Handy to prepare a summary by keeping only the useful notes open. This state is kept **by this browser**: it is not in your notebook, so it does not follow you to another computer.
-
-**Contract** (only for a person with at least one proposal)
-
-- **Current contract**, if there is one: amount, length and progress, with the start, planned sessions and length, all editable.
-- **Proposals**: every proposal made to the person, newest first, with sessions, length, amount and status (pending, accepted, declined). A click opens the entry card (amount, status, sessions); once saved, the person's profile updates.
-
-**Bottom:**
-
-- **Archive / Reactivate.** An archived person leaves the entry buttons and filters, but keeps their whole history.
-- **Delete.** Removes the person from your notebook, after confirmation. Their entries remain (your hours and statistics do not change), marked “Deleted person”. This is final.
-- **See their entries.** Opens My entries, filtered on them.
-- **Done.** Closes the profile.
-
-Everything is saved as you type.
-
-### The Network tab (module ③)
-
-The **Network** tab draws the people in your notebook and what links them. It is hidden without module ③ “Build my practice”. Nothing is entered there: everything comes from the profiles (circles, closeness, audience, topic, “Referred or introduced by”) and from your entries.
-
-- **Four views.** **Circles**, **Audience** and **Topic** group people around hubs: one disc per group, with its number of members, and each person linked to their groups. A person with no group is linked to the grey “No circle” (or “Not specified”) hub. **Orbits** puts you in the centre (your logo, chosen in Settings > Appearance, or your initials without a logo): the rings show closeness (close, regular, occasional), the slices of the disc the circles, in proportion to their number of members. A person in several circles is placed in the first one, with short strokes towards the others. In the Topic view, a person with several topics is linked to each and becomes a bridge between them.
-- **What each dot shows.** **Colour** shows the stage (network contact, invited, in conversation, proposal sent, client, engagement ended, supervisor); **size**, the number of exchanges. A **pale dot circled with red dots** needs a follow-up (contact frequency overdue, or no news for a while). A **gold outline** marks a **bridge**: a person in several groups. **Gold arrows** go from the person who referred to the person referred (dashed: introduced).
-- **Options.** “Referrals” shows or hides the arrows; “Flag people to follow up”, the red dots; “Include archived and no follow-up” adds, in grey, archived people and those marked “No follow-up”, otherwise left out.
-- **Hover and click.** Hover a dot: name, stage, number of exchanges, last contact, groups, follow-up, referred by. Click: their profile opens. Click a group: its members are highlighted, the rest fades; “Show all”, or a click on an empty area, brings everything back. You can drag a dot with the mouse while you look: nothing is saved, and the drawing is recomputed identically each time it opens.
-- **Zoom and view.** The wheel (around the pointer) or the **+** and **−** buttons, top right of the graph, zoom; dragging the background moves the view; **⟲** resets it. Group names and first names move apart so they don't overlap, and big groups spread out more. Each time you open the tab, the zoom and any dragged dots go back to the original drawing.
-- **On a large screen**, the graph takes the height of the window, without scrolling the page; the right-hand panel scrolls on its own, with the legend at the top; the notebook title steps aside to make room, and “+ Log time” moves to the top of the panel.
-- **Large notebooks.** Beyond about sixty people, only the first names of bridges, people to follow up and the largest dots are written; the others appear on hover.
-- **What your network shows.** The right-hand panel (below the graph on a narrow screen) draws four leads from the chosen grouping: **bridges** (“Ben links Entrepreneurs club and Former colleagues network”), groups **to warm up** (at least half of their members to follow up), **growth leads** (groups where nobody has yet experienced a coaching conversation: an invitation?) and **referral chains** (James → Anthony → Roman). A name opens the profile, a group highlights it.
-
----
-
-## 10. Proposals and contracts
-
-**Nothing is automatic**: you are the one who says whether a proposal is accepted.
-
-1. Log a **proposal** (amount, planned sessions, commitment length). It is “Pending”.
-2. It appears in **To follow up** as long as no action is planned for the person.
-3. Change its status:
-   - in **To follow up**, with the Accepted or Refused buttons;
-   - or in **My entries**, entry card, Contract and cost section, Status: Pending, Accepted or Refused.
-4. A person's **contract** is their **last accepted proposal**:
-   - start: by default the proposal's date, editable on the profile;
-   - end: the start plus the commitment length;
-   - sessions done: the sessions between start and end.
-5. As the end approaches, or at the last planned session, “To follow up” suggests you **plan the review**, once per contract.
-
-Only proposals above €0 count in the commercial indicators: proposals, acceptance rate, revenue, average deal.
-
----
-
-## 11. Costs and real hourly rate
+## 12. Costs and real hourly rate
 
 Settings in **Settings > Practice costs**.
 
@@ -692,7 +709,7 @@ Settings in **Settings > Practice costs**.
 
 ---
 
-## 12. Settings
+## 13. Settings (⚙ menu)
 
 All blocks are **collapsed by default**. Click a title, or the triangle before it, to open or close the block. Collapsed, each block shows a one-line summary. Your choice is remembered on your computer.
 
@@ -701,10 +718,10 @@ Blocks come in pairs, in this order; **My notebook** (the modules and the Essent
 | Left | Right |
 |---|---|
 | **Identity**: practice name, tool name, motto, label wording (feminine, masculine, inclusive). | **Appearance**: logo (also used as the tab and window icon) and banner side by side, the 5 brand colours (Accent, Dark, Background, Grey, Blue), “Back to the default palette”. |
-| **Security**: encryption, automatic lock, password, recovery key (see [part 13](#13-security-and-encryption)). | **Data storage**: linked folder, “Open another notebook”, “New notebook”. |
-| **Activity types** (11 at most): order of importance by drag and drop (number 1 is at the base of the charts), colour, label, default length, **Person**, **Long notes**, **Counts in**. An added type can only be deleted if it has no entries. A renamed built-in type shows ↺ at the end of its row: it gives the type its original name back (for example “Networking”). | **Skills**: points to “Manage my skills”, on the practice compass (see [part 4](#4-deliberate-practice)). |
+| **Security**: encryption, automatic lock, password, recovery key (see [part 14](#14-security-and-encryption)). | **Data storage**: linked folder, “Open another notebook”, “New notebook”. |
+| **Activity types** (11 at most): order of importance by drag and drop (number 1 is at the base of the charts), colour, label, default length, **Person**, **Long notes**, **Counts in**. An added type can only be deleted if it has no entries. A renamed built-in type shows ↺ at the end of its row: it gives the type its original name back (for example “Networking”). | **Skills**: points to “Manage my skills”, on the practice compass (see [part 10](#10-grow-deliberate-practice)). |
 | **People tracking**: “no contact” alert threshold, in days; how long “Later” lasts in To follow up (14 days by default). | **Indicators shown as banners**: choice of the 6 indicators shown at the top of the dashboard and Activity. |
-| **Practice costs**, full width (see [part 11](#11-costs-and-real-hourly-rate)). | |
+| **Practice costs**, full width (see [part 12](#12-costs-and-real-hourly-rate)). | |
 | **Share with a peer**: “Export a template without data”. | **Getting started**: show the roadmap, animated celebrations, “Replay the welcome”. |
 
 A few details:
@@ -725,7 +742,7 @@ At the bottom of every page:
 
 ---
 
-## 13. Security and encryption
+## 14. Security and encryption
 
 - **Turn on encryption**: Settings > Security. Names, notes, goals and photos become unreadable without your password. Existing backups are encrypted too.
 - **Recovery key**: given to you when you turn encryption on, to copy or download as a text file (in the language of the interface). Keep it **off the computer**, in a password manager or on paper. Without the password or the recovery key, nobody can reopen the data, not even the tool's author.
@@ -735,7 +752,7 @@ At the bottom of every page:
 
 ---
 
-## 14. Your data: saving, backups, recovery
+## 15. Your data: saving, backups, recovery
 
 - **Continuous saving.** Every change is saved within a fraction of a second. The status shows at the top right.
 - **Nothing is ever blindly overwritten.** Before each save, the app rereads the file. If it was changed elsewhere (another window, another computer, another version), it **merges** instead of replacing:
@@ -748,7 +765,7 @@ At the bottom of every page:
   - then one per day, kept 30 days;
   - plus a copy just before each merge.
 - **Outdated version = read-only.** A version of the app older than the one that saved your notebook can no longer write it. A banner tells you so.
-- **Import entries from a spreadsheet**: at the bottom of the page, **Import a CSV** (see [part 5](#5-coach-your-profile), “Bring in your history”).
+- **Import entries from a spreadsheet**: at the bottom of the page, **Import a CSV** (see [part 11](#11-my-profile-your-coach-profile), “Bring in your history”).
 - **Recover lost entries.**
   1. At the bottom of the page, click **Import a JSON**.
   2. Choose a copy in `sauvegardes/`.
@@ -760,7 +777,7 @@ At the bottom of every page:
 
 ---
 
-## 15. What's new and versions
+## 16. What's new and versions
 
 - **`x.y.z` numbering**: x = major version, y = new feature, z = fix. The version shows at the bottom of the page.
 - **What's new screen.** On the first launch of a new version, a window presents what changed since your last visit, with buttons leading to each feature. The version already seen is saved in your notebook. The **What's new** link at the bottom of the page lets you see them again.
@@ -768,7 +785,7 @@ At the bottom of every page:
 
 ---
 
-## 16. Sharing with a peer
+## 17. Sharing with a peer
 
 Just send them the address **carnet-de-coach.fr**. They install it in turn (see [part 1](#1-getting-started)) and start with “Start”. Their data stays with them, and yours with you.
 
@@ -776,7 +793,7 @@ To also pass on your setup (types, colours, skills, indicators) without your dat
 
 ---
 
-## 17. Troubleshooting
+## 18. Troubleshooting
 
 - **The app no longer updates, or behaves oddly.** Close it, reopen the address in Chrome or Edge, then reload with Ctrl+F5.
 - **Yellow “Reconnect the folder” banner.** Click it and allow access. Choose “Allow on every visit” if the option is offered. If you renamed or moved your folder, click **Choose another folder** instead and pick it in its new place.
@@ -784,7 +801,7 @@ To also pass on your setup (types, colours, skills, indicators) without your dat
 - **The old icon still shows in the Start menu or taskbar.** Uninstall the app (right-click the icon, or the window's ⋯ menu > Uninstall), then reinstall it from its address. Your data does not move: it is in your folder.
 - **The new version does not appear.** Fully close the app and reopen it, or reload with Ctrl+F5. The number at the bottom of the page is the reference.
 - **“Read-only” banner.** You are using a version older than the one that saved your notebook, for example an old copy of the app. Reload (Ctrl+F5), or open the installed app.
-- **Entries have disappeared.** See “Recover lost entries” in [part 14](#14-your-data-saving-backups-recovery).
+- **Entries have disappeared.** See “Recover lost entries” in [part 15](#15-your-data-saving-backups-recovery).
 - **Forgotten password.** Use the recovery key on the lock screen.
 - **Open another notebook or create a new one.**
   - If the app is open: Settings > Data storage.
@@ -792,7 +809,7 @@ To also pass on your setup (types, colours, skills, indicators) without your dat
 
 ---
 
-## 18. Licence and use
+## 19. Licence and use
 
 The tool is published under the **PolyForm Shield 1.0.0 licence** (`LICENSE` file).
 
@@ -805,11 +822,12 @@ For commercial use (resale, inclusion in a paid offer, white label), contact All
 
 ---
 
-## 19. Version history
+## 20. Version history
 
 | Version | Date | Main changes |
 |---|---|---|
-| **3.5.3** | 09/12/2026 | Fix: a renamed or moved data folder is reported by a banner offering to choose it in its new place; “Choose another folder” on the reconnect banner. |
+| **4.0.0** | 09/12/2026 | Navigation in three spaces: the notebook opens on Today (markers, people to follow up, next action, three doors); Steer (dashboard, activity, my entries), Relationships (people, follow-ups, network), Grow (skills, practice XP, supervision); My profile behind the avatar, with the one-line summary and victories first; Settings and About in the ⚙ menu; theme and language in My notebook; compass fits on screen. |
+| 3.5.3 | 09/12/2026 | Fix: a renamed or moved data folder is reported by a banner offering to choose it in its new place; “Choose another folder” on the reconnect banner. |
 | 3.5.2 | 20/11/2026 | Fix: no more blank page at startup when the browser does not respond for the data folder; the notebook opens from its copy in the browser and offers to choose the folder again. |
 | 3.5.1 | 16/11/2026 | Finishing touches. Achievements unlocked by declared experience are celebrated once, together (medals, level, rank). Game theme: gold shield inside the “Level” banner. “All volumes” table without scrolling on a narrow screen. About: “Write to me”. “How the tool is built” page up to date, with the modules. |
 | 3.5.0 | 16/11/2026 | Bring in your experience. Settings > Your experience before the tool (and the “How long have you been coaching?” onboarding step): volumes by year or as a single total, without a file and without creating entries; they count in levels, rank and achievements, show hatched in Activity and earn XP to assign on the “Before the tool” line (equal shares, proportions or unassigned). Gold shield next to the level: share of hours recorded in entries. A single “Deliberate practice” category in the action plan; compass without overlaps, gold focus in the game theme; no more arrows under the tabs of a person's profile. |
@@ -863,14 +881,14 @@ For commercial use (resale, inclusion in a paid offer, white label), contact All
 
 ---
 
-## 20. About
+## 21. About
 
 The last tab, **About**, brings together:
 
 - **what your notebook is for**, at the top of the tab: the three values shown when you start;
 - **the welcome note**, the one from the first launch;
 - **the approach** “Create your clients through relationships”, with the “Read about the approach” button;
-- **how the tool is built**, with the “See the diagrams” button (see [part 21](#21-how-the-tool-is-built));
+- **how the tool is built**, with the “See the diagrams” button (see [part 22](#22-how-the-tool-is-built));
 - **stay in touch**: follow what's new, support the notebook, write to Allan (an idea, an issue), as on the website;
 - **frequently asked questions**, in three groups: your data, using the notebook, the tool.
 
@@ -878,7 +896,7 @@ The Settings and About tabs have their own colour, to set them apart from the wo
 
 ---
 
-## 21. How the tool is built
+## 22. How the tool is built
 
 For the curious, and for anyone who wants to audit it: the **[How the tool is built](app/arch.html?lang=en)** page, shipped with the app, shows it in four diagrams, in English or French (FR / EN button).
 

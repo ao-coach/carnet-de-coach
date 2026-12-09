@@ -30,25 +30,26 @@ L'application s'ouvre depuis son adresse web et s'installe sur ton ordinateur co
 
 1. [Mise en route](#1-mise-en-route)
 2. [Premier lancement : l'accueil et le carnet de route](#2-premier-lancement--laccueil-et-le-carnet-de-route)
-3. [Enregistrer un temps](#3-enregistrer-un-temps)
-4. [Pratique délibérée](#4-pratique-délibérée)
-5. [Coach : ta fiche](#5-coach--ta-fiche)
-6. [Tableau de bord](#6-tableau-de-bord)
-7. [Suivi d'activité](#7-suivi-dactivité)
-8. [Mes saisies](#8-mes-saisies)
-9. [Personnes](#9-personnes)
-10. [Propositions et contrats](#10-propositions-et-contrats)
-11. [Coûts et taux horaire réel](#11-coûts-et-taux-horaire-réel)
-12. [Paramètres](#12-paramètres)
-13. [Sécurité et chiffrement](#13-sécurité-et-chiffrement)
-14. [Tes données : enregistrement, sauvegardes, récupération](#14-tes-données--enregistrement-sauvegardes-récupération)
-15. [Nouveautés et versions](#15-nouveautés-et-versions)
-16. [Partager à un pair](#16-partager-à-un-pair)
-17. [En cas de souci](#17-en-cas-de-souci)
-18. [Licence et usage](#18-licence-et-usage)
-19. [Historique des versions](#19-historique-des-versions)
-20. [À propos](#20-à-propos)
-21. [Comment l'outil est construit](#21-comment-loutil-est-construit)
+3. [Aujourd'hui et les trois espaces](#3-aujourdhui-et-les-trois-espaces)
+4. [Enregistrer un temps](#4-enregistrer-un-temps)
+5. [Piloter : tableau de bord](#5-piloter--tableau-de-bord)
+6. [Piloter : suivi d'activité](#6-piloter--suivi-dactivité)
+7. [Piloter : mes saisies](#7-piloter--mes-saisies)
+8. [Relations : personnes, à relancer, réseau](#8-relations--personnes-à-relancer-réseau)
+9. [Propositions et contrats](#9-propositions-et-contrats)
+10. [Progresser : pratique délibérée](#10-progresser--pratique-délibérée)
+11. [Mon profil : ta fiche de coach](#11-mon-profil--ta-fiche-de-coach)
+12. [Coûts et taux horaire réel](#12-coûts-et-taux-horaire-réel)
+13. [Paramètres (menu ⚙)](#13-paramètres-menu-)
+14. [Sécurité et chiffrement](#14-sécurité-et-chiffrement)
+15. [Tes données : enregistrement, sauvegardes, récupération](#15-tes-données--enregistrement-sauvegardes-récupération)
+16. [Nouveautés et versions](#16-nouveautés-et-versions)
+17. [Partager à un pair](#17-partager-à-un-pair)
+18. [En cas de souci](#18-en-cas-de-souci)
+19. [Licence et usage](#19-licence-et-usage)
+20. [Historique des versions](#20-historique-des-versions)
+21. [À propos](#21-à-propos)
+22. [Comment l'outil est construit](#22-comment-loutil-est-construit)
 
 ---
 
@@ -62,7 +63,7 @@ L'application s'ouvre depuis son adresse web et s'installe sur ton ordinateur co
 
 **Icônes.** L'icône de l'application installée (menu Démarrer, barre des tâches, Dock) est la même pour tout le monde. L'icône de l'onglet et de la barre de titre reprend le logo de ton carnet, si tu en as mis un (Paramètres > Apparence).
 
-**Les mises à jour sont automatiques.** Au lancement suivant, une bannière « Nouvelle version disponible » propose de recharger, puis un écran présente les nouveautés (voir la [partie 15](#15-nouveautés-et-versions)).
+**Les mises à jour sont automatiques.** Au lancement suivant, une bannière « Nouvelle version disponible » propose de recharger, puis un écran présente les nouveautés (voir la [partie 16](#16-nouveautés-et-versions)).
 
 ### Choisir où ranger son carnet
 
@@ -75,7 +76,7 @@ Quand le navigateur demande l'accès au dossier, choisis **« Autoriser à chaqu
 
 ### Changer de langue
 
-Le bouton **FR / EN**, en haut à droite (et le lien « English » de l'accueil), bascule toute l'application en anglais ou en français, instantanément : rien n'est rechargé, et un carnet chiffré reste déverrouillé. Ce choix est propre à chaque ordinateur et navigateur. Par défaut, l'application suit la langue du navigateur.
+Le choix **FR / EN** du menu **Mon carnet**, en haut à droite (et le lien « English » de l'accueil), bascule toute l'application en anglais ou en français, instantanément : rien n'est rechargé, et un carnet chiffré reste déverrouillé. Ce choix est propre à chaque ordinateur et navigateur. Par défaut, l'application suit la langue du navigateur.
 
 - Seuls les textes de l'outil sont traduits : tes saisies, tes noms de types, tes compétences restent tels que tu les as écrits.
 - Un carnet créé en anglais démarre avec des libellés anglais (types, compétences proposées).
@@ -131,9 +132,9 @@ Le reste se découvre en l'utilisant. Le **carnet de route**, en bas à droite, 
 La mission « Comprendre ton pipeline » ouvre deux pages, qu'on retrouve à tout moment avec le bouton **« ? Les étapes »** de l'onglet Personnes.
 
 1. **L'approche.** On conseille souvent aux coachs les réseaux sociaux, le contenu et le marketing : une voie légitime, avec son prix. Ce carnet suit celle de coachs qui en vivent depuis des années : le coaching se vend par le coaching, et l'on crée ses clients une discussion à la fois. Six principes, chacun avec le type de saisie qui lui correspond : rencontrer chaque jour, aider sans rien attendre, faire vivre le coaching, choisir tes clients, proposer et demander la recommandation, travailler sur un cycle de durée fixée à un prix juste. Avec les repères du carnet pour un contrat signé : environ 13 invitations, 4 personnes en conversation, 10 conversations, 2 propositions.
-2. **Les étapes.** Le chemin d'une personne, de la rencontre au contrat, et pour chaque étape **la saisie qui la fait avancer** (voir la [partie 9](#9-personnes)).
+2. **Les étapes.** Le chemin d'une personne, de la rencontre au contrat, et pour chaque étape **la saisie qui la fait avancer** (voir la [partie 8](#8-relations--personnes-à-relancer-réseau)).
 
-Entre les deux, **le socle : entretenir ton réseau.** Rencontrer ne s'arrête pas au premier café : les personnes que tu connais déjà sont ton terrain le plus fertile. Donne à chacune un rythme de contact, et le carnet te la rappelle dans « À relancer » quand c'est le moment ; avec le module ③, l'onglet Réseau montre tes cercles, les passerelles entre eux et les groupes à réchauffer.
+Entre les deux, **le socle : entretenir ton réseau.** Rencontrer ne s'arrête pas au premier café : les personnes que tu connais déjà sont ton terrain le plus fertile. Donne à chacune un rythme de contact, et le carnet te la rappelle dans « À relancer » quand c'est le moment ; avec le module ③, la page Réseau (Relations) montre tes cercles, les passerelles entre eux et les groupes à réchauffer.
 
 ### Les célébrations
 
@@ -174,7 +175,23 @@ En **Essentiel** (l'ancien mode simplifié) :
 ---
 
 
-## 3. Enregistrer un temps
+## 3. Aujourd'hui et les trois espaces
+
+Le carnet s'ouvre sur **Aujourd'hui**. En haut, une barre sombre réunit les **trois espaces** ; sous l'en-tête, le fil (« Piloter › Suivi d'activité ») et les sous-onglets disent toujours où tu es.
+
+| Où | Ce que tu y trouves |
+|---|---|
+| **Aujourd'hui** | Tes trois repères (heures de coaching, pratique délibérée, conversations), les premières personnes à relancer avec « Traiter », ton objectif prioritaire, ta prochaine action, ta dernière saisie, et trois portes vers les espaces. |
+| **Piloter** | [Tableau de bord](#5-piloter--tableau-de-bord) (module ①), [Suivi d'activité](#6-piloter--suivi-dactivité) avec l'entonnoir (module ③) et tes statistiques détaillées (module ④), [Mes saisies](#7-piloter--mes-saisies). |
+| **Relations** | [Personnes](#8-relations--personnes-à-relancer-réseau) et leur pipeline, À relancer (la liste complète), Réseau (module ③). |
+| **Progresser** | [Compétences](#10-progresser--pratique-délibérée) (boussole, focus, actions), XP de pratique, Supervision (module ②). |
+| **Mon profil** | Ton avatar en haut à droite, ou ton logo : [ta fiche de coach](#11-mon-profil--ta-fiche-de-coach). |
+| **⚙** | [Paramètres](#13-paramètres-menu-), À propos et aide, Nouveautés, site, dossier, exports. |
+| **Mon carnet** | Les modules affichés, le thème de la fiche (Professionnel ou Jeu vidéo) et la langue. |
+
+Masquer un module masque ses pages : en **Essentiel**, la barre garde Aujourd'hui, Piloter (Suivi d'activité, Mes saisies) et Relations (Personnes, À relancer).
+
+## 4. Enregistrer un temps
 
 C'est le geste quotidien : après chaque entretien, clique sur **« + Enregistrer un temps »**, en haut à droite. Il faut moins de 30 secondes.
 
@@ -189,7 +206,7 @@ C'est le geste quotidien : après chaque entretien, clique sur **« + Enregistre
   - Pour une autre personne, tape quelques lettres dans le champ « Rechercher ou créer une personne… » : les noms s'affichent au fil de la frappe, sans tenir compte des accents ni des majuscules. Les débuts de prénom ou de nom passent en premier, puis les personnes vues récemment. Les personnes archivées y figurent aussi, avec la mention « archivée ».
   - Choisis avec la souris, ou avec les flèches puis Entrée. Échap ferme la liste.
   - « + Créer », en bas de la liste, suivi du nom tapé, crée une nouvelle personne.
-  - Elle est **obligatoire** pour une rencontre, une invitation, une conversation, une proposition, une séance ou un débrief ; facultative pour une supervision et pour les types que tu ajoutes. Le réglage se change type par type (voir [Paramètres](#12-paramètres), colonne « Personne »).
+  - Elle est **obligatoire** pour une rencontre, une invitation, une conversation, une proposition, une séance ou un débrief ; facultative pour une supervision et pour les types que tu ajoutes. Le réglage se change type par type (voir [Paramètres](#13-paramètres-menu-), colonne « Personne »).
 - **Ce qu'on a vu.** Une ligne : thème, déclic, pattern repéré. Pour une rencontre réseau, la zone accepte plusieurs lignes (qui, dans quel contexte, ce qui s'est dit, la suite) et s'agrandit avec ton texte.
 - **Notes sur l'entretien.** Une grande zone facultative, pour tout ce que tu veux garder en mémoire. Elle se retrouve dans la fiche de la saisie (Mes saisies, bouton « Notes »), dans l'export CSV et dans l'import CSV (colonne « Notes »).
 - **Suivi.** Cases « CR envoyé » et « Synthèse écrite », pour les entretiens en face à face.
@@ -204,13 +221,284 @@ C'est le geste quotidien : après chaque entretien, clique sur **« + Enregistre
 - **Facultés commerciales** (module ③). Après une rencontre réseau, une invitation ou une proposition : **de 0 à 5 XP** selon ton aisance, et **ce qui a été facile, ce qui a été difficile**. Ce commentaire est obligatoire, même à 0 XP ; sans le module ③, le bloc n'apparaît pas et rien n'est exigé.
 - **Focus.** Pour chacune de tes compétences en focus, une grande zone **« Ce que j'ai remarqué »** et une case **« Retenir pour la prochaine supervision »**. Tout est facultatif.
 - **Remarques · autres compétences.** « + Remarque » ouvre une zone de remarque pour l'une de tes autres compétences.
-- **Proposition.** Montant, nombre de séances prévues, durée d'engagement. Une proposition est enregistrée « En attente » (voir la [partie 10](#10-propositions-et-contrats)).
+- **Proposition.** Montant, nombre de séances prévues, durée d'engagement. Une proposition est enregistrée « En attente » (voir la [partie 9](#9-propositions-et-contrats)).
 - **Supervision.** Coût de cette séance. Laisse le champ vide pour compter le prix moyen indiqué dans les Paramètres (il s'affiche en grisé), ou saisis le montant réel : il prend le pas sur le prix moyen. Si tu changes ensuite le prix moyen, toutes les séances sans montant personnalisé suivent. Coche **« Supervision non payante »** pour une séance offerte ou incluse ailleurs : elle n'entre alors pas dans tes coûts.
-  - Si des remarques sont retenues pour la supervision, elles s'affichent en dessous avec ce que tu en retiens (voir la [partie 4](#4-pratique-délibérée)). Décoche « Joindre les remarques… » pour une supervision qui n'a rien à voir.
+  - Si des remarques sont retenues pour la supervision, elles s'affichent en dessous avec ce que tu en retiens (voir la [partie 10](#10-progresser--pratique-délibérée)). Décoche « Joindre les remarques… » pour une supervision qui n'a rien à voir.
 
 ---
 
-## 4. Pratique délibérée
+## 5. Piloter : tableau de bord
+
+C'est ton cap : à regarder une fois par semaine.
+
+### Indicateurs principaux
+
+Ce sont les 3 premiers indicateurs que tu as choisis (voir la [partie 6](#6-piloter--suivi-dactivité)). Ils affichent la valeur de l'année, celle des 31 derniers jours et une courbe de tendance. Pour les changer, clique sur « Changer mes indicateurs ».
+
+### À relancer
+
+Depuis la 4.0.0, ce bloc n'est plus sur le tableau de bord : les quatre premières personnes sont sur **Aujourd'hui**, la liste complète dans **Relations › À relancer**. La liste de ce qui demande une action, avec les plus urgents en premier.
+
+| Alerte | Quand elle apparaît | Boutons |
+|---|---|---|
+| **Action liée à une personne** | Elle est en retard ou prévue dans les 7 jours. | Traiter |
+| **Proposition en attente** | Une proposition attend une réponse et aucune action n'est prévue pour la personne. Le délai d'attente passe en rouge à partir de 14 jours. | Acceptée · Refusée (annulable) · Traiter |
+| **Fin d'accompagnement** | Le contrat se termine dans les 21 jours, s'est terminé depuis moins de 45 jours, ou la dernière séance prévue est atteinte. Une seule fois par contrat : une fois le bilan planifié, elle ne revient pas, même quand l'action est faite ; un nouveau contrat (renouvellement) la fait réapparaître. | Planifier le bilan · Traiter |
+| **Sans contact** | La personne est en conversation ou en attente de réponse, sans action prévue, et sans contact depuis le seuil choisi (30 jours par défaut, aucune alerte au-delà de 365 jours). | Traiter |
+| **Relance au rythme** | Le dernier échange avec la personne est plus ancien que son rythme de contact (tous les 3 mois par défaut), sans action prévue ni autre alerte pour elle. Concerne toutes les personnes, contacts réseau compris, sauf celles classées « Sans suite ». La ligne affiche ses cercles, son rythme et, s'il est rempli, « À reprendre : » suivi du prochain sujet à évoquer. | Préparer · Traiter |
+
+Une personne n'apparaît qu'une fois dans la liste. Clique sur un nom pour ouvrir la fiche de la personne.
+
+Un **débrief** n'est pas un échange avec la personne : il ne compte ni comme dernier contact (relance au rythme, « Sans contact », fiche, liste des personnes, Réseau), ni comme premier contact, ni dans la taille des points du Réseau.
+
+**Préparer** ouvre la fiche sur l'onglet Notes, le curseur dans « Prochain sujet à évoquer » : de quoi relire ce qu'il faut garder en tête avant de recontacter la personne.
+
+**Traiter** ouvre une petite fenêtre :
+
+- **C'est fait ?** Pour une action : « Faite » ou « Annulée ». Pour une relance au rythme ou une personne sans contact : « Fait : enregistrer l'échange… » ouvre « Enregistrer un temps » prérempli (Rencontre réseau ou Conversation, la personne, aujourd'hui).
+- **Replanifier** : +2 jours, +1 semaine, +1 mois ou la date de ton choix. Pour une action, c'est sa nouvelle date ; pour une relance au rythme ou une personne sans contact, une action « Relancer … » est créée à cette date ; pour une proposition ou une fin d'accompagnement, le rappel est reporté à cette date.
+- **Plus tard** : reporte le rappel de la durée réglée dans Paramètres > Suivi des personnes (14 jours par défaut), sans changer le rythme.
+- **Commentaire** : pour une action, il s'ajoute, daté (« 14/11 : … »), à son « Résultat » ; pour une personne, il remplace son « Prochain sujet à évoquer ».
+- En bas : « Supprimer l'action » (annulable), « Ne plus relancer » (le rythme passe à « Pas de relance ») ou « Classer sans suite ».
+
+Choisis une issue (ou écris seulement un commentaire), puis « Enregistrer ».
+
+### Objectif prioritaire
+
+Tes priorités du moment, avec pour chacune son objet et ce qu'elle veut dire pour toi. Tu peux les réordonner avec les flèches ou par glisser-déposer.
+
+### Plan d'action
+
+Ce bloc est ouvert par défaut. Clique sur son titre pour le replier : il affiche alors un résumé, avec le nombre d'actions en cours et en retard.
+
+Chaque action a un objectif ou une catégorie, une description, une personne (facultative), une date prévue, un résultat et un statut : En cours, En pause, Réalisée ou Annulée. Un clic sur la personne ouvre le même champ de recherche que dans la saisie ; « — Aucune personne » la retire.
+
+- Une action en retard s'affiche en rouge.
+- Les pastilles « En cours », « En pause », « Réalisées » et « Annulées » filtrent la liste.
+- La première colonne propose tes objectifs prioritaires, puis deux **catégories** toujours là : **Réseau** et **Pratique délibérée** (avec le module ②). « Autre… » ouvre un champ libre qui te **suggère** les valeurs que tu as déjà saisies, pour réutiliser les mêmes mots.
+- **Pratique délibérée** : une action de cette catégorie est la même que dans la bibliothèque d'actions (mention « ↔ bibliothèque » et sa compétence, sous le texte). Le texte et le statut sont communs : En cours ↔ en cours, En pause ↔ en pause, Réalisée ↔ acquise ; Annulée la met en pause dans la bibliothèque. Trois actions au plus peuvent être en cours. Choisir cette catégorie pour une action du plan l'ajoute à la bibliothèque. Supprimer l'action d'un côté la supprime de l'autre, sauf si elle a déjà servi dans des saisies : elle reste alors dans la bibliothèque, en pause. La catégorie d'une action liée ne se change pas.
+- Les actions créées depuis une fiche ou une relance ont pour objectif « Relance ».
+- Le ✕ au bout de la ligne supprime l'action, sans confirmation : « Annuler », dans le message qui s'affiche, la rétablit.
+- Sur un écran de moins de 1200 px de large, chaque action tient sur deux lignes : l'action en entier, puis l'objectif, la personne, la date, le résultat et le statut.
+
+### Suivi indicateurs
+
+Tes cibles par trimestre, semestre et année : heures de coaching, conversations, personnes coachées, pratique délibérée, CA accepté. Chaque période a une phrase d'ambition. Une barre montre l'avancement. Le menu en haut à droite permet de choisir la période.
+
+Ce bloc est replié par défaut. Clique sur son titre pour l'ouvrir : replié, il affiche la période et l'avancement des cibles du trimestre. Ton choix d'ouverture est mémorisé sur ton ordinateur.
+
+> Sur un écran large (1700 px et plus), « À relancer » et « Objectif prioritaire » s'affichent côte à côte.
+
+---
+
+## 6. Piloter : suivi d'activité
+
+L'onglet s'appelait « Métriques » jusqu'à la version 1.7.
+
+### Mes indicateurs
+
+Tu choisis 6 indicateurs au maximum. Les 3 premiers sont **principaux** : ils s'affichent en grand, aussi sur le tableau de bord. Les suivants sont secondaires.
+
+En haut à droite d'un bandeau principal : le **niveau** de la statistique (le même que dans ta fiche de coach : heures de coaching, conversations, personnes coachées, pratique délibérée, invitations, CA), et dessous ton **total toutes années confondues** (« 412 h »). Les indicateurs qui se cumulent sans avoir de niveau (nouvelles personnes, personnes vues, recommandations) affichent seulement leur total.
+
+- Pour échanger deux indicateurs, glisse l'un sur l'autre.
+- Pour en changer, ouvre « Choisir mes indicateurs ». Le catalogue affiche ta valeur réelle à date pour chacun.
+
+Le catalogue compte 23 indicateurs, répartis en 4 piliers :
+
+- **Coacher beaucoup :**
+  - heures de coaching ;
+  - conversations ;
+  - personnes coachées ;
+  - régularité (semaines actives sur les 12 dernières) ;
+  - nouvelles personnes ;
+  - clients actifs (31 jours).
+- **Pratiquer délibérément :**
+  - pratique délibérée ;
+  - discipline post-séance (CR, synthèse et XP répartis, sur 90 jours glissants) ;
+  - XP de pratique (XP gagnés sur 90 jours, comparés aux 90 jours précédents ; niveau et total en haut à droite du bandeau).
+- **Développer l'activité :**
+  - CA accepté / proposé ;
+  - taux de transformation ;
+  - propositions en attente ;
+  - taux d'acceptation ;
+  - panier moyen ;
+  - taux horaire réel ;
+  - invitations ;
+  - réseau entretenu : personnes avec un rythme de contact, contactées dans leur rythme (« 16 / 20 ») ;
+  - personnes vues : personnes distinctes sur 90 jours, comparées aux 90 jours précédents ;
+  - recommandations : personnes « recommandé·es ou présenté·es par » dans l'année, et combien sont devenues clientes.
+- **Piloter :**
+  - actions en retard ;
+  - avancement des cibles du trimestre ;
+  - part du coaching dans ton temps total.
+
+### Graphiques
+
+- **Année.** Les boutons 2024, 2025, 2026… choisissent l'année affichée.
+- **Temps passé par mois.** Une barre empilée par mois, avec le n° 1 de tes types à la base. Survole une barre pour voir le détail. Une année seulement déclarée (puce en pointillé) montre un bloc hachuré avec ses volumes, sans détail par mois ; l'année où tu as commencé l'outil a, devant janvier, une colonne hachurée « Avant » pour les heures déclarées. Les indicateurs de l'année, eux, ne comptent que tes saisies. Sous « Développer ton activité », une ligne rappelle les invitations, propositions, contrats et CA déclarés pour l'année.
+- **Développer ton activité.** Deux vues, pour l'année choisie :
+  - **Entonnoir** : invitations, personnes en conversation, personnes avec une proposition, clients signés. Entre chaque étape, le **taux de passage** (et celui de l'année précédente). Les étapes se lisent de gauche à droite, en colonnes de hauteur proportionnelle. Dessous, sur une ligne : le taux de transformation global, le CA signé (comparé à l'année précédente), le panier moyen, tes **Facultés commerciales** (XP de l'année sur tes rencontres réseau, invitations et propositions, avec le nombre de saisies évaluées et la moyenne par évaluation) et tes **non reçus** (invitations déclinées et propositions refusées) : ceux qui reçoivent le plus de non sont souvent ceux qui reçoivent le plus de oui. Les taux comparent des personnes distinctes ; « — » quand l'étape précédente n'est pas renseignée (par exemple tant que tu n'enregistres pas tes invitations).
+  - **Par mois** : invitations, conversations, propositions et signatures, mois par mois, pour voir ton rythme.
+- Les XP de pratique se lisent sur la boussole de pratique et dans le panneau XP de l'onglet Pratique délibérée.
+
+---
+
+## 7. Piloter : mes saisies
+
+Le détail de tous tes entretiens, filtrable et modifiable directement dans le tableau.
+
+- **Filtres.**
+  - Clique sur une année, un type ou une ou plusieurs personnes. Clique à nouveau pour retirer le filtre.
+  - Les personnes archivées sont dans une liste déroulante, « Personnes archivées ».
+- **Résumé.** Nombre de saisies, temps total, dont coaching, pratique délibérée, et pourcentages de CR et de synthèses faits.
+- **Tuile de la personne.** Quand tu sélectionnes une personne, sa tuile s'affiche à droite des filtres. Si tu en sélectionnes plusieurs, un onglet par personne permet de passer de l'une à l'autre.
+  - **À gauche :** son étape dans le pipeline (Rencontre, En conversation, Client.e…), sa fonction et son site, ses dates, ses chiffres, et les boutons Fiche et Archiver.
+  - **À droite :** les XP investis avec cette personne, compétence par compétence.
+  - **En dessous :** la frise de ses échanges, avec la date (jj/mm) au-dessus de chaque échange et l'année au milieu de sa période.
+- **Années.** Elles sont classées de la plus récente à la plus ancienne.
+- **Tableau.** Les colonnes sont, dans l'ordre : Personne, Date, Type, Durée, CR, Synth., les boutons Infos / Notes / XP, Ce qu'on a vu.
+  - **Tri.** Par défaut, de la plus récente à la plus ancienne. Un clic sur un titre de colonne trie selon elle (ordre alphabétique ou croissant), un second clic inverse l'ordre ; une flèche ▲ ou ▼ indique la colonne triée et le sens. Les cases vides vont toujours à la fin.
+  - **Personne** : un clic sur le nom ouvre un champ de recherche (personnes récentes d'abord) pour changer la personne d'une saisie, en créer une, ou la retirer (« — Aucune personne ») sur un type où elle est facultative. Une saisie à qui il manque une personne obligatoire est entourée en rouge ; « Personne supprimée » signale une saisie dont la personne a été effacée. La petite loupe à côté filtre le tableau sur cette personne.
+  - **Durée** : « Autre… », en bas de la liste, permet d'écrire n'importe quelle durée (`2,5`, `2h30`, `150min`), puis Entrée.
+  - Chaque modification est enregistrée aussitôt.
+  - **Infos**, **Notes** et **XP** ouvrent la **fiche de la saisie**, une fenêtre large en sections repliables, affichées selon tes modules : **Infos** (date, type, durée, personne, CR et synthèse), **Notes** (« Ce qu'on a vu » et notes sur l'entretien, sans ascenseur étriqué), **XP de pratique** (module ② : réponses aux actions, répartition des XP, remarques, retours d'une supervision ; avec ③, Facultés commerciales et leur commentaire) et **Contrat et coût** (statut, montant, durée d'engagement et séances d'une proposition ; « Elle a dit non » d'une invitation ; coût d'une supervision avec ③). Chaque bouton ne déplie que sa section (Contrat et coût se déplie d'un clic) ; un clic sur un titre déplie ou replie sa section, avec un résumé quand elle est repliée. Tout s'y modifie, puis **Enregistrer**. ✕ (ou Échap) ferme la fiche ; si tu l'as modifiée sans l'enregistrer, le carnet demande confirmation (« Revenir à la fiche » ou « Quitter sans enregistrer »), de même si tu fermes ou recharges la page.
+  - **Notes** passe en vert avec ✓ quand le champ Notes est rempli. **XP** (module ②, absent pour une saisie qui ne rapporte aucun XP) passe en vert avec ✓ quand tous ses XP sont répartis ; sinon, il reste neutre. Dans la fiche, si tu raccourcis la durée ou changes le type d'une saisie déjà répartie, le budget est recalculé : il peut y avoir plus d'XP répartis que la saisie n'en rapporte : le carnet te demande aussitôt de **corriger la répartition** (dans le tableau comme dans la fiche), et la fiche ne s'enregistre pas tant que ce n'est pas fait. Si tu réponds « Plus tard », un **point rouge** sur « XP » le rappelle, et la saisie attend dans « Répartir les XP en attente » (voir Pratique délibérée). Les Facultés commerciales vont de 0 à 5.
+  - ✕ supprime une saisie, après confirmation (la fenêtre rappelle son type et sa date). L'annulation reste possible quelques secondes.
+- **Exporter CSV** (en bas de page). Un tableur de toutes tes saisies.
+
+---
+
+## 8. Relations : personnes, à relancer, réseau
+
+### À relancer
+
+**Relations › À relancer** donne la liste complète, avec les mêmes boutons que sur Aujourd'hui (voir la [partie 5](#5-piloter--tableau-de-bord)).
+
+### Vues
+
+- **Pipeline** (par défaut) : une colonne par étape, avec son nombre de personnes et ses totaux (propositions en attente, contrats en cours).
+  - Les **contacts réseau** (seulement des rencontres réseau) et les personnes **sans aucune saisie** ne sont pas dans le pipeline. Une ligne sous le pipeline les compte ; « Les afficher en liste » ouvre la vue Liste filtrée sur eux. Une recherche qui les trouve les affiche sous cette ligne.
+  - Chaque carte montre la photo et le nom, puis, sur toute la largeur : la fonction, le montant en attente ou l'avancement du contrat, la prochaine action ou le dernier contact. Une icône ouvre le site de la personne.
+  - Glisse une carte dans une autre colonne pour changer son étape à la main.
+  - Remettre « Automatique » sur la fiche efface ce choix manuel.
+- **Liste** : des tuiles compactes, avec la photo, le nom, l'étape, la provenance, la fonction, le site, le dernier contact, le contrat et la prochaine action.
+  - Des filtres par étape indiquent le nombre de personnes dans chacune.
+  - Les tuiles sont triées par prochaine action, puis par dernier contact.
+- **Recherche** : sur le nom, la fonction, les cercles, la provenance, les notes et le site.
+- **Personnes archivées** : case à cocher pour les afficher.
+
+### Les étapes
+
+L'étape se calcule toute seule à partir de tes saisies. Le bouton **« ? Les étapes »** rappelle l'approche et ce qu'il faut saisir à chaque étape (voir la [partie 2](#créer-tes-clients-par-la-relation)).
+
+Le pipeline commence à l'**invitation**. Avant cela, une personne rencontrée (Rencontre réseau) est un **contact réseau** : hors du pipeline, elle a sa fiche, ses cercles et son rythme de contact, et revient dans « À relancer » quand ce rythme est dépassé.
+
+| Étape | Règle automatique |
+|---|---|
+| Contact réseau (hors pipeline) | Aucune invitation, conversation, session, proposition ni supervision : seulement des rencontres réseau, ou aucune saisie. |
+| Invité·e | Au moins une invitation, sans conversation ni session. |
+| En conversation | Au moins une conversation ou une session, sans proposition en attente. |
+| Proposition envoyée | Au moins une proposition « En attente ». |
+| Client.e | Un contrat en cours, ou une séance après la fin du contrat. |
+| Accompagnement terminé | Le contrat est échu. Sans durée d'engagement, la personne passe dans cette étape après 120 jours sans contact. |
+| Sans suite | Toutes les propositions sont refusées et il n'y a pas eu de contact depuis, ou c'est un choix manuel. |
+| Superviseur.e | Au moins une supervision avec cette personne, et aucune proposition acceptée. |
+
+Une étape choisie à la main, sur la fiche ou par glisser-déposer, reste valable jusqu'à la saisie suivante concernant la personne.
+
+### La fiche personne
+
+Pour ouvrir une fiche, clique sur une carte, sur un nom dans « À relancer », sur un point de la page Réseau, ou sur « Fiche » dans la tuile d'une personne de Mes saisies. Tu peux aussi créer une personne avec « + Nouvelle personne ».
+
+**En haut, toujours visible :**
+
+- **Photo.**
+  - Clique sur le rond : sans photo, tu choisis une image ; avec une photo, un petit menu propose « Changer la photo… » ou « Retirer la photo ». Cadre l'image dans le disque : glisse pour centrer, puis zoome avec le curseur ou la molette.
+  - La photo est compressée (environ 5 Ko) et stockée dans ton carnet, donc chiffrée avec lui.
+- **Nom** et **fonction**, en une ligne : fonction et organisation.
+- **Téléphone, e-mail, site web**, à droite du nom, dans des champs larges. L'icône devant chaque champ devient active dès qu'il est rempli : l'enveloppe ouvre ta messagerie, le globe ouvre le site, le combiné lance l'appel (seulement sur un téléphone ou une tablette). Le téléphone s'espace automatiquement : `0123456789` devient `01 23 45 67 89`, et `+33123456789` devient `+33 1 23 45 67 89`.
+- **Échanges.** Une frise avec une pastille par échange, dans la couleur de son type, **sans les débriefs** (ce ne sont pas des échanges avec la personne). Au-dessus, le nombre d'échanges ; dessous, la légende des types présents avec leur nombre. Quand des pastilles se chevauchent, celles des types les mieux classés dans Paramètres > Types d'activité passent au-dessus. La date (jj/mm) est au-dessus de chaque pastille et l'année au milieu de sa période. Survole une pastille pour voir le détail.
+
+Puis quatre onglets. La fiche s'ouvre sur **Situation** ; « Préparer », dans « À relancer », l'ouvre sur **Notes**.
+
+**Situation**
+
+- **Indicateurs**, à gauche : dernier contact, heures de coaching, conversations, sessions, contrat, premier contact.
+- **XP investis avec cette personne**, à droite, compétence par compétence (module ②).
+- **Plan d'action**, dessous : les actions liées à la personne. Tu peux en ajouter avec une date et les cocher une fois faites. Elles apparaissent aussi dans le plan d'action du tableau de bord.
+
+**Contact**
+
+- En haut, sur deux lignes de cases alignées :
+  - **Étape** : automatique ou choisie à la main.
+  - **Proximité** (module ③) : Proche, Régulier (par défaut) ou Occasionnel. Indépendante des cercles.
+  - **Rythme de contact** : tous les mois, tous les 3 mois (par défaut), tous les 6 mois, une fois par an ou pas de relance.
+  - **Cercles** : les groupes dont la personne fait partie (club d'entrepreneurs, anciens collègues, école de coaching…), autant que tu veux. « + cercle » propose les cercles déjà utilisés, les plus fournis d'abord ; tape un nom nouveau pour en créer un. Le ✕ d'une pastille la retire.
+  - **Public** (module ③) : à quel public appartient la personne. Le petit ▾ déroule les valeurs déjà utilisées ; une nouvelle valeur est ajoutée à la liste.
+  - **Problématique** (module ③) : ce que la personne vient travailler, **une ou plusieurs**. « + problématique » propose celles déjà utilisées, les plus fréquentes d'abord, ou en crée une ; « Légitimité; Leadership » en ajoute deux d'un coup. Le ✕ d'une pastille la retire. Public et problématiques alimentent les **affinités** de ta fiche de coach (voir la [partie 11](#11-mon-profil--ta-fiche-de-coach)) et les vues de l'onglet Réseau.
+- Dessous, la date du dernier contact (débriefs exclus) et le **prochain contact conseillé** (« 2 novembre 2026 · dépassé de 12 j », « 15 janvier 2027 (dans 2 mois) »).
+- Puis deux colonnes :
+  - **Recommandé·e ou présenté·e par** : la personne qui te l'a fait connaître, cherchée par son nom (même champ que dans la saisie), puis « Recommandé·e » ou « Présenté·e ». Avec la **provenance** (d'où vient la personne quand personne ne te l'a présentée : salon, LinkedIn, atelier…) et la case « Vient d'une recommandation » (on t'a recommandé à elle).
+  - **A recommandé ou présenté** : les personnes qu'elle t'a fait connaître. « + Ajouter une personne » en relie une nouvelle ; le ✕ retire le lien. Avec la case « Je lui ai demandé une recommandation ».
+
+**Notes** (dans l'intitulé de l'onglet, le nombre de saisies qui ont au moins une note)
+
+- **À garder en tête** : contexte, enjeux, ce qu'il faut savoir (l'ancienne « Description »).
+- **Prochain sujet à évoquer** : repris dans « À relancer » (« À reprendre : … »).
+- **Notes des échanges** : une carte par saisie, avec son « Ce qu'on a vu » et ses « Notes », de la plus récente à la plus ancienne, avec la date et le type.
+  - **Filtres par type** : seulement les types présents pour cette personne, avec leur nombre (« Séance 8 », « Débrief 3 »…) ; « Tout » les réaffiche.
+  - **Replier une note** : clic sur sa pastille. Repliée, elle garde sa date et son type, et sa pastille devient un anneau ; un nouveau clic la déplie. « Tout replier / Tout déplier » agit sur les notes affichées. Pratique pour préparer une synthèse en ne gardant ouvertes que les notes utiles. Cet état est retenu **par ce navigateur** : il n'est pas dans ton carnet, et ne se retrouve donc pas sur un autre ordinateur.
+
+**Contrat** (seulement pour une personne qui a au moins une proposition)
+
+- **Contrat en cours**, s'il y en a un : montant, durée et avancement, avec le début, les séances prévues et la durée, modifiables.
+- **Propositions** : toutes les propositions faites à la personne, la plus récente d'abord, avec les séances, la durée, le montant et le statut (en attente, acceptée, refusée). Un clic ouvre la fiche de la saisie (montant, statut, séances) ; à l'enregistrement, la fiche de la personne se met à jour.
+
+**En bas :**
+
+- **Archiver / Réactiver.** Une personne archivée sort des boutons de saisie et des filtres, mais garde tout son historique.
+- **Supprimer.** Efface la personne de ton carnet, après confirmation. Ses saisies restent (tes heures et statistiques ne bougent pas), marquées « Personne supprimée ». C'est définitif.
+- **Voir ses saisies.** Ouvre Mes saisies, filtré sur elle.
+- **Terminé.** Ferme la fiche.
+
+Tout est enregistré pendant la frappe.
+
+### L'onglet Réseau (module ③)
+
+L'onglet **Réseau** dessine les personnes de ton carnet et ce qui les relie. Il est masqué sans le module ③ « Créer mon activité ». Rien n'y est saisi : tout vient des fiches (cercles, proximité, public, problématique, « Recommandé·e ou présenté·e par ») et de tes saisies.
+
+- **Quatre vues.** **Cercles**, **Public** et **Problématique** regroupent les personnes autour de pivots : un disque par groupe, avec son nombre de membres, et chaque personne reliée à ses groupes. Une personne sans groupe est reliée au pivot gris « Sans cercle » (ou « Non renseigné »). **Orbites** te place au centre (ton logo, choisi dans Paramètres > Apparence, ou tes initiales sans logo) : les anneaux disent la proximité (proche, régulier, occasionnel), les parts du disque les cercles, proportionnelles à leur nombre de membres. Une personne de plusieurs cercles est placée dans le premier, avec de petits traits vers les autres. Dans la vue Problématique, une personne à plusieurs problématiques est reliée à chacune et en fait une passerelle.
+- **Ce que montre chaque point.** La **couleur** dit l'étape (contact réseau, invité·e, en conversation, proposition envoyée, client·e, accompagnement terminé, superviseur·e) ; la **taille**, le nombre d'échanges. Un point **pâle entouré de pointillés rouges** est à relancer (rythme de contact dépassé, ou pas de nouvelles depuis un moment). Un **contour doré** signale une **passerelle** : une personne dans plusieurs groupes. Les **flèches dorées** vont de la personne qui recommande à la personne recommandée (en pointillés : présentée).
+- **Options.** « Recommandations » affiche ou masque les flèches ; « Signaler les personnes à relancer », les pointillés ; « Inclure archivé·es et sans suite » ajoute en gris les personnes archivées ou « Sans suite », absentes sinon.
+- **Survol et clic.** Survole un point : nom, étape, nombre d'échanges, dernier contact, groupes, relance, recommandé·e par. Clique : sa fiche s'ouvre. Clique sur un groupe : ses membres sont mis en avant, le reste s'estompe ; « Tout afficher », ou un clic dans le vide, revient à l'ensemble. Tu peux déplacer un point à la souris, le temps de la consultation : rien n'est enregistré, et le dessin est recalculé à l'identique à chaque ouverture.
+- **Zoom et vue.** La molette (autour du pointeur) ou les boutons **+** et **−**, en haut à droite du graphe, zooment ; glisser le fond déplace la vue ; **⟲** recentre. Les noms de groupes et les prénoms s'écartent pour ne pas se chevaucher, et les gros groupes s'étalent davantage. À chaque ouverture de l'onglet, le zoom et les points déplacés reviennent au dessin d'origine.
+- **Sur un grand écran**, le graphe prend la hauteur de la fenêtre, sans faire défiler la page ; le panneau de droite défile seul, avec la légende en tête ; le titre du carnet s'efface pour laisser la place, et « + Enregistrer un temps » passe en tête du panneau.
+- **Grands carnets.** Au-delà d'une soixantaine de personnes, seuls les prénoms des passerelles, des personnes à relancer et des plus gros points sont écrits ; les autres apparaissent au survol.
+- **Ce que montre ton réseau.** Le panneau de droite (sous le graphe sur un écran étroit) tire quatre pistes du regroupement choisi : les **passerelles** (« Bastien relie Club d'entrepreneurs et Réseau d'anciens collègues »), les groupes **à réchauffer** (au moins la moitié des membres à relancer), les **pistes de développement** (groupes où personne n'a encore vécu une conversation de coaching : une invitation ?) et les **chaînes de recommandation** (Julien → Antoine → Romain). Un nom ouvre la fiche, un groupe le met en avant.
+
+---
+
+## 9. Propositions et contrats
+
+**Rien n'est automatique** : c'est toi qui indiques si une proposition est acceptée.
+
+1. Enregistre une **proposition** (montant, séances prévues, durée d'engagement). Elle est « En attente ».
+2. Elle apparaît dans **À relancer** tant qu'aucune action n'est prévue pour la personne.
+3. Change son statut :
+   - dans **À relancer**, avec les boutons Acceptée ou Refusée ;
+   - ou dans **Mes saisies**, fiche de la saisie, section Contrat et coût, Statut : En attente, Acceptée ou Refusée.
+4. Le **contrat** d'une personne est sa **dernière proposition acceptée** :
+   - début : par défaut la date de la proposition, modifiable sur la fiche ;
+   - fin : le début plus la durée d'engagement ;
+   - séances réalisées : les sessions entre le début et la fin.
+5. À l'approche de la fin, ou à la dernière séance prévue, « À relancer » te propose de **planifier le bilan**, une seule fois par contrat.
+
+Seules les propositions de plus de 0 € comptent dans les indicateurs commerciaux : propositions, taux d'acceptation, CA, panier moyen.
+
+---
+
+## 10. Progresser : pratique délibérée
 
 L'onglet **Pratique délibérée** sert à choisir sur quoi tu travailles en ce moment, à vérifier que tu le fais vraiment, et à préparer tes supervisions.
 
@@ -278,13 +566,13 @@ En cliquant sur une compétence (boussole, focus, ou fiche) :
 
 ---
 
-## 5. Coach : ta fiche
+## 11. Mon profil : ta fiche de coach
 
-L'onglet **Coach** (ou un clic sur ton logo, en haut à gauche) affiche ta fiche de coach. C'est ta page à toi, celle que tu pourras montrer.
+**Mon profil** (ton avatar en haut à droite, ou un clic sur ton logo en haut à gauche) affiche ta fiche de coach ; c'était l'onglet Coach avant la 4.0.0. C'est ta page à toi, celle que tu pourras montrer : au-dessus de ton niveau, une ligne résume l'essentiel de ton activité (heures de coaching, pratique délibérée, conversations), et tes **victoires** sont au premier plan.
 
 ### Ton profil
 
-**Modifier mon profil** (ou un clic sur ta photo, ou sur un petit +) ouvre ton profil :
+Le **stylo**, en haut à droite de la fiche (ou un clic sur ta photo, ou sur un petit +), ouvre ton profil :
 
 - photo (recadrée en rond), nom, titre (ex. « Coach en leadership »), date de naissance (pour l'âge) ;
 - **début du coaching** : laisse vide pour prendre la date de ta première séance enregistrée ;
@@ -331,11 +619,11 @@ L'en-tête affiche ton titre, ton âge et ton ancienneté (« 2,7 années de coa
 
 ### Boussole de pratique, focus et actions
 
-La même boussole que dans l'onglet Pratique délibérée, avec tes focus et tes actions en cours à droite (voir la [partie 4](#4-pratique-délibérée)).
+Depuis la 4.0.0, la boussole n'est plus sur la fiche : elle est dans **Progresser › Compétences**, avec tes focus et tes actions en cours (voir la [partie 10](#10-progresser--pratique-délibérée)).
 
 ### Statistiques
 
-Trois colonnes, depuis le début de ta pratique. **Chaque statistique a son niveau**, jusqu'à 100, selon l'échelle ci-dessus :
+Depuis la 4.0.0, elles sont en bas de **Piloter › Suivi d'activité** (module ④) ; la fiche n'en garde que la ligne d'essentiel au-dessus du niveau. Trois colonnes, depuis le début de ta pratique. **Chaque statistique a son niveau**, jusqu'à 100, selon l'échelle ci-dessus :
 
 - **Coacher beaucoup** : heures de coaching, conversations, séances, personnes coachées ;
 - **Pratiquer délibérément** : heures de pratique délibérée, heures de supervision ;
@@ -345,7 +633,7 @@ Sous chaque statistique : sa barre vers le niveau suivant, et la valeur à attei
 
 ### Hauts faits
 
-Sous les statistiques, tes **hauts faits** :
+Dans **Réalisations**, tes victoires d'abord, en cartes : ce sont les réussites que tu montres avec fierté pour présenter ton activité. Tes **hauts faits**, plutôt pour ta motivation, s'affichent à la demande (« Afficher aussi mes hauts faits ») :
 
 - **automatiques** : première séance, paliers de séances, d'heures de coaching (10 h, 50 h, 100 h… 10 000 h), de personnes coachées, de clients payants (dont le premier contrat), de CA signé, de semaines d'affilée avec au moins un entretien de coaching, d'heures de pratique délibérée, de supervisions, d'invitations, de **non reçus** (« Premier non », 10, 25, 50, 100), d'**XP de pratique** (100, 500, 1 000, 5 000, 10 000 XP), le **premier niveau 5, 10 et 20** atteint dans une compétence, et tes actions de pratique délibérée « acquises » ;
 - **automatiques encore** : un haut fait par chapitre du carnet de route terminé ;
@@ -386,286 +674,15 @@ La carte de Paramètres réunit l'import CSV et la déclaration. Aucune saisie n
 - **Un seul total** : une ligne et une date « Jusqu'au ». Tes niveaux et tes XP sont justes, mais le Suivi d'activité ne peut rien montrer année par année. Passer de l'un à l'autre ne perd rien.
 - **Tu débutes** : tant que rien n'est déclaré, « Je débute » dit qu'il n'y a rien à reprendre.
 
-Ces volumes comptent dans tes niveaux, ton rang, tes hauts faits (datés « avant l'outil ») et les totaux des bandeaux ; les années déclarées apparaissent hachurées dans le [Suivi d'activité](#7-suivi-dactivité). Les heures rapportent des XP selon la règle des saisies (10 min = 1 XP, × 2 pour le coaching, × 1 pour la pratique délibérée, × 3 pour la supervision) : ils t'attendent sur la ligne « Avant l'outil » de « XP à répartir ». En bas de la carte, l'écusson doré et la part de tes heures renseignées dans des saisies.
+Ces volumes comptent dans tes niveaux, ton rang, tes hauts faits (datés « avant l'outil ») et les totaux des bandeaux ; les années déclarées apparaissent hachurées dans le [Suivi d'activité](#6-piloter--suivi-dactivité). Les heures rapportent des XP selon la règle des saisies (10 min = 1 XP, × 2 pour le coaching, × 1 pour la pratique délibérée, × 3 pour la supervision) : ils t'attendent sur la ligne « Avant l'outil » de « XP à répartir ». En bas de la carte, l'écusson doré et la part de tes heures renseignées dans des saisies.
 
 ### Deux thèmes
 
-En haut de l'onglet : **Professionnel** (sobre, clair) ou **Jeu vidéo** (sombre, anneau de progression autour de la photo, étoiles, barres brillantes). Les couleurs de la fiche sont les mêmes pour tous les coachs : toutes les fiches se lisent de la même façon.
+Dans **Mon carnet** (en haut à droite) : **Professionnel** (sobre, clair) ou **Jeu vidéo** (sombre, anneau de progression autour de la photo, étoiles, barres brillantes). Les couleurs de la fiche sont les mêmes pour tous les coachs : toutes les fiches se lisent de la même façon.
 
 ---
 
-## 6. Tableau de bord
-
-C'est ton cap : à regarder une fois par semaine.
-
-### Indicateurs principaux
-
-Ce sont les 3 premiers indicateurs que tu as choisis (voir la [partie 7](#7-suivi-dactivité)). Ils affichent la valeur de l'année, celle des 31 derniers jours et une courbe de tendance. Pour les changer, clique sur « Changer mes indicateurs ».
-
-### À relancer
-
-La liste de ce qui demande une action, avec les plus urgents en premier.
-
-| Alerte | Quand elle apparaît | Boutons |
-|---|---|---|
-| **Action liée à une personne** | Elle est en retard ou prévue dans les 7 jours. | Traiter |
-| **Proposition en attente** | Une proposition attend une réponse et aucune action n'est prévue pour la personne. Le délai d'attente passe en rouge à partir de 14 jours. | Acceptée · Refusée (annulable) · Traiter |
-| **Fin d'accompagnement** | Le contrat se termine dans les 21 jours, s'est terminé depuis moins de 45 jours, ou la dernière séance prévue est atteinte. Une seule fois par contrat : une fois le bilan planifié, elle ne revient pas, même quand l'action est faite ; un nouveau contrat (renouvellement) la fait réapparaître. | Planifier le bilan · Traiter |
-| **Sans contact** | La personne est en conversation ou en attente de réponse, sans action prévue, et sans contact depuis le seuil choisi (30 jours par défaut, aucune alerte au-delà de 365 jours). | Traiter |
-| **Relance au rythme** | Le dernier échange avec la personne est plus ancien que son rythme de contact (tous les 3 mois par défaut), sans action prévue ni autre alerte pour elle. Concerne toutes les personnes, contacts réseau compris, sauf celles classées « Sans suite ». La ligne affiche ses cercles, son rythme et, s'il est rempli, « À reprendre : » suivi du prochain sujet à évoquer. | Préparer · Traiter |
-
-Une personne n'apparaît qu'une fois dans la liste. Clique sur un nom pour ouvrir la fiche de la personne.
-
-Un **débrief** n'est pas un échange avec la personne : il ne compte ni comme dernier contact (relance au rythme, « Sans contact », fiche, liste des personnes, Réseau), ni comme premier contact, ni dans la taille des points du Réseau.
-
-**Préparer** ouvre la fiche sur l'onglet Notes, le curseur dans « Prochain sujet à évoquer » : de quoi relire ce qu'il faut garder en tête avant de recontacter la personne.
-
-**Traiter** ouvre une petite fenêtre :
-
-- **C'est fait ?** Pour une action : « Faite » ou « Annulée ». Pour une relance au rythme ou une personne sans contact : « Fait : enregistrer l'échange… » ouvre « Enregistrer un temps » prérempli (Rencontre réseau ou Conversation, la personne, aujourd'hui).
-- **Replanifier** : +2 jours, +1 semaine, +1 mois ou la date de ton choix. Pour une action, c'est sa nouvelle date ; pour une relance au rythme ou une personne sans contact, une action « Relancer … » est créée à cette date ; pour une proposition ou une fin d'accompagnement, le rappel est reporté à cette date.
-- **Plus tard** : reporte le rappel de la durée réglée dans Paramètres > Suivi des personnes (14 jours par défaut), sans changer le rythme.
-- **Commentaire** : pour une action, il s'ajoute, daté (« 14/11 : … »), à son « Résultat » ; pour une personne, il remplace son « Prochain sujet à évoquer ».
-- En bas : « Supprimer l'action » (annulable), « Ne plus relancer » (le rythme passe à « Pas de relance ») ou « Classer sans suite ».
-
-Choisis une issue (ou écris seulement un commentaire), puis « Enregistrer ».
-
-### Objectif prioritaire
-
-Tes priorités du moment, avec pour chacune son objet et ce qu'elle veut dire pour toi. Tu peux les réordonner avec les flèches ou par glisser-déposer.
-
-### Plan d'action
-
-Ce bloc est ouvert par défaut. Clique sur son titre pour le replier : il affiche alors un résumé, avec le nombre d'actions en cours et en retard.
-
-Chaque action a un objectif ou une catégorie, une description, une personne (facultative), une date prévue, un résultat et un statut : En cours, En pause, Réalisée ou Annulée. Un clic sur la personne ouvre le même champ de recherche que dans la saisie ; « — Aucune personne » la retire.
-
-- Une action en retard s'affiche en rouge.
-- Les pastilles « En cours », « En pause », « Réalisées » et « Annulées » filtrent la liste.
-- La première colonne propose tes objectifs prioritaires, puis deux **catégories** toujours là : **Réseau** et **Pratique délibérée** (avec le module ②). « Autre… » ouvre un champ libre qui te **suggère** les valeurs que tu as déjà saisies, pour réutiliser les mêmes mots.
-- **Pratique délibérée** : une action de cette catégorie est la même que dans la bibliothèque d'actions (mention « ↔ bibliothèque » et sa compétence, sous le texte). Le texte et le statut sont communs : En cours ↔ en cours, En pause ↔ en pause, Réalisée ↔ acquise ; Annulée la met en pause dans la bibliothèque. Trois actions au plus peuvent être en cours. Choisir cette catégorie pour une action du plan l'ajoute à la bibliothèque. Supprimer l'action d'un côté la supprime de l'autre, sauf si elle a déjà servi dans des saisies : elle reste alors dans la bibliothèque, en pause. La catégorie d'une action liée ne se change pas.
-- Les actions créées depuis une fiche ou une relance ont pour objectif « Relance ».
-- Le ✕ au bout de la ligne supprime l'action, sans confirmation : « Annuler », dans le message qui s'affiche, la rétablit.
-- Sur un écran de moins de 1200 px de large, chaque action tient sur deux lignes : l'action en entier, puis l'objectif, la personne, la date, le résultat et le statut.
-
-### Suivi indicateurs
-
-Tes cibles par trimestre, semestre et année : heures de coaching, conversations, personnes coachées, pratique délibérée, CA accepté. Chaque période a une phrase d'ambition. Une barre montre l'avancement. Le menu en haut à droite permet de choisir la période.
-
-Ce bloc est replié par défaut. Clique sur son titre pour l'ouvrir : replié, il affiche la période et l'avancement des cibles du trimestre. Ton choix d'ouverture est mémorisé sur ton ordinateur.
-
-> Sur un écran large (1700 px et plus), « À relancer » et « Objectif prioritaire » s'affichent côte à côte.
-
----
-
-## 7. Suivi d'activité
-
-L'onglet s'appelait « Métriques » jusqu'à la version 1.7.
-
-### Mes indicateurs
-
-Tu choisis 6 indicateurs au maximum. Les 3 premiers sont **principaux** : ils s'affichent en grand, aussi sur le tableau de bord. Les suivants sont secondaires.
-
-En haut à droite d'un bandeau principal : le **niveau** de la statistique (le même que dans ta fiche de coach : heures de coaching, conversations, personnes coachées, pratique délibérée, invitations, CA), et dessous ton **total toutes années confondues** (« 412 h »). Les indicateurs qui se cumulent sans avoir de niveau (nouvelles personnes, personnes vues, recommandations) affichent seulement leur total.
-
-- Pour échanger deux indicateurs, glisse l'un sur l'autre.
-- Pour en changer, ouvre « Choisir mes indicateurs ». Le catalogue affiche ta valeur réelle à date pour chacun.
-
-Le catalogue compte 23 indicateurs, répartis en 4 piliers :
-
-- **Coacher beaucoup :**
-  - heures de coaching ;
-  - conversations ;
-  - personnes coachées ;
-  - régularité (semaines actives sur les 12 dernières) ;
-  - nouvelles personnes ;
-  - clients actifs (31 jours).
-- **Pratiquer délibérément :**
-  - pratique délibérée ;
-  - discipline post-séance (CR, synthèse et XP répartis, sur 90 jours glissants) ;
-  - XP de pratique (XP gagnés sur 90 jours, comparés aux 90 jours précédents ; niveau et total en haut à droite du bandeau).
-- **Développer l'activité :**
-  - CA accepté / proposé ;
-  - taux de transformation ;
-  - propositions en attente ;
-  - taux d'acceptation ;
-  - panier moyen ;
-  - taux horaire réel ;
-  - invitations ;
-  - réseau entretenu : personnes avec un rythme de contact, contactées dans leur rythme (« 16 / 20 ») ;
-  - personnes vues : personnes distinctes sur 90 jours, comparées aux 90 jours précédents ;
-  - recommandations : personnes « recommandé·es ou présenté·es par » dans l'année, et combien sont devenues clientes.
-- **Piloter :**
-  - actions en retard ;
-  - avancement des cibles du trimestre ;
-  - part du coaching dans ton temps total.
-
-### Graphiques
-
-- **Année.** Les boutons 2024, 2025, 2026… choisissent l'année affichée.
-- **Temps passé par mois.** Une barre empilée par mois, avec le n° 1 de tes types à la base. Survole une barre pour voir le détail. Une année seulement déclarée (puce en pointillé) montre un bloc hachuré avec ses volumes, sans détail par mois ; l'année où tu as commencé l'outil a, devant janvier, une colonne hachurée « Avant » pour les heures déclarées. Les indicateurs de l'année, eux, ne comptent que tes saisies. Sous « Développer ton activité », une ligne rappelle les invitations, propositions, contrats et CA déclarés pour l'année.
-- **Développer ton activité.** Deux vues, pour l'année choisie :
-  - **Entonnoir** : invitations, personnes en conversation, personnes avec une proposition, clients signés. Entre chaque étape, le **taux de passage** (et celui de l'année précédente). Les étapes se lisent de gauche à droite, en colonnes de hauteur proportionnelle. Dessous, sur une ligne : le taux de transformation global, le CA signé (comparé à l'année précédente), le panier moyen, tes **Facultés commerciales** (XP de l'année sur tes rencontres réseau, invitations et propositions, avec le nombre de saisies évaluées et la moyenne par évaluation) et tes **non reçus** (invitations déclinées et propositions refusées) : ceux qui reçoivent le plus de non sont souvent ceux qui reçoivent le plus de oui. Les taux comparent des personnes distinctes ; « — » quand l'étape précédente n'est pas renseignée (par exemple tant que tu n'enregistres pas tes invitations).
-  - **Par mois** : invitations, conversations, propositions et signatures, mois par mois, pour voir ton rythme.
-- Les XP de pratique se lisent sur la boussole de pratique et dans le panneau XP de l'onglet Pratique délibérée.
-
----
-
-## 8. Mes saisies
-
-Le détail de tous tes entretiens, filtrable et modifiable directement dans le tableau.
-
-- **Filtres.**
-  - Clique sur une année, un type ou une ou plusieurs personnes. Clique à nouveau pour retirer le filtre.
-  - Les personnes archivées sont dans une liste déroulante, « Personnes archivées ».
-- **Résumé.** Nombre de saisies, temps total, dont coaching, pratique délibérée, et pourcentages de CR et de synthèses faits.
-- **Tuile de la personne.** Quand tu sélectionnes une personne, sa tuile s'affiche à droite des filtres. Si tu en sélectionnes plusieurs, un onglet par personne permet de passer de l'une à l'autre.
-  - **À gauche :** son étape dans le pipeline (Rencontre, En conversation, Client.e…), sa fonction et son site, ses dates, ses chiffres, et les boutons Fiche et Archiver.
-  - **À droite :** les XP investis avec cette personne, compétence par compétence.
-  - **En dessous :** la frise de ses échanges, avec la date (jj/mm) au-dessus de chaque échange et l'année au milieu de sa période.
-- **Années.** Elles sont classées de la plus récente à la plus ancienne.
-- **Tableau.** Les colonnes sont, dans l'ordre : Personne, Date, Type, Durée, CR, Synth., les boutons Infos / Notes / XP, Ce qu'on a vu.
-  - **Tri.** Par défaut, de la plus récente à la plus ancienne. Un clic sur un titre de colonne trie selon elle (ordre alphabétique ou croissant), un second clic inverse l'ordre ; une flèche ▲ ou ▼ indique la colonne triée et le sens. Les cases vides vont toujours à la fin.
-  - **Personne** : un clic sur le nom ouvre un champ de recherche (personnes récentes d'abord) pour changer la personne d'une saisie, en créer une, ou la retirer (« — Aucune personne ») sur un type où elle est facultative. Une saisie à qui il manque une personne obligatoire est entourée en rouge ; « Personne supprimée » signale une saisie dont la personne a été effacée. La petite loupe à côté filtre le tableau sur cette personne.
-  - **Durée** : « Autre… », en bas de la liste, permet d'écrire n'importe quelle durée (`2,5`, `2h30`, `150min`), puis Entrée.
-  - Chaque modification est enregistrée aussitôt.
-  - **Infos**, **Notes** et **XP** ouvrent la **fiche de la saisie**, une fenêtre large en sections repliables, affichées selon tes modules : **Infos** (date, type, durée, personne, CR et synthèse), **Notes** (« Ce qu'on a vu » et notes sur l'entretien, sans ascenseur étriqué), **XP de pratique** (module ② : réponses aux actions, répartition des XP, remarques, retours d'une supervision ; avec ③, Facultés commerciales et leur commentaire) et **Contrat et coût** (statut, montant, durée d'engagement et séances d'une proposition ; « Elle a dit non » d'une invitation ; coût d'une supervision avec ③). Chaque bouton ne déplie que sa section (Contrat et coût se déplie d'un clic) ; un clic sur un titre déplie ou replie sa section, avec un résumé quand elle est repliée. Tout s'y modifie, puis **Enregistrer**. ✕ (ou Échap) ferme la fiche ; si tu l'as modifiée sans l'enregistrer, le carnet demande confirmation (« Revenir à la fiche » ou « Quitter sans enregistrer »), de même si tu fermes ou recharges la page.
-  - **Notes** passe en vert avec ✓ quand le champ Notes est rempli. **XP** (module ②, absent pour une saisie qui ne rapporte aucun XP) passe en vert avec ✓ quand tous ses XP sont répartis ; sinon, il reste neutre. Dans la fiche, si tu raccourcis la durée ou changes le type d'une saisie déjà répartie, le budget est recalculé : il peut y avoir plus d'XP répartis que la saisie n'en rapporte : le carnet te demande aussitôt de **corriger la répartition** (dans le tableau comme dans la fiche), et la fiche ne s'enregistre pas tant que ce n'est pas fait. Si tu réponds « Plus tard », un **point rouge** sur « XP » le rappelle, et la saisie attend dans « Répartir les XP en attente » (voir Pratique délibérée). Les Facultés commerciales vont de 0 à 5.
-  - ✕ supprime une saisie, après confirmation (la fenêtre rappelle son type et sa date). L'annulation reste possible quelques secondes.
-- **Exporter CSV** (en bas de page). Un tableur de toutes tes saisies.
-
----
-
-## 9. Personnes
-
-### À relancer
-
-Le bloc **À relancer** du tableau de bord est aussi en haut de l'onglet Personnes, avec les mêmes boutons (voir la [partie 6](#6-tableau-de-bord)). Clique sur son titre pour le replier.
-
-### Vues
-
-- **Pipeline** (par défaut) : une colonne par étape, avec son nombre de personnes et ses totaux (propositions en attente, contrats en cours).
-  - Les **contacts réseau** (seulement des rencontres réseau) et les personnes **sans aucune saisie** ne sont pas dans le pipeline. Une ligne sous le pipeline les compte ; « Les afficher en liste » ouvre la vue Liste filtrée sur eux. Une recherche qui les trouve les affiche sous cette ligne.
-  - Chaque carte montre la photo et le nom, puis, sur toute la largeur : la fonction, le montant en attente ou l'avancement du contrat, la prochaine action ou le dernier contact. Une icône ouvre le site de la personne.
-  - Glisse une carte dans une autre colonne pour changer son étape à la main.
-  - Remettre « Automatique » sur la fiche efface ce choix manuel.
-- **Liste** : des tuiles compactes, avec la photo, le nom, l'étape, la provenance, la fonction, le site, le dernier contact, le contrat et la prochaine action.
-  - Des filtres par étape indiquent le nombre de personnes dans chacune.
-  - Les tuiles sont triées par prochaine action, puis par dernier contact.
-- **Recherche** : sur le nom, la fonction, les cercles, la provenance, les notes et le site.
-- **Personnes archivées** : case à cocher pour les afficher.
-
-### Les étapes
-
-L'étape se calcule toute seule à partir de tes saisies. Le bouton **« ? Les étapes »** rappelle l'approche et ce qu'il faut saisir à chaque étape (voir la [partie 2](#créer-tes-clients-par-la-relation)).
-
-Le pipeline commence à l'**invitation**. Avant cela, une personne rencontrée (Rencontre réseau) est un **contact réseau** : hors du pipeline, elle a sa fiche, ses cercles et son rythme de contact, et revient dans « À relancer » quand ce rythme est dépassé.
-
-| Étape | Règle automatique |
-|---|---|
-| Contact réseau (hors pipeline) | Aucune invitation, conversation, session, proposition ni supervision : seulement des rencontres réseau, ou aucune saisie. |
-| Invité·e | Au moins une invitation, sans conversation ni session. |
-| En conversation | Au moins une conversation ou une session, sans proposition en attente. |
-| Proposition envoyée | Au moins une proposition « En attente ». |
-| Client.e | Un contrat en cours, ou une séance après la fin du contrat. |
-| Accompagnement terminé | Le contrat est échu. Sans durée d'engagement, la personne passe dans cette étape après 120 jours sans contact. |
-| Sans suite | Toutes les propositions sont refusées et il n'y a pas eu de contact depuis, ou c'est un choix manuel. |
-| Superviseur.e | Au moins une supervision avec cette personne, et aucune proposition acceptée. |
-
-Une étape choisie à la main, sur la fiche ou par glisser-déposer, reste valable jusqu'à la saisie suivante concernant la personne.
-
-### La fiche personne
-
-Pour ouvrir une fiche, clique sur une carte, sur un nom dans « À relancer », sur un point de l'onglet Réseau, ou sur « Fiche » dans la tuile d'une personne de Mes saisies. Tu peux aussi créer une personne avec « + Nouvelle personne ».
-
-**En haut, toujours visible :**
-
-- **Photo.**
-  - Clique sur le rond : sans photo, tu choisis une image ; avec une photo, un petit menu propose « Changer la photo… » ou « Retirer la photo ». Cadre l'image dans le disque : glisse pour centrer, puis zoome avec le curseur ou la molette.
-  - La photo est compressée (environ 5 Ko) et stockée dans ton carnet, donc chiffrée avec lui.
-- **Nom** et **fonction**, en une ligne : fonction et organisation.
-- **Téléphone, e-mail, site web**, à droite du nom, dans des champs larges. L'icône devant chaque champ devient active dès qu'il est rempli : l'enveloppe ouvre ta messagerie, le globe ouvre le site, le combiné lance l'appel (seulement sur un téléphone ou une tablette). Le téléphone s'espace automatiquement : `0123456789` devient `01 23 45 67 89`, et `+33123456789` devient `+33 1 23 45 67 89`.
-- **Échanges.** Une frise avec une pastille par échange, dans la couleur de son type, **sans les débriefs** (ce ne sont pas des échanges avec la personne). Au-dessus, le nombre d'échanges ; dessous, la légende des types présents avec leur nombre. Quand des pastilles se chevauchent, celles des types les mieux classés dans Paramètres > Types d'activité passent au-dessus. La date (jj/mm) est au-dessus de chaque pastille et l'année au milieu de sa période. Survole une pastille pour voir le détail.
-
-Puis quatre onglets. La fiche s'ouvre sur **Situation** ; « Préparer », dans « À relancer », l'ouvre sur **Notes**.
-
-**Situation**
-
-- **Indicateurs**, à gauche : dernier contact, heures de coaching, conversations, sessions, contrat, premier contact.
-- **XP investis avec cette personne**, à droite, compétence par compétence (module ②).
-- **Plan d'action**, dessous : les actions liées à la personne. Tu peux en ajouter avec une date et les cocher une fois faites. Elles apparaissent aussi dans le plan d'action du tableau de bord.
-
-**Contact**
-
-- En haut, sur deux lignes de cases alignées :
-  - **Étape** : automatique ou choisie à la main.
-  - **Proximité** (module ③) : Proche, Régulier (par défaut) ou Occasionnel. Indépendante des cercles.
-  - **Rythme de contact** : tous les mois, tous les 3 mois (par défaut), tous les 6 mois, une fois par an ou pas de relance.
-  - **Cercles** : les groupes dont la personne fait partie (club d'entrepreneurs, anciens collègues, école de coaching…), autant que tu veux. « + cercle » propose les cercles déjà utilisés, les plus fournis d'abord ; tape un nom nouveau pour en créer un. Le ✕ d'une pastille la retire.
-  - **Public** (module ③) : à quel public appartient la personne. Le petit ▾ déroule les valeurs déjà utilisées ; une nouvelle valeur est ajoutée à la liste.
-  - **Problématique** (module ③) : ce que la personne vient travailler, **une ou plusieurs**. « + problématique » propose celles déjà utilisées, les plus fréquentes d'abord, ou en crée une ; « Légitimité; Leadership » en ajoute deux d'un coup. Le ✕ d'une pastille la retire. Public et problématiques alimentent les **affinités** de ta fiche de coach (voir la [partie 5](#5-coach--ta-fiche)) et les vues de l'onglet Réseau.
-- Dessous, la date du dernier contact (débriefs exclus) et le **prochain contact conseillé** (« 2 novembre 2026 · dépassé de 12 j », « 15 janvier 2027 (dans 2 mois) »).
-- Puis deux colonnes :
-  - **Recommandé·e ou présenté·e par** : la personne qui te l'a fait connaître, cherchée par son nom (même champ que dans la saisie), puis « Recommandé·e » ou « Présenté·e ». Avec la **provenance** (d'où vient la personne quand personne ne te l'a présentée : salon, LinkedIn, atelier…) et la case « Vient d'une recommandation » (on t'a recommandé à elle).
-  - **A recommandé ou présenté** : les personnes qu'elle t'a fait connaître. « + Ajouter une personne » en relie une nouvelle ; le ✕ retire le lien. Avec la case « Je lui ai demandé une recommandation ».
-
-**Notes** (dans l'intitulé de l'onglet, le nombre de saisies qui ont au moins une note)
-
-- **À garder en tête** : contexte, enjeux, ce qu'il faut savoir (l'ancienne « Description »).
-- **Prochain sujet à évoquer** : repris dans « À relancer » (« À reprendre : … »).
-- **Notes des échanges** : une carte par saisie, avec son « Ce qu'on a vu » et ses « Notes », de la plus récente à la plus ancienne, avec la date et le type.
-  - **Filtres par type** : seulement les types présents pour cette personne, avec leur nombre (« Séance 8 », « Débrief 3 »…) ; « Tout » les réaffiche.
-  - **Replier une note** : clic sur sa pastille. Repliée, elle garde sa date et son type, et sa pastille devient un anneau ; un nouveau clic la déplie. « Tout replier / Tout déplier » agit sur les notes affichées. Pratique pour préparer une synthèse en ne gardant ouvertes que les notes utiles. Cet état est retenu **par ce navigateur** : il n'est pas dans ton carnet, et ne se retrouve donc pas sur un autre ordinateur.
-
-**Contrat** (seulement pour une personne qui a au moins une proposition)
-
-- **Contrat en cours**, s'il y en a un : montant, durée et avancement, avec le début, les séances prévues et la durée, modifiables.
-- **Propositions** : toutes les propositions faites à la personne, la plus récente d'abord, avec les séances, la durée, le montant et le statut (en attente, acceptée, refusée). Un clic ouvre la fiche de la saisie (montant, statut, séances) ; à l'enregistrement, la fiche de la personne se met à jour.
-
-**En bas :**
-
-- **Archiver / Réactiver.** Une personne archivée sort des boutons de saisie et des filtres, mais garde tout son historique.
-- **Supprimer.** Efface la personne de ton carnet, après confirmation. Ses saisies restent (tes heures et statistiques ne bougent pas), marquées « Personne supprimée ». C'est définitif.
-- **Voir ses saisies.** Ouvre Mes saisies, filtré sur elle.
-- **Terminé.** Ferme la fiche.
-
-Tout est enregistré pendant la frappe.
-
-### L'onglet Réseau (module ③)
-
-L'onglet **Réseau** dessine les personnes de ton carnet et ce qui les relie. Il est masqué sans le module ③ « Créer mon activité ». Rien n'y est saisi : tout vient des fiches (cercles, proximité, public, problématique, « Recommandé·e ou présenté·e par ») et de tes saisies.
-
-- **Quatre vues.** **Cercles**, **Public** et **Problématique** regroupent les personnes autour de pivots : un disque par groupe, avec son nombre de membres, et chaque personne reliée à ses groupes. Une personne sans groupe est reliée au pivot gris « Sans cercle » (ou « Non renseigné »). **Orbites** te place au centre (ton logo, choisi dans Paramètres > Apparence, ou tes initiales sans logo) : les anneaux disent la proximité (proche, régulier, occasionnel), les parts du disque les cercles, proportionnelles à leur nombre de membres. Une personne de plusieurs cercles est placée dans le premier, avec de petits traits vers les autres. Dans la vue Problématique, une personne à plusieurs problématiques est reliée à chacune et en fait une passerelle.
-- **Ce que montre chaque point.** La **couleur** dit l'étape (contact réseau, invité·e, en conversation, proposition envoyée, client·e, accompagnement terminé, superviseur·e) ; la **taille**, le nombre d'échanges. Un point **pâle entouré de pointillés rouges** est à relancer (rythme de contact dépassé, ou pas de nouvelles depuis un moment). Un **contour doré** signale une **passerelle** : une personne dans plusieurs groupes. Les **flèches dorées** vont de la personne qui recommande à la personne recommandée (en pointillés : présentée).
-- **Options.** « Recommandations » affiche ou masque les flèches ; « Signaler les personnes à relancer », les pointillés ; « Inclure archivé·es et sans suite » ajoute en gris les personnes archivées ou « Sans suite », absentes sinon.
-- **Survol et clic.** Survole un point : nom, étape, nombre d'échanges, dernier contact, groupes, relance, recommandé·e par. Clique : sa fiche s'ouvre. Clique sur un groupe : ses membres sont mis en avant, le reste s'estompe ; « Tout afficher », ou un clic dans le vide, revient à l'ensemble. Tu peux déplacer un point à la souris, le temps de la consultation : rien n'est enregistré, et le dessin est recalculé à l'identique à chaque ouverture.
-- **Zoom et vue.** La molette (autour du pointeur) ou les boutons **+** et **−**, en haut à droite du graphe, zooment ; glisser le fond déplace la vue ; **⟲** recentre. Les noms de groupes et les prénoms s'écartent pour ne pas se chevaucher, et les gros groupes s'étalent davantage. À chaque ouverture de l'onglet, le zoom et les points déplacés reviennent au dessin d'origine.
-- **Sur un grand écran**, le graphe prend la hauteur de la fenêtre, sans faire défiler la page ; le panneau de droite défile seul, avec la légende en tête ; le titre du carnet s'efface pour laisser la place, et « + Enregistrer un temps » passe en tête du panneau.
-- **Grands carnets.** Au-delà d'une soixantaine de personnes, seuls les prénoms des passerelles, des personnes à relancer et des plus gros points sont écrits ; les autres apparaissent au survol.
-- **Ce que montre ton réseau.** Le panneau de droite (sous le graphe sur un écran étroit) tire quatre pistes du regroupement choisi : les **passerelles** (« Bastien relie Club d'entrepreneurs et Réseau d'anciens collègues »), les groupes **à réchauffer** (au moins la moitié des membres à relancer), les **pistes de développement** (groupes où personne n'a encore vécu une conversation de coaching : une invitation ?) et les **chaînes de recommandation** (Julien → Antoine → Romain). Un nom ouvre la fiche, un groupe le met en avant.
-
----
-
-## 10. Propositions et contrats
-
-**Rien n'est automatique** : c'est toi qui indiques si une proposition est acceptée.
-
-1. Enregistre une **proposition** (montant, séances prévues, durée d'engagement). Elle est « En attente ».
-2. Elle apparaît dans **À relancer** tant qu'aucune action n'est prévue pour la personne.
-3. Change son statut :
-   - dans **À relancer**, avec les boutons Acceptée ou Refusée ;
-   - ou dans **Mes saisies**, fiche de la saisie, section Contrat et coût, Statut : En attente, Acceptée ou Refusée.
-4. Le **contrat** d'une personne est sa **dernière proposition acceptée** :
-   - début : par défaut la date de la proposition, modifiable sur la fiche ;
-   - fin : le début plus la durée d'engagement ;
-   - séances réalisées : les sessions entre le début et la fin.
-5. À l'approche de la fin, ou à la dernière séance prévue, « À relancer » te propose de **planifier le bilan**, une seule fois par contrat.
-
-Seules les propositions de plus de 0 € comptent dans les indicateurs commerciaux : propositions, taux d'acceptation, CA, panier moyen.
-
----
-
-## 11. Coûts et taux horaire réel
+## 12. Coûts et taux horaire réel
 
 Réglages dans **Paramètres > Coûts de l'activité**.
 
@@ -692,7 +709,7 @@ Réglages dans **Paramètres > Coûts de l'activité**.
 
 ---
 
-## 12. Paramètres
+## 13. Paramètres (menu ⚙)
 
 Tous les blocs sont **repliés par défaut**. Clique sur un titre, ou sur le triangle placé avant lui, pour ouvrir ou fermer le bloc. Replié, chaque bloc affiche un résumé d'une ligne. Ton choix est mémorisé sur ton ordinateur.
 
@@ -701,10 +718,10 @@ Les blocs vont par deux, dans cet ordre ; **Mon carnet** (les modules et les rac
 | Gauche | Droite |
 |---|---|
 | **Identité** : nom du cabinet, nom de l'outil, phrase de motivation, accord des libellés (féminin, masculin, inclusif). | **Apparence** : logo (qui sert aussi d'icône à l'onglet et à la fenêtre) et bandeau côte à côte, les 5 couleurs de marque (Accent, Foncé, Fond, Gris, Bleu), « Revenir à la palette par défaut ». |
-| **Sécurité** : chiffrement, verrouillage automatique, mot de passe, clé de secours (voir la [partie 13](#13-sécurité-et-chiffrement)). | **Stockage des données** : dossier relié, « Ouvrir un autre carnet », « Nouveau carnet ». |
-| **Types d'activité** (11 au maximum) : ordre d'importance par glisser-déposer (le n° 1 est à la base des graphiques), couleur, libellé, durée par défaut, **Personne**, **Notes longues**, **Compte dans**. Un type ajouté ne peut être supprimé que s'il n'a aucune saisie. Un type intégré renommé affiche ↺ au bout de sa ligne : il lui rend son nom d'origine (par exemple « Rencontre réseau »). | **Compétences** : renvoie à « Gérer mes compétences », sur la boussole de pratique (voir la [partie 4](#4-pratique-délibérée)). |
+| **Sécurité** : chiffrement, verrouillage automatique, mot de passe, clé de secours (voir la [partie 14](#14-sécurité-et-chiffrement)). | **Stockage des données** : dossier relié, « Ouvrir un autre carnet », « Nouveau carnet ». |
+| **Types d'activité** (11 au maximum) : ordre d'importance par glisser-déposer (le n° 1 est à la base des graphiques), couleur, libellé, durée par défaut, **Personne**, **Notes longues**, **Compte dans**. Un type ajouté ne peut être supprimé que s'il n'a aucune saisie. Un type intégré renommé affiche ↺ au bout de sa ligne : il lui rend son nom d'origine (par exemple « Rencontre réseau »). | **Compétences** : renvoie à « Gérer mes compétences », sur la boussole de pratique (voir la [partie 10](#10-progresser--pratique-délibérée)). |
 | **Suivi des personnes** : seuil de l'alerte « sans contact », en jours ; durée de « Plus tard » dans À relancer (14 jours par défaut). | **Indicateurs suivis en bandeaux** : choix des 6 indicateurs affichés en haut du tableau de bord et des Métriques. |
-| **Coûts de l'activité**, sur toute la largeur (voir la [partie 11](#11-coûts-et-taux-horaire-réel)). | |
+| **Coûts de l'activité**, sur toute la largeur (voir la [partie 12](#12-coûts-et-taux-horaire-réel)). | |
 | **Partager à un pair** : « Exporter un modèle sans données ». | **Parcours de démarrage** : afficher le carnet de route, célébrations animées, « Revoir l'accueil ». |
 
 Quelques précisions :
@@ -725,7 +742,7 @@ En bas de chaque page :
 
 ---
 
-## 13. Sécurité et chiffrement
+## 14. Sécurité et chiffrement
 
 - **Activer le chiffrement** : Paramètres > Sécurité. Noms, notes, objectifs et photos deviennent illisibles sans ton mot de passe. Les sauvegardes existantes sont chiffrées elles aussi.
 - **Clé de secours** : elle t'est remise à l'activation, à copier ou à télécharger en fichier texte (dans la langue de l'interface). Garde-la **hors de l'ordinateur**, dans un gestionnaire de mots de passe ou sur papier. Sans le mot de passe ni la clé de secours, personne ne peut plus rouvrir les données, pas même l'auteur de l'outil.
@@ -735,7 +752,7 @@ En bas de chaque page :
 
 ---
 
-## 14. Tes données : enregistrement, sauvegardes, récupération
+## 15. Tes données : enregistrement, sauvegardes, récupération
 
 - **Enregistrement continu.** Chaque modification est enregistrée au bout d'une fraction de seconde. L'état s'affiche en haut à droite.
 - **Rien n'est jamais écrasé à l'aveugle.** Avant chaque enregistrement, l'application relit le fichier. S'il a été modifié ailleurs (autre fenêtre, autre ordinateur, autre version), elle **fusionne** au lieu de remplacer :
@@ -748,7 +765,7 @@ En bas de chaque page :
   - puis une par jour, gardée 30 jours ;
   - plus une copie juste avant chaque fusion.
 - **Version périmée = lecture seule.** Une version de l'application plus ancienne que celle qui a enregistré ton carnet ne peut plus l'écrire. Un bandeau te le signale.
-- **Importer des saisies depuis un tableur** : en bas de page, **Importer un CSV** (voir la [partie 5](#5-coach--ta-fiche), « Reprendre ton historique »).
+- **Importer des saisies depuis un tableur** : en bas de page, **Importer un CSV** (voir la [partie 11](#11-mon-profil--ta-fiche-de-coach), « Reprendre ton historique »).
 - **Récupérer des saisies perdues.**
   1. En bas de page, clique sur **Importer un JSON**.
   2. Choisis une copie dans `sauvegardes/`.
@@ -760,7 +777,7 @@ En bas de chaque page :
 
 ---
 
-## 15. Nouveautés et versions
+## 16. Nouveautés et versions
 
 - **Numérotation `x.y.z`** : x = version majeure, y = nouvelle fonctionnalité, z = correctif. La version s'affiche en bas de page.
 - **Écran des nouveautés.** Au premier lancement d'une nouvelle version, une fenêtre présente ce qui a changé depuis ta dernière visite, avec des boutons qui mènent à chaque fonction. La version déjà vue est enregistrée dans ton carnet. Le lien **Nouveautés**, en bas de page, permet de les revoir.
@@ -768,7 +785,7 @@ En bas de chaque page :
 
 ---
 
-## 16. Partager à un pair
+## 17. Partager à un pair
 
 Envoie-lui simplement l'adresse **carnet-de-coach.fr**. Il l'installe à son tour (voir la [partie 1](#1-mise-en-route)) et démarre avec « Commencer ». Ses données restent chez lui, et les tiennes chez toi.
 
@@ -776,7 +793,7 @@ Pour lui transmettre aussi ta configuration (types, couleurs, axes, indicateurs)
 
 ---
 
-## 17. En cas de souci
+## 18. En cas de souci
 
 - **L'application ne se met plus à jour, ou se comporte bizarrement.** Ferme-la, rouvre l'adresse dans Chrome ou Edge, puis recharge avec Ctrl+F5.
 - **Bandeau jaune « Reconnecter le dossier ».** Clique dessus et autorise l'accès. Choisis « Autoriser à chaque visite » si l'option est proposée. Si tu as renommé ou déplacé ton dossier, clique plutôt sur **Choisir un autre dossier** et désigne-le à son nouvel emplacement.
@@ -784,7 +801,7 @@ Pour lui transmettre aussi ta configuration (types, couleurs, axes, indicateurs)
 - **L'ancienne icône reste affichée dans le menu Démarrer ou la barre des tâches.** Désinstalle l'application (clic droit sur l'icône, ou menu ⋯ de la fenêtre > Désinstaller), puis réinstalle-la depuis son adresse. Tes données ne bougent pas : elles sont dans ton dossier.
 - **La nouvelle version n'apparaît pas.** Ferme complètement l'application et rouvre-la, ou recharge avec Ctrl+F5. Le numéro en bas de page fait foi.
 - **Bandeau « lecture seule ».** Tu utilises une version plus ancienne que celle qui a enregistré ton carnet, par exemple une ancienne copie de l'application. Recharge (Ctrl+F5), ou ouvre l'application installée.
-- **Des saisies ont disparu.** Voir « Récupérer des saisies perdues » dans la [partie 14](#14-tes-données--enregistrement-sauvegardes-récupération).
+- **Des saisies ont disparu.** Voir « Récupérer des saisies perdues » dans la [partie 15](#15-tes-données--enregistrement-sauvegardes-récupération).
 - **Mot de passe oublié.** Utilise la clé de secours sur l'écran de verrouillage.
 - **Ouvrir un autre carnet ou en créer un nouveau.**
   - Si l'application est ouverte : Paramètres > Stockage des données.
@@ -792,7 +809,7 @@ Pour lui transmettre aussi ta configuration (types, couleurs, axes, indicateurs)
 
 ---
 
-## 18. Licence et usage
+## 19. Licence et usage
 
 L'outil est publié sous **licence PolyForm Shield 1.0.0** (fichier `LICENSE`).
 
@@ -805,11 +822,12 @@ Pour un usage commercial (revente, intégration dans une offre payante, marque b
 
 ---
 
-## 19. Historique des versions
+## 20. Historique des versions
 
 | Version | Date | Principales évolutions |
 |---|---|---|
-| **3.5.3** | 09/12/2026 | Correctif : dossier de données renommé ou déplacé signalé par un bandeau qui propose de le choisir à son nouvel emplacement ; « Choisir un autre dossier » sur le bandeau de reconnexion. |
+| **4.0.0** | 09/12/2026 | Navigation en trois espaces : le carnet s'ouvre sur Aujourd'hui (repères, personnes à relancer, prochaine action, trois portes) ; Piloter (tableau de bord, suivi d'activité, mes saisies), Relations (personnes, à relancer, réseau), Progresser (compétences, XP de pratique, supervision) ; Mon profil derrière l'avatar, avec la ligne d'essentiel et les victoires au premier plan ; Paramètres et À propos dans le menu ⚙ ; thème et langue dans Mon carnet ; boussole tenue à l'écran. |
+| 3.5.3 | 09/12/2026 | Correctif : dossier de données renommé ou déplacé signalé par un bandeau qui propose de le choisir à son nouvel emplacement ; « Choisir un autre dossier » sur le bandeau de reconnexion. |
 | 3.5.2 | 20/11/2026 | Correctif : plus de page blanche au démarrage quand le navigateur ne répond pas pour le dossier de données ; le carnet s'ouvre depuis sa copie dans le navigateur et propose de choisir à nouveau le dossier. |
 | 3.5.1 | 16/11/2026 | Finitions. Les hauts faits débloqués par l'expérience déclarée sont célébrés une seule fois, ensemble (médailles, niveau, rang). Thème du jeu : écusson doré dans le bandeau « Niveau ». Tableau « Tous les volumes » sans défilement sur un écran étroit. À propos : « M'écrire ». Page « Comment l'outil est construit » à jour, avec les modules. |
 | 3.5.0 | 16/11/2026 | Reprendre son expérience. Paramètres > Ton expérience avant l'outil (et étape « Tu coaches depuis quand ? » du parcours de démarrage) : volumes par année ou en un seul total, sans fichier ni saisie créée ; ils comptent dans les niveaux, le rang et les hauts faits, apparaissent hachurés dans le Suivi d'activité et rapportent des XP à répartir sur la ligne « Avant l'outil » (parts égales, proportions ou non attribués). Écusson doré à côté du niveau : part des heures renseignées dans des saisies. Une seule catégorie « Pratique délibérée » dans le plan d'action ; boussole sans chevauchement, focus doré dans le thème du jeu ; plus de flèches sous les onglets de la fiche personne. |
@@ -863,14 +881,14 @@ Pour un usage commercial (revente, intégration dans une offre payante, marque b
 
 ---
 
-## 20. À propos
+## 21. À propos
 
 Le dernier onglet, **À propos**, rassemble :
 
 - **à quoi sert ton carnet**, en tête de l'onglet : les trois valeurs présentées au démarrage ;
 - **le mot d'accueil**, celui du premier lancement ;
 - **la démarche** « Créer tes clients par la relation », avec le bouton « Lire la démarche » ;
-- **la façon dont l'outil est construit**, avec le bouton « Voir les schémas » (voir la [partie 21](#21-comment-loutil-est-construit)) ;
+- **la façon dont l'outil est construit**, avec le bouton « Voir les schémas » (voir la [partie 22](#22-comment-loutil-est-construit)) ;
 - **rester en lien** : suivre les nouveautés, soutenir le carnet, écrire à Allan (une idée, un souci), comme sur le site ;
 - **les questions fréquentes**, en trois groupes : tes données, utiliser le carnet, l'outil.
 
@@ -878,7 +896,7 @@ Les onglets Paramètres et À propos ont leur propre couleur, pour les distingue
 
 ---
 
-## 21. Comment l'outil est construit
+## 22. Comment l'outil est construit
 
 Pour les curieux, et pour qui voudrait l'auditer : la page **[Comment l'outil est construit](app/arch.html)**, livrée avec l'application, le montre en quatre schémas, en français ou en anglais (bouton FR / EN).
 
