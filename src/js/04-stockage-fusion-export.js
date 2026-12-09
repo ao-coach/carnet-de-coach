@@ -217,23 +217,25 @@ fr:{side:['Bienvenue','La démarche','Le tour'],brand:'Carnet de Camille',brandS
  i2b:`<p>Une invitation n'est pas une vente : l'autre est libre de dire non, et <b class="hl">chaque « non » compte comme un pas</b>. Le carnet suit tout cela, avec trois repères : coacher beaucoup, pratiquer délibérément, développer ton activité.</p>`,
  i3t:'Un tour rapide ?',
  i3:`<p>Une minute pour repérer les pages et les boutons utiles. Tu peux l'arrêter à tout moment et le relancer depuis le bandeau du bas.</p>`,
- c1:['Faire le tour','11 étapes, une minute'],c2:['Explorer librement','Tu découvres seul, à ton rythme'],
+ c1:['Faire le tour','16 étapes, deux minutes'],c2:['Explorer librement','Tu découvres seul, à ton rythme'],
  t:[
+  ["Trois espaces","Le carnet s'ouvre sur Aujourd'hui. Piloter : tes chiffres et ton plan d'action. Relations : tes personnes. Progresser : tes compétences. Sous l'en-tête, le fil et les sous-onglets disent toujours où tu es."],
   ['Enregistrer un temps',"Chaque moment de ta pratique, en quelques secondes : une rencontre, une invitation, une conversation, une séance, une supervision. C'est la seule saisie régulière."],
   ['Tes trois repères',"Heures de coaching, pratique délibérée et conversations : l'année en cours et les 31 derniers jours. La petite courbe montre la tendance."],
-  ['Mes saisies',"Tout l'historique, à filtrer par type, par personne ou par période. Chaque temps se corrige ici ; les boutons Infos, Notes et XP ouvrent la saisie entière sur la partie voulue, et passent en vert quand elle est remplie."],
-  ['Personnes',"Chaque personne rencontrée, invitée ou accompagnée a sa fiche. C'est ici que se voit le chemin de chacune."],
-  ['À relancer',"Le carnet repère les personnes sans nouvelles depuis un moment, les accompagnements qui se terminent et les actions prévues. « Traiter » : c'est fait, une autre date, plus tard, ou un commentaire."],
+  ["À relancer","Chaque jour, les premières personnes à relancer t'attendent ici : sans nouvelles depuis un moment, accompagnement qui se termine, action prévue. « Traiter » : c'est fait, une autre date, plus tard, ou un commentaire. La liste complète est dans Relations."],
+  ['Mes saisies',"Dans Piloter, tout l'historique, à filtrer par type, par personne ou par période. Chaque temps se corrige ici ; les boutons Infos, Notes et XP ouvrent la saisie entière sur la partie voulue, et passent en vert quand elle est remplie."],
+  ['Relations',"Chaque personne rencontrée, invitée ou accompagnée a sa fiche. C'est ici que se voit le chemin de chacune."],
   ['Relance au rythme',"Chaque personne a un rythme de contact, tous les 3 mois par défaut. Quand il est dépassé, elle revient ici, avec ses cercles et le sujet à reprendre. Entretenir ton réseau, sans rien vendre."],
   ['Préparer le contact',"« Préparer » ouvre l'onglet Notes de sa fiche : ce qu'il faut garder en tête, le prochain sujet à évoquer et les notes de vos derniers échanges."],
   ['La fiche d\'une personne',"Sous son nom, la frise de vos échanges, débriefs à part. Quatre onglets : Situation (chiffres, XP investis, plan d'action), Contact (étape, cercles, problématiques, recommandations), Notes (à filtrer par type ; un clic sur la pastille d'une note la replie) et Contrat, dès qu'une proposition existe."],
   ['Le chemin de chaque personne',"De la rencontre à l'accompagnement : chaque personne change de colonne à mesure que tu enregistres vos échanges. Le bouton « ? Les étapes » explique chaque colonne."],
+  ['Ton réseau',"Avec le module « Créer mon activité », la page Réseau de Relations dessine tes personnes autour de leurs cercles : la couleur dit l'étape, la taille le nombre d'échanges, les pointillés rouges qui relancer, le contour doré qui fait le pont entre deux cercles. La molette ou les boutons + et − zooment, glisser le fond déplace la vue. À droite, ce que ton réseau montre : qui réchauffer, où inviter, qui remercier."],
+  ['XP de pratique',"Dans Progresser, avec le module « Affûter mes compétences », chaque entretien rapporte des XP selon sa durée et son type : une séance de 1h30, 18 XP. Tu les répartis entre les compétences travaillées ; chacune monte de niveau, la boussole montre où tu investis, et un transfert déplace des XP sans en créer. Ceux que tu n'as pas encore répartis t'attendent derrière la case « XP à répartir », où « Répartir en lot » traite tes anciennes saisies d'un coup ; l'expérience que Camille a déclarée d'avant l'outil y a sa propre ligne. Tes focus s'affichent dans une pastille bordeaux ; tes actions de pratique délibérée figurent aussi dans le plan d'action du tableau de bord."],
+  ["Mon profil","Derrière ton avatar, en haut à droite, ou ton logo : ta fiche de coach. Ton micro-pitch, l'essentiel de ton activité en une ligne, ton rang et surtout tes victoires, à montrer avec fierté. Le stylo la modifie."],
+  ['Mon carnet',"Camille a tout activé. « Mon carnet » choisit les modules affichés : ① Coacher beaucoup (tableau de bord, objectifs), ② Affûter mes compétences (pratique délibérée, XP), ③ Créer mon activité (réseau, coûts), ④ Le jeu (fiche de coach, rang). « Essentiel » garde le suivi de tes entretiens et de tes personnes. Masquer un module ne fait rien perdre. Il règle aussi le thème de ta fiche (Professionnel ou Jeu vidéo) et la langue ; Paramètres, aide et exports sont derrière ⚙."],
   ['Le carnet de route',"Une mission à la fois pour prendre le carnet en main. Dans ton propre carnet, il te guide dès le premier jour."],
-  ['Mon carnet',"Camille a tout activé. « Mon carnet » choisit les modules affichés : ① Coacher beaucoup (tableau de bord, objectifs), ② Affûter mes compétences (pratique délibérée, XP), ③ Créer mon activité (réseau, coûts), ④ Le jeu (fiche de coach, rang). « Essentiel » garde le suivi de tes entretiens et de tes personnes. Masquer un module ne fait rien perdre."],
-  ['Ton réseau',"Avec le module « Créer mon activité », l'onglet Réseau dessine tes personnes autour de leurs cercles : la couleur dit l'étape, la taille le nombre d'échanges, les pointillés rouges qui relancer, le contour doré qui fait le pont entre deux cercles. La molette ou les boutons + et − zooment, glisser le fond déplace la vue. À droite, ce que ton réseau montre : qui réchauffer, où inviter, qui remercier."],
-  ['XP de pratique',"Avec le module « Affûter mes compétences », chaque entretien rapporte des XP selon sa durée et son type : une séance de 1h30, 18 XP. Tu les répartis entre les compétences travaillées ; chacune monte de niveau, la boussole montre où tu investis, et un transfert déplace des XP sans en créer. Ceux que tu n'as pas encore répartis t'attendent derrière la case « XP à répartir », où « Répartir en lot » traite tes anciennes saisies d'un coup ; l'expérience que Camille a déclarée d'avant l'outil y a sa propre ligne. Tes focus s'affichent dans une pastille bordeaux ; tes actions de pratique délibérée figurent aussi dans le plan d'action du tableau de bord."],
   ['À toi de jouer',"Explore librement : rien n'est enregistré. Quand tu le souhaites, « Créer mon propre carnet » démarre le tien, vide et rien qu'à toi. Pour revoir ce tour : « Revoir la visite », ici."]],
- openPeople:'Ouvrir Personnes',end:'Terminer'},
+ openPeople:'Ouvrir Relations',end:'Terminer'},
 en:{side:['Welcome','The approach','The tour'],brand:"Camille's notebook",brandSub:'Demo notebook',quote:'Coach a lot, practise deliberately, grow my practice',
  skip:'Skip and explore freely',back:'Back',next:'Continue',go:"Let's go",stop:'Stop the tour',suiv:'Next',step:(n,t)=>`Step ${n} of ${t}`,
  i1t:"Welcome to Camille's notebook",
@@ -245,26 +247,27 @@ en:{side:['Welcome','The approach','The tour'],brand:"Camille's notebook",brandS
  i2b:`<p>An invitation is not a sale: the other person is free to say no, and <b class="hl">every “no” counts as a step</b>. The notebook tracks all of it, with three markers: coach a lot, practise deliberately, grow your practice.</p>`,
  i3t:'A quick tour?',
  i3:`<p>One minute to find the useful pages and buttons. You can stop it at any time and restart it from the bar at the bottom.</p>`,
- c1:['Take the tour','11 steps, one minute'],c2:['Explore freely','Discover on your own, at your pace'],
+ c1:['Take the tour','16 steps, two minutes'],c2:['Explore freely','Discover on your own, at your pace'],
  t:[
+  ["Three spaces","The notebook opens on Today. Steer: your figures and your action plan. Relationships: your people. Grow: your skills. Under the header, the breadcrumb and the sub-tabs always tell you where you are."],
   ['Log time','Every moment of your practice, in a few seconds: a meeting, an invitation, a conversation, a session, a supervision. It is the only regular entry.'],
   ['Your three markers','Coaching hours, deliberate practice and conversations: the current year and the last 31 days. The small curve shows the trend.'],
-  ['My entries','Your whole history, filtered by type, person or period. Every logged time can be corrected here; the Info, Notes and XP buttons open the whole entry on the part you want, and turn green once it is filled in.'],
-  ['People','Everyone you meet, invite or accompany has a profile. This is where each person’s path shows.'],
-  ['To follow up','The notebook spots people you have not heard from in a while, engagements coming to an end and planned actions. “Handle”: done, another date, later, or a comment.'],
+  ["To follow up","Every day, the first people to follow up wait for you here: no news for a while, an engagement coming to an end, a planned action. “Handle”: done, another date, later, or a comment. The full list is in Relationships."],
+  ['My entries','In Steer, your whole history, filtered by type, person or period. Every logged time can be corrected here; the Info, Notes and XP buttons open the whole entry on the part you want, and turn green once it is filled in.'],
+  ['Relationships','Everyone you meet, invite or accompany has a profile. This is where each person’s path shows.'],
   ['Follow-up at your pace','Each person has a contact frequency, every 3 months by default. When it is overdue, they come back here, with their circles and the topic to pick up. Keeping your network alive, without selling anything.'],
   ['Prepare the contact','“Prepare” opens the Notes tab of their profile: what to keep in mind, the next topic to raise and the notes from your last exchanges.'],
   ["A person's profile","Under their name, the timeline of your exchanges, debriefs left out. Four tabs: Overview (figures, XP invested, action plan), Contact (stage, circles, topics, referrals), Notes (filter by type; click a note's dot to collapse it) and Contract, as soon as there is a proposal."],
   ["Each person's path","From first meeting to engagement: each person moves from one column to the next as you log your exchanges. The “? The stages” button explains each column."],
+  ['Your network',"With the “Build my practice” module, the Network page of Relationships draws your people around their circles: colour shows the stage, size the number of exchanges, red dots who to follow up, a gold outline who bridges two circles. The wheel or the + and − buttons zoom, dragging the background moves the view. On the right, what your network shows: who to warm up, where to invite, who to thank."],
+  ['Practice XP','In Grow, with the “Sharpen my skills” module, every session earns XP based on its length and type: a 1h30 session earns 18 XP. You assign them to the skills you worked on; each skill levels up, the compass shows where you invest, and a transfer moves XP without creating any. The ones you have not assigned yet wait behind the “XP to assign” box, where “Assign in bulk” handles your old entries in one go; the experience Camille declared from before the tool has its own line there. Your focus skills are shown in a burgundy pill; your deliberate practice actions also appear in the dashboard action plan.'],
+  ["My profile","Behind your avatar, top right, or your logo: your coach profile. Your micro-pitch, the gist of your practice in one line, your rank and above all your victories, to show with pride. The pen edits it."],
+  ['My notebook','Camille has everything switched on. “My notebook” picks the modules on display: ① Coach a lot (dashboard, goals), ② Sharpen my skills (deliberate practice, XP), ③ Build my practice (network, costs), ④ The game (coach profile, rank). “Essentials” keeps the tracking of your sessions and your people. Hiding a module loses nothing. It also sets the theme of your profile (Professional or Video game) and the language; settings, help and exports are behind ⚙.'],
   ['The roadmap','One mission at a time to get to grips with the notebook. In your own notebook, it guides you from day one.'],
-  ['My notebook','Camille has everything switched on. “My notebook” picks the modules on display: ① Coach a lot (dashboard, goals), ② Sharpen my skills (deliberate practice, XP), ③ Build my practice (network, costs), ④ The game (coach profile, rank). “Essentials” keeps the tracking of your sessions and your people. Hiding a module loses nothing.'],
-  ['Your network',"With the “Build my practice” module, the Network tab draws your people around their circles: colour shows the stage, size the number of exchanges, red dots who to follow up, a gold outline who bridges two circles. The wheel or the + and − buttons zoom, dragging the background moves the view. On the right, what your network shows: who to warm up, where to invite, who to thank."],
-  ['Practice XP','With the “Sharpen my skills” module, every session earns XP based on its length and type: a 1h30 session earns 18 XP. You assign them to the skills you worked on; each skill levels up, the compass shows where you invest, and a transfer moves XP without creating any. The ones you have not assigned yet wait behind the “XP to assign” box, where “Assign in bulk” handles your old entries in one go; the experience Camille declared from before the tool has its own line there. Your focus skills are shown in a burgundy pill; your deliberate practice actions also appear in the dashboard action plan.'],
   ['Your turn','Explore freely: nothing is saved. Whenever you like, “Create my own notebook” starts yours, empty and yours alone. To see this tour again: “Replay the tour”, here.']],
- openPeople:'Open People',end:'Finish'}};
+ openPeople:'Open Relationships',end:'Finish'}};
 const DT={on:false,kind:null,i:0,choice:'tour',full:false};
 const dtX=()=>DTX[typeof LANG!=='undefined'&&LANG==='en'?'en':'fr'];
-const dtFirstTab=()=>[...document.querySelectorAll('.tabs button[data-tab]')].find(b=>b.offsetParent)?.dataset.tab||'dash';
 function dtRoot(){let r=$('dtour');if(!r){r=document.createElement('div');r.id='dtour';r.setAttribute('data-noi18n','');document.body.appendChild(r);
   addEventListener('resize',()=>DT.on&&DT.kind==='tip'&&dtPlace());addEventListener('scroll',()=>DT.on&&DT.kind==='tip'&&dtPlace(),true);
   addEventListener('keydown',e=>{if(DT.on&&e.key==='Escape')dtClose()})}return r}
@@ -280,21 +283,23 @@ function dtIntro(i=0){DT.on=true;DT.kind='intro';DT.i=i;const X=dtX(),r=dtRoot()
  $('dtGo').onclick=()=>{if(i<2)dtIntro(i+1);else if(DT.choice==='tour')dtTour(0);else dtClose()};$('dtGo').focus()}
 /* bulles : sel = élément éclairé ; pre = action avant affichage */
 const DTS=[
- {sel:'#openLog',pre:()=>{goTab(dtFirstTab());scrollTo(0,0)}},
- {sel:'#kpisM',pre:()=>{if(!$('kpisM')?.offsetParent)goTab('metrics');scrollTo(0,0)}},
- {sel:'.tabs button[data-tab=list]',pre:()=>{goTab('list');scrollTo(0,0)}},
- {sel:'.tabs button[data-tab=people]',btn:'openPeople'},
- {sel:'#ppRelCard',pre:()=>{dtFicheX();goTab('people');scrollTo(0,0)}},
- {sel:'#ppRelList .rel[data-k=ryt]',pre:()=>{dtFicheX();goTab('people');const e=document.querySelector('#ppRelList .rel[data-k=ryt]');if(e)scrollTo(0,e.getBoundingClientRect().top+scrollY-160)}},
- {sel:'#pfM .pftab.on .gold',pre:()=>{goTab('people');const R=relItems().filter(y=>y.k=='ryt'),x=R.find(y=>y.p.notes)||R[0];if(x)openFiche(x.p.id,'notes')}},
+ {sel:'#spTabs',pre:()=>{dtFicheX();goTab('today');scrollTo(0,0)}},
+ {sel:'#openLog',pre:()=>{goTab('today');scrollTo(0,0)}},
+ {sel:'#kpisT',pre:()=>{goTab('today');scrollTo(0,0)}},
+ {sel:'#relCard',pre:()=>{dtFicheX();goTab('today');const e=$('relCard');if(e)scrollTo(0,e.getBoundingClientRect().top+scrollY-160)}},
+ {sel:'#subtabs [data-goto=list]',pre:()=>{dtFicheX();goTab('list');scrollTo(0,0)}},
+ {sel:'#spTabs [data-sp=rel]',btn:'openPeople',pre:()=>{dtFicheX();goTab('list');scrollTo(0,0)}},
+ {sel:'#ppRelList .rel[data-k=ryt]',pre:()=>{dtFicheX();goTab('relancer');const e=document.querySelector('#ppRelList .rel[data-k=ryt]');if(e)scrollTo(0,e.getBoundingClientRect().top+scrollY-160)}},
+ {sel:'#pfM .pftab.on .gold',pre:()=>{goTab('relancer');const R=relItems().filter(y=>y.k=='ryt'),x=R.find(y=>y.p.notes)||R[0];if(x)openFiche(x.p.id,'notes')}},
  {sel:'#pfTabs',pre:()=>{goTab('people');const x=DB.personnes.find(p=>stageOf(p)=='client'&&prbOf(p).length>1)||DB.personnes.find(p=>stageOf(p)=='client');if(x)openFiche(x.id,'sit')}},
  {sel:'#ppPipe',pre:()=>{dtFicheX();goTab('people');const e=$('ppPipe');if(e)scrollTo(0,e.getBoundingClientRect().top+scrollY-110)},big:true},
- {sel:'#qOpen',pre:()=>{goTab(dtFirstTab());scrollTo(0,0)}},
- {sel:'#modBtn',pre:()=>{dtFicheX();goTab(dtFirstTab());scrollTo(0,0)}},
  {sel:'#netSvg',mod:'activite',big:true,pre:()=>{dtFicheX();goTab('reseau');const e=$('netView');if(e)scrollTo(0,e.getBoundingClientRect().top+scrollY-90)}},
- {sel:'#pdXpCard',mod:'competences',big:true,pre:()=>{dtFicheX();goTab('pd');const e=$('pdXpCard');if(e)scrollTo(0,e.getBoundingClientRect().top+scrollY-90)}},
+ {sel:'#pdXpCard',mod:'competences',big:true,pre:()=>{dtFicheX();goTab('pdxp');scrollTo(0,0)}},
+ {sel:'#avBtn',pre:()=>{dtFicheX();goTab('coach');scrollTo(0,0)}},
+ {sel:'#modBtn',pre:()=>{dtFicheX();goTab('today');scrollTo(0,0)}},
+ {sel:'#qOpen',pre:()=>{goTab('today');scrollTo(0,0)}},
  {sel:'#demoBar',last:true}];
-/* 3.2.0 : une bulle marquée mod n'apparaît que si son module est affiché (onglets Réseau et Pratique délibérée) */
+/* 3.2.0 : une bulle marquée mod n'apparaît que si son module est affiché (pages Réseau et XP de pratique) */
 const dtVis=()=>DTS.filter(s=>!s.mod||MOD(s.mod));
 const dtFicheX=()=>{if($('pfM')?.classList.contains('show'))closeFiche()};
 function dtTour(i=0,dir=1){if(DTS[i]?.mod&&!MOD(DTS[i].mod)){dtTour(i+dir,dir);return}DT.on=true;DT.kind='tip';DT.i=i;dtRoot();document.body.classList.add('dt-lock');const s=DTS[i];
@@ -323,7 +328,7 @@ function dtPlace(){const s=DTS[DT.i],el=document.querySelector(s.sel),h=$('dtHol
 /* 3.1.0 : captures du site (tools/captures.py). ?demo=1&shot=<clé> ouvre la démo dans un état précis, sans visite,
    bandeau ni messages, puis pose html[data-shot=ready]. Clés : SHOTS ci-dessous. Sans effet hors du carnet de démonstration. */
 const SHOT=(()=>{try{return new URLSearchParams(location.search).get('shot')||''}catch(e){return ''}})();
-const SHOTS={dash:{tab:'dash'},log:{tab:'dash',log:1,wait:1500},coach:{tab:'coach'},practice:{tab:'pd'},xp:{tab:'pd',sel:'#pdXpCard'},
+const SHOTS={today:{tab:'today'},dash:{tab:'dash'},log:{tab:'dash',log:1,wait:1500},coach:{tab:'coach'},practice:{tab:'pd'},xp:{tab:'pdxp'},
  funnel:{tab:'metrics',sel:'#mFunnel'},pipeline:{tab:'people',ess:1},reseau:{tab:'reseau',wait:2500}};
 async function demoShot(){const k=SHOTS[SHOT],w=ms=>new Promise(r=>setTimeout(r,ms));dtClose();document.body.classList.add('shot');
  DB.prefs.modules=modsAll(!k.ess);DB.prefs.simple=!!k.ess;applyMode();goTab(k.tab);await w(400);if(k.log)openM();
