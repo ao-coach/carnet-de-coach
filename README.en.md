@@ -32,9 +32,9 @@ The app opens from its web address and installs on your computer like an app. Th
 2. [First launch: the welcome and the roadmap](#2-first-launch-the-welcome-and-the-roadmap)
 3. [Today and the three spaces](#3-today-and-the-three-spaces)
 4. [Logging time](#4-logging-time)
-5. [Steer: dashboard](#5-steer-dashboard)
-6. [Steer: activity](#6-steer-activity)
-7. [Steer: my entries](#7-steer-my-entries)
+5. [Manage: dashboard](#5-manage-dashboard)
+6. [Manage: activity](#6-manage-activity)
+7. [Manage: my entries](#7-manage-my-entries)
 8. [Relationships: people, follow-ups, network](#8-relationships-people-follow-ups-network)
 9. [Proposals and contracts](#9-proposals-and-contracts)
 10. [Grow: deliberate practice](#10-grow-deliberate-practice)
@@ -117,7 +117,7 @@ The rest is discovered by using it. The **roadmap**, at the bottom right, sugges
 | 1. First steps | Log your first meeting, link it to a person, write a note, look at your activity, open a person's profile, bring in your experience from before the tool (or say you are just starting), choose where to keep your notebook, protect it with a password. |
 | 2. Grow your practice | Understand your pipeline (see below), log a network contact, give a person a contact frequency, log an invitation, send a proposal, follow it through to the answer; look at your network (module ③). |
 | 3. Practise deliberately (module ②) | Complete your coach profile (with ④), name at least 3 skills, assign your first XP, choose a focus, create an action, write a note and keep it for supervision, log a prepared supervision. |
-| 4. Steer (module ①) | Choose your indicators, set your priority goal, enter your costs (with ③). |
+| 4. Manage (module ①) | Choose your indicators, set your priority goal, enter your costs (with ③). |
 | Going further | Switch on a module, with the “My notebook” menu. |
 
 - **“Show me”** highlights where to act, on the right tab.
@@ -177,19 +177,19 @@ In **Essentials** (the former simple mode):
 
 ## 3. Today and the three spaces
 
-The notebook opens on **Today**. At the top, a dark bar gathers the **three spaces**; under the header, the breadcrumb (“Steer › Activity”) and the sub-tabs always tell you where you are.
+The notebook opens on **Today**. At the top, a dark bar gathers the **three spaces**; under the header, the breadcrumb (“Manage › Activity”) and the sub-tabs always tell you where you are.
 
 | Where | What you find there |
 |---|---|
 | **Today** | Your three markers (coaching hours, deliberate practice, conversations), the first people to follow up with “Handle”, your priority goal, your next action, your latest entry, and three doors to the spaces. |
-| **Steer** | [Dashboard](#5-steer-dashboard) (module ①), [Activity](#6-steer-activity) with the funnel (module ③) and your detailed statistics (module ④), [My entries](#7-steer-my-entries). |
+| **Manage** | [Dashboard](#5-manage-dashboard) (module ①), [Activity](#6-manage-activity) with the funnel (module ③) and your detailed statistics (module ④), [My entries](#7-manage-my-entries). |
 | **Relationships** | [People](#8-relationships-people-follow-ups-network) and their pipeline, To follow up (the full list), Network (module ③). |
 | **Grow** | [Skills](#10-grow-deliberate-practice) (compass, focus, actions), Practice XP, Supervision (module ②). |
 | **My profile** | Your avatar top right, or your logo: [your coach profile](#11-my-profile-your-coach-profile). |
 | **⚙** | [Settings](#13-settings--menu), About and help, What's new, website, folder, exports. |
 | **My notebook** | The modules on display, the profile theme (Professional or Video game) and the language. |
 
-Hiding a module hides its pages: in **Essentials**, the bar keeps Today, Steer (Activity, My entries) and Relationships (People, To follow up).
+Hiding a module hides its pages: in **Essentials**, the bar keeps Today, Manage (Activity, My entries) and Relationships (People, To follow up).
 
 ## 4. Logging time
 
@@ -227,13 +227,13 @@ This is the everyday gesture: after each meeting, click **“+ Log time”**, to
 
 ---
 
-## 5. Steer: dashboard
+## 5. Manage: dashboard
 
 This is your direction: look at it once a week.
 
 ### Main indicators
 
-These are the first 3 indicators you chose (see [part 6](#6-steer-activity)). They show the value for the year, that of the last 31 days and a trend line. To change them, click “Change my indicators”.
+These are the first 3 indicators you chose (see [part 6](#6-manage-activity)). They show the value for the year, that of the last 31 days and a trend line. To change them, click “Change my indicators”.
 
 ### To follow up
 
@@ -291,7 +291,7 @@ This block is collapsed by default. Click its title to open it: collapsed, it sh
 
 ---
 
-## 6. Steer: activity
+## 6. Manage: activity
 
 The tab was called “Metrics” until version 1.7.
 
@@ -328,7 +328,7 @@ The catalogue has 23 indicators, in 4 pillars:
   - network kept alive: people with a contact frequency, contacted on time (“16 / 20”);
   - people seen: different people over 90 days, compared with the previous 90 days;
   - referrals: people “referred or introduced by” during the year, and how many became clients.
-- **Steer:**
+- **Manage:**
   - overdue actions;
   - progress on the quarter's targets;
   - share of coaching in your total time.
@@ -344,7 +344,7 @@ The catalogue has 23 indicators, in 4 pillars:
 
 ---
 
-## 7. Steer: my entries
+## 7. Manage: my entries
 
 The detail of all your meetings, filterable and editable directly in the table.
 
@@ -373,7 +373,7 @@ The detail of all your meetings, filterable and editable directly in the table.
 
 ### To follow up
 
-**Relationships › To follow up** gives the full list, with the same buttons as on Today (see [part 5](#5-steer-dashboard)).
+**Relationships › To follow up** gives the full list, with the same buttons as on Today (see [part 5](#5-manage-dashboard)).
 
 ### Views
 
@@ -623,7 +623,7 @@ Since 4.0.0, the compass is no longer on the profile: it is in **Grow › Skills
 
 ### Statistics
 
-Since 4.0.0, they are at the bottom of **Steer › Activity** (module ④); the profile only keeps the one-line summary above your level. Three columns, since the start of your practice. **Each statistic has its level**, up to 100, on the scale above:
+Since 4.0.0, they are at the bottom of **Manage › Activity** (module ④); the profile only keeps the one-line summary above your level. Three columns, since the start of your practice. **Each statistic has its level**, up to 100, on the scale above:
 
 - **Coach a lot**: coaching hours, conversations, sessions, people coached;
 - **Practise deliberately**: deliberate practice hours, supervision hours;
@@ -674,7 +674,7 @@ The Settings card brings the CSV import and the declaration together. No entry i
 - **A single total**: one row and an “Up to” date. Your levels and XP are right, but Activity cannot show anything year by year. Switching from one to the other loses nothing.
 - **Just starting**: as long as nothing is declared, “I'm just starting” says there is nothing to bring in.
 
-These volumes count in your levels, rank, achievements (dated “before the tool”) and the banner totals; declared years show hatched in [Activity](#6-steer-activity). The hours earn XP by the rule for entries (10 min = 1 XP, × 2 for coaching, × 1 for deliberate practice, × 3 for supervision): they wait for you on the “Before the tool” line of “XP to assign”. At the bottom of the card, the gold shield and the share of your hours recorded in entries.
+These volumes count in your levels, rank, achievements (dated “before the tool”) and the banner totals; declared years show hatched in [Activity](#6-manage-activity). The hours earn XP by the rule for entries (10 min = 1 XP, × 2 for coaching, × 1 for deliberate practice, × 3 for supervision): they wait for you on the “Before the tool” line of “XP to assign”. At the bottom of the card, the gold shield and the share of your hours recorded in entries.
 
 ### Two themes
 
@@ -826,7 +826,7 @@ For commercial use (resale, inclusion in a paid offer, white label), contact All
 
 | Version | Date | Main changes |
 |---|---|---|
-| **4.0.0** | 09/12/2026 | Navigation in three spaces: the notebook opens on Today (markers, people to follow up, next action, three doors); Steer (dashboard, activity, my entries), Relationships (people, follow-ups, network), Grow (skills, practice XP, supervision); My profile behind the avatar, with the one-line summary and victories first; Settings and About in the ⚙ menu; theme and language in My notebook; compass fits on screen. |
+| **4.0.0** | 09/12/2026 | Navigation in three spaces: the notebook opens on Today (markers, people to follow up, next action, three doors); Manage (dashboard, activity, my entries), Relationships (people, follow-ups, network), Grow (skills, practice XP, supervision); My profile behind the avatar, with the one-line summary and victories first; Settings and About in the ⚙ menu; theme and language in My notebook; compass fits on screen. |
 | 3.5.3 | 09/12/2026 | Fix: a renamed or moved data folder is reported by a banner offering to choose it in its new place; “Choose another folder” on the reconnect banner. |
 | 3.5.2 | 20/11/2026 | Fix: no more blank page at startup when the browser does not respond for the data folder; the notebook opens from its copy in the browser and offers to choose the folder again. |
 | 3.5.1 | 16/11/2026 | Finishing touches. Achievements unlocked by declared experience are celebrated once, together (medals, level, rank). Game theme: gold shield inside the “Level” banner. “All volumes” table without scrolling on a narrow screen. About: “Write to me”. “How the tool is built” page up to date, with the modules. |

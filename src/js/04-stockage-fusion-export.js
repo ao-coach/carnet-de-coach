@@ -249,11 +249,11 @@ en:{side:['Welcome','The approach','The tour'],brand:"Camille's notebook",brandS
  i3:`<p>One minute to find the useful pages and buttons. You can stop it at any time and restart it from the bar at the bottom.</p>`,
  c1:['Take the tour','16 steps, two minutes'],c2:['Explore freely','Discover on your own, at your pace'],
  t:[
-  ["Three spaces","The notebook opens on Today. Steer: your figures and your action plan. Relationships: your people. Grow: your skills. Under the header, the breadcrumb and the sub-tabs always tell you where you are."],
+  ["Three spaces","The notebook opens on Today. Manage: your figures and your action plan. Relationships: your people. Grow: your skills. Under the header, the breadcrumb and the sub-tabs always tell you where you are."],
   ['Log time','Every moment of your practice, in a few seconds: a meeting, an invitation, a conversation, a session, a supervision. It is the only regular entry.'],
   ['Your three markers','Coaching hours, deliberate practice and conversations: the current year and the last 31 days. The small curve shows the trend.'],
   ["To follow up","Every day, the first people to follow up wait for you here: no news for a while, an engagement coming to an end, a planned action. “Handle”: done, another date, later, or a comment. The full list is in Relationships."],
-  ['My entries','In Steer, your whole history, filtered by type, person or period. Every logged time can be corrected here; the Info, Notes and XP buttons open the whole entry on the part you want, and turn green once it is filled in.'],
+  ['My entries','In Manage, your whole history, filtered by type, person or period. Every logged time can be corrected here; the Info, Notes and XP buttons open the whole entry on the part you want, and turn green once it is filled in.'],
   ['Relationships','Everyone you meet, invite or accompany has a profile. This is where each person’s path shows.'],
   ['Follow-up at your pace','Each person has a contact frequency, every 3 months by default. When it is overdue, they come back here, with their circles and the topic to pick up. Keeping your network alive, without selling anything.'],
   ['Prepare the contact','“Prepare” opens the Notes tab of their profile: what to keep in mind, the next topic to raise and the notes from your last exchanges.'],
