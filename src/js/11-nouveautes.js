@@ -3,6 +3,9 @@
    À chaque publication : APP_VERSION +1, mettre à jour APP_SEMVER, et ajouter une entrée ici (v = APP_VERSION, s = APP_SEMVER).
    ========================================================= */
 const NEWS=[
+ {v:65,s:'4.0.1',d:'9 décembre 2026',items:[
+  {t:"Ton carnet en tête",p:"Le nom de ton carnet, ton logo et ta citation passent dans le bandeau du haut, avec « + Enregistrer un temps » ; les onglets de l'espace ouvert sont juste dessous, sur toutes les pages, Réseau compris."},
+  {t:"XP de pratique plus lisibles",p:"« Transférer des XP » se replie et ne s'ouvre qu'à la demande. Dans le thème du jeu, plus de fonds blancs, et les barres d'XP brillent à nouveau. Les blocs d'Aujourd'hui et les statistiques respirent mieux."}]},
  {v:64,s:'4.0.0',d:'9 décembre 2026',items:[
   {t:"Trois espaces, un accueil",p:"Le carnet s'ouvre sur Aujourd'hui : tes repères, les personnes à relancer, ta prochaine action et trois portes. Les neuf onglets sont rangés en trois espaces : Piloter (tableau de bord, suivi d'activité, mes saisies), Relations (personnes, à relancer, réseau) et Progresser (compétences, XP de pratique, supervision). Sous l'en-tête, le fil dit toujours où tu es.",go:'today',b:"Voir Aujourd'hui"},
   {t:"Mon profil, derrière ton avatar",p:"L'onglet Coach devient Mon profil : ton avatar en haut à droite, ou ton logo, l'ouvrent. L'essentiel de ton activité tient en une ligne au-dessus de ton niveau, et tes victoires passent au premier plan, pour présenter ton activité avec fierté ; tes hauts faits s'affichent à la demande. Le stylo modifie ta fiche.",go:'coach',b:"Voir mon profil"},
