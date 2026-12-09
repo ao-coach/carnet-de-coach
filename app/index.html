@@ -1291,7 +1291,16 @@ table.act select.ed:disabled{opacity:1;color:var(--jet);cursor:not-allowed}
 .hfwrap{margin-top:12px}
 .cfstats .cfpanel{margin:0}.cf.cfstats{margin-top:0}
 @media(max-width:1100px){.cf .cfrk{padding-top:0}.cfmini{justify-content:flex-start}}
-
+/* 4.0.0 : Progresser, boussole tenue à l'écran ; thème jeu (classes cf jeu posées sur #pd) */
+#pdBous svg{max-height:max(280px,calc(100vh - 430px));width:100%}
+#pd.cf.jeu{border-radius:18px;padding:18px;overflow:visible}
+#pd.cf.jeu .card{background:rgba(0,0,0,.18);border-color:rgba(255,255,255,.08);color:#E8EFEF}
+#pd.cf.jeu h2{color:#F1DCA4}#pd.cf.jeu .cntb{background:rgba(255,255,255,.1);color:#F1DCA4}
+#pd.cf.jeu .pdleg,#pd.cf.jeu .hint{color:#9DB5B8}
+#pd.cf.jeu .xph,#pd.cf.jeu .xpzero,#pd.cf.jeu .xptf{background:rgba(255,255,255,.06);color:#E8EFEF}#pd.cf.jeu .xpc{color:#F1DCA4}
+#pd.cf.jeu .xpr,#pd.cf.jeu .xpl{border-bottom-color:rgba(255,255,255,.07)}#pd.cf.jeu .xpbar{background:rgba(255,255,255,.1)}
+#pd.cf.jeu .xptot div{color:#9DB5B8}#pd.cf.jeu .xptot b{color:#fff}
+#pd.cf.jeu .xptot>div{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}#pd.cf.jeu .xpqt.na{background:rgba(217,182,106,.13);color:#F1DCA4}#pd.cf.jeu .xpqi{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);color:#E8EFEF}
 </style></head><body>
 <div class="side" id="side"></div>
 <main id="main">
@@ -3968,8 +3977,10 @@ function bindPdSide(R){
  R.querySelectorAll('[data-addact]').forEach(b=>b.onclick=()=>openLib({}));
  R.querySelectorAll('[data-lib]').forEach(b=>b.onclick=()=>openLib({browse:1}));
  R.querySelectorAll('[data-cmp]').forEach(b=>b.onclick=()=>openCmp(b.dataset.cmp))}
-function renderPD(){const M=mBous();
- $('pdBous').innerHTML=(M.length>=3?boussoleSVG('app'):boussoleList())+`<div class="pdleg">Part des XP de chaque compétence, rapportée à la plus fournie · en pointillé : les 30 derniers jours · clique sur une compétence pour voir son historique.</div>`;
+function renderPD(){const M=mBous(),jeu=CO().theme=='jeu';
+ /* 4.0.0 : le thème de la fiche (Mon carnet) s'applique aussi à Progresser */
+ $('pd').classList.toggle('cf',jeu);$('pd').classList.toggle('jeu',jeu);
+ $('pdBous').innerHTML=(M.length>=3?boussoleSVG(jeu?'jeu':'app'):boussoleList())+`<div class="pdleg">Part des XP de chaque compétence, rapportée à la plus fournie · en pointillé : les 30 derniers jours · clique sur une compétence pour voir son historique.</div>`;
  renderXpPanel();
  const side=$('pdSide');side.innerHTML=pdSideHTML();bindPdSide(side);
  $('pdBous').querySelectorAll('[data-cmp]').forEach(b=>b.onclick=()=>openCmp(b.dataset.cmp));

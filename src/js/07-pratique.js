@@ -114,8 +114,10 @@ function bindPdSide(R){
  R.querySelectorAll('[data-addact]').forEach(b=>b.onclick=()=>openLib({}));
  R.querySelectorAll('[data-lib]').forEach(b=>b.onclick=()=>openLib({browse:1}));
  R.querySelectorAll('[data-cmp]').forEach(b=>b.onclick=()=>openCmp(b.dataset.cmp))}
-function renderPD(){const M=mBous();
- $('pdBous').innerHTML=(M.length>=3?boussoleSVG('app'):boussoleList())+`<div class="pdleg">Part des XP de chaque compétence, rapportée à la plus fournie · en pointillé : les 30 derniers jours · clique sur une compétence pour voir son historique.</div>`;
+function renderPD(){const M=mBous(),jeu=CO().theme=='jeu';
+ /* 4.0.0 : le thème de la fiche (Mon carnet) s'applique aussi à Progresser */
+ $('pd').classList.toggle('cf',jeu);$('pd').classList.toggle('jeu',jeu);
+ $('pdBous').innerHTML=(M.length>=3?boussoleSVG(jeu?'jeu':'app'):boussoleList())+`<div class="pdleg">Part des XP de chaque compétence, rapportée à la plus fournie · en pointillé : les 30 derniers jours · clique sur une compétence pour voir son historique.</div>`;
  renderXpPanel();
  const side=$('pdSide');side.innerHTML=pdSideHTML();bindPdSide(side);
  $('pdBous').querySelectorAll('[data-cmp]').forEach(b=>b.onclick=()=>openCmp(b.dataset.cmp));
