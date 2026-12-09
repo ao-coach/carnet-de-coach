@@ -779,7 +779,8 @@ To also pass on your setup (types, colours, skills, indicators) without your dat
 ## 17. Troubleshooting
 
 - **The app no longer updates, or behaves oddly.** Close it, reopen the address in Chrome or Edge, then reload with Ctrl+F5.
-- **Yellow “Reconnect the folder” banner.** Click it and allow access. Choose “Allow on every visit” if the option is offered.
+- **Yellow “Reconnect the folder” banner.** Click it and allow access. Choose “Allow on every visit” if the option is offered. If you renamed or moved your folder, click **Choose another folder** instead and pick it in its new place.
+- **“Folder not found” banner.** Your folder was renamed, moved or deleted. Your entries are kept in the browser: click **Choose the folder** and pick it in its new place.
 - **The old icon still shows in the Start menu or taskbar.** Uninstall the app (right-click the icon, or the window's ⋯ menu > Uninstall), then reinstall it from its address. Your data does not move: it is in your folder.
 - **The new version does not appear.** Fully close the app and reopen it, or reload with Ctrl+F5. The number at the bottom of the page is the reference.
 - **“Read-only” banner.** You are using a version older than the one that saved your notebook, for example an old copy of the app. Reload (Ctrl+F5), or open the installed app.
@@ -808,7 +809,8 @@ For commercial use (resale, inclusion in a paid offer, white label), contact All
 
 | Version | Date | Main changes |
 |---|---|---|
-| **3.5.2** | 20/11/2026 | Fix: no more blank page at startup when the browser does not respond for the data folder; the notebook opens from its copy in the browser and offers to choose the folder again. |
+| **3.5.3** | 09/12/2026 | Fix: a renamed or moved data folder is reported by a banner offering to choose it in its new place; “Choose another folder” on the reconnect banner. |
+| 3.5.2 | 20/11/2026 | Fix: no more blank page at startup when the browser does not respond for the data folder; the notebook opens from its copy in the browser and offers to choose the folder again. |
 | 3.5.1 | 16/11/2026 | Finishing touches. Achievements unlocked by declared experience are celebrated once, together (medals, level, rank). Game theme: gold shield inside the “Level” banner. “All volumes” table without scrolling on a narrow screen. About: “Write to me”. “How the tool is built” page up to date, with the modules. |
 | 3.5.0 | 16/11/2026 | Bring in your experience. Settings > Your experience before the tool (and the “How long have you been coaching?” onboarding step): volumes by year or as a single total, without a file and without creating entries; they count in levels, rank and achievements, show hatched in Activity and earn XP to assign on the “Before the tool” line (equal shares, proportions or unassigned). Gold shield next to the level: share of hours recorded in entries. A single “Deliberate practice” category in the action plan; compass without overlaps, gold focus in the game theme; no more arrows under the tabs of a person's profile. |
 | 3.4.0 | 15/11/2026 | Skills and action plan. My skills: reorder by drag and drop (handle, mouse, finger, keyboard); delete a used skill by choosing what happens to its XP (back to assign, remarks moved into the notes, or transferred to another skill), with a backup first, and no way back through an older copy. XP to assign: bulk assignment (types, period, skills, equal shares of what is left). Action plan: Network and Deliberate practice categories, suggestions in “Other…”, Paused status; deliberate practice actions and action plan kept in sync both ways. |

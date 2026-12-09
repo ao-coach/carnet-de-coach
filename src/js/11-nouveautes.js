@@ -3,6 +3,8 @@
    À chaque publication : APP_VERSION +1, mettre à jour APP_SEMVER, et ajouter une entrée ici (v = APP_VERSION, s = APP_SEMVER).
    ========================================================= */
 const NEWS=[
+ {v:63,s:'3.5.3',d:'9 décembre 2026',items:[
+  {t:"Ton dossier renommé ou déplacé, retrouvé",p:"Si tu renommes ou déplaces le dossier de ton carnet, un bandeau te le dit et te propose de le choisir à son nouvel emplacement, au lieu de redemander l'autorisation sans fin. Le bandeau de reconnexion propose aussi « Choisir un autre dossier »."}]},
  {v:62,s:'3.5.2',d:'20 novembre 2026',items:[
   {t:"Plus de page blanche au démarrage",p:"Il arrivait que le navigateur ne réponde plus quand le carnet lui demandait l'accès à ton dossier : la page restait blanche. Désormais, au bout de quelques secondes, ton carnet s'ouvre depuis sa copie dans le navigateur, et un bandeau te propose de choisir à nouveau ton dossier."}]},
  {v:61,s:'3.5.1',d:'16 novembre 2026',items:[
