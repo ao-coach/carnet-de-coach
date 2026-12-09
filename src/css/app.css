@@ -1299,3 +1299,21 @@ table.act select.ed:disabled{opacity:1;color:var(--jet);cursor:not-allowed}
 .sbdate{margin-left:auto;align-self:center;color:var(--grey);font-size:13px;padding-bottom:4px}
 @media(max-width:1100px){#topBar .tb1,#topBar .tb2{flex-wrap:wrap}}
 @media(max-width:700px){#topBar .tb1 header{flex-basis:100%}#topBar h1{font-size:19px}#topBar .sub{display:none}#topBar .tb2 .cta{padding:8px 14px;font-size:14px}.sbdate{display:none}}
+
+/* 4.0.1 : XP de pratique, transferts repliés ; thème jeu sans fonds blancs, barres brillantes */
+.xptfw{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.xptfw>summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:10px;font:800 12px Nunito,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+.xptfw>summary::-webkit-details-marker{display:none}.xptfw>summary::before{content:'▸';font-size:12px}.xptfw[open]>summary::before{content:'▾'}
+.xptfw>summary small{text-transform:none;letter-spacing:0;font-weight:600;font-size:12.5px}.xptfw>summary:hover{color:var(--jet)}
+.xptfw .xptf{margin-top:12px;padding:14px 16px;gap:10px;font-weight:700}.xptf .xpbr{flex-basis:100%;height:0}.xptf #xtN{width:80px!important}
+.xptfw .lab{margin-top:16px}
+#pd.cf.jeu .xpl:hover{background:rgba(255,255,255,.06)}
+#pd.cf.jeu .xptot>.xpqt{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1);color:#9DB5B8}#pd.cf.jeu .xptot>.xpqt:hover{border-color:#F1DCA4}
+#pd.cf.jeu .xptot>.xpqt.na{background:rgba(217,182,106,.13);border-color:rgba(241,220,164,.4)}#pd.cf.jeu .xpqt.ok em{color:#6FD3A0}#pd.cf.jeu .xpqt.na em{color:#F1DCA4}
+#pd.cf.jeu .xptfw{border-top-color:rgba(255,255,255,.1)}#pd.cf.jeu .xptfw>summary{color:#9DB5B8}#pd.cf.jeu .xptfw>summary:hover{color:#F1DCA4}
+#pd.cf.jeu .xptf .fin,#pd.cf.jeu .xptf .sel{background:rgba(0,0,0,.28);color:#fff;border-color:rgba(255,255,255,.2)}#pd.cf.jeu .xptf option{color:#0C2B30;background:#fff}
+#pd.cf.jeu .xptf .fin::placeholder{color:#7F9A9D}#pd.cf.jeu .hint{color:#9DB5B8}#pd.cf.jeu .xph2>div{border-bottom-color:rgba(255,255,255,.1)}
+#pd.cf.jeu .xpbar{height:7px}#pd.cf.jeu .xpls .xpl .xpbar{height:6px}
+#pd.cf.jeu .xpbar i{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 50%,rgba(0,0,0,.18) 100%),#1FB7BF;box-shadow:0 0 7px rgba(43,193,200,.55)}
+#pd.cf.jeu .xpbar i::after{content:'';position:absolute;top:0;bottom:0;width:35%;left:-45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:cfsheen 3.2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){#pd.cf.jeu .xpbar i::after{animation:none}}
