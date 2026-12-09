@@ -67,23 +67,25 @@ function coachHTML(){const C=CO(),jeu=C.theme=='jeu',me=coachLevel(),rk=rangOf(m
  const head=`<div class="cfhd">
   <div class="cfav">${ring}<div class="cfph" data-coedit title="Modifier mon profil">${photo}</div>${jeu?`<span class="cflb"><span class="o"><span class="i">${badgeHTML(19)}<span>Niveau ${me.L}</span></span></span></span>`:''}</div>
   <div class="cfid"><div class="cfnm ${C.nom?'':'ph'}">${esc(nom)}</div>${meta?`<div class="cfmeta">${meta}</div>`:''}${C.pitch?`<div class="cfpitch">« ${esc(C.pitch)} »</div>`:`<div class="cfpitch ph" data-coedit>Ton micro-pitch, en une phrase…</div>`}</div>
-  <div class="cfrk"><small>Rang</small><b>${esc(rk)}</b><div class="cflvl">${lvlTxt}</div><div class="cfbar"><i style="width:${me.pct}%"></i></div></div>
+  <button class="cfedit" data-coedit title="Modifier mon profil" aria-label="Modifier mon profil"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+  <div class="cfrk">${miniHTML()}<div class="m-jeu"><small>Rang</small><b>${esc(rk)}</b><div class="cflvl">${lvlTxt}</div><div class="cfbar"><i style="width:${me.pct}%"></i></div></div></div>
   <div class="cfcv"><span><span class="k">${jeu?'Diplômes':'Formation'}</span>${chips(C.formation)||'<em>à compléter</em>'}${PLUS}</span><span><span class="k">Parcours</span>${chips(C.parcours)||'<em>à compléter</em>'}${PLUS}</span></div></div>`;
- const M=mBous(),bous=M.length>=3?boussoleSVG(jeu?'jeu':'pro'):boussoleList();
- const bloc=`<div class="cfpanel"><div class="cfsh">Boussole de pratique <span>oriente la pratique délibérée · part des XP de chaque compétence · en pointillé : les 30 derniers jours</span><button class="cfmets" data-mets>Gérer mes compétences</button></div><div class="pdbx"><div class="cfbous">${bous}</div><div class="cfside">${pdSideHTML()}</div></div></div>`;
- const G=coachStats();
- const stats=`<div class="cfpanel cfstp"><div class="cfsh">Statistiques <span>depuis le début · chaque niveau correspond au rythme d'un coach régulier · ton niveau global est la moyenne des statistiques déjà saisies</span></div><div class="cfst">${G.map(gr=>{const col=jeu?gr.cj:gr.c,GS=gr.s.filter(r=>+r[1]>0),lv=GS.length?Math.round(GS.reduce((a,r)=>a+rowLvl(r).L,0)/GS.length):0;
+ return `<div class="cf ${jeu?'jeu':'pro'}">${head}${realisHTML(jeu)}${affinitesHTML(jeu)}</div>`}
+/* 4.0.0 : les statistiques détaillées passent dans Piloter › Suivi d'activité (carte « Tes niveaux », module ④) */
+function statsHTML(jeu){const G=coachStats();
+ return `<div class="cf ${jeu?'jeu':'pro'} cfstats"><div class="cfpanel cfstp"><div class="cfsh">Statistiques <span>depuis le début · chaque niveau correspond au rythme d'un coach régulier · ton niveau global est la moyenne des statistiques déjà saisies</span></div><div class="cfst">${G.map(gr=>{const col=jeu?gr.cj:gr.c,GS=gr.s.filter(r=>+r[1]>0),lv=GS.length?Math.round(GS.reduce((a,r)=>a+rowLvl(r).L,0)/GS.length):0;
   return `<div class="cfsg" style="--c:${col}"><h4>${jeu?'<i class="dot"></i>':''}${gr.t}${jeu?`<em>moy. Niv. ${lv}</em>`:''}</h4>${gr.s.map(r=>{const[l,v,f,u,M]=r,x=rowLvl(r);
-   return `<div class="cfr"><span class="l">${l}</span><span class="vv"><span class="v">${fmtV(v,u)}${u}</span><span class="lv">Niv. ${x.L}</span></span><span class="bb"><i style="width:${Math.max(3,x.pct)}%"></i></span><span class="nx">${x.L>=100?'niveau maximum':!(+v>0)?'pas encore de saisie : hors moyenne':M?.nx||`niveau suivant à ${fmtV(Math.ceil(x.next-1e-9),u)}${u}`}</span></div>`}).join('')}</div>`}).join('')}</div></div>`;
- return `<div class="cf ${jeu?'jeu':'pro'}">${head}${bloc}${stats}${jeu?hautsFaitsHTML(true)+affinitesHTML(true):`<div class="cfcols">${hautsFaitsHTML(false)}${affinitesHTML(false)}</div>`}</div>`}
+   return `<div class="cfr"><span class="l">${l}</span><span class="vv"><span class="v">${fmtV(v,u)}${u}</span><span class="lv">Niv. ${x.L}</span></span><span class="bb"><i style="width:${Math.max(3,x.pct)}%"></i></span><span class="nx">${x.L>=100?'niveau maximum':!(+v>0)?'pas encore de saisie : hors moyenne':M?.nx||`niveau suivant à ${fmtV(Math.ceil(x.next-1e-9),u)}${u}`}</span></div>`}).join('')}</div>`}).join('')}</div></div></div>`}
+/* 4.0.0 : micro-résumé (ce qu'on montre de son activité), au-dessus du niveau */
+function miniHTML(){const G=coachStats(),r=(g,i)=>G[g].s[i];const it=(x,t)=>`<span><b data-noi18n>${fmtV(x[1],x[3])}${x[3]}</b> <i>${t}</i></span>`;
+ return `<div class="cfmini">${it(r(0,0),'de coaching')}${MOD('competences')?it(r(1,0),'de pratique délibérée'):''}${it(r(0,1),+r(0,1)[1]>1?'conversations':'conversation')}</div>`}
 function renderCoach(){const C=CO();
  $('coEmpty').classList.toggle('hide',!!C.nom);
  $('coFiche').innerHTML=coachHTML();const R=$('coFiche');
  R.querySelectorAll('[data-coedit]').forEach(b=>b.onclick=()=>openCoEdit());R.querySelectorAll('[data-covic]').forEach(b=>b.onclick=()=>openVic(null));R.querySelectorAll('[data-vicd]').forEach(b=>b.onclick=()=>openVicD(+b.dataset.vicd));
  R.querySelectorAll('[data-hfall]').forEach(b=>b.onclick=()=>{HFALL=!HFALL;renderCoach()});
  R.querySelectorAll('[data-avgo]').forEach(b=>b.onclick=e=>{e.stopPropagation();openAvSet()});
- R.querySelectorAll('.cfbous [data-cmp]').forEach(b=>b.onclick=()=>openCmp(b.dataset.cmp));
- bindPdSide(R.querySelector('.cfside'))}
+}
 $('coEmptyBtn').onclick=()=>openCoEdit();
 $('logoBox').onclick=()=>{goTab('coach');window.scrollTo({top:0,behavior:'smooth'})};$('logoBox').title='Ma fiche de coach';
 
@@ -271,22 +273,26 @@ function hautsFaits(){const A=AV(),v={ses:avN('ses'),h:avN('h'),pers:0,cli:0,ca:
 const restTxt=x=>x.k=='wk'?`encore ${x.rest} semaine${x.rest>1?'s':''}`:x.k=='xpl'?`encore ${x.rest} niveau${x.rest>1?'x':''}`:`encore ${fmtN(Math.ceil(x.rest))}${x.u}`;
 const dTxt=d=>d=='avant'?'avant l\'outil':dShort(d);
 let HFALL=false;
-function hautsFaitsHTML(jeu){const{got,todo}=hautsFaits(),PL='<button class="cfplus" data-covic title="Ajouter une victoire">+</button>';
- if(jeu){const show=HFALL?got:got.slice(0,9);
-  return `<div class="cfpanel"><div class="cfsh">Hauts faits <span>${got.length} débloqué${got.length>1?'s':''} · les victoires ★ sont celles que tu ajoutes toi-même</span>${PL}</div>
-   <div class="hfg">${show.map(x=>`<div class="hfc t-${x.tier} ${x.man?'clk':''}" ${x.man?`data-vicd="${x.idx}"`:''}><span class="ic" ${x.img?`style="background:url('${x.img}') center/cover"`:''}>${x.img?'':esc(String(x.ic))}</span><div><b>${esc(x.t)}${x.nw?'<span class="hfnw">NOUVEAU</span>':''}</b><span>${x.d=='avant'?'Avant l\'outil':'Débloqué le '+dShort(x.d)}${x.man?' · victoire':''}</span></div><em>${TIERS[x.tier]}</em></div>`).join('')}
+/* 4.0.0 : les hauts faits (motivation personnelle) sans les victoires, montrées à part ; affichés à la demande */
+function hautsFaitsHTML(jeu){const H=hautsFaits(),got=H.got.filter(x=>!x.man),todo=H.todo;
+ if(jeu){const show=got;
+  return `<div class="hfg">${show.map(x=>`<div class="hfc t-${x.tier} ${x.man?'clk':''}" ${x.man?`data-vicd="${x.idx}"`:''}><span class="ic" ${x.img?`style="background:url('${x.img}') center/cover"`:''}>${x.img?'':esc(String(x.ic))}</span><div><b>${esc(x.t)}${x.nw?'<span class="hfnw">NOUVEAU</span>':''}</b><span>${x.d=='avant'?'Avant l\'outil':'Débloqué le '+dShort(x.d)}${x.man?' · victoire':''}</span></div><em>${TIERS[x.tier]}</em></div>`).join('')}
    ${todo.map(x=>`<div class="hfc t-lk"><span class="ic">${esc(String(x.ic))}</span><div><b>${esc(x.t)}</b><span>${restTxt(x)}</span><i class="hfp"><i style="width:${Math.round(x.p*100)}%"></i></i></div><em>À venir</em></div>`).join('')}</div>
-   ${got.length>8?`<button class="lnk0 hfmore" data-hfall>${HFALL?'Réduire':`Voir les ${got.length-8} autres`}</button>`:''}
-   ${!got.length?'<div class="hint" style="margin-top:8px">Tes premiers hauts faits arrivent avec ta première séance enregistrée.</div>':''}</div>`}
+   ${!got.length?'<div class="hint" style="margin-top:8px">Tes premiers hauts faits arrivent avec ta première séance enregistrée.</div>':''}`}
  /* thème professionnel : frise proportionnelle au temps */
  const dd=got.filter(x=>x.d!='avant'),av=got.filter(x=>x.d=='avant');let h='',y=0,prev=null;const t=d=>{const[a,b]=d.split('-');return +a*12+(+b-1)};
  const yl=(yr,yy)=>`<div class="yl" style="top:${yy}px"></div><div class="yr" style="top:${yy+2}px">${yr}</div>`;
  dd.forEach(x=>{const yr=x.d.slice(0,4);if(prev===null){h+=yl(yr,0);y=12}else{const gap=Math.max(24,(t(prev)-t(x.d))*4.5);if(prev.slice(0,4)!=yr){y+=22;h+=yl(yr,y);y+=Math.max(9,gap-22)}else y+=gap}
   h+=`<div class="it ${x.man?'clk':''}" ${x.man?`data-vicd="${x.idx}"`:''} style="top:${y}px"><span class="d">${dShort(x.d)}</span><span class="k"><i class="${x.man?'m':''} t-${x.tier}"></i></span><span class="t">${esc(x.t)}<small>${TIERS[x.tier].toLowerCase()}${x.man?' · victoire':''}</small></span></div>`;prev=x.d});
  av.forEach(x=>{y+=prev===null&&!h?12:24;if(!h.includes('avant l')){h+=yl('avant l\'outil',y-12)}h+=`<div class="it" style="top:${y}px"><span class="d">—</span><span class="k"><i class="t-${x.tier}"></i></span><span class="t">${esc(x.t)}<small>${TIERS[x.tier].toLowerCase()}</small></span></div>`;prev=prev||'0000-01'});
- return `<div class="cfpanel"><div class="cfsh">Réalisations <span>${got.length} haut${got.length>1?'s':''} fait${got.length>1?'s':''}</span>${PL}</div>
-  ${todo.length?`<div class="hfup">À venir : ${todo.map(x=>`${esc(x.t)} (${restTxt(x)})`).join(' · ')}</div>`:''}
-  ${got.length?`<div class="tlw"><div class="tlp" style="height:${y+34}px"><div class="ax"></div>${h}</div></div>`:'<div class="hint">Tes premiers hauts faits arrivent avec ta première séance enregistrée.</div>'}</div>`}
+ return `${todo.length?`<div class="hfup">À venir : ${todo.map(x=>`${esc(x.t)} (${restTxt(x)})`).join(' · ')}</div>`:''}
+  ${got.length?`<div class="tlw"><div class="tlp" style="height:${y+34}px"><div class="ax"></div>${h}</div></div>`:'<div class="hint">Tes premiers hauts faits arrivent avec ta première séance enregistrée.</div>'}`}
+/* 4.0.0 : Réalisations = d'abord les victoires (ce qu'on montre avec fierté), puis les hauts faits à la demande */
+function realisHTML(jeu){const C=CO(),V=(C.victoires||[]).map((v,i)=>({...v,i})).filter(v=>(v.t||'').trim()).sort((a,b)=>(b.d||'').localeCompare(a.d||'')),nHF=hautsFaits().got.filter(x=>!x.man).length;
+ const card=v=>`<button class="vcard t-${v.tier||'or'}" data-vicd="${v.i}"><span class="vci" ${v.img?`style="background-image:url('${v.img}')"`:''}>${v.img?'':'★'}</span><span class="vct"><span class="vck">${TIERS[v.tier||'or']}${v.d?` · <i data-noi18n>${dShort(v.d)}</i>`:''}</span><b data-noi18n>${esc(v.t)}</b>${v.desc?`<span class="vcd" data-noi18n>${esc(v.desc)}</span>`:''}</span></button>`;
+ return `<div class="cfpanel cfreal m-jeu"><div class="cfsh big">Réalisations <span>tes victoires : les réussites que tu montres avec fierté pour présenter ton activité</span></div>
+  <div class="vcards">${V.map(card).join('')}<button class="vcard vadd" data-covic><span class="vci">+</span><span class="vct"><b>Ajouter une victoire</b><span class="vcd">Une promotion obtenue par un client, un premier dirigeant accompagné, une recommandation…</span></span></button></div>
+  ${nHF?`<button class="lnk0 hfmore" data-hfall>${HFALL?'Masquer mes hauts faits':`Afficher aussi mes ${nHF} hauts faits`}</button>${HFALL?`<div class="hfwrap">${hautsFaitsHTML(jeu)}</div>`:''}`:''}</div>`}
 
 /* ---------- affinités : public × problématique ---------- */
 function affinites(){const hp={};E().filter(e=>COACH.includes(e.type)&&e.pid!=null).forEach(e=>{hp[e.pid]=(hp[e.pid]||0)+(e.dur||0)/60});
@@ -297,7 +303,7 @@ function affinites(){const hp={};E().filter(e=>COACH.includes(e.type)&&e.pid!=nu
  const R=Object.keys(rows).sort((a,b)=>rows[b]-rows[a]).slice(0,5),C=Object.keys(cols).sort((a,b)=>cols[b]-cols[a]).slice(0,5);
  return{R,C,rows,cols,cell:(r,c)=>cells[r+'\u0001'+c]||0,nc,multi}}
 function affinitesHTML(jeu){const A=affinites(),SP=50;
- const head=`<div class="cfsh">Affinités <span>heures de coaching par public et par problématique · spécialité à partir de ${SP} h</span></div>`;
+ const head=`<div class="cfsh big">Affinités <span>heures de coaching par public et par problématique · spécialité à partir de ${SP} h</span></div>`;
  if(!A.R.length)return `<div class="cfpanel">${head}<div class="hint" style="margin:0">Renseigne le <b>public</b> et la <b>problématique</b> dans la fiche de tes clients (onglet Personnes) : tes affinités et tes spécialités apparaîtront ici.${A.nc?` ${fmtV(A.nc,' h')} h de coaching ne sont pas encore classées.`:''}</div></div>`;
  const ft=[A.multi?(A.multi>1?`${A.multi} clients ont plusieurs problématiques : leurs heures comptent dans chacune.`:'1 client a plusieurs problématiques : ses heures comptent dans chacune.'):'',
   A.nc?`${fmtV(A.nc,' h')} h de coaching pas encore classées : renseigne le public et la problématique de ces clients.`:''].filter(Boolean);
@@ -370,7 +376,11 @@ function modShortHTML(){const e=ESS(),t=MODS.every(MOD);return `<button type="bu
 function modBind(box,after){box.querySelectorAll('[data-mod]').forEach(i=>i.onchange=()=>{const o=Object.fromEntries(MODS.map(k=>[k,MOD(k)]));o[i.dataset.mod]=i.checked;setMods(o,true);renderAll();if(after)after();toast(i.checked?'Module affiché.':'Module masqué : rien n\'est perdu.')});
  box.querySelectorAll('[data-mods]').forEach(b=>b.onclick=()=>{const v=b.dataset.mods=='1';setMods(modsAll(v),true);renderAll();if(after)after();toast(v?'Tout : tous les modules sont affichés.':'Essentiel : le suivi de tes entretiens et de tes personnes. Rien n\'est perdu.')})}
 function renderModMenu(){const m=$('modMenu');if(!m||m.classList.contains('hide'))return;
- m.innerHTML=`<div class="mmk">Sur quoi tu travailles</div>${modListHTML('mmi')}<div class="mmf">${modShortHTML()}</div><div class="mmh">Le suivi de tes entretiens et de tes personnes (cercles, rythme de contact, « À relancer ») et les niveaux des bandeaux sont toujours là. Un module désactivé est seulement masqué : rien n'est perdu.</div>`;modBind(m,renderModMenu)}
+ m.innerHTML=`<div class="mmk">Sur quoi tu travailles</div>${modListHTML('mmi')}<div class="mmf">${modShortHTML()}</div><div class="mmh">Le suivi de tes entretiens et de tes personnes (cercles, rythme de contact, « À relancer ») et les niveaux des bandeaux sont toujours là. Un module désactivé est seulement masqué : rien n'est perdu.</div>
+ <div class="mmk mmk2">Affichage</div><div class="mmrow"><span>Thème de la fiche et de la pratique</span><span class="seg" id="mmTh"><button type="button" data-th="pro">Professionnel</button><button type="button" data-th="jeu">Jeu vidéo</button></span></div>
+ <div class="mmrow"><span>Langue</span><span class="langsw" data-noi18n><button type="button" data-lg="fr">FR</button><button type="button" data-lg="en">EN</button></span></div>`;modBind(m,renderModMenu);
+ const th=CO().theme||'pro';m.querySelectorAll('[data-th]').forEach(b=>{b.classList.toggle('on',b.dataset.th==th);b.onclick=()=>{CO().theme=b.dataset.th;touch();renderAll();renderModMenu()}});
+ m.querySelectorAll('[data-lg]').forEach(b=>{b.classList.toggle('on',b.dataset.lg===LANG);b.onclick=()=>{m.classList.add('hide');$('modBtn').classList.remove('on');setLang(b.dataset.lg)}})}
 function renderModSet(){const b=$('setModsL');if(!b)return;if($('setModsN'))$('setModsN').textContent=modLbl();b.innerHTML=`<div class="modset">${modListHTML('msi')}</div><div class="mmf">${modShortHTML()}</div>`;modBind(b,renderModSet)}
 function applyMode(){const b=document.body;MODS.forEach(k=>b.classList.toggle('no-'+k,!MOD(k)));b.classList.toggle('ess',ESS());
  if($('modLbl'))$('modLbl').textContent=modLbl();

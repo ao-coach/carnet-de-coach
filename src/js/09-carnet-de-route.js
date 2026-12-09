@@ -184,7 +184,7 @@ function renderAll(){
  if(TAB=='pd'||TAB=='pdxp'||TAB=='pdsup')renderPD();
  if(TAB=='coach')renderCoach();
  if(CMP&&$('cmpM').classList.contains('show'))renderCmp();
- if(TAB=='metrics'){bigKPI('kpisM',true);smallKPI();renderYears();renderMonthly();renderBiz()}
+ if(TAB=='metrics'){bigKPI('kpisM',true);smallKPI();renderYears();renderMonthly();renderBiz();$('mStats').innerHTML=statsHTML(CO().theme=='jeu')}
  if(TAB=='list')renderList();
  if(TAB=='people')renderPeople();
  if(TAB=='reseau')renderNet();
