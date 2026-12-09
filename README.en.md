@@ -177,7 +177,7 @@ In **Essentials** (the former simple mode):
 
 ## 3. Today and the three spaces
 
-The notebook opens on **Today**. At the top, a dark bar gathers the **three spaces**; under the header, the breadcrumb (“Manage › Activity”) and the sub-tabs always tell you where you are.
+The notebook opens on **Today**. At the top, a dark bar gathers your notebook's name, the **three spaces** and “+ Log time”; right below, the tabs of the open space (for example Dashboard, Activity, My entries for Manage).
 
 | Where | What you find there |
 |---|---|

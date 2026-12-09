@@ -177,7 +177,7 @@ En **Essentiel** (l'ancien mode simplifié) :
 
 ## 3. Aujourd'hui et les trois espaces
 
-Le carnet s'ouvre sur **Aujourd'hui**. En haut, une barre sombre réunit les **trois espaces** ; sous l'en-tête, le fil (« Piloter › Suivi d'activité ») et les sous-onglets disent toujours où tu es.
+Le carnet s'ouvre sur **Aujourd'hui**. En haut, une barre sombre réunit le nom de ton carnet, les **trois espaces** et « + Enregistrer un temps » ; juste dessous, les onglets de l'espace ouvert (par exemple Tableau de bord, Suivi d'activité, Mes saisies pour Piloter).
 
 | Où | Ce que tu y trouves |
 |---|---|

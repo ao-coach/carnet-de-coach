@@ -22,13 +22,11 @@ function goTab(t){
 function navUI(){if(!DB)return;const cur=navSpOf(TAB);
  $('spTabs').querySelectorAll('[data-sp]').forEach(b=>{const s=NAVSP.find(x=>x.k==b.dataset.sp);b.classList.toggle('hide',!navViews(s).length);b.classList.toggle('on',s===cur)});
  const date=`<span data-noi18n>${new Date().toLocaleDateString(LANG=='en'?'en-GB':'fr-FR',{weekday:'long',day:'numeric',month:'long'})}</span>`;
- $('crumb').innerHTML=TAB=='today'?`<b>Aujourd'hui</b><span class="crd">·</span>${date}`:cur?`<button class="lnk0" data-goto="${cur.k}">${cur.l}</button><span class="crd">›</span><b>${NAVV[TAB][1]}</b>`:`<button class="lnk0" data-goto="today">Aujourd'hui</button><span class="crd">›</span><b>${NAVV[TAB][1]}</b>`;
- const V=cur&&cur.k!='today'?navViews(cur):[];
- $('subtabs').classList.toggle('hide',!V.length);
- $('subtabs').innerHTML=V.map(v=>`<button class="${v==TAB?'on':''}" data-goto="${v}">${NAVV[v][1]}</button>`).join('');
+ const V=cur&&cur.k!='today'?navViews(cur):[TAB];
+ $('subtabs').innerHTML=V.map(v=>`<button class="${v==TAB?'on':''}" data-goto="${v}">${NAVV[v][1]}</button>`).join('')+(TAB=='today'?`<span class="sbdate">${date}</span>`:'');
  const C=CO(),ini=(C.nom||'?').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
  $('avBtn').innerHTML=C.photo?`<img src="${C.photo}" alt="">`:`<span>${esc(ini)}</span>`;$('avBtn').classList.toggle('on',TAB=='coach');
- document.querySelectorAll('#crumb [data-goto],#subtabs [data-goto]').forEach(b=>b.onclick=()=>{goTab(b.dataset.goto);scrollTo(0,0)})}
+ document.querySelectorAll('#subtabs [data-goto]').forEach(b=>b.onclick=()=>{goTab(b.dataset.goto);scrollTo(0,0)})}
 $('spTabs').querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{goTab(b.dataset.sp);scrollTo(0,0)});
 $('avBtn').onclick=()=>{goTab('coach');scrollTo(0,0)};
 document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>{goTab(b.dataset.goto);scrollTo(0,0)});

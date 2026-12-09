@@ -922,7 +922,6 @@ body.no-competences .pcards .pc2{grid-template-columns:1fr}
 .netside{overflow-y:auto;overscroll-behavior:contain;padding-right:4px}
 /* 3.2.1 : sur grand écran, l'onglet Réseau laisse la hauteur au graphe : titre du carnet masqué, « + Enregistrer un temps » dans la barre du graphe ; légende en tête du panneau */
 .netside .netlog{display:none;width:100%;justify-content:center;margin:0 0 10px;padding:9px 14px;font-size:14px}
-@media(min-width:1001px){body[data-tab=reseau] main>header{display:none}body[data-tab=reseau] .netside .netlog{display:flex}}
 .netside .netleg{display:flex;flex-wrap:wrap;gap:5px 12px;margin:0 0 12px;padding:9px 11px;background:var(--soft);border-radius:10px;font-size:12px;color:var(--grey);font-weight:700}
 .netside .netleg .nlsep{display:none}
 .netsvg .nln{stroke-width:1.4;stroke-opacity:.38}
@@ -1219,7 +1218,7 @@ table.act select.ed:disabled{opacity:1;color:var(--jet);cursor:not-allowed}
 .pctabs{scrollbar-width:none}.pctabs::-webkit-scrollbar{display:none}
 @media(max-width:900px){.pctabs{flex-wrap:wrap;overflow-x:visible}}
 /* ===== 4.0.0 : navigation en trois espaces ===== */
-#topBar{margin:0 calc(-1 * clamp(16px,2.4vw,48px)) 18px;padding:10px clamp(16px,2.4vw,48px);background:linear-gradient(100deg,#123b40,var(--jet));box-shadow:0 2px 10px rgba(0,35,39,.2);gap:12px;position:relative;z-index:30}
+#topBar{display:block;margin:0 calc(-1 * clamp(16px,2.4vw,48px)) 0;padding:10px clamp(16px,2.4vw,48px);background:linear-gradient(100deg,#123b40,var(--jet));box-shadow:0 2px 10px rgba(0,35,39,.2);gap:12px;position:relative;z-index:30}
 #topBar .tabs{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16)}
 #topBar .tabs button{display:inline-flex;align-items:center;gap:9px;color:#CFE0E2;padding:8px 18px;font-size:15px;font-weight:800}
 #topBar .tabs button .spic{flex:none}
@@ -1233,7 +1232,6 @@ table.act select.ed:disabled{opacity:1;color:var(--jet);cursor:not-allowed}
 .avbtn{width:38px;height:38px;border-radius:50%;border:2px solid #123b40;box-shadow:0 0 0 1px rgba(255,255,255,.35);background:linear-gradient(160deg,#2F8C93,#0B3B44);color:#fff;font:400 14px 'Noto Serif',Georgia,serif;cursor:pointer;overflow:hidden;padding:0;display:grid;place-items:center;flex:none}
 .avbtn img{width:100%;height:100%;object-fit:cover}.avbtn:hover,.avbtn.on{box-shadow:0 0 0 3px #F1DCA4}
 #logoBox{cursor:pointer}
-.crumb{display:flex;align-items:center;gap:8px;margin:-8px 0 12px;font-size:13px;color:var(--grey)}.crumb b{color:var(--jet)}.crumb .lnk0{color:var(--grey);text-decoration:underline dotted;text-underline-offset:3px}.crumb .lnk0:hover{color:var(--am)}.crumb .crd{opacity:.6}
 .subtabs{display:flex;gap:6px;border-bottom:2px solid var(--line);margin:0 0 18px;flex-wrap:wrap}
 .subtabs button{border:0;background:none;padding:9px 14px;font:700 14px Nunito,sans-serif;color:var(--grey);border-bottom:3px solid transparent;margin-bottom:-2px;cursor:pointer}
 .subtabs button:hover{color:var(--jet)}.subtabs button.on{color:var(--jet);border-bottom-color:var(--am)}
@@ -1287,3 +1285,16 @@ table.act select.ed:disabled{opacity:1;color:var(--jet);cursor:not-allowed}
 #pd.cf.jeu .xpr,#pd.cf.jeu .xpl{border-bottom-color:rgba(255,255,255,.07)}#pd.cf.jeu .xpbar{background:rgba(255,255,255,.1)}
 #pd.cf.jeu .xptot div{color:#9DB5B8}#pd.cf.jeu .xptot b{color:#fff}
 #pd.cf.jeu .xptot>div{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}#pd.cf.jeu .xpqt.na{background:rgba(217,182,106,.13);color:#F1DCA4}#pd.cf.jeu .xpqi{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);color:#E8EFEF}
+
+/* 4.0.1 : en-tête dans le bandeau, sous-onglets juste dessous */
+#topBar .tb1,#topBar .tb2{display:flex;align-items:center;gap:12px}
+#topBar .tb1 header{margin:0;flex:1;min-width:0;gap:14px;flex-wrap:nowrap}
+#topBar .tbt{min-width:0}
+#topBar h1{font-size:23px;color:#fff}#topBar h1:after{background:#F1DCA4;width:70px;bottom:-5px;height:2px}
+#topBar .sub{color:#9FC6C9;margin-top:9px;font-size:13.5px}
+#topBar .logo{width:46px;height:46px;box-shadow:0 0 0 2px rgba(255,255,255,.25)}#topBar .logo.ini{background:#0B3B44;font-size:17px}
+#topBar .tb2{margin-top:12px}#topBar .tb2 .cta{margin:0 0 0 auto;padding:10px 20px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.subtabs{padding-top:6px;align-items:flex-end}
+.sbdate{margin-left:auto;align-self:center;color:var(--grey);font-size:13px;padding-bottom:4px}
+@media(max-width:1100px){#topBar .tb1,#topBar .tb2{flex-wrap:wrap}}
+@media(max-width:700px){#topBar .tb1 header{flex-basis:100%}#topBar h1{font-size:19px}#topBar .sub{display:none}#topBar .tb2 .cta{padding:8px 14px;font-size:14px}.sbdate{display:none}}

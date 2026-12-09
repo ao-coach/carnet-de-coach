@@ -219,7 +219,7 @@ fr:{side:['Bienvenue','La démarche','Le tour'],brand:'Carnet de Camille',brandS
  i3:`<p>Une minute pour repérer les pages et les boutons utiles. Tu peux l'arrêter à tout moment et le relancer depuis le bandeau du bas.</p>`,
  c1:['Faire le tour','16 étapes, deux minutes'],c2:['Explorer librement','Tu découvres seul, à ton rythme'],
  t:[
-  ["Trois espaces","Le carnet s'ouvre sur Aujourd'hui. Piloter : tes chiffres et ton plan d'action. Relations : tes personnes. Progresser : tes compétences. Sous l'en-tête, le fil et les sous-onglets disent toujours où tu es."],
+  ["Trois espaces","Le carnet s'ouvre sur Aujourd'hui. Piloter : tes chiffres et ton plan d'action. Relations : tes personnes. Progresser : tes compétences. Juste sous les espaces, les onglets de l'espace ouvert."],
   ['Enregistrer un temps',"Chaque moment de ta pratique, en quelques secondes : une rencontre, une invitation, une conversation, une séance, une supervision. C'est la seule saisie régulière."],
   ['Tes trois repères',"Heures de coaching, pratique délibérée et conversations : l'année en cours et les 31 derniers jours. La petite courbe montre la tendance."],
   ["À relancer","Chaque jour, les premières personnes à relancer t'attendent ici : sans nouvelles depuis un moment, accompagnement qui se termine, action prévue. « Traiter » : c'est fait, une autre date, plus tard, ou un commentaire. La liste complète est dans Relations."],
@@ -249,7 +249,7 @@ en:{side:['Welcome','The approach','The tour'],brand:"Camille's notebook",brandS
  i3:`<p>One minute to find the useful pages and buttons. You can stop it at any time and restart it from the bar at the bottom.</p>`,
  c1:['Take the tour','16 steps, two minutes'],c2:['Explore freely','Discover on your own, at your pace'],
  t:[
-  ["Three spaces","The notebook opens on Today. Manage: your figures and your action plan. Relationships: your people. Grow: your skills. Under the header, the breadcrumb and the sub-tabs always tell you where you are."],
+  ["Three spaces","The notebook opens on Today. Manage: your figures and your action plan. Relationships: your people. Grow: your skills. Right under the spaces, the tabs of the open space."],
   ['Log time','Every moment of your practice, in a few seconds: a meeting, an invitation, a conversation, a session, a supervision. It is the only regular entry.'],
   ['Your three markers','Coaching hours, deliberate practice and conversations: the current year and the last 31 days. The small curve shows the trend.'],
   ["To follow up","Every day, the first people to follow up wait for you here: no news for a while, an engagement coming to an end, a planned action. “Handle”: done, another date, later, or a comment. The full list is in Relationships."],

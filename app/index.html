@@ -936,7 +936,6 @@ body.no-competences .pcards .pc2{grid-template-columns:1fr}
 .netside{overflow-y:auto;overscroll-behavior:contain;padding-right:4px}
 /* 3.2.1 : sur grand écran, l'onglet Réseau laisse la hauteur au graphe : titre du carnet masqué, « + Enregistrer un temps » dans la barre du graphe ; légende en tête du panneau */
 .netside .netlog{display:none;width:100%;justify-content:center;margin:0 0 10px;padding:9px 14px;font-size:14px}
-@media(min-width:1001px){body[data-tab=reseau] main>header{display:none}body[data-tab=reseau] .netside .netlog{display:flex}}
 .netside .netleg{display:flex;flex-wrap:wrap;gap:5px 12px;margin:0 0 12px;padding:9px 11px;background:var(--soft);border-radius:10px;font-size:12px;color:var(--grey);font-weight:700}
 .netside .netleg .nlsep{display:none}
 .netsvg .nln{stroke-width:1.4;stroke-opacity:.38}
@@ -1233,7 +1232,7 @@ table.act select.ed:disabled{opacity:1;color:var(--jet);cursor:not-allowed}
 .pctabs{scrollbar-width:none}.pctabs::-webkit-scrollbar{display:none}
 @media(max-width:900px){.pctabs{flex-wrap:wrap;overflow-x:visible}}
 /* ===== 4.0.0 : navigation en trois espaces ===== */
-#topBar{margin:0 calc(-1 * clamp(16px,2.4vw,48px)) 18px;padding:10px clamp(16px,2.4vw,48px);background:linear-gradient(100deg,#123b40,var(--jet));box-shadow:0 2px 10px rgba(0,35,39,.2);gap:12px;position:relative;z-index:30}
+#topBar{display:block;margin:0 calc(-1 * clamp(16px,2.4vw,48px)) 0;padding:10px clamp(16px,2.4vw,48px);background:linear-gradient(100deg,#123b40,var(--jet));box-shadow:0 2px 10px rgba(0,35,39,.2);gap:12px;position:relative;z-index:30}
 #topBar .tabs{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16)}
 #topBar .tabs button{display:inline-flex;align-items:center;gap:9px;color:#CFE0E2;padding:8px 18px;font-size:15px;font-weight:800}
 #topBar .tabs button .spic{flex:none}
@@ -1247,7 +1246,6 @@ table.act select.ed:disabled{opacity:1;color:var(--jet);cursor:not-allowed}
 .avbtn{width:38px;height:38px;border-radius:50%;border:2px solid #123b40;box-shadow:0 0 0 1px rgba(255,255,255,.35);background:linear-gradient(160deg,#2F8C93,#0B3B44);color:#fff;font:400 14px 'Noto Serif',Georgia,serif;cursor:pointer;overflow:hidden;padding:0;display:grid;place-items:center;flex:none}
 .avbtn img{width:100%;height:100%;object-fit:cover}.avbtn:hover,.avbtn.on{box-shadow:0 0 0 3px #F1DCA4}
 #logoBox{cursor:pointer}
-.crumb{display:flex;align-items:center;gap:8px;margin:-8px 0 12px;font-size:13px;color:var(--grey)}.crumb b{color:var(--jet)}.crumb .lnk0{color:var(--grey);text-decoration:underline dotted;text-underline-offset:3px}.crumb .lnk0:hover{color:var(--am)}.crumb .crd{opacity:.6}
 .subtabs{display:flex;gap:6px;border-bottom:2px solid var(--line);margin:0 0 18px;flex-wrap:wrap}
 .subtabs button{border:0;background:none;padding:9px 14px;font:700 14px Nunito,sans-serif;color:var(--grey);border-bottom:3px solid transparent;margin-bottom:-2px;cursor:pointer}
 .subtabs button:hover{color:var(--jet)}.subtabs button.on{color:var(--jet);border-bottom-color:var(--am)}
@@ -1301,23 +1299,34 @@ table.act select.ed:disabled{opacity:1;color:var(--jet);cursor:not-allowed}
 #pd.cf.jeu .xpr,#pd.cf.jeu .xpl{border-bottom-color:rgba(255,255,255,.07)}#pd.cf.jeu .xpbar{background:rgba(255,255,255,.1)}
 #pd.cf.jeu .xptot div{color:#9DB5B8}#pd.cf.jeu .xptot b{color:#fff}
 #pd.cf.jeu .xptot>div{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}#pd.cf.jeu .xpqt.na{background:rgba(217,182,106,.13);color:#F1DCA4}#pd.cf.jeu .xpqi{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);color:#E8EFEF}
+
+/* 4.0.1 : en-tête dans le bandeau, sous-onglets juste dessous */
+#topBar .tb1,#topBar .tb2{display:flex;align-items:center;gap:12px}
+#topBar .tb1 header{margin:0;flex:1;min-width:0;gap:14px;flex-wrap:nowrap}
+#topBar .tbt{min-width:0}
+#topBar h1{font-size:23px;color:#fff}#topBar h1:after{background:#F1DCA4;width:70px;bottom:-5px;height:2px}
+#topBar .sub{color:#9FC6C9;margin-top:9px;font-size:13.5px}
+#topBar .logo{width:46px;height:46px;box-shadow:0 0 0 2px rgba(255,255,255,.25)}#topBar .logo.ini{background:#0B3B44;font-size:17px}
+#topBar .tb2{margin-top:12px}#topBar .tb2 .cta{margin:0 0 0 auto;padding:10px 20px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.subtabs{padding-top:6px;align-items:flex-end}
+.sbdate{margin-left:auto;align-self:center;color:var(--grey);font-size:13px;padding-bottom:4px}
+@media(max-width:1100px){#topBar .tb1,#topBar .tb2{flex-wrap:wrap}}
+@media(max-width:700px){#topBar .tb1 header{flex-basis:100%}#topBar h1{font-size:19px}#topBar .sub{display:none}#topBar .tb2 .cta{padding:8px 14px;font-size:14px}.sbdate{display:none}}
 </style></head><body>
 <div class="side" id="side"></div>
 <main id="main">
 <div class="banner hide" id="banner"><span id="bannerTxt"></span><button id="bannerBtn"></button><button id="bannerBtn2" class="hide">Choisir un autre dossier</button></div>
 <div class="top" id="topBar">
-  <nav class="tabs" id="spTabs"><button data-sp="today"><svg class="spic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><span>Aujourd'hui</span></button><button data-sp="pil"><svg class="spic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20.5h18"/><rect x="4.5" y="12" width="3.6" height="6.5" rx=".8"/><rect x="10.2" y="7.5" width="3.6" height="11" rx=".8"/><rect x="15.9" y="3.5" width="3.6" height="15" rx=".8"/></svg><span>Piloter</span></button><button data-sp="rel"><svg class="spic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 20.5c0-3.5 2.8-6.2 6.2-6.2s6.2 2.7 6.2 6.2"/><circle cx="17.2" cy="9" r="2.7"/><path d="M15.9 14.4c3 .3 5.3 2.8 5.3 6"/></svg><span>Relations</span></button><button data-sp="pro"><svg class="spic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18l6-6.5 4 4L21 7"/><path d="M15 7h6v6"/></svg><span>Progresser</span></button></nav>
+  <div class="tb1"><header><div id="logoBox"></div><div class="tbt"><h1 id="appTitle"></h1><div class="sub" id="appSub"></div></div></header>
   <span class="status" id="status"><i></i><span>Chargement…</span></span>
   <span class="modwrap"><button class="modebtn" id="modBtn" title="Modules, thème de la fiche et langue. Rien n'est perdu quand tu masques un module." aria-haspopup="true">Mon carnet <small id="modLbl"></small> ▾</button><div class="modmenu hide" id="modMenu"></div></span><button class="lockbtn hide" id="lockBtn" title="Verrouiller le carnet"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Verrouiller</button>
   <span class="modwrap"><button class="gearbtn" id="gearBtn" title="Paramètres, aide, exports" aria-label="Paramètres, aide, exports" aria-haspopup="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><div class="modmenu gearmenu hide" id="gearMenu"><button class="gmi" data-gm="settings">Paramètres</button><button class="gmi" data-gm="about">À propos et aide</button><button class="gmi" data-gm="news">Nouveautés</button><button class="gmi" id="homeBtn" title="Site Carnet de coach" aria-label="Site Carnet de coach"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg>Site Carnet de coach</button><hr><button class="gmi" data-gm="chDir">Changer de dossier</button><button class="gmi" data-gm="expJson">Exporter JSON</button><button class="gmi" data-gm="expCsv">Exporter CSV</button></div></span>
   <button class="avbtn" id="avBtn" title="Mon profil" aria-label="Mon profil"></button>
+  </div>
+  <div class="tb2">
+  <nav class="tabs" id="spTabs"><button data-sp="today"><svg class="spic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><span>Aujourd'hui</span></button><button data-sp="pil"><svg class="spic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20.5h18"/><rect x="4.5" y="12" width="3.6" height="6.5" rx=".8"/><rect x="10.2" y="7.5" width="3.6" height="11" rx=".8"/><rect x="15.9" y="3.5" width="3.6" height="15" rx=".8"/></svg><span>Piloter</span></button><button data-sp="rel"><svg class="spic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 20.5c0-3.5 2.8-6.2 6.2-6.2s6.2 2.7 6.2 6.2"/><circle cx="17.2" cy="9" r="2.7"/><path d="M15.9 14.4c3 .3 5.3 2.8 5.3 6"/></svg><span>Relations</span></button><button data-sp="pro"><svg class="spic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18l6-6.5 4 4L21 7"/><path d="M15 7h6v6"/></svg><span>Progresser</span></button></nav>
+  <button class="cta" id="openLog">+ Enregistrer un temps</button></div>
 </div>
-<header>
-  <div id="logoBox"></div>
-  <div><h1 id="appTitle"></h1><div class="sub" id="appSub"></div></div>
-  <button class="cta" id="openLog">+ Enregistrer un temps</button>
-</header>
-<div class="crumb" id="crumb"></div>
 <nav class="subtabs" id="subtabs"></nav>
 
 <!-- ===== AUJOURD'HUI (4.0.0) ===== -->
@@ -2347,7 +2356,7 @@ fr:{side:['Bienvenue','La démarche','Le tour'],brand:'Carnet de Camille',brandS
  i3:`<p>Une minute pour repérer les pages et les boutons utiles. Tu peux l'arrêter à tout moment et le relancer depuis le bandeau du bas.</p>`,
  c1:['Faire le tour','16 étapes, deux minutes'],c2:['Explorer librement','Tu découvres seul, à ton rythme'],
  t:[
-  ["Trois espaces","Le carnet s'ouvre sur Aujourd'hui. Piloter : tes chiffres et ton plan d'action. Relations : tes personnes. Progresser : tes compétences. Sous l'en-tête, le fil et les sous-onglets disent toujours où tu es."],
+  ["Trois espaces","Le carnet s'ouvre sur Aujourd'hui. Piloter : tes chiffres et ton plan d'action. Relations : tes personnes. Progresser : tes compétences. Juste sous les espaces, les onglets de l'espace ouvert."],
   ['Enregistrer un temps',"Chaque moment de ta pratique, en quelques secondes : une rencontre, une invitation, une conversation, une séance, une supervision. C'est la seule saisie régulière."],
   ['Tes trois repères',"Heures de coaching, pratique délibérée et conversations : l'année en cours et les 31 derniers jours. La petite courbe montre la tendance."],
   ["À relancer","Chaque jour, les premières personnes à relancer t'attendent ici : sans nouvelles depuis un moment, accompagnement qui se termine, action prévue. « Traiter » : c'est fait, une autre date, plus tard, ou un commentaire. La liste complète est dans Relations."],
@@ -2377,7 +2386,7 @@ en:{side:['Welcome','The approach','The tour'],brand:"Camille's notebook",brandS
  i3:`<p>One minute to find the useful pages and buttons. You can stop it at any time and restart it from the bar at the bottom.</p>`,
  c1:['Take the tour','16 steps, two minutes'],c2:['Explore freely','Discover on your own, at your pace'],
  t:[
-  ["Three spaces","The notebook opens on Today. Manage: your figures and your action plan. Relationships: your people. Grow: your skills. Under the header, the breadcrumb and the sub-tabs always tell you where you are."],
+  ["Three spaces","The notebook opens on Today. Manage: your figures and your action plan. Relationships: your people. Grow: your skills. Right under the spaces, the tabs of the open space."],
   ['Log time','Every moment of your practice, in a few seconds: a meeting, an invitation, a conversation, a session, a supervision. It is the only regular entry.'],
   ['Your three markers','Coaching hours, deliberate practice and conversations: the current year and the last 31 days. The small curve shows the trend.'],
   ["To follow up","Every day, the first people to follow up wait for you here: no news for a while, an engagement coming to an end, a planned action. “Handle”: done, another date, later, or a comment. The full list is in Relationships."],
@@ -4985,13 +4994,11 @@ function goTab(t){
 function navUI(){if(!DB)return;const cur=navSpOf(TAB);
  $('spTabs').querySelectorAll('[data-sp]').forEach(b=>{const s=NAVSP.find(x=>x.k==b.dataset.sp);b.classList.toggle('hide',!navViews(s).length);b.classList.toggle('on',s===cur)});
  const date=`<span data-noi18n>${new Date().toLocaleDateString(LANG=='en'?'en-GB':'fr-FR',{weekday:'long',day:'numeric',month:'long'})}</span>`;
- $('crumb').innerHTML=TAB=='today'?`<b>Aujourd'hui</b><span class="crd">·</span>${date}`:cur?`<button class="lnk0" data-goto="${cur.k}">${cur.l}</button><span class="crd">›</span><b>${NAVV[TAB][1]}</b>`:`<button class="lnk0" data-goto="today">Aujourd'hui</button><span class="crd">›</span><b>${NAVV[TAB][1]}</b>`;
- const V=cur&&cur.k!='today'?navViews(cur):[];
- $('subtabs').classList.toggle('hide',!V.length);
- $('subtabs').innerHTML=V.map(v=>`<button class="${v==TAB?'on':''}" data-goto="${v}">${NAVV[v][1]}</button>`).join('');
+ const V=cur&&cur.k!='today'?navViews(cur):[TAB];
+ $('subtabs').innerHTML=V.map(v=>`<button class="${v==TAB?'on':''}" data-goto="${v}">${NAVV[v][1]}</button>`).join('')+(TAB=='today'?`<span class="sbdate">${date}</span>`:'');
  const C=CO(),ini=(C.nom||'?').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
  $('avBtn').innerHTML=C.photo?`<img src="${C.photo}" alt="">`:`<span>${esc(ini)}</span>`;$('avBtn').classList.toggle('on',TAB=='coach');
- document.querySelectorAll('#crumb [data-goto],#subtabs [data-goto]').forEach(b=>b.onclick=()=>{goTab(b.dataset.goto);scrollTo(0,0)})}
+ document.querySelectorAll('#subtabs [data-goto]').forEach(b=>b.onclick=()=>{goTab(b.dataset.goto);scrollTo(0,0)})}
 $('spTabs').querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{goTab(b.dataset.sp);scrollTo(0,0)});
 $('avBtn').onclick=()=>{goTab('coach');scrollTo(0,0)};
 document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>{goTab(b.dataset.goto);scrollTo(0,0)});
