@@ -1273,7 +1273,8 @@ table.act select.ed:disabled{opacity:1;color:var(--jet);cursor:not-allowed}
 .vcard.vadd{background:none!important;border:1px dashed currentColor!important;opacity:.7}.vcard.vadd:hover{opacity:1}.vcard.vadd .vci{background:none!important;border:1px dashed currentColor;box-shadow:none!important;color:inherit}
 .cfreal .hfmore{margin-top:14px;font-weight:800;font-size:13px}.cf.pro .cfreal .hfmore{color:#822239}.cf.jeu .cfreal .hfmore{color:#F1DCA4}
 .hfwrap{margin-top:12px}
-.cfstats .cfpanel{margin:0}.cf.cfstats{margin-top:0}
+.cfstats .cfpanel{margin:0}.cf.cfstats{margin-top:0;padding:22px 26px 26px}
+#today .kpis{margin-bottom:20px}#today .tdgrid{gap:20px}#today .tdcol{gap:20px}
 @media(max-width:1100px){.cf .cfrk{padding-top:0}.cfmini{justify-content:flex-start}}
 /* 4.0.0 : Progresser, boussole tenue à l'écran ; thème jeu (classes cf jeu posées sur #pd) */
 #pdBous svg{max-height:max(280px,calc(100vh - 430px));width:100%}
