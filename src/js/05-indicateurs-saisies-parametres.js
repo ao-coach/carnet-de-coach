@@ -601,8 +601,6 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 $('addMet').onclick=()=>{const M=CFG().metriques,n=[...M.map(m=>m.id),...Object.keys(DB.supprimes?.m||{})].reduce((x,id)=>Math.max(x,+String(id).slice(1)||0),0)+1;M.push({id:'m'+n,l:'Nouvelle compétence',actif:true,min:'',max:''});metChanged();
  const ins=$('metRows').querySelectorAll('input[data-f=l]');ins[ins.length-1].select()};
 
-/* ---------- onglets ---------- */
-let TAB='dash';
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{TAB=b.dataset.tab;document.body.dataset.tab=TAB;if(TAB=='metrics')qFlag('metrics');if(TAB=='reseau'){qFlag('reseau');if(typeof netOpen=='function')netOpen()}document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x==b));
- ['dash','coach','pd','metrics','list','people','reseau','settings','about'].forEach(id=>$(id).classList.toggle('hide',id!=TAB));if(TAB=='about')renderAbout();renderAll()});
+/* ---------- onglets : voir 09b-navigation.js (4.0.0, trois espaces) ---------- */
+let TAB='today';
 

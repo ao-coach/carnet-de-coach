@@ -77,7 +77,6 @@ function coachHTML(){const C=CO(),jeu=C.theme=='jeu',me=coachLevel(),rk=rangOf(m
    return `<div class="cfr"><span class="l">${l}</span><span class="vv"><span class="v">${fmtV(v,u)}${u}</span><span class="lv">Niv. ${x.L}</span></span><span class="bb"><i style="width:${Math.max(3,x.pct)}%"></i></span><span class="nx">${x.L>=100?'niveau maximum':!(+v>0)?'pas encore de saisie : hors moyenne':M?.nx||`niveau suivant à ${fmtV(Math.ceil(x.next-1e-9),u)}${u}`}</span></div>`}).join('')}</div>`}).join('')}</div></div>`;
  return `<div class="cf ${jeu?'jeu':'pro'}">${head}${bloc}${stats}${jeu?hautsFaitsHTML(true)+affinitesHTML(true):`<div class="cfcols">${hautsFaitsHTML(false)}${affinitesHTML(false)}</div>`}</div>`}
 function renderCoach(){const C=CO();
- $('coTheme').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.th==(C.theme||'pro')));
  $('coEmpty').classList.toggle('hide',!!C.nom);
  $('coFiche').innerHTML=coachHTML();const R=$('coFiche');
  R.querySelectorAll('[data-coedit]').forEach(b=>b.onclick=()=>openCoEdit());R.querySelectorAll('[data-covic]').forEach(b=>b.onclick=()=>openVic(null));R.querySelectorAll('[data-vicd]').forEach(b=>b.onclick=()=>openVicD(+b.dataset.vicd));
@@ -85,8 +84,7 @@ function renderCoach(){const C=CO();
  R.querySelectorAll('[data-avgo]').forEach(b=>b.onclick=e=>{e.stopPropagation();openAvSet()});
  R.querySelectorAll('.cfbous [data-cmp]').forEach(b=>b.onclick=()=>openCmp(b.dataset.cmp));
  bindPdSide(R.querySelector('.cfside'))}
-$('coTheme').querySelectorAll('button').forEach(b=>b.onclick=()=>{CO().theme=b.dataset.th;touch();renderCoach()});
-$('coEditBtn').onclick=$('coEmptyBtn').onclick=()=>openCoEdit();
+$('coEmptyBtn').onclick=()=>openCoEdit();
 $('logoBox').onclick=()=>{goTab('coach');window.scrollTo({top:0,behavior:'smooth'})};$('logoBox').title='Ma fiche de coach';
 
 /* ---------- modifier le profil ---------- */
@@ -355,7 +353,7 @@ $('impCsv').onclick=()=>$('csvFile').click();
    Un module désactivé est seulement masqué : aucune donnée n'est touchée, et ce qu'il masque ne signale rien.
    prefs.simple reste écrit (true seulement en Essentiel) pour une application plus ancienne. Sans prefs.modules : comportement d'avant (simple). */
 const MODS=['coacher','competences','activite','jeu'];
-const MODTAB={dash:'coacher',coach:'jeu',pd:'competences',reseau:'activite'};
+const MODTAB={dash:'coacher',pd:'competences',pdxp:'competences',pdsup:'competences',reseau:'activite'};
 const MODL={coacher:['① Coacher beaucoup','Tableau de bord, indicateurs, objectif prioritaire, plan d\'action.'],
  competences:['② Affûter mes compétences','Pratique délibérée, XP de pratique, boussole, supervision.'],
  activite:['③ Créer mon activité','Réseau, proximité, Facultés commerciales, entonnoir, coûts et taux horaire, vue Liste.'],
@@ -379,7 +377,7 @@ function applyMode(){const b=document.body;MODS.forEach(k=>b.classList.toggle('n
  /* 3.2.1 : Paramètres équilibré quelle que soit la combinaison : une carte restée seule dans sa grille prend toute la largeur */
  document.querySelectorAll('#settings .pgrid').forEach(g=>g.classList.toggle('solo',[...g.children].filter(c=>getComputedStyle(c).display!='none').length==1));
  /* onglet masqué : retour au Suivi d'activité (pas pendant le parcours de démarrage, qui choisit lui-même l'onglet d'arrivée) */
- if(MODTAB[TAB]&&!MOD(MODTAB[TAB])&&$('wiz').classList.contains('hide'))goTab('metrics')}
+ if(MODTAB[TAB]&&!MOD(MODTAB[TAB])&&$('wiz').classList.contains('hide'))goTab('today')}
 $('modBtn').onclick=e=>{e.stopPropagation();if(!DB)return;const m=$('modMenu');m.classList.toggle('hide');$('modBtn').classList.toggle('on',!m.classList.contains('hide'));renderModMenu();
  /* menu calé à droite du bouton, ou à gauche s'il sortirait de l'écran (en-tête replié sur écran étroit) */
  m.style.left=m.style.right='';if(!m.classList.contains('hide')&&m.getBoundingClientRect().left<8){m.style.left='0';m.style.right='auto'}};

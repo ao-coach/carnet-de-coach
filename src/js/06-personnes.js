@@ -85,8 +85,8 @@ function relWhat(x){return x.k=='prop'?`Proposition de <b>${eur(x.e.eur)}</b>${x
   :x.k=='ryt'?`Relance au rythme : ${RYM[x.N.r]} sans nouvelles.`:'Pas de nouvelles depuis un moment : une relance ?'}
 function relWhen(x){return x.k=='prop'?`En attente depuis ${x.days} j`:x.k=='act'?(x.late?'En retard · ':'')+dShort(x.a.d):x.k=='end'?(x.K.fin?`Fin ${x.late?'le':'prévue le'} ${dShort(x.K.fin)}`:'Dernière séance prévue'):`Sans contact depuis ${x.days>900?'toujours':x.days+' j'}`}
 let REL=[];
-function renderRel(R=$('relList'),N=$('relN')){const I=relItems();REL=I;N.textContent=I.length||'';
- R.innerHTML=I.map((x,i)=>`<div class="rel" data-k="${x.k}">${avatar(x.p,36)}<div><span class="who" data-pf="${x.p.id}">${esc(x.p.nom)}</span> ${stagePill(stageOf(x.p))}
+function renderRel(R=$('relList'),N=$('relN'),max){const I=relItems();REL=I;N.textContent=I.length||'';
+ R.innerHTML=I.slice(0,max||I.length).map((x,i)=>`<div class="rel" data-k="${x.k}">${avatar(x.p,36)}<div><span class="who" data-pf="${x.p.id}">${esc(x.p.nom)}</span> ${stagePill(stageOf(x.p))}
   <div class="what">${relWhat(x)}</div>${x.k=='ryt'?`<div class="meta">${(x.p.cercles||[]).map(c=>crPill(c)).join('')}<span>· ${RYL[x.N.r]}</span></div>${x.p.sujet?`<div class="sj"><b>À reprendre :</b> ${esc(x.p.sujet)}</div>`:''}`:''}</div>
   <div style="text-align:right"><div class="when ${x.late||x.k=='cold'||x.k=='ryt'?'late':''}">${relWhen(x)}</div>
   <div class="btns" style="justify-content:flex-end;margin-top:4px">${x.k=='prop'?`<button class="btn2" data-pacc="${x.e.id}">Acceptée</button><button class="btn2" data-pref="${x.e.id}">Refusée</button>`:x.k=='end'?`<button class="btn2" data-bilan="${x.p.id}">Planifier le bilan</button>`:x.k=='ryt'?`<button class="btn2" data-prep="${x.p.id}">Préparer</button>`:''}<button class="btn2 tr" data-trt="${i}">Traiter</button></div></div></div>`).join('')
@@ -163,7 +163,7 @@ function renderPipe(base){const t=today(),q=PF.q.trim().toLowerCase();
  $('ppPipe').querySelectorAll('.pcol').forEach(col=>{col.ondragover=e=>{e.preventDefault();col.classList.add('over')};col.ondragleave=e=>{if(!col.contains(e.relatedTarget))col.classList.remove('over')};
   col.ondrop=e=>{e.preventDefault();col.classList.remove('over');const p=pById(dragP);dragP=null;if(!p)return;const k=col.dataset.col;
    p.etape=k==autoStage(p.id)?null:{v:k,at:new Date().toISOString()};p.maj=new Date().toISOString();touch();renderPeople();toast(`${p.nom} : ${ETL[k]}`)}})}
-function renderPeople(){renderRel($('ppRelList'),$('ppRelN'));if(!MOD('activite'))PF.view='pipe';const t=today();
+function renderPeople(){if(!MOD('activite'))PF.view='pipe';const t=today();
  $('ppView').querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.v==PF.view);b.onclick=()=>{PF.view=b.dataset.v;renderPeople()}});
  $('ppList').classList.toggle('hide',PF.view!='list');$('ppPipe').classList.toggle('hide',PF.view!='pipe');$('ppSt').classList.toggle('hide',PF.view!='list');
  const base=DB.personnes.filter(p=>PF.arch?p.archive:!p.archive).map(p=>({p,st:stageOf(p),last:lastContact(p.id),next:openActs(p.id)[0]}));

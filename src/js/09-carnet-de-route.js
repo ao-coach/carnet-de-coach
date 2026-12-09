@@ -177,8 +177,11 @@ $('ppHelp').onclick=openPipe;
 /* ---------- rendu ---------- */
 function renderAll(){
  if(!DB)return;applyMode();
- if(TAB=='dash'){bigKPI('kpisD');renderRel();renderPrio();renderActs();renderObj()}
- if(TAB=='pd')renderPD();
+ navUI();
+ if(TAB=='today')renderToday();
+ if(TAB=='dash'){bigKPI('kpisD');renderPrio();renderActs();renderObj()}
+ if(TAB=='relancer')renderRel($('ppRelList'),$('ppRelN'));
+ if(TAB=='pd'||TAB=='pdxp'||TAB=='pdsup')renderPD();
  if(TAB=='coach')renderCoach();
  if(CMP&&$('cmpM').classList.contains('show'))renderCmp();
  if(TAB=='metrics'){bigKPI('kpisM',true);smallKPI();renderYears();renderMonthly();renderBiz()}
@@ -190,5 +193,4 @@ function renderAll(){
  if(DB.prefs.q&&DB.prefs.q.init)qCheck(false);renderQuest();
 }
 
-function goTab(t){document.querySelector(`.tabs button[data-tab="${t}"]`).click()}
 

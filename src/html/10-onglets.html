@@ -1,23 +1,37 @@
 <div class="side" id="side"></div>
 <main id="main">
 <div class="banner hide" id="banner"><span id="bannerTxt"></span><button id="bannerBtn"></button><button id="bannerBtn2" class="hide">Choisir un autre dossier</button></div>
-<div class="top">
-  <nav class="tabs"><button class="homebtn" id="homeBtn" title="Site Carnet de coach" aria-label="Site Carnet de coach"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg></button><button class="on" data-tab="dash">Tableau de bord</button><button data-tab="coach">Coach</button><button data-tab="pd">Pratique délibérée</button><button data-tab="metrics">Suivi d'activité</button><button data-tab="list">Mes saisies</button><button data-tab="people">Personnes</button><button data-tab="reseau">Réseau</button><button data-tab="settings">Paramètres</button><button data-tab="about">À propos</button></nav>
+<div class="top" id="topBar">
+  <nav class="tabs" id="spTabs"><button data-sp="today"><svg class="spic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><span>Aujourd'hui</span></button><button data-sp="pil"><svg class="spic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20.5h18"/><rect x="4.5" y="12" width="3.6" height="6.5" rx=".8"/><rect x="10.2" y="7.5" width="3.6" height="11" rx=".8"/><rect x="15.9" y="3.5" width="3.6" height="15" rx=".8"/></svg><span>Piloter</span></button><button data-sp="rel"><svg class="spic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 20.5c0-3.5 2.8-6.2 6.2-6.2s6.2 2.7 6.2 6.2"/><circle cx="17.2" cy="9" r="2.7"/><path d="M15.9 14.4c3 .3 5.3 2.8 5.3 6"/></svg><span>Relations</span></button><button data-sp="pro"><svg class="spic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18l6-6.5 4 4L21 7"/><path d="M15 7h6v6"/></svg><span>Progresser</span></button></nav>
   <span class="status" id="status"><i></i><span>Chargement…</span></span>
-  <span class="langsw" data-noi18n><button data-lg="fr">FR</button><button data-lg="en">EN</button></span><span class="modwrap"><button class="modebtn" id="modBtn" title="Choisir les modules affichés. Rien n'est perdu quand tu en masques un." aria-haspopup="true">Mon carnet <small id="modLbl"></small> ▾</button><div class="modmenu hide" id="modMenu"></div></span><button class="lockbtn hide" id="lockBtn" title="Verrouiller le carnet"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Verrouiller</button>
+  <span class="modwrap"><button class="modebtn" id="modBtn" title="Modules, thème de la fiche et langue. Rien n'est perdu quand tu masques un module." aria-haspopup="true">Mon carnet <small id="modLbl"></small> ▾</button><div class="modmenu hide" id="modMenu"></div></span><button class="lockbtn hide" id="lockBtn" title="Verrouiller le carnet"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Verrouiller</button>
+  <span class="modwrap"><button class="gearbtn" id="gearBtn" title="Paramètres, aide, exports" aria-label="Paramètres, aide, exports" aria-haspopup="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><div class="modmenu gearmenu hide" id="gearMenu"><button class="gmi" data-gm="settings">Paramètres</button><button class="gmi" data-gm="about">À propos et aide</button><button class="gmi" data-gm="news">Nouveautés</button><button class="gmi" id="homeBtn" title="Site Carnet de coach" aria-label="Site Carnet de coach"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg>Site Carnet de coach</button><hr><button class="gmi" data-gm="chDir">Changer de dossier</button><button class="gmi" data-gm="expJson">Exporter JSON</button><button class="gmi" data-gm="expCsv">Exporter CSV</button></div></span>
+  <button class="avbtn" id="avBtn" title="Mon profil" aria-label="Mon profil"></button>
 </div>
 <header>
   <div id="logoBox"></div>
   <div><h1 id="appTitle"></h1><div class="sub" id="appSub"></div></div>
   <button class="cta" id="openLog">+ Enregistrer un temps</button>
 </header>
+<div class="crumb" id="crumb"></div>
+<nav class="subtabs" id="subtabs"></nav>
+
+<!-- ===== AUJOURD'HUI (4.0.0) ===== -->
+<div id="today">
+  <div class="kpis" id="kpisT"></div>
+  <div class="tdgrid">
+    <div class="card" id="relCard"><h2>À relancer <span class="cntb" id="relN"></span></h2><div id="relList"></div><button class="lnk0 tdmore" data-goto="relancer" id="tdRelAll">Toutes les relances ›</button></div>
+    <div class="tdcol"><div class="card m-coa" id="tdPlan"></div><div class="card" id="tdLast"></div></div>
+  </div>
+  <h2 class="tdq">Où veux-tu aller ?</h2>
+  <div class="doors" id="tdDoors"></div>
+</div>
 
 <!-- ===== TABLEAU DE BORD ===== -->
-<div id="dash">
+<div id="dash" class="hide">
   <div class="kpis" id="kpisD"></div>
   <div class="khint" style="justify-content:flex-end"><button class="lnk" data-kcat>Changer mes indicateurs</button></div>
-  <div class="dashpair"><div class="card sec" id="relCard"><h2>À relancer <span class="cntb" id="relN"></span></h2><div id="relList"></div></div>
-  <div class="card sec" id="prioCard"><h2>Objectif prioritaire</h2><ul class="prios" id="prios"></ul><button class="addl" id="addPrio">+ Ajouter un objectif prioritaire</button></div></div>
+  <div class="dashpair">  <div class="card sec" id="prioCard"><h2>Objectif prioritaire</h2><ul class="prios" id="prios"></ul><button class="addl" id="addPrio">+ Ajouter un objectif prioritaire</button></div></div>
   <div class="card sec fold" id="actCard" data-fold="1">
     <h2>Plan d'action <div class="pills" id="pills"></div></h2>
     <table class="act"><thead><tr><th class="fit">Objectif ou catégorie</th><th style="width:34%">Action</th><th class="fit">Personne</th><th class="fit">Date prévue</th><th style="width:20%">Résultat</th><th class="fit">Statut</th><th class="fit"></th></tr></thead><tbody id="acts"></tbody></table><datalist id="actSug"></datalist>
@@ -28,7 +42,6 @@
 
 <!-- ===== COACH ===== -->
 <div id="coach" class="hide">
-  <div class="cotop"><span class="seg" id="coTheme"><button data-th="pro">Professionnel</button><button data-th="jeu">Jeu vidéo</button></span><button class="btn2" id="coEditBtn">Modifier mon profil</button><span class="hint" style="margin:0">Les couleurs de la fiche sont les mêmes pour tous les coachs : les fiches se lisent toutes de la même façon.</span></div>
   <div class="coempty hide" id="coEmpty"><span><b>Présente-toi.</b> Nom, titre, micro-pitch, formation et parcours : ta fiche prend vie.</span><button class="cta" style="margin:0" id="coEmptyBtn">Compléter mon profil</button></div>
   <div id="coFiche"></div>
 </div>
@@ -75,12 +88,16 @@
 
 <!-- ===== PERSONNES ===== -->
 <div id="people" class="hide">
-  <div class="card fold" id="ppRelCard" data-fold="1" style="margin-bottom:18px"><h2>À relancer <span class="cntb" id="ppRelN"></span></h2><div id="ppRelList"></div></div>
   <div class="card"><div class="pphead"><span class="seg big" id="ppView" style="margin-left:0"><button data-v="pipe" class="on">Pipeline</button><button data-v="list">Liste</button></span><button class="btn2 pphelp" id="ppHelp" title="Comprendre ton pipeline">? Les étapes</button><input class="fin" id="ppQ" placeholder="Rechercher : nom, fonction, cercle, provenance, notes…" style="max-width:420px"><label class="small"><input type="checkbox" id="ppArch"> Personnes archivées</label><button class="cta" id="ppNew">+ Nouvelle personne</button></div>
   <div class="chips" id="ppSt" style="margin-top:14px"></div></div>
   <div class="ppgrid sec" id="ppList"></div>
   <div class="pipe sec hide" id="ppPipe"></div>
   <div class="pipeout hide" id="ppOut"></div>
+</div>
+
+<!-- ===== À RELANCER (4.0.0 : page de Relations) ===== -->
+<div id="relancer" class="hide">
+  <div class="card" id="ppRelCard"><h2>À relancer <span class="cntb" id="ppRelN"></span></h2><div id="ppRelList"></div></div>
 </div>
 
 <!-- ===== RÉSEAU (2.5.0) ===== -->
