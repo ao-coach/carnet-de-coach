@@ -4,6 +4,9 @@
 let NEEDPERM=false;
 /* 3.5.2 : Chrome peut ne jamais répondre à une demande d'autorisation sur un dossier déjà relié ; on n'attend plus indéfiniment (PERMSTUCK : il faut choisir le dossier à nouveau) */
 let PERMSTUCK=false;
+/* 3.5.3 : dossier renommé, déplacé ou supprimé : le lien mémorisé pointe dans le vide ; on le dit au lieu de redemander l'autorisation en boucle */
+let DIRLOST=false;
+async function dirLost(d){try{await d.values().next();return false}catch(e){return !!e&&e.name==='NotFoundError'}}
 const raceTO=(p,ms,fb)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(fb),ms))]);
 const FS_OK=!!window.showDirectoryPicker;
 const BKRE=/^coaching-data_.*\.json$/;
@@ -129,20 +132,20 @@ async function _persist(){if(!DB||READONLY)return;
     else if(cur)await snapshot(cur);
     const ws=DB.enregistre_le,snap=JSON.stringify(DB),obj=await payload(),txt=JSON.stringify(obj,null,1);await idb.set('data',obj);
     await writeFile(DIR,FILE,txt);LASTSEEN=ws;BASE=JSON.parse(snap);setStatus(DB.enregistre_le===ws?'ok':'busy')
-  }catch(e){await idb.set('data',await payload());setStatus('err','Écriture du fichier impossible');NEEDPERM=true;banner('reconnect')}}
+  }catch(e){await idb.set('data',await payload());setStatus('err','Écriture du fichier impossible');NEEDPERM=true;DIRLOST=await dirLost(DIR);banner(DIRLOST?'lost':'reconnect')}}
 window.addEventListener('beforeunload',e=>{if($('status').classList.contains('busy')){e.preventDefault();e.returnValue=''}});
 
 const sameBook=(a,b)=>(a?.id||null)===(b?.id||null);
 /* Relier un dossier. Si ce dossier contient un AUTRE carnet, on l'ouvre sans jamais écraser son fichier. */
 async function connectDir(useExisting){
-  if(useExisting){try{const p=await raceTO(DIR.requestPermission({mode:'readwrite'}),20000,'stuck');if(p==='stuck'){PERMSTUCK=true;banner('stuck');return}if(p!=='granted')return}catch(e){return}NEEDPERM=false;if(DB){clearTimeout(saveT);await idb.set('data',await payload())}return boot()}
+  if(useExisting){try{const p=await raceTO(DIR.requestPermission({mode:'readwrite'}),20000,'stuck');if(p==='stuck'){PERMSTUCK=true;banner('stuck');return}if(p!=='granted')return}catch(e){return}if(await dirLost(DIR)){DIRLOST=true;banner('lost');return}NEEDPERM=false;if(DB){clearTimeout(saveT);await idb.set('data',await payload())}return boot()}
   const prevDir=await idb.get('dir');let nd;try{nd=await window.showDirectoryPicker({id:'aocoach',mode:'readwrite'})}catch(e){return}
   const t=await readFile(nd,FILE);let f=null;if(t){try{f=JSON.parse(t)}catch(e){toast(`${FILE} est illisible dans ce dossier`);return}}
   if(!f&&!DB){toast(`Aucun carnet (${FILE}) dans ce dossier`);return}
   const cur=DB||await idb.get('data');let other=f&&cur&&!sameBook(f,cur);
   if(other&&!prevDir&&!confirm(`Ce dossier contient un autre carnet.\nTon carnet actuel n'est enregistré que dans ce navigateur : il sera remplacé. Exporte-le d'abord (Exporter JSON) si tu veux le garder.\n\nOuvrir le carnet de ce dossier ?`))return;
   if(DB&&!other){clearTimeout(saveT);await idb.set('data',await payload())}
-  DIR=nd;LASTSEEN=null;BASE=null;NEEDPERM=false;PERMSTUCK=false;await idb.set('dir',nd);
+  DIR=nd;LASTSEEN=null;BASE=null;NEEDPERM=false;PERMSTUCK=false;DIRLOST=false;await idb.set('dir',nd);
   if(other){await idb.set('data',null);DB=null;await setDEK(null);ENV=null;toast(LANG==='en'?`Notebook from the “${nd.name}” folder opened`:`Carnet du dossier « ${nd.name} » ouvert`)}/* i18n-ok : nom de dossier, traduit sur place */
   boot()}
 async function startFresh(){const c=await idb.get('data'),d=await idb.get('dir');
@@ -155,13 +158,17 @@ function setStatus(s,msg){const el=$('status');el.className='status '+(s=='ok'?'
   el.lastChild.textContent={ok:`Enregistré dans ${FILE}${lockTxt} · ${h}`,busy:'Enregistrement…',local:`Enregistré dans ce navigateur seulement${lockTxt} · ${h}`,err:msg||'Erreur'}[s];
   $('footInfo').textContent=DIR?`Dossier : ${DIR.name} · ${FILE} · copies automatiques dans /${BKDIR}`:'Aucun dossier relié';
 }
-function banner(kind){const b=$('banner');if(!kind){b.classList.add('hide');return}
+function banner(kind){const b=$('banner'),b2=$('bannerBtn2');if(!kind){b.classList.add('hide');return}
+  const dn=DIR?DIR.name:'';
   const M={nodir:['Tes saisies sont gardées dans ce navigateur uniquement. Choisis un dossier (idéalement synchronisé, OneDrive ou Drive) pour les enregistrer dans un fichier.','Choisir le dossier',()=>connectDir(false)],
    stuck:['Le navigateur ne répond pas pour ton dossier de données. Tes saisies sont gardées dans ce navigateur : choisis à nouveau ton dossier pour continuer à les enregistrer dans ton fichier.','Choisir le dossier',()=>connectDir(false)],
+   lost:[LANG==='en'?`Your data folder “${dn}” can no longer be found: it may have been renamed or moved. Your entries are kept in this browser: choose the folder in its new place to keep saving them to your file.`:`Ton dossier de données « ${dn} » est introuvable : il a peut-être été renommé ou déplacé. Tes saisies sont gardées dans ce navigateur : choisis le dossier à son nouvel emplacement pour continuer à les enregistrer dans ton fichier.`,'Choisir le dossier',()=>connectDir(false)],/* i18n-ok : nom de dossier, traduit sur place */
    reconnect:['Le navigateur demande ton autorisation pour accéder au dossier de données. Choisis « Autoriser à chaque visite » pour ne plus avoir à le refaire.','Reconnecter le dossier',()=>connectDir(true)],
    old:['Cette version de l\'application est plus ancienne que celle qui a enregistré ton carnet : elle est en lecture seule pour protéger tes données.','Recharger',()=>location.reload()],
    nofs:['Ce navigateur ne sait pas enregistrer dans un fichier : utilise Chrome ou Edge sur ordinateur. En attendant, tes saisies sont gardées dans le navigateur ; exporte régulièrement.','Exporter JSON',exportJson]}[kind];
-  $('bannerTxt').textContent=M[0];$('bannerBtn').textContent=M[1];$('bannerBtn').onclick=M[2];b.classList.remove('hide')}
+  $('bannerTxt').textContent=M[0];$('bannerBtn').textContent=M[1];$('bannerBtn').onclick=M[2];
+  /* 3.5.3 : sur le bandeau de reconnexion, une sortie si le dossier a changé de nom ou de place */
+  b2.classList.toggle('hide',kind!=='reconnect');b2.onclick=()=>connectDir(false);b.classList.remove('hide')}
 
 /* ---------- export / import ---------- */
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
