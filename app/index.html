@@ -1349,6 +1349,13 @@ table.act select.ed:disabled{opacity:1;color:var(--jet);cursor:not-allowed}
 .infm input:not([type=checkbox]),.infm textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:14px;background:#fff}.infm textarea{resize:vertical;line-height:1.45}
 .infvak{display:flex;flex-wrap:wrap;gap:6px}.infvak button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:4px 12px;font-size:12.5px;cursor:pointer}.infvak button.on{background:var(--jet);color:#fff;border-color:var(--jet)}
 .infels{display:flex;flex-direction:column;gap:8px;margin:12px 0}.infel{display:flex;gap:8px;align-items:center}.infel input:not([type=checkbox]){flex:1}
+.inffs{position:fixed;inset:0;z-index:200;background:var(--jet);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 9vw;text-align:center;transition:opacity .25s}
+.inffs.out{opacity:0}.inffs blockquote{margin:0;max-width:900px;font-family:'Noto Serif',serif}
+.inffs q{display:block;font-size:clamp(22px,3.4vw,38px);line-height:1.38;quotes:"« " " »"}.inffs cite{display:block;margin-top:24px;font-style:normal;font-size:clamp(14px,1.5vw,18px);color:#C9C3D6}
+.inftag{position:absolute;top:20px;left:24px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#9FB8BE}
+.infskip{position:absolute;bottom:26px;right:28px;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;border-radius:20px;padding:7px 20px;font-size:14px;cursor:pointer;transition:opacity .3s}
+.infskip:disabled{opacity:.25;cursor:default}.infbar{position:absolute;bottom:0;left:0;height:3px;background:var(--t1);width:0;animation:infbar 3s linear forwards}
+@keyframes infbar{to{width:100%}}
 </style></head><body>
 <div class="side" id="side"></div>
 <main id="main">
@@ -2380,7 +2387,7 @@ $('impFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!
 async function openDemo(){let d;try{const r=await fetch(LANG==='en'?'carnet-demo-en.json':'carnet-demo.json',{cache:'no-cache'});d=await r.json()}catch(err){toast("Le carnet de démonstration n'est pas disponible hors ligne");return}
   d.demo=true;d.demoLang=LANG;if(DB&&E().length&&!DB.demo&&!confirm("Ouvrir le carnet de démonstration remplacera ton carnet dans cette fenêtre. Exporte-le d'abord si besoin.\n\nContinuer ?"))return;
   if(DB&&!DB.demo){clearTimeout(saveT);await persist()}
-  DIR=null;NEEDPERM=false;await idb.set('dir',null);await idb.set('data',null);await setDEK(null);ENV=null;DB=null;await importData(d)}
+  DIR=null;NEEDPERM=false;await idb.set('dir',null);await idb.set('data',null);await setDEK(null);ENV=null;DB=null;await importData(d);INFBOOT=true;try{sessionStorage.removeItem(INFSK)}catch(e){}infSplash()}
 async function importData(d){
   if(!DB){const c=await idb.get('data'),dd=await idb.get('dir');if(c&&!dd&&!confirm("Le carnet actuel n'est enregistré que dans ce navigateur et sera remplacé. Continuer ?"))return;DIR=null;await idb.set('dir',null);await setDEK(null);ENV=null}
   if(isEnc(d)){const r=await askSecret({title:'Fichier chiffré',text:'Saisis le mot de passe de ce fichier, ou sa clé de secours.',cancelable:true,verify:(s,w)=>openEnv(d,s,w,!DEKK&&!DB)});if(!r)return;d=r.r}
@@ -4552,6 +4559,29 @@ const INF_SEED=[["Ce n'est pas parce que les choses sont difficiles que nous n'o
  ["Ce n'est pas le temps qui nous manque, c'est nous qui en perdons beaucoup.",'Sénèque']];
 function infSeed(){const have=new Set(INF().items.map(x=>fold(String(x.txt||'')).trim()));let n=0;
  INF_SEED.forEach(([txt,aut])=>{if(have.has(fold(txt).trim()))return;infAdd({t:'c',txt,aut});n++});touch();renderInf();toast(`${pl(n,'citation')} ajoutée${n>1?'s':''}`)}
+
+/* ---------- plein écran à l'ouverture du carnet ----------
+   Seulement quand le carnet s'ouvre alors qu'il était fermé (premier démarrage de l'onglet ou de la fenêtre) : ni au déverrouillage
+   après un verrouillage, ni au rechargement de la page dans le même onglet (sessionStorage). Rien d'autre à l'écran ; « Passer » au bout de 3 s.
+   Tirage parmi les citations et métaphores : poids = 1 / (1 + vu − vu_min), jamais un des 5 derniers affichés (s'il y en a moins de 6 : tous sauf un). */
+let INFBOOT=true;
+const INFSK='cdc_inf_vu';
+function infPick(L,cnt,der){if(!L.length)return null;const D=(der||[]).map(String),keep=Math.min(5,L.length-1),ex=new Set(keep>0?D.slice(-keep):[]);
+ const C=L.filter(x=>!ex.has(String(x.id))),P=C.length?C:L,mn=Math.min(...P.map(cnt)),W=P.map(x=>1/(1+cnt(x)-mn)),S=W.reduce((a,b)=>a+b,0);
+ let r=Math.random()*S;for(let i=0;i<P.length;i++){r-=W[i];if(r<=0)return P[i]}return P[P.length-1]}
+function infSplashOk(){try{if(sessionStorage.getItem(INFSK))return false}catch(e){}
+ const I=DB?.influence;return !!(DB&&MOD('influence')&&I&&I.aff&&I.items.some(x=>x.t!='h'))}
+function infSplash(){const first=INFBOOT;INFBOOT=false;if(!first||!infSplashOk())return Promise.resolve();
+ try{sessionStorage.setItem(INFSK,'1')}catch(e){}
+ const I=INF(),x=infPick(I.items.filter(y=>y.t!='h'),y=>y.vu,I.der);if(!x)return Promise.resolve();
+ if(!READONLY){x.vu++;I.der=[...I.der.filter(d=>d!==String(x.id)),String(x.id)].slice(-5);touch()}
+ return new Promise(res=>{const d=document.createElement('div');d.id='infFS';d.className='inffs';
+  d.innerHTML=`<span class="inftag">${INF_T[x.t]}</span><blockquote data-noi18n><q>${esc(x.txt)}</q>${x.aut?`<cite>— ${esc(x.aut)}</cite>`:''}</blockquote><button type="button" class="infskip" disabled>Passer</button><span class="infbar"></span>`;
+  document.body.appendChild(d);const b=d.querySelector('.infskip');let ok=false;
+  const end=()=>{if(!ok)return;document.removeEventListener('keydown',key,true);d.classList.add('out');setTimeout(()=>d.remove(),250);res()};
+  const key=e=>{if(e.key=='Enter'||e.key=='Escape'){e.preventDefault();e.stopPropagation();end()}};
+  document.addEventListener('keydown',key,true);b.onclick=end;
+  setTimeout(()=>{ok=true;b.disabled=false;b.focus()},3000)})}
 /* =========================================================
    FICHE COACH (1.6.0) : identité, rang, niveaux, boussole, statistiques
    ========================================================= */
@@ -5610,7 +5640,7 @@ async function boot(){setTimeout(()=>{try{if(/[?&]demo=1/.test(location.search)&
    else NEEDPERM=true}}
  /* le fichier du dossier fait foi ; si la copie du navigateur est le même carnet, on FUSIONNE les deux (rien n'est perdu) */
  const other=fileRaw&&cached&&compatBook(fileRaw,cached)?cached:null,base=fileRaw||cached;
- if(!base){showWelcome();return}
+ if(!base){INFBOOT=false;showWelcome();return}
  const open=async(raw,ask)=>{if(!isEnc(raw))return raw;const p=await tryCurrentKey(raw);if(p){ENV={cles:raw.cles};return p}if(!ask)return null;
   const r=await askSecret({title:'Carnet verrouillé',text:'Saisis ton mot de passe pour ouvrir tes données.',other:true,verify:(s,w)=>openEnv(raw,s,w,true)});
   if(r.which=='secours'){const pwd=await askNewPassword('Choisis un nouveau mot de passe');if(pwd){ENV.cles={...ENV.cles,mdp:await wrapWith(pwd,IT_PWD)};toast('Nouveau mot de passe enregistré')}}
@@ -5620,7 +5650,7 @@ async function boot(){setTimeout(()=>{try{if(/[?&]demo=1/.test(location.search)&
  if(other){const op=await open(other,false);if(op){const m=mergeDB(DB,migrate(op));DB=m.db;added=m.added}}
  if(DB.prefs.nouveautes_vues==null){DB.prefs.nouveautes_vues=+plain.app_version||9;added=added||0}
  READONLY=(+plain.app_version||0)>APP_VERSION;LASTSEEN=fileRaw?fileRaw.enregistre_le||'':null;
- await afterLoad();if(READONLY){banner('old');setStatus('err','Lecture seule');return}
+ const spl=infSplash();await afterLoad();if(READONLY){banner('old');setStatus('err','Lecture seule');return}
  if(added)toast(`${added} saisie(s) gardée(s) dans ce navigateur ont été réunies dans ton carnet`);
  /* 3.0.0 : avant le passage aux XP, copie de sécurité du carnet tel qu'il était (une seule fois : ensuite version_schema vaut 4) */
  if((+plain.version_schema||0)<4&&(plain.entrees||[]).length&&!plain.demo){let ok=false;
@@ -5628,7 +5658,7 @@ async function boot(){setTimeout(()=>{try{if(/[?&]demo=1/.test(location.search)&
   if(ok)toast(`Ton carnet passe aux XP : une sauvegarde a été faite${DIR&&!NEEDPERM&&base===fileRaw?` (dossier ${BKDIR})`:''}. Tes anciennes saisies non notées attendent leurs XP : « XP à répartir », dans Pratique délibérée.`,'OK',()=>{});
   else toast('Ton carnet passe aux XP. La copie de sécurité a échoué : tes anciennes notes restent gardées dans chaque saisie.','OK',()=>{})}
  if(added||base!==fileRaw||plain.version_schema!==VERSION||(+plain.app_version||0)<APP_VERSION||!plain.id||plain.prefs?.nouveautes_vues==null){if(added)DB.enregistre_le=new Date().toISOString();clearTimeout(saveT);await persist()}
- checkNews()
+ await spl;checkNews()
 }
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{});
  let had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)toast('Nouvelle version de l\'application disponible','Recharger',()=>location.reload());had=true})}

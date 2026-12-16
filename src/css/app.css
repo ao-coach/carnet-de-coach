@@ -1335,3 +1335,10 @@ table.act select.ed:disabled{opacity:1;color:var(--jet);cursor:not-allowed}
 .infm input:not([type=checkbox]),.infm textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:14px;background:#fff}.infm textarea{resize:vertical;line-height:1.45}
 .infvak{display:flex;flex-wrap:wrap;gap:6px}.infvak button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:4px 12px;font-size:12.5px;cursor:pointer}.infvak button.on{background:var(--jet);color:#fff;border-color:var(--jet)}
 .infels{display:flex;flex-direction:column;gap:8px;margin:12px 0}.infel{display:flex;gap:8px;align-items:center}.infel input:not([type=checkbox]){flex:1}
+.inffs{position:fixed;inset:0;z-index:200;background:var(--jet);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 9vw;text-align:center;transition:opacity .25s}
+.inffs.out{opacity:0}.inffs blockquote{margin:0;max-width:900px;font-family:'Noto Serif',serif}
+.inffs q{display:block;font-size:clamp(22px,3.4vw,38px);line-height:1.38;quotes:"« " " »"}.inffs cite{display:block;margin-top:24px;font-style:normal;font-size:clamp(14px,1.5vw,18px);color:#C9C3D6}
+.inftag{position:absolute;top:20px;left:24px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#9FB8BE}
+.infskip{position:absolute;bottom:26px;right:28px;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;border-radius:20px;padding:7px 20px;font-size:14px;cursor:pointer;transition:opacity .3s}
+.infskip:disabled{opacity:.25;cursor:default}.infbar{position:absolute;bottom:0;left:0;height:3px;background:var(--t1);width:0;animation:infbar 3s linear forwards}
+@keyframes infbar{to{width:100%}}

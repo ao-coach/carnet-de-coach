@@ -196,7 +196,7 @@ $('impFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!
 async function openDemo(){let d;try{const r=await fetch(LANG==='en'?'carnet-demo-en.json':'carnet-demo.json',{cache:'no-cache'});d=await r.json()}catch(err){toast("Le carnet de démonstration n'est pas disponible hors ligne");return}
   d.demo=true;d.demoLang=LANG;if(DB&&E().length&&!DB.demo&&!confirm("Ouvrir le carnet de démonstration remplacera ton carnet dans cette fenêtre. Exporte-le d'abord si besoin.\n\nContinuer ?"))return;
   if(DB&&!DB.demo){clearTimeout(saveT);await persist()}
-  DIR=null;NEEDPERM=false;await idb.set('dir',null);await idb.set('data',null);await setDEK(null);ENV=null;DB=null;await importData(d)}
+  DIR=null;NEEDPERM=false;await idb.set('dir',null);await idb.set('data',null);await setDEK(null);ENV=null;DB=null;await importData(d);INFBOOT=true;try{sessionStorage.removeItem(INFSK)}catch(e){}infSplash()}
 async function importData(d){
   if(!DB){const c=await idb.get('data'),dd=await idb.get('dir');if(c&&!dd&&!confirm("Le carnet actuel n'est enregistré que dans ce navigateur et sera remplacé. Continuer ?"))return;DIR=null;await idb.set('dir',null);await setDEK(null);ENV=null}
   if(isEnc(d)){const r=await askSecret({title:'Fichier chiffré',text:'Saisis le mot de passe de ce fichier, ou sa clé de secours.',cancelable:true,verify:(s,w)=>openEnv(d,s,w,!DEKK&&!DB)});if(!r)return;d=r.r}

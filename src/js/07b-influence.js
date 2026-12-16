@@ -129,3 +129,26 @@ const INF_SEED=[["Ce n'est pas parce que les choses sont difficiles que nous n'o
  ["Ce n'est pas le temps qui nous manque, c'est nous qui en perdons beaucoup.",'Sénèque']];
 function infSeed(){const have=new Set(INF().items.map(x=>fold(String(x.txt||'')).trim()));let n=0;
  INF_SEED.forEach(([txt,aut])=>{if(have.has(fold(txt).trim()))return;infAdd({t:'c',txt,aut});n++});touch();renderInf();toast(`${pl(n,'citation')} ajoutée${n>1?'s':''}`)}
+
+/* ---------- plein écran à l'ouverture du carnet ----------
+   Seulement quand le carnet s'ouvre alors qu'il était fermé (premier démarrage de l'onglet ou de la fenêtre) : ni au déverrouillage
+   après un verrouillage, ni au rechargement de la page dans le même onglet (sessionStorage). Rien d'autre à l'écran ; « Passer » au bout de 3 s.
+   Tirage parmi les citations et métaphores : poids = 1 / (1 + vu − vu_min), jamais un des 5 derniers affichés (s'il y en a moins de 6 : tous sauf un). */
+let INFBOOT=true;
+const INFSK='cdc_inf_vu';
+function infPick(L,cnt,der){if(!L.length)return null;const D=(der||[]).map(String),keep=Math.min(5,L.length-1),ex=new Set(keep>0?D.slice(-keep):[]);
+ const C=L.filter(x=>!ex.has(String(x.id))),P=C.length?C:L,mn=Math.min(...P.map(cnt)),W=P.map(x=>1/(1+cnt(x)-mn)),S=W.reduce((a,b)=>a+b,0);
+ let r=Math.random()*S;for(let i=0;i<P.length;i++){r-=W[i];if(r<=0)return P[i]}return P[P.length-1]}
+function infSplashOk(){try{if(sessionStorage.getItem(INFSK))return false}catch(e){}
+ const I=DB?.influence;return !!(DB&&MOD('influence')&&I&&I.aff&&I.items.some(x=>x.t!='h'))}
+function infSplash(){const first=INFBOOT;INFBOOT=false;if(!first||!infSplashOk())return Promise.resolve();
+ try{sessionStorage.setItem(INFSK,'1')}catch(e){}
+ const I=INF(),x=infPick(I.items.filter(y=>y.t!='h'),y=>y.vu,I.der);if(!x)return Promise.resolve();
+ if(!READONLY){x.vu++;I.der=[...I.der.filter(d=>d!==String(x.id)),String(x.id)].slice(-5);touch()}
+ return new Promise(res=>{const d=document.createElement('div');d.id='infFS';d.className='inffs';
+  d.innerHTML=`<span class="inftag">${INF_T[x.t]}</span><blockquote data-noi18n><q>${esc(x.txt)}</q>${x.aut?`<cite>— ${esc(x.aut)}</cite>`:''}</blockquote><button type="button" class="infskip" disabled>Passer</button><span class="infbar"></span>`;
+  document.body.appendChild(d);const b=d.querySelector('.infskip');let ok=false;
+  const end=()=>{if(!ok)return;document.removeEventListener('keydown',key,true);d.classList.add('out');setTimeout(()=>d.remove(),250);res()};
+  const key=e=>{if(e.key=='Enter'||e.key=='Escape'){e.preventDefault();e.stopPropagation();end()}};
+  document.addEventListener('keydown',key,true);b.onclick=end;
+  setTimeout(()=>{ok=true;b.disabled=false;b.focus()},3000)})}
