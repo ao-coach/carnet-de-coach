@@ -36,8 +36,18 @@ const starsH=(v,cls)=>`<span class="pdst ${cls||''}">${[1,2,3,4,5].map(j=>`<i cl
 const dotsH=a=>`<span class="pdots">${a.last.map(v=>`<i class="r${v}"></i>`).join('')}${'<i class="r-"></i>'.repeat(Math.max(0,10-a.last.length))}</span>`;
 const typesTxt=a=>actTypes(a).map(k=>TM[k]?.l||k).join(', ').toLowerCase();
 /* remarques retenues pour la prochaine supervision */
-function supPool(){const R=[];E().forEach(e=>{if(!e.rem)return;Object.entries(e.rem).forEach(([mid,r])=>{if(r&&r.sup&&!r.sid)R.push({e,mid,r,key:e.id+':'+mid})})});
- return R.sort((a,b)=>byDate(b.e,a.e))}
+/* 4.2.0 : avec les éléments du suivi des séances retenus (difficile, réussite) et les notes libres (x.it) */
+const SUPK=['diff','rea','note'];
+function supPool(){const R=[];E().forEach(e=>{if(!e.rem)return;Object.entries(e.rem).forEach(([mid,r])=>{if(r&&r.sup&&!r.sid)R.push({e,mid,r,key:e.id+':'+mid,d:e.date})})});
+ (DB.suivi||[]).forEach(it=>{if(SUPK.includes(it.k)&&it.sup&&!it.sid&&it.st!='archive')R.push({it,e:E().find(y=>String(y.id)===String(it.eid))||null,key:'s:'+it.id,d:it.le||''})});
+ return R.sort((a,b)=>b.d.localeCompare(a.d)||(!a.it&&!b.it?b.e.id-a.e.id:0))}
+/* archives : remarques et éléments retirés de la préparation (restaurables), notes libres vues en supervision */
+function supArch(){const R=[];E().forEach(e=>{if(!e.rem)return;Object.entries(e.rem).forEach(([mid,r])=>{if(r&&r.arch&&!r.sup&&!r.sid)R.push({e,mid,r,key:e.id+':'+mid,d:e.date})})});
+ (DB.suivi||[]).forEach(it=>{if(SUPK.includes(it.k)&&(it.st=='archive'||(it.k=='note'&&it.sid)))R.push({it,e:E().find(y=>String(y.id)===String(it.eid))||null,key:'s:'+it.id,d:it.le||''})});
+ return R.sort((a,b)=>b.d.localeCompare(a.d))}
+const supHead=x=>{const src=x.e?` · ${esc(TM[x.e.type]?.l||x.e.type)}${x.e.pid!=null?' · '+esc(pname(x.e.pid)):''}`:'';
+ if(x.it)return `<b>${esc(SULAB[x.it.k]||'')}</b> · ${dShort(x.d)}${src}`;const m=mById(x.mid);return `<b>${esc(m?.l||DB.supprimes?.m?.[x.mid]?.l||'Compétence supprimée')}</b> · ${dShort(x.d)}${src}`};
+const supTxt=x=>x.it?x.it.t:x.r.t;
 const prepOf=k=>{const P=PD().prep;if(!P[k])P[k]={on:true,t:''};return P[k]};
 
 /* ---------- boussole d'aisance (graphique en toile, regroupé par discipline) ---------- */
@@ -132,22 +142,35 @@ function unFocus(id){setFocus(id,false);const L=actsCours().filter(a=>String(a.m
  if(L.length){L.forEach(a=>{a.st='pause';a.maj=new Date().toISOString()});touch();renderAll();toast(`${L.length>1?L.length+' actions liées mises':'Action liée mise'} en pause : ${L.length>1?'elles restent':'elle reste'} dans la bibliothèque`)}}
 
 /* ---------- préparation de la supervision ---------- */
-function renderSupPrep(el,inModal){const P=supPool(),box=$(el);if(!box)return;
- if(!P.length){box.innerHTML=`<div class="hint" style="margin:0">${inModal?'Aucune remarque retenue pour cette supervision.':'Aucune remarque retenue pour l\'instant. Dans une saisie, coche « Retenir pour la prochaine supervision » sous une remarque : elle arrivera ici.'}</div>`;return}
- const on=P.filter(x=>prepOf(x.key).on).length;
- box.innerHTML=`<div class="spcnt">${on} remarque${on>1?'s':''} retenue${on>1?'s':''} sur ${P.length}</div>`+P.map(x=>{const pr=prepOf(x.key),m=mById(x.mid);return `<div class="spi ${pr.on?'':'off'}" data-k="${x.key}">
-  <label class="cb"><input type="checkbox" data-spon ${pr.on?'checked':''}><span><b>${esc(m?.l||DB.supprimes?.m?.[x.mid]?.l||'Compétence supprimée')}</b> · ${dShort(x.e.date)} · ${esc(TM[x.e.type]?.l||x.e.type)}${x.e.pid!=null?' · '+esc(pname(x.e.pid)):''}</span></label>
-  <div class="spx">${esc(x.r.t||'')}</div>
-  ${pr.on?`<textarea class="fin spt" data-spt rows="2" placeholder="Ce que je retiens de la supervision…">${esc(pr.t)}</textarea>${pr.t.trim()?`<button class="lnk0 addr" data-spact>→ En faire une action</button>`:''}`:''}</div>`}).join('')+
- (inModal?'':`<div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="cta" style="margin:0" data-supsave>Enregistrer la supervision</button><span class="hint" style="margin:0">Ouvre la saisie de supervision : les remarques cochées et ce que tu en retiens y sont joints. Les remarques décochées sortent de la liste et restent dans l'historique de leur compétence.</span></div>`);
- box.querySelectorAll('.spi').forEach(d=>{const k=d.dataset.k,pr=prepOf(k);
-  d.querySelector('[data-spon]').onchange=ev=>{pr.on=ev.target.checked;touch();renderSupPrep(el,inModal);if(!inModal)$('pdSupN').textContent=supPool().length||''};
+function renderSupPrep(el,inModal){const P=supPool(),box=$(el);if(!box)return;const now=()=>new Date().toISOString();
+ const AR=inModal?[]:supArch(),cnt=()=>{if(!inModal)$('pdSupN').textContent=supPool().length||''};
+ const addH=inModal?'':`<div class="spadd"><textarea class="fin pdta" data-spnew rows="1" placeholder="Une note pour la supervision, hors saisie : une question, un doute, une lecture…"></textarea><button type="button" class="btn2" data-spnewok>Ajouter</button></div>`;
+ const arH=AR.length?`<details class="sparch"><summary>Archives (${AR.length})</summary>${AR.slice(0,40).map(x=>`<div class="spi arch" data-ak="${esc(x.key)}"><div class="cb" style="margin:0"><span>${supHead(x)}${x.it?.sid?` · vue en supervision le ${dShort(E().find(y=>String(y.id)===String(x.it.sid))?.date||'')}`:''}</span></div><div class="spx">${esc(supTxt(x)||'')}</div>${x.it?.sid?'':`<button type="button" class="lnk0 addr" data-sprest>Restaurer</button>`}</div>`).join('')}</details>`:'';
+ if(!P.length)box.innerHTML=addH+`<div class="hint" style="margin:0">${inModal?'Aucune remarque retenue pour cette supervision.':'Rien de retenu pour l\'instant. Dans une saisie, coche « Retenir pour la prochaine supervision » sous une remarque ou dans l\'auto-modélisation, ou ajoute une note ci-dessus.'}</div>`+arH;
+ else{const on=P.filter(x=>prepOf(x.key).on).length;
+ box.innerHTML=addH+`<div class="spcnt">${on} élément${on>1?'s':''} retenu${on>1?'s':''} sur ${P.length}</div>`+P.map(x=>{const pr=prepOf(x.key);return `<div class="spi ${pr.on?'':'off'}" data-k="${esc(x.key)}">
+  <label class="cb"><input type="checkbox" data-spon ${pr.on?'checked':''}><span>${supHead(x)}</span></label>
+  <div class="spx">${esc(supTxt(x)||'')}</div>
+  ${pr.on?`<textarea class="fin spt" data-spt rows="2" placeholder="Ce que je retiens de la supervision…">${esc(pr.t)}</textarea>${pr.t.trim()?`<button class="lnk0 addr" data-spact>→ En faire une action</button>`:''}`:''}${inModal?'':`<button type="button" class="lnk0 addr" data-sparch>Archiver</button>`}</div>`}).join('')+
+ (inModal?'':`<div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="cta" style="margin:0" data-supsave>Enregistrer la supervision</button><span class="hint" style="margin:0">Ouvre la saisie de supervision : les éléments cochés et ce que tu en retiens y sont joints. Les éléments décochés vont dans les archives ; les remarques restent aussi dans l'historique de leur compétence.</span></div>`)+arH}
+ const byK=k=>P.find(x=>x.key===k)||AR.find(x=>x.key===k);
+ box.querySelectorAll('.spi[data-k]').forEach(d=>{const k=d.dataset.k,pr=prepOf(k);
+  d.querySelector('[data-spon]').onchange=ev=>{pr.on=ev.target.checked;touch();renderSupPrep(el,inModal);cnt()};
   const t=d.querySelector('[data-spt]');if(t){t.oninput=()=>{pr.t=t.value;touch()};t.onblur=()=>renderSupPrep(el,inModal)}
-  const a=d.querySelector('[data-spact]');if(a)a.onclick=()=>{const[eid,mid]=k.split(':');openLib({nouveau:1,mid,txt:pr.t.trim()})}});
+  const a=d.querySelector('[data-spact]');if(a)a.onclick=()=>{const x=byK(k);openLib({nouveau:1,mid:x&&!x.it?x.mid:undefined,txt:pr.t.trim()})};
+  const ar=d.querySelector('[data-sparch]');if(ar)ar.onclick=()=>{const x=byK(k);if(!x)return;if(x.it){x.it.st='archive';x.it.sup=false;x.it.maj=now()}else{x.r.sup=false;x.r.arch=true;x.e.maj=now()}delete PD().prep[k];touch();renderSupPrep(el,inModal);cnt();toast('Archivé')}});
+ box.querySelectorAll('.spi[data-ak] [data-sprest]').forEach(b=>b.onclick=()=>{const x=byK(b.closest('.spi').dataset.ak);if(!x)return;
+  if(x.it){x.it.st='ouvert';x.it.sup=true;x.it.maj=now()}else{delete x.r.arch;x.r.sup=true;x.e.maj=now()}touch();renderSupPrep(el,inModal);cnt();toast('Restauré dans la préparation')});
+ const nw=box.querySelector('[data-spnew]');if(nw){fitTA(nw);nw.oninput=()=>fitTA(nw);
+  box.querySelector('[data-spnewok]').onclick=()=>{const v=nw.value.trim();if(!v){nw.focus();return}SU().push({id:suId(),k:'note',t:v,pid:null,eid:null,le:today(),st:'ouvert',sup:true,maj:now()});touch();renderSupPrep(el,inModal);cnt();box.querySelector('[data-spnew]')?.focus()}}
  const s=box.querySelector('[data-supsave]');if(s)s.onclick=()=>openM('supervision')}
 /* rattache les remarques retenues à la saisie de supervision e */
-function attachSup(e){const P=supPool();if(!P.length)return 0;let n=0;e.retours=[];
- P.forEach(x=>{const pr=prepOf(x.key);if(pr.on){e.retours.push({eid:x.e.id,mid:x.mid,t:(pr.t||'').trim()});x.r.sid=e.id;n++}else{x.r.sup=false}x.e.maj=new Date().toISOString();delete PD().prep[x.key]});
+function attachSup(e){const P=supPool();if(!P.length)return 0;let n=0;e.retours=[];const now=new Date().toISOString();
+ /* 4.2.0 : les éléments décochés vont dans les archives ; une note ou un élément du suivi est joint par son identifiant (si) */
+ P.forEach(x=>{const pr=prepOf(x.key);
+  if(x.it){if(pr.on){e.retours.push({si:x.it.id,t:(pr.t||'').trim()});x.it.sid=e.id;n++}else{x.it.st='archive';x.it.sup=false}x.it.maj=now}
+  else{if(pr.on){e.retours.push({eid:x.e.id,mid:x.mid,t:(pr.t||'').trim()});x.r.sid=e.id;n++}else{x.r.sup=false;x.r.arch=true}x.e.maj=now}
+  delete PD().prep[x.key]});
  if(!e.retours.length)delete e.retours;return n}
 
 /* ---------- bloc « pratique délibérée » d'une saisie ---------- */
@@ -196,7 +219,7 @@ function bindPdForm(box,st,rerender){
  box.querySelectorAll('[data-fcx]').forEach(s=>s.onclick=()=>{const f=fcMet();if(f)set(f.id,+s.dataset.fcx);rerender()});
  box.querySelectorAll('[data-fcom]').forEach(t=>t.oninput=()=>{st.fcom=t.value;t.classList.toggle('req',!t.value.trim())});
  box.querySelectorAll('[data-remt]').forEach(t=>t.oninput=()=>{const k=t.dataset.remt;st.rem[k]=st.rem[k]||{};st.rem[k].t=t.value});
- box.querySelectorAll('[data-rems]').forEach(c=>c.onchange=()=>{const k=c.dataset.rems;st.rem[k]=st.rem[k]||{};st.rem[k].sup=c.checked});
+ box.querySelectorAll('[data-rems]').forEach(c=>c.onchange=()=>{const k=c.dataset.rems;st.rem[k]=st.rem[k]||{};st.rem[k].sup=c.checked;if(c.checked)delete st.rem[k].arch});
  box.querySelectorAll('[data-remo]').forEach(b=>b.onclick=()=>{const k=b.dataset.remo;st.rem[k]={...(st.rem[k]||{}),open:true};rerender();const t=box.querySelector(`[data-remt="${CSS.escape(k)}"]`);if(t)t.focus()})}
 /* XP à enregistrer : Facultés commerciales seulement pour réseau, invitation, proposition ; sinon compétences de pratique, dans la limite du budget.
    keepAll (détail ◎) : rien n'est retiré en silence, un dépassement reste visible pour être corrigé. */
@@ -204,7 +227,7 @@ function xpClean(st,type,dur,keepAll){const o={},B=Math.round((+dur||0)/10)*xpMu
  Object.entries(st.xp||{}).forEach(([k,v])=>{v=Math.max(0,Math.round(+v||0));if(!v)return;if(isFc(k)){if(isCom(type)||keepAll)o[k]=Math.min(5,v);return}
   if(keepAll){o[k]=v;return}const w=Math.min(v,left);if(w>0){o[k]=w;left-=w}});return Object.keys(o).length?o:null}
 function cleanPd(st){const pa=Object.keys(st.pa).length?{...st.pa}:null,rem={};
- Object.entries(st.rem).forEach(([k,r])=>{if(!r)return;const t=(r.t||'').trim();if(t||r.sup||r.sid){const o={t};if(r.sup)o.sup=true;if(r.sid)o.sid=r.sid;rem[k]=o}});
+ Object.entries(st.rem).forEach(([k,r])=>{if(!r)return;const t=(r.t||'').trim();if(t||r.sup||r.sid||r.arch){const o={t};if(r.sup)o.sup=true;if(r.sid)o.sid=r.sid;if(r.arch&&!r.sup&&!r.sid)o.arch=true;rem[k]=o}});
  return{pa,rem:Object.keys(rem).length?rem:null}}
 const pdHas=e=>!!(e.notes&&e.notes.trim())||!!(e.pa&&Object.keys(e.pa).length)||!!(e.rem&&Object.keys(e.rem).length)||!!(e.retours&&e.retours.length);
 
@@ -234,7 +257,7 @@ function fsSec(k,title,body){const op=PDE.open.has(k),sum=op?'':fsSum(k);
  return `<section class="fss ${op?'op':''}" data-fss="${k}"><button type="button" class="fsh" data-fs="${k}" aria-expanded="${op}"><span class="fsc">${op?'▾':'▸'}</span><b>${title}</b>${sum?`<span class="fsum">${sum}</span>`:''}</button>${op?`<div class="fsb">${body}</div>`:''}</section>`}
 function renderPdEdit(){const b=$('pdeB'),d=PDE.d,R=PDE.ret,t=TM[d.type]||{l:d.type},C2=MOD('competences');
  $('pdeT').textContent=`${t.l||d.type} · ${dShort(d.date)}${d.pid!=null?' · '+pname(d.pid):''}`;
- const xpH=pdForm(PDE.st,d.type,d.dur)+(R.length&&C2?`<div class="lab">Retours de supervision</div>`+R.map((x,i)=>{const src=E().find(y=>y.id==x.eid),m=mById(x.mid);return `<div class="pdfq"><div class="cmh"><b>${esc(m?.l||DB.supprimes?.m?.[x.mid]?.l||'Compétence supprimée')}</b>${src?` · ${dShort(src.date)} · ${esc(TM[src.type]?.l||src.type)}${src.pid!=null?' · '+esc(pname(src.pid)):''}`:''}</div>${src?.rem?.[x.mid]?.t?`<div class="spx" style="margin-left:0">${esc(src.rem[x.mid].t)}</div>`:''}<textarea class="fin pdta" data-ret="${i}" rows="2" placeholder="Ce que je retiens de la supervision…">${esc(x.t||'')}</textarea></div>`}).join(''):'');
+ const xpH=pdForm(PDE.st,d.type,d.dur)+(R.length&&C2?`<div class="lab">Retours de supervision</div>`+R.map((x,i)=>{const it=x.si!=null?(DB.suivi||[]).find(y=>String(y.id)===String(x.si)):null,src=E().find(y=>y.id==(it?it.eid:x.eid)),m=mById(x.mid);return `<div class="pdfq"><div class="cmh"><b>${x.si!=null?esc(SULAB[it?.k]||'Élément supprimé'):esc(m?.l||DB.supprimes?.m?.[x.mid]?.l||'Compétence supprimée')}</b>${src?` · ${dShort(src.date)} · ${esc(TM[src.type]?.l||src.type)}${src.pid!=null?' · '+esc(pname(src.pid)):''}`:''}</div>${it?`<div class="spx" style="margin-left:0">${esc(it.t)}</div>`:src?.rem?.[x.mid]?.t?`<div class="spx" style="margin-left:0">${esc(src.rem[x.mid].t)}</div>`:''}<textarea class="fin pdta" data-ret="${i}" rows="2" placeholder="Ce que je retiens de la supervision…">${esc(x.t||'')}</textarea></div>`}).join(''):'');
  const has={infos:1,notes:1,xp:!!xpH,k:fsK(d.type)};if(![...PDE.open].some(k=>has[k]))PDE.open.add('notes');
  const pname2=d.pid!=null?esc(pname(d.pid))||'—':d.psup?'Personne supprimée':'—',miss=d.pid==null&&!d.psup&&pReq(d.type);
  const infos=`<div class="fsg">

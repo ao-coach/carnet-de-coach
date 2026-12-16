@@ -29,7 +29,8 @@
   <div id="mPB"><div class="lab">Personne</div><div class="chips" id="mPeople"></div>
     <input class="fin" id="mPQ" placeholder="Rechercher ou créer une personne…" autocomplete="off" spellcheck="false" style="margin-top:8px"></div>
   <div class="lab">Ce qu'on a vu</div><textarea class="fin mcom" id="mCom" rows="1" placeholder="1 ligne : thème, déclic, pattern repéré…"></textarea>
-  <div class="lab">Notes sur l'entretien <span class="lab0">· facultatif</span></div><textarea class="fin pdta" id="mNotes" rows="3" placeholder="Ce que tu veux garder en mémoire sur cet entretien…"></textarea>
+  <div class="lab">Notes sur l'entretien <span class="lab0">· facultatif</span></div><div id="mNotesBar"></div><textarea class="fin pdta ntx" id="mNotes" rows="3" placeholder="Ce que tu veux garder en mémoire sur cet entretien…"></textarea><div id="mNotesPv" class="ntpv hide"></div>
+  <div id="mSea" class="hide"></div>
   <div id="mSup" class="hide"><div class="m-act"><div class="lab">Coût de cette supervision <span style="text-transform:none;letter-spacing:0;font-weight:600">· vide = prix moyen</span></div><div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><input type="number" min="0" class="fin" id="mCout" placeholder="€" style="width:160px"><label class="small" style="display:flex;align-items:center;gap:7px;font-weight:700;cursor:pointer"><input type="checkbox" id="mFree"> Supervision non payante</label></div></div>
    <div id="mSupP" class="m-cmp hide"><div class="lab">Remarques retenues pour cette supervision</div><label class="cb" style="margin:0 0 6px"><input type="checkbox" id="mSupJ" checked><span>Joindre les remarques cochées et ce que j'en retiens</span></label><div id="mSupL"></div></div></div>
   <div id="mInv" class="hide"><div class="lab">Réponse <span class="lab0">· tu pourras la changer dans Mes saisies</span></div><div class="two"><div class="tog" id="tNON"><b>✓</b>Elle a dit non</div></div></div>
@@ -44,7 +45,7 @@
 
 <!-- fiche personne -->
 <div class="ov" id="pfM"><div class="modal pfm">
-  <div class="mh"><h2 id="pfTitle">Fiche</h2><button class="x" id="pfClose">✕</button></div>
+  <div class="mh"><h2 id="pfTitle">Fiche</h2><button type="button" class="btn2 pfprep hide" id="pfPrep">Préparer la séance</button><button class="x" id="pfClose">✕</button></div>
   <div class="pfL pfhd">
     <!-- 3.3.0 : photo plus grande (menu au clic), identité, coordonnées à droite -->
     <div class="pfgrid pfg3">
@@ -201,3 +202,7 @@
 <!-- ===== 3.2.2 : PETITE FENÊTRE DE CONFIRMATION (askBox, à la place de confirm()) ===== -->
 <div class="ov" id="infM"><div class="modal infm"><div class="mh"><h2 id="infT">Influence</h2><button class="x" id="infX" aria-label="Fermer">✕</button></div><div id="infB"></div></div></div>
 <div class="ov" id="askM"><div class="modal askm" role="alertdialog" aria-modal="true" aria-labelledby="askT"><div class="mh"><h2 id="askT"></h2><button class="x" id="askX" aria-label="Fermer">✕</button></div><div id="askB" class="trsub"></div><div class="trfoot"><button type="button" class="btn2" id="askNo">Annuler</button><button type="button" class="save" id="askOk">OK</button></div></div></div>
+<!-- 4.2.0 : préparer la séance -->
+<div class="ov" id="prsM"><div class="modal" style="width:min(700px,100%)"><div class="mh"><h2>Préparer la séance <span class="prsn" id="prsN" data-noi18n></span></h2><button class="x" id="prsX">✕</button></div><div class="prss" id="prsS"></div><div id="prsB"></div></div></div>
+<!-- 4.2.0 : notes en grand écran -->
+<div class="ov" id="ntM"><div class="modal ntm"><div class="mh"><h2>Notes sur l'entretien</h2><button class="x" id="ntX">✕</button></div><div id="ntBar"></div><div class="ntcols"><textarea class="fin ntx" id="ntTa" spellcheck="true"></textarea><div class="ntpv" id="ntPv"></div></div><button class="save" id="ntOk">Terminé</button></div></div>

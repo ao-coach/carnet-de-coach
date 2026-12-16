@@ -286,7 +286,7 @@ function renderFiche(){const p=pById(PFID);if(!p)return;const mk=()=>{p.maj=new 
    <label class="pflab">Durée<select class="fin" id="pfKM">${[1,2,3,4,5,6,9,12].map(m=>`<option value="${m}" ${m==K.e.engagement_mois?'selected':''}>${m} mois</option>`).join('')}</select></label></div>`;
   const up=()=>{K.e.maj=new Date().toISOString();touch();clearTimeout(up.t);up.t=setTimeout(renderFiche,0)};
   $('pfKD').onchange=e=>{K.e.debut=e.target.value||K.e.date;up()};$('pfKN').onchange=e=>{K.e.seances=+e.target.value||null;up()};$('pfKM').onchange=e=>{K.e.engagement_mois=+e.target.value;up()}}
- pfTab(PFTAB);renderFicheNet(p,mk);
+ pfTab(PFTAB);renderFicheNet(p,mk);prsBtn(p);
  $('pfArch').textContent=p.archive?'Réactiver':'Archiver';
  $('pfArch').onclick=()=>{p.archive=!p.archive;mk();renderFiche();toast(p.archive?`${p.nom} archivé`:`${p.nom} réactivé`)};
  $('pfSeeE').onclick=()=>{const id=p.id;closeFiche();F.p.clear();F.p.add(id);goTab('list')};
@@ -349,7 +349,7 @@ function renderNF(p,all){const NF=[...all].reverse().filter(e=>hasTxt(e.com)||ha
   +`<button type="button" class="lnk nfall" id="pfNFall">${anyOpen?'Tout replier':'Tout déplier'}</button>`;
  const K=(l,x)=>hasTxt(x)?`<div class="t"><span class="k">${l}</span>${esc(x)}</div>`:'';
  $('pfNF').innerHTML=`<div class="nfflt">${flt}</div><div class="nfr">${V.map(e=>{const f=F.has(String(e.id));
-  return `<div class="nfi ${f?'fold':''}" style="--c:${TM[e.type]?.c||'#9A9DA1'}"><button type="button" class="nfd" data-nfd="${esc(e.id)}" title="${f?'Déplier cette note':'Replier cette note'}" aria-expanded="${!f}"></button><div class="h">${dLong(e.date)} · <span class="ty">${esc(TM[e.type]?.l||'')}</span>${f?' <span class="nfz">· repliée</span>':''}</div>${K("Ce qu'on a vu",e.com)}${K('Notes',e.notes)}</div>`}).join('')}</div>`;
+  return `<div class="nfi ${f?'fold':''}" style="--c:${TM[e.type]?.c||'#9A9DA1'}"><button type="button" class="nfd" data-nfd="${esc(e.id)}" title="${f?'Déplier cette note':'Replier cette note'}" aria-expanded="${!f}"></button><div class="h">${dLong(e.date)} · <span class="ty">${esc(TM[e.type]?.l||'')}</span>${f?' <span class="nfz">· repliée</span>':''}</div>${K("Ce qu'on a vu",e.com)}${hasTxt(e.notes)?`<div class="t"><span class="k">Notes</span>${notesHTML(e.notes)}</div>`:''}</div>`}).join('')}</div>`;
  const rf=()=>renderNF(p,all);
  $('pfNF').querySelectorAll('[data-nff]').forEach(b=>b.onclick=()=>{NFF=b.dataset.nff;rf()});
  $('pfNF').querySelectorAll('[data-nfd]').forEach(b=>b.onclick=()=>{const S=nfFold(),k=b.dataset.nfd;S.has(k)?S.delete(k):S.add(k);nfSave(S);rf();$('pfNF').querySelector(`[data-nfd="${CSS.escape(k)}"]`)?.focus()});
@@ -393,7 +393,7 @@ function delPerson(p){const n=E().filter(e=>e.pid==p.id).length,en=LANG==='en';
  const msg=en?`Delete ${p.nom}?\n\n${n?`${n} entr${n>1?'ies are':'y is'} kept (your hours and statistics do not change), with no person attached.`:'No entry is linked to this person.'}\nThis cannot be undone.`
   :`Supprimer ${p.nom} ?\n\n${n?`${n>1?`Ses ${n} saisies sont conservées`:'Sa saisie est conservée'} (tes heures et statistiques ne changent pas), sans personne associée.`:'Aucune saisie ne lui est liée.'}\nCette action est définitive.`;
  if(!confirm(msg))return;const now=new Date().toISOString();
- E().forEach(e=>{if(e.pid==p.id){e.pid=null;e.psup=true;e.maj=now}});(DB.actions||[]).forEach(a=>{if(a.pid==p.id){delete a.pid;a.maj=now}});
+ E().forEach(e=>{if(e.pid==p.id){e.pid=null;e.psup=true;e.maj=now}});(DB.actions||[]).forEach(a=>{if(a.pid==p.id){delete a.pid;a.maj=now}});suPerDel(DB,p.id,now);
  DB.personnes=DB.personnes.filter(x=>x.id!==p.id);DB.supprimes.p[String(p.id)]=now;F.p.delete(p.id);
  closeFiche();toast(en?`${p.nom} deleted`:`${p.nom} supprimé·e`)}
 $('pfClose').onclick=closeFiche;$('pfOk').onclick=closeFiche;$('pfM').onclick=e=>{if(e.target==$('pfM'))closeFiche()};
@@ -504,7 +504,8 @@ function renderModal(){const t=TM[S.type];
  $('mPB').classList.toggle('hide',!t.p);$('mCR').classList.toggle('hide',!t.cr);$('mProp').classList.toggle('hide',!t.prop);$('mInv').classList.toggle('hide',S.type!='invitation');$('mSup').classList.toggle('hide',S.type!='supervision');
  if(S.type=='supervision'){const d=+CFG().finances.supDefaut||0;$('mCout').placeholder=d?`Prix moyen : ${d} €`:'Montant €'}
  renderModalPd();
- const pool=S.type=='supervision'?supPool().length:0;$('mSupP').classList.toggle('hide',!pool);if(pool){$('mSupJ').onchange=()=>$('mSupL').classList.toggle('hide',!$('mSupJ').checked);renderSupPrep('mSupL',true)}}
+ const pool=S.type=='supervision'?supPool().length:0;$('mSupP').classList.toggle('hide',!pool);if(pool){$('mSupJ').onchange=()=>$('mSupL').classList.toggle('hide',!$('mSupJ').checked);renderSupPrep('mSupL',true)}
+ seRender()}
 /* bloc « pratique délibérée » de la saisie : actions, XP de pratique ou Facultés commerciales, remarques (chaque partie suit son module, voir pdForm) */
 function renderModalPd(){const pdh=pdForm(S,S.type,S.dur);$('mAis').classList.toggle('hide',!pdh);$('mPD').innerHTML=pdh;bindPdForm($('mPD'),S,renderModalPd)}
 /* 2.3.0 : recherche de personne dans la saisie (les boutons gardent les personnes récentes) */
@@ -515,7 +516,7 @@ $('mPQ').onfocus=()=>{if($('mPQ').value.trim())pkOpen($('mPQ'),mPQcfg())};
 $('mCom').onkeydown=e=>{if(e.key=='Enter'&&!LONGCOM(S.type)){e.preventDefault()}};
 $('mCom').oninput=()=>{const c=$('mCom');if(!LONGCOM(S.type)&&/\n/.test(c.value))c.value=c.value.replace(/\s*\n+\s*/g,' ');fitTA(c)};
 ['tCR','tSY','tNON'].forEach(i=>$(i).onclick=()=>$(i).classList.toggle('on'));
-const openM=ty=>{if(typeof ty=='string'&&TM[ty]){S.type=ty;S.dur=TM[ty].d}$('fDate').value=today();$('mPQ').value='';$('mDurX').value='';$('mDurOk').textContent='';S.xp={};S.fcom='';S.pa={};S.rem={};$('mSupJ').checked=true;$('mSupL').classList.remove('hide');renderModal();$('ov').classList.add('show')},closeM=()=>{pkClose();$('ov').classList.remove('show')};
+const openM=(ty,pid)=>{if(typeof ty=='string'&&TM[ty]){S.type=ty;S.dur=TM[ty].d}if(pid!=null&&pById(pid))S.pid=pById(pid).id;seReset();ntReset($('mNotesBar'),$('mNotes'),$('mNotesPv'));$('fDate').value=today();$('mPQ').value='';$('mDurX').value='';$('mDurOk').textContent='';S.xp={};S.fcom='';S.pa={};S.rem={};$('mSupJ').checked=true;$('mSupL').classList.remove('hide');renderModal();$('ov').classList.add('show')},closeM=()=>{pkClose();$('ov').classList.remove('show')};
 $('openLog').onclick=()=>openM();$('closeLog').onclick=closeM;$('ov').onclick=e=>{if(e.target==$('ov'))closeM()};document.addEventListener('keydown',e=>{if(e.key=='Escape'){if($('askM').classList.contains('show'))askClose();else if($('cropM').classList.contains('show')){$('crClose').click()}else if($('vicDM').classList.contains('show'))$('vicDX').click();else if($('vicM').classList.contains('show'))$('vicX').click();else if($('pipeM').classList.contains('show'))$('pipeX').click();else if($('cel3').classList.contains('show'))$('c3ok')?.click();else if($('cel2').classList.contains('show'))$('c2ok')?.click();else if($('metM').classList.contains('show'))$('metX').click();else if($('coM').classList.contains('show'))$('coX').click();else if($('libM').classList.contains('show'))$('libX').click();else if($('pdeM').classList.contains('show'))$('pdeX').click();else if($('xprM').classList.contains('show'))$('xprX').click();else if($('xpqM').classList.contains('show'))$('xpqX').click();else if($('cmpM').classList.contains('show'))$('cmpX').click();else if($('cropM').classList.contains('show'))$('cropM').classList.remove('show');else if($('pfAvM').classList.contains('show'))pfAvMenu(false);else if($('pfM').classList.contains('show'))closeFiche();else closeM()}});
 $('mSave').onclick=()=>{const t=TM[S.type];
  if(pReq(S.type)&&S.pid==null){toast('Choisis la personne : elle est obligatoire pour ce type de saisie');return}
@@ -529,6 +530,6 @@ $('mSave').onclick=()=>{const t=TM[S.type];
  if(t.prop){if(+$('mSea').value)e.seances=+$('mSea').value;$('mSea').value='';e.eur=+$('mEur').value||0;e.engagement_mois=S.cdur;e.statut='attente';$('mEur').value=''}
  {const c=cleanPd(S);if(c.pa)e.pa=c.pa;if(c.rem)e.rem=c.rem}
  let nsup=0;if(MOD('competences')&&S.type=='supervision'&&supPool().length&&$('mSupJ').checked)nsup=attachSup(e);
- E().push(e);$('mCom').value='';$('mNotes').value='';['tCR','tSY'].forEach(i=>$(i).classList.remove('on'));
+ E().push(e);seSave(e);$('mCom').value='';$('mNotes').value='';['tCR','tSY'].forEach(i=>$(i).classList.remove('on'));
  closeM();touch();renderAll();toast(`${t.l}${S.dur?' · '+fmtD(S.dur):''} enregistrée${nsup?` · ${nsup} remarque${nsup>1?'s':''} jointe${nsup>1?'s':''}`:''}`)};
 

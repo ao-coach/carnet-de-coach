@@ -243,6 +243,10 @@ function migrate(d){
    if(P.modules)P.simple=!MODS.some(k=>P.modules[k])}
   d.supprimes.m=(d.supprimes.m&&typeof d.supprimes.m=='object'&&!Array.isArray(d.supprimes.m))?d.supprimes.m:{};cmpPurge(d);catPdMerge(d);planLink(d);
   infMigrate(d);
+  /* 4.2.0 : suivi des séances. Liste d'éléments (engagements, pistes, auto-modélisation, notes de supervision), fusionnée élément par élément ;
+     trame des accords (Paramètres) ; rien d'existant n'est modifié, d'où pas de changement de version_schema */
+  d.suivi=Array.isArray(d.suivi)?d.suivi.filter(x=>isObj(x)&&x.id!=null&&SUK.includes(x.k)):[];d.supprimes.s=isObj(d.supprimes.s)?d.supprimes.s:{};
+  if(typeof c.accords!='string')c.accords=accDef();
   d.version_schema=VERSION;return d;
 }
 

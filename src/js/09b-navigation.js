@@ -42,7 +42,7 @@ document.addEventListener('click',e=>{if(!$('gearMenu').classList.contains('hide
 
 /* ---------- Aujourd'hui ---------- */
 function durTxt(m){m=Math.round(+m||0);const h=Math.floor(m/60),r=m%60;return h?`${h} h${r?' '+String(r).padStart(2,'0'):''}`:`${r} min`}
-function renderToday(){const t=today(),y=t.slice(0,4);
+function renderToday(){const t=today(),y=t.slice(0,4);renderTdSea();
  bigKPI('kpisT');renderRel($('relList'),$('relN'),4);
  $('tdRelAll').classList.toggle('hide',REL.length<=4);$('tdRelAll').textContent=`Toutes les relances (${REL.length}) ›`;
  const P=DB.priorites.find(p=>p.o),A=DB.actions.filter(a=>a.s=='encours').sort((a,b)=>(a.d||'9').localeCompare(b.d||'9')),nx=A[0],late=A.filter(a=>a.d&&a.d<t).length;
