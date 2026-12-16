@@ -826,7 +826,7 @@ For commercial use (resale, inclusion in a paid offer, white label), contact All
 
 | Version | Date | Main changes |
 |---|---|---|
-| **4.0.2** | 16/12/2026 | Fix: the top bar no longer covers “Log time” or the other windows. |
+| **4.0.2** | 16/12/2026 | Fix: the top bar no longer covers “Log time” or the other windows; more festive level-up (confetti over the whole screen) and “New rank” on one line. |
 | 4.0.1 | 09/12/2026 | Finishing touches: notebook name, logo and quote in the top bar, the space's tabs right below (breadcrumb removed); “Transfer XP” collapsed; game theme for XP without white backgrounds, shining bars; spacing on Today and statistics; “Piloter” translated “Manage”. |
 | 4.0.0 | 09/12/2026 | Navigation in three spaces: the notebook opens on Today (markers, people to follow up, next action, three doors); Manage (dashboard, activity, my entries), Relationships (people, follow-ups, network), Grow (skills, practice XP, supervision); My profile behind the avatar, with the one-line summary and victories first; Settings and About in the ⚙ menu; theme and language in My notebook; compass fits on screen. |
 | 3.5.3 | 09/12/2026 | Fix: a renamed or moved data folder is reported by a banner offering to choose it in its new place; “Choose another folder” on the reconnect banner. |
