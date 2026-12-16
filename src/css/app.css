@@ -1218,7 +1218,7 @@ table.act select.ed:disabled{opacity:1;color:var(--jet);cursor:not-allowed}
 .pctabs{scrollbar-width:none}.pctabs::-webkit-scrollbar{display:none}
 @media(max-width:900px){.pctabs{flex-wrap:wrap;overflow-x:visible}}
 /* ===== 4.0.0 : navigation en trois espaces ===== */
-#topBar{display:block;margin:0 calc(-1 * clamp(16px,2.4vw,48px)) 0;padding:10px clamp(16px,2.4vw,48px);background:linear-gradient(100deg,#123b40,var(--jet));box-shadow:0 2px 10px rgba(0,35,39,.2);gap:12px;position:relative;z-index:30}
+#topBar{display:block;margin:0 calc(-1 * clamp(16px,2.4vw,48px)) 0;padding:10px clamp(16px,2.4vw,48px);background:linear-gradient(100deg,#123b40,var(--jet));box-shadow:0 2px 10px rgba(0,35,39,.2);gap:12px;position:relative;z-index:19}
 #topBar .tabs{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16)}
 #topBar .tabs button{display:inline-flex;align-items:center;gap:9px;color:#CFE0E2;padding:8px 18px;font-size:15px;font-weight:800}
 #topBar .tabs button .spic{flex:none}
