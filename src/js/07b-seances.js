@@ -136,7 +136,7 @@ function seSave(e){if(!SUIVI(e.type)||e.pid==null||!samePid(SE.pid,e.pid))return
 
 /* ---------- « Préparer la séance » ---------- */
 let PRS=null;
-function openPrep(pid,fromLog){const p=pById(pid);if(!p)return;PRS={pid:p.id,fromLog:!!fromLog,all:false,add:null};renderPrep();$('prsM').classList.add('show');$('prsM').querySelector('.modal').scrollTop=0}
+function openPrep(pid,fromLog){const p=pById(pid);if(!p)return;qFlag('prep');PRS={pid:p.id,fromLog:!!fromLog,all:false,add:null};renderPrep();$('prsM').classList.add('show');$('prsM').querySelector('.modal').scrollTop=0}
 const closePrep=()=>{$('prsM').classList.remove('show');const f=PRS?.fromLog;PRS=null;if(f&&$('ov').classList.contains('show'))seRender();if($('pfM').classList.contains('show')&&PFID!=null)renderFiche();if(!$('today').classList.contains('hide'))renderToday()};
 /* retours de supervision dont la remarque ou la note vient d'une saisie avec cette personne */
 function prepRetours(pid){const R=[];E().forEach(s=>(s.retours||[]).forEach(x=>{if(!(x.t||'').trim())return;
