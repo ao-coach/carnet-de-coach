@@ -154,7 +154,7 @@ The **core** is always there: logging time, Activity, My entries, People (pipeli
 |---|---|
 | ① **Coach a lot** | The **dashboard** (indicators, priority goal, action plan, indicator tracking), indicators 4 to 6 below the banners, choosing and dragging indicators, Settings > Banner indicators. |
 | ② **Sharpen my skills** | The **Deliberate practice** tab (compass, practice XP, transfers, supervision prep), the XP, focus and remarks block of the entry form and of the entry card, the “XP to assign” box and its list, the XP button in My entries, the XP invested with a person, Settings > Skills. |
-| ③ **Build my practice** | The **Network** tab, closeness, audience and topic in the profile, **Sales skills** (0 to 5 XP and a comment), the “Grow your practice” card (funnel), the **List** view of people, supervision costs, Settings > People tracking and Activity costs (real hourly rate). |
+| ③ **Build my practice** | The **Network** tab, closeness, audience and topic in the profile, **Sales skills** (0 to 5 XP and a comment), the “Grow your practice” card (funnel), the **List** view of people, the **directory of professionals** and referrals, supervision costs, Settings > People tracking and Activity costs (real hourly rate). |
 | ④ **The game** (optional) | The **Coach profile** (rank, level, achievements, wins), your **level and rank top right**, next to your avatar, and the **celebrations**. |
 | ⑤ **Language of influence** (optional) | The **Grow › Influence** page (quotes, metaphors, stories), the **quote when the notebook opens** and the “Draw a story” practice. Off at first, even for a notebook already on “All”. |
 
@@ -498,6 +498,15 @@ The **Network** tab draws the people in your notebook and what links them. It is
 - **Large notebooks.** Beyond about sixty people, only the first names of bridges, people to follow up and the largest dots are written; the others appear on hover.
 - **What your network shows.** The right-hand panel (below the graph on a narrow screen) draws four leads from the chosen grouping: **bridges** (“Ben links Entrepreneurs club and Former colleagues network”), groups **to warm up** (at least half of their members to follow up), **growth leads** (groups where nobody has yet experienced a coaching conversation: an invitation?) and **referral chains** (James → Anthony → Roman). A name opens the profile, a group highlights it.
 
+
+### The directory of professionals (module ③)
+
+To find who to refer a person to when their request is not for you: another approach (hypnosis, solution-focused coaching), or a request that calls for therapy.
+
+- **Pro tab of the profile.** Tick “In my directory of professionals”, then note what they do in one sentence, their **professions**, **approaches** and **themes** (tags to search or create; themes reuse the words of your clients' topics), your **affinities** from 1 to 5 (approach to coaching, complementarity with you, personal affinity) and why to refer to them. Unticking the box removes the person from the directory without deleting anything. A **Pro** badge marks them in the list of people.
+- **Referrals.** “→ I referred someone” or “← Someone was sent to me” records a dated card: the professional, the person (their profile, initials, or nothing), the theme and a comment. The Pro tab counts referrals **sent** and **received**; a person “referred by” this professional counts as received, only once. Referrals show as gold diamonds in the profiles' timeline, and the optional **Referrals** indicator counts them over the year.
+- **Directory view.** Relationships › People › **Directory** lists the professionals (archived ones excluded), filtered by theme, approach or profession, or by the search; those covering the most ticked themes, then the best affinities, come first. “→ Refer” records the referral. From a person's profile, Situation tab, **“Who to refer to?”** opens the directory with their topics ticked.
+- **Network.** Two more views, **Theme** and **Profession**, draw only the professionals. The “What your directory shows” panel gives the professions present on each theme (or the reverse), the **gaps in the directory** (your clients' topics that nobody covers) and the year's referrals.
 ---
 
 ## 9. Proposals and contracts
@@ -860,7 +869,8 @@ For commercial use (resale, inclusion in a paid offer, white label), contact All
 
 | Version | Date | Main changes |
 |---|---|---|
-| **4.2.0** | 16/12/2026 | Session notes and follow-up: agreements (template in Settings, adjusted at each session), commitments and leads to explore carried over until closed, “Prepare the session” screen (Today, a client's profile, the entry); notes structured with text conventions (headings, separators, toggles and toggle headings, preview, full screen); self-modelling (success, experiment, learning; difficult → supervision; to improve → next session); free supervision notes and a restorable archive. |
+| **4.3.0** | 16/12/2026 | Directory of professionals (module ③): **Pro** tab of the profile (professions, approaches, themes, affinities), dated **referrals** sent and received, **Directory** view and “Who to refer to?”, **Theme** and **Profession** views of the Network with the gaps in the directory, **Referrals** indicator. |
+| 4.2.0 | 16/12/2026 | Session notes and follow-up: agreements (template in Settings, adjusted at each session), commitments and leads to explore carried over until closed, “Prepare the session” screen (Today, a client's profile, the entry); notes structured with text conventions (headings, separators, toggles and toggle headings, preview, full screen); self-modelling (success, experiment, learning; difficult → supervision; to improve → next session); free supervision notes and a restorable archive. |
 | 4.1.0 | 16/12/2026 | Module ⑤ **Language of influence**: quotes, metaphors and stories in Grow › Influence, pasted list and starter quotes; a quote or a metaphor full screen when the notebook opens (least seen first); “Draw a story”, adjustable story elements, deliberate practice XP with the “Training” type. Coach level and rank top right (module ④). |
 | 4.0.2 | 16/12/2026 | Fix: the top bar no longer covers “Log time” or the other windows; more festive level-up (confetti over the whole screen) and “New rank” on one line. |
 | 4.0.1 | 09/12/2026 | Finishing touches: notebook name, logo and quote in the top bar, the space's tabs right below (breadcrumb removed); “Transfer XP” collapsed; game theme for XP without white backgrounds, shining bars; spacing on Today and statistics; “Piloter” translated “Manage”. |

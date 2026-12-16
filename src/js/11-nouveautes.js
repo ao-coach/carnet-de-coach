@@ -3,6 +3,10 @@
    À chaque publication : APP_VERSION +1, mettre à jour APP_SEMVER, et ajouter une entrée ici (v = APP_VERSION, s = APP_SEMVER).
    ========================================================= */
 const NEWS=[
+ {v:69,s:'4.3.0',d:'16 décembre 2026',items:[
+  {t:"Un annuaire des professionnels",p:"Dans la fiche d'une personne, l'onglet Pro : ses métiers, ses approches, ses thématiques et tes affinités. Relations › Personnes › Annuaire retrouve vers qui orienter, par thématique, approche ou métier ; depuis la fiche d'un client, « Vers qui orienter ? » coche ses problématiques."},
+  {t:"Des orientations comptées",p:"Note chaque personne que tu orientes vers un professionnel, et celles qu'il t'envoie : datées, comptées dans les deux sens, visibles dans la frise des fiches et dans l'indicateur « Orientations »."},
+  {t:"Le Réseau par thématique et par métier",p:"Deux vues de plus dans le Réseau, avec les métiers présents sur chaque thématique et les trous de ton annuaire : les problématiques de tes clients que personne ne couvre."}]},
  {v:68,s:'4.2.0',d:'16 décembre 2026',items:[
   {t:"Préparer la séance",p:"Les accords dits en début de séance, les engagements de la personne et les pistes à explorer se notent dans la saisie d'une séance. Ce qui reste ouvert revient à chaque séance jusqu'à ce que tu le clôtures. « Préparer la séance », sur Aujourd'hui ou depuis la fiche d'un client, rassemble tout : accords, engagements, pistes, ce que tu voulais améliorer, retours de supervision et dernières notes."},
   {t:"Des notes d'entretien structurées",p:"Titres (#, ##, ###), séparateurs (---) et repliables (▸), titres repliables compris, par de simples conventions de texte : les boutons au-dessus du champ les insèrent, « Aperçu » et « Grand écran » montrent le rendu, et la fiche de la personne les affiche lisibles. Ctrl+Z annule comme d'habitude."},
