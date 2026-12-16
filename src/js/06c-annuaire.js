@@ -175,7 +175,7 @@ function annSide(D){const A=D.P.filter(x=>!x.off),gl=new Map(D.G.map(g=>[g.k,g])
  const HL=[...H.values()].sort((a,b)=>b.n-a.n||byName(a.v,b.v)),Y=String(new Date().getFullYear()),X=oriYear(Y);
  return `<h2>Ce que montre ton annuaire</h2>${fil}<div class="nsum"><span>${pl(A.length,'professionnel')}</span><span>${GG.length} ${D.v=='th'?(GG.length>1?'thématiques':'thématique'):(GG.length>1?'métiers':'métier')}</span></div>`
   +sec(D.v=='th'?'Qui, par thématique':'Quoi, par métier',GG.length,D.v=='th'?'Les métiers présents sur chaque thématique : vers qui orienter, selon la demande.':'Les thématiques couvertes par chaque métier de ton annuaire.',
-   GG.slice(0,8).map(z=>`<li>${G(z.g.k)} <span>${z.m.length>1?z.m.length+' pros':'1 pro'}${z.O.length?' : '+z.O.map(esc).join(', '):''}</span></li>`).join('')+(GG.length>8?`<li class="nmore">et ${GG.length-8} autres</li>`:''),
+   GG.slice(0,8).map(z=>`<li>${G(z.g.k)} <span>${z.m.length>1?z.m.length+' pros':'1 pro'}</span>${z.O.length?`<span data-noi18n> : ${z.O.map(esc).join(', ')}</span>`:''}</li>`).join('')+(GG.length>8?`<li class="nmore">et ${GG.length-8} autres</li>`:''),
    D.v=='th'?"Aucune thématique pour l'instant : renseigne-les dans l'onglet Pro des fiches.":"Aucun métier pour l'instant : renseigne-les dans l'onglet Pro des fiches.")
   +sec("Trous de l'annuaire",HL.length,'Des problématiques de tes clients et contacts que personne de ton annuaire ne couvre.',
    HL.slice(0,6).map(h=>`<li><span class="crp prt-th" data-noi18n>${esc(h.v)}</span> <span>${h.n>1?h.n+' personnes':'1 personne'}</span></li>`).join('')+(HL.length>6?`<li class="nmore">et ${HL.length-6} autres</li>`:''),

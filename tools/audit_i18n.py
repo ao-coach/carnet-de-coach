@@ -46,7 +46,13 @@ NUM = re.compile(r"[+−-]?\d+(?:[\s  .,]\d+)*(?:\s?(?:€|%))?")
 def load_dict():
     s = (SRC / "js" / "00-i18n-dico.js").read_text(encoding="utf-8")
     i = s.index("const I18N_EN=") + len("const I18N_EN=")
-    return json.loads(s[i:s.rindex("}") + 1])
+    d = json.loads(s[i:s.rindex("}") + 1])
+    # 4.3.0 : compléments par chantier, « Object.assign(I18N_EN,{…}); » dans src/js/00x-i18n-*.js
+    for f in sorted((SRC / "js").glob("00?-i18n-*.js")):
+        t = f.read_text(encoding="utf-8")
+        a = t.index("Object.assign(I18N_EN,") + len("Object.assign(I18N_EN,")
+        d.update(json.loads(t[a:t.rindex("}") + 1]))
+    return d
 
 
 def is_french(t):
@@ -251,7 +257,7 @@ def candidates():
         for ln, t in html_texts(f.read_text(encoding="utf-8")):
             C.append((f"src/html/{f.name}", ln, t))
     for f in sorted((SRC / "js").glob("*.js")):
-        if f.name == "00-i18n-dico.js":
+        if f.name == "00-i18n-dico.js" or re.fullmatch(r"00.-i18n-.*\.js", f.name):
             continue
         s = f.read_text(encoding="utf-8")
         a = s.find("const DTX={")
