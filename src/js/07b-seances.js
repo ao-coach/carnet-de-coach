@@ -9,8 +9,9 @@
 const SUK=['eng','piste','amel','diff','rea','note'];
 const SU=()=>DB.suivi||(DB.suivi=[]);
 const suId=()=>'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const accDef=()=>typeof LANG!=='undefined'&&LANG==='en'?"Session length and end time\nConfidentiality\nGoal of the session: what do you want to leave with?\nRoles: you choose the topic, I ask the questions\nAt the end: one concrete commitment"
- :"Durée de la séance et heure de fin\nConfidentialité\nObjectif de la séance : qu'est-ce que tu veux en repartir ?\nRôles : tu choisis le sujet, je pose les questions\nEn fin de séance : un engagement concret";
+/* i18n-ok : trame proposée, donnée du carnet (créée dans la langue de l'interface) */
+const accDef=()=>typeof LANG!=='undefined'&&LANG==='en'?"Session length and end time\nConfidentiality\nGoal of the session: what do you want to leave with?\nRoles: you choose the topic, I ask the questions\nAt the end: one concrete commitment"/* i18n-ok */
+ :"Durée de la séance et heure de fin\nConfidentialité\nObjectif de la séance : qu'est-ce que tu veux en repartir ?\nRôles : tu choisis le sujet, je pose les questions\nEn fin de séance : un engagement concret";/* i18n-ok */
 /* types de saisie avec suivi de séance : Séance par défaut, réglable par type (Paramètres › Suivi des séances) ; module ① */
 const SUIVI=k=>{if(!MOD('coacher')||!TM[k]?.p)return false;const v=CFG().types[k]?.suivi;return v==null?k=='session':!!v};
 const samePid=(a,b)=>a!=null&&b!=null&&String(a)===String(b);
@@ -146,9 +147,9 @@ const SUSTL={fait:'Fait',abandonne:'Abandonné',exploree:'Explorée',laissee:'La
 const SULAB={eng:'Engagement',piste:'Piste',amel:'À améliorer',diff:'Difficile',rea:'Réussite, essai, apprentissage',note:'Note libre'};
 function renderPrep(){const p=pById(PRS?.pid);if(!p){$('prsM').classList.remove('show');PRS=null;return}
  const L=seEntries(p.id),last=L[L.length-1],OE=suOpen(p.id,'eng'),OP=suOpen(p.id,'piste'),OA=suOpen(p.id,'amel'),RE=last?SU().filter(x=>x.k=='rea'&&String(x.eid)===String(last.id)):[],RT=prepRetours(p.id);
- $('prsN').textContent=p.nom;$('prsS').textContent=L.length?`${pl(L.length,'séance')} · dernière le ${dShort(last.date)}`:'Première séance';
+ $('prsN').textContent=p.nom;$('prsS').textContent=L.length?`${pl(L.length,'séance')} · dernière le ${dShort(last.date)}`:'Première séance';/* i18n-ok : « {0} séance(s) · dernière le {1} » dans I18N_EN */
  const seg=(x,k)=>`<span class="pdseg">${SUST[k].map(([v,l])=>`<b data-prcl="${esc(x.id)}" data-v="${v}">${l}</b>`).join('')}</span>`;
- const row=(x,k)=>{const r=suRep(x);return `<div class="pdq"><span>${esc(x.t)}<small class="sele">${x.le?`le ${dShort(x.le)}`:''}${r?` <span class="serep">reporté ${r} fois</span>`:''}</small></span>${seg(x,k)}</div>`};
+ const row=(x,k)=>{const r=suRep(x);return `<div class="pdq"><span>${esc(x.t)}<small class="sele">${x.le?`<span>le ${dShort(x.le)}</span>`:''}${r?` <span class="serep">reporté ${r} fois</span>`:''}</small></span>${seg(x,k)}</div>`};
  const add=k=>PRS.add===k?`<div class="seadd"><input class="fin" data-pradd="${k}" placeholder="${k=='eng'?"Ce que la personne s'engage à faire…":'Un thème, une question à reprendre…'}"><button type="button" class="btn2" data-prok="${k}">Ajouter</button></div>`:`<button type="button" class="lnk0 addr" data-pradd0="${k}">${k=='eng'?'+ Engagement':'+ Piste'}</button>`;
  const N=[...L].reverse().find(e=>hasTxt(e.notes)||hasTxt(e.com)),RTs=PRS.all?RT:RT.slice(0,3);
  $('prsB').innerHTML=`<div class="lab">Accords <span class="lab0">· prévus pour cette séance</span>${(CFG().accords||'')!==accFor(p.id)?` <button type="button" class="lnk0" data-pracc0>Reprendre la trame</button>`:''}</div>
@@ -156,7 +157,7 @@ function renderPrep(){const p=pById(PRS?.pid);if(!p){$('prsM').classList.remove(
   <div class="lab">Engagements</div>${OE.map(x=>row(x,'eng')).join('')||'<div class="hint" style="margin:0">Aucun engagement ouvert.</div>'}${add('eng')}
   <div class="lab">Pistes à explorer</div>${OP.map(x=>row(x,'piste')).join('')||'<div class="hint" style="margin:0">Aucune piste ouverte.</div>'}${add('piste')}
   ${OA.length||RE.length?`<div class="lab">Pour moi <span class="lab0">· venu de mon auto-modélisation</span></div>${OA.map(x=>`<div class="pdq"><span><b class="sek">À améliorer</b> ${esc(x.t)}</span>${seg(x,'amel')}</div>`).join('')}${RE.map(x=>`<div class="pdq"><span><b class="sek ok">Réussite</b> ${esc(x.t)}</span></div>`).join('')}`:''}
-  ${RT.length?`<div class="lab">Retours de supervision liés à cette personne</div>${RTs.map(x=>`<div class="pdq"><span>« ${esc(x.t)} »<small class="sele">supervision du ${dShort(x.d)}${x.lab?' · '+esc(x.lab):''}${x.src?` · séance du ${dShort(x.src.date)}`:''}</small></span></div>`).join('')}${RT.length>3?`<button type="button" class="lnk0" data-prall>${PRS.all?'Voir moins':`Voir les ${RT.length} retours`}</button>`:''}`:''}
+  ${RT.length?`<div class="lab">Retours de supervision liés à cette personne</div>${RTs.map(x=>`<div class="pdq"><span>« ${esc(x.t)} »<small class="sele"><span>supervision du ${dShort(x.d)}</span>${x.lab?` · <span>${esc(x.lab)}</span>`:''}${x.src?` · <span>séance du ${dShort(x.src.date)}</span>`:''}</small></span></div>`).join('')}${RT.length>3?`<button type="button" class="lnk0" data-prall>${PRS.all?'Voir moins':`Voir les ${RT.length} retours`}</button>`:''}`:''}
   ${N?`<div class="lab">Dernières notes <span class="lab0">· ${dShort(N.date)}</span></div>${hasTxt(N.com)?`<div class="prscom">${esc(N.com)}</div>`:''}${hasTxt(N.notes)?notesHTML(N.notes):''}`:''}
   <div class="prsft"><button type="button" class="cta" style="margin:0" data-prgo>${PRS.fromLog?'Revenir à la saisie':'Commencer la saisie de la séance'}</button><button type="button" class="btn2" data-prx>Fermer</button></div>`;
  const B=$('prsB'),now=()=>new Date().toISOString();
@@ -184,10 +185,10 @@ function prsBtn(p){const b=$('pfPrep');if(!b)return;const on=!!p&&MOD('coacher')
 function renderTdSea(){const c=$('tdSea');if(!c)return;const P=MOD('coacher')?DB.personnes.filter(p=>!p.archive&&(stageOf(p)=='client'||(seEntries(p.id).length&&suOpen(p.id,'eng').length+suOpen(p.id,'piste').length))):[];
  c.classList.toggle('hide',!P.length);if(!P.length){c.innerHTML='';return}
  const R=P.map(p=>{const L=seEntries(p.id);return{p,d:L.length?L[L.length-1].date:'',n:suOpen(p.id,'eng').length,q:suOpen(p.id,'piste').length}}).sort((a,b)=>a.d.localeCompare(b.d)||byName(a.p.nom,b.p.nom));
- c.innerHTML=`<h2>Préparer une séance</h2>`+R.slice(0,5).map(r=>`<button type="button" class="tdse" data-prp="${esc(r.p.id)}"><b data-noi18n>${esc(r.p.nom)}</b><span>${r.d?`dernière séance le ${dShort(r.d)}`:'pas encore de séance'}${r.n?` · ${pl(r.n,'engagement')}`:''}${r.q?` · ${pl(r.q,'piste')}`:''}</span></button>`).join('')+(R.length>5?`<div class="hint" style="margin:6px 0 0">Les autres : depuis leur fiche, « Préparer la séance ».</div>`:'');
+ c.innerHTML=`<h2>Préparer une séance</h2>`+R.slice(0,5).map(r=>`<button type="button" class="tdse" data-prp="${esc(r.p.id)}"><b data-noi18n>${esc(r.p.nom)}</b><span><span>${r.d?`dernière séance le ${dShort(r.d)}`:'pas encore de séance'}</span>${r.n?` · <span>${pl(r.n,'engagement')}</span>`:''}${r.q?` · <span>${pl(r.q,'piste')}</span>`:''}</span></button>`).join('')+(R.length>5?`<div class="hint" style="margin:6px 0 0">Les autres : depuis leur fiche, « Préparer la séance ».</div>`:'');
  c.querySelectorAll('[data-prp]').forEach(b=>b.onclick=()=>openPrep(b.dataset.prp))}
 /* ---------- Paramètres › Suivi des séances : trame des accords, types de saisie suivis ---------- */
-const seaSum=()=>{const n=T.filter(t=>SUIVI(t.k)).length;return `${n>1?n+' types suivis':n?'1 type suivi':'aucun type suivi'} · trame des accords`};
+const seaSum=()=>{const n=T.filter(t=>SUIVI(t.k)).length;return `${n>1?n+' types suivis':n?'1 type suivi':'aucun type suivi'} · trame des accords`};/* i18n-ok : « {0} type(s) suivi(s) · trame des accords » dans I18N_EN */
 function renderSetSea(){const b=$('setSeaB');if(!b)return;const C=CFG(),TP=T.filter(t=>t.p);
  b.innerHTML=`<div class="field"><label>Trame des accords</label><div><div class="hint" style="margin:0 0 6px">Ce que tu rappelles en début de séance. Elle pré-remplit les accords d'une personne ; tu les ajustes ensuite dans « Préparer la séance » ou dans la saisie.</div>
   <textarea class="fin pdta" id="setAcc" rows="4">${esc(C.accords||'')}</textarea>${C.accords!==accDef()?'<button type="button" class="lnk0 addr" id="setAcc0" style="margin-left:0">Reprendre la trame proposée</button>':''}</div></div>

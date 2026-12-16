@@ -145,7 +145,7 @@ function unFocus(id){setFocus(id,false);const L=actsCours().filter(a=>String(a.m
 function renderSupPrep(el,inModal){const P=supPool(),box=$(el);if(!box)return;const now=()=>new Date().toISOString();
  const AR=inModal?[]:supArch(),cnt=()=>{if(!inModal)$('pdSupN').textContent=supPool().length||''};
  const addH=inModal?'':`<div class="spadd"><textarea class="fin pdta" data-spnew rows="1" placeholder="Une note pour la supervision, hors saisie : une question, un doute, une lecture…"></textarea><button type="button" class="btn2" data-spnewok>Ajouter</button></div>`;
- const arH=AR.length?`<details class="sparch"><summary>Archives (${AR.length})</summary>${AR.slice(0,40).map(x=>`<div class="spi arch" data-ak="${esc(x.key)}"><div class="cb" style="margin:0"><span>${supHead(x)}${x.it?.sid?` · vue en supervision le ${dShort(E().find(y=>String(y.id)===String(x.it.sid))?.date||'')}`:''}</span></div><div class="spx">${esc(supTxt(x)||'')}</div>${x.it?.sid?'':`<button type="button" class="lnk0 addr" data-sprest>Restaurer</button>`}</div>`).join('')}</details>`:'';
+ const arH=AR.length?`<details class="sparch"><summary>Archives (${AR.length})</summary>${AR.slice(0,40).map(x=>`<div class="spi arch" data-ak="${esc(x.key)}"><div class="cb" style="margin:0"><span>${supHead(x)}</span>${x.it?.sid?`<span> · vue en supervision le ${dShort(E().find(y=>String(y.id)===String(x.it.sid))?.date||'')}</span>`:''}</div><div class="spx">${esc(supTxt(x)||'')}</div>${x.it?.sid?'':`<button type="button" class="lnk0 addr" data-sprest>Restaurer</button>`}</div>`).join('')}</details>`:'';
  if(!P.length)box.innerHTML=addH+`<div class="hint" style="margin:0">${inModal?'Aucune remarque retenue pour cette supervision.':'Rien de retenu pour l\'instant. Dans une saisie, coche « Retenir pour la prochaine supervision » sous une remarque ou dans l\'auto-modélisation, ou ajoute une note ci-dessus.'}</div>`+arH;
  else{const on=P.filter(x=>prepOf(x.key).on).length;
  box.innerHTML=addH+`<div class="spcnt">${on} élément${on>1?'s':''} retenu${on>1?'s':''} sur ${P.length}</div>`+P.map(x=>{const pr=prepOf(x.key);return `<div class="spi ${pr.on?'':'off'}" data-k="${esc(x.key)}">
@@ -252,7 +252,7 @@ function fsSum(k,xpH){const d=PDE.d;
  if(k==='k'){if(d.type=='proposition')return `${STAT[d.statut]||'En attente'}${d.eur!==''?' · '+eur(+d.eur):''}${d.engagement_mois?' · '+d.engagement_mois+' mois':''}`;
   if(d.type=='invitation')return d.non?'A dit non':'—';
   if(d.type=='supervision')return d.gratuit?'non payante':`coût ${eur(+d.cout>0?+d.cout:(+CFG().finances.supDefaut||0))}${+d.cout>0?'':' (prix moyen)'}`}
- if(k==='se'){const n=PDE.su.length;return n?pl(n,'élément'):(d.accords||'').trim()?'accords':'—'}
+ if(k==='se'){const n=PDE.su.length;return n?pl(n,'élément'):(d.accords||'').trim()?'accords':'—'}/* i18n-ok : « {0} élément(s) » dans I18N_EN */
  return ''}
 function fsSec(k,title,body){const op=PDE.open.has(k),sum=op?'':fsSum(k);
  return `<section class="fss ${op?'op':''}" data-fss="${k}"><button type="button" class="fsh" data-fs="${k}" aria-expanded="${op}"><span class="fsc">${op?'▾':'▸'}</span><b>${title}</b>${sum?`<span class="fsum">${sum}</span>`:''}</button>${op?`<div class="fsb">${body}</div>`:''}</section>`}
