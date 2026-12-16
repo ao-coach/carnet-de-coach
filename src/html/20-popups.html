@@ -65,7 +65,7 @@
     <!-- 3.3.0 : frise des contacts sous l'en-tête, sans les débriefs -->
     <div class="pftl"><div class="pftlh">Échanges <span id="pfTLn"></span></div><div id="pfTL"></div><div class="pftll" id="pfTLL"></div></div>
   </div>
-  <div class="pctabs pftabs" id="pfTabs"><button type="button" data-pt="sit">Situation</button><button type="button" data-pt="con">Contact</button><button type="button" data-pt="notes" id="pfNT">Notes <small id="pfNN"></small></button><button type="button" data-pt="kon" id="pfKT">Contrat</button></div>
+  <div class="pctabs pftabs" id="pfTabs"><button type="button" data-pt="sit">Situation</button><button type="button" data-pt="con">Contact</button><button type="button" data-pt="notes" id="pfNT">Notes <small id="pfNN"></small></button><button type="button" data-pt="kon" id="pfKT">Contrat</button><button type="button" data-pt="pro" id="pfPT" class="m-act">Pro</button></div>
   <!-- 3.3.0 : onglet Situation (ex-Échanges) : indicateurs, XP investis, plan d'action -->
   <div class="pftab" data-pt="sit">
    <div class="pfcols pfsit">
@@ -73,6 +73,7 @@
     <div class="pfsep m-cmp"></div>
     <div class="pfR m-cmp"><div class="pflab2">XP investis avec cette personne</div><div class="pfais one" id="pfAis"></div></div>
    </div>
+   <div class="pfR m-act" id="pfOriC"></div>
    <div class="pfplan"><div class="pflab2">Plan d'action</div><div id="pfActs"></div>
     <div class="pfadd"><input class="fin" id="pfANew" placeholder="Ex. Relancer sur la proposition"><input class="fin" type="date" id="pfADate"><button class="btn2" id="pfAAdd">Ajouter</button></div></div>
   </div>
@@ -119,10 +120,38 @@
    <div id="pfKS"><div class="pflab2">Contrat en cours</div><div id="pfK"></div></div>
    <div class="pflab2">Propositions</div><div class="pfkp" id="pfKP"></div>
   </div></div>
+  <!-- 4.3.0 : onglet Pro (annuaire des professionnels, orientations) -->
+  <div class="pftab" data-pt="pro"><div class="pfR pfpro">
+   <label class="pfprc"><input type="checkbox" id="pfProOn"> Dans mon annuaire des professionnels</label>
+   <div class="hint" id="pfProH">Coche cette case pour les professionnels vers qui tu peux orienter quelqu'un, ou qui t'envoient des personnes.</div>
+   <div id="pfProB" class="pfcols"><div>
+    <label class="pflab">Ce qu'il ou elle fait<input class="fin" id="pfProQ" placeholder="En une phrase : ce que cette personne propose, et à qui"></label>
+    <div class="pflab">Métiers</div><div class="crc pfbox" id="pfProMet"></div>
+    <div class="pflab">Approches</div><div class="crc pfbox" id="pfProApp"></div>
+    <div class="pflab">Thématiques</div><div class="crc pfbox" id="pfProTh"></div>
+   </div><div class="pfsep"></div><div>
+    <div class="pflab">Affinités</div><div class="praff" id="pfProAff"></div>
+    <label class="pflab">Pourquoi l'orienter<textarea class="fin" id="pfProW" rows="3" placeholder="Ce que tu apprécies, ce qu'il faut savoir avant d'orienter quelqu'un"></textarea></label>
+   </div></div>
+   <div id="pfProO"><div class="pflab2">Orientations</div><div id="pfOri"></div></div>
+  </div></div>
   <div class="pffoot"><button class="btn2 danger" id="pfDel">Supprimer</button><button class="btn2" id="pfArch"></button><button class="btn2" id="pfSeeE">Voir ses saisies</button><button class="save" id="pfOk">Terminé</button></div>
 </div></div>
 
 <!-- 2.4.0 : traiter une relance (À relancer) -->
+<!-- 4.3.0 : carte d'orientation (j'oriente quelqu'un vers un professionnel, ou il m'envoie quelqu'un) -->
+<div class="ov" id="oriM"><div class="modal" style="width:min(520px,100%)"><div class="mh"><h2 id="oriT">Orientation</h2><button class="x" id="oriX" aria-label="Fermer">✕</button></div>
+ <div class="orif">
+  <div class="seg l" id="oriS"><button type="button" data-os="env">→ J'ai orienté quelqu'un</button><button type="button" data-os="recu">← On m'a envoyé quelqu'un</button></div>
+  <label class="pflab">Date<input class="fin" type="date" id="oriD"></label>
+  <div class="pflab" id="oriPL">Professionnel</div><div class="rpb" id="oriP"></div>
+  <div class="pflab">Qui <small>(facultatif)</small></div><div class="rpb" id="oriQ"></div>
+  <input class="fin" id="oriL" placeholder="Sans fiche : initiales, ou rien" autocomplete="off">
+  <label class="pflab">Thématique <small>(facultatif)</small><span class="cmb"><input class="fin" id="oriTh" autocomplete="off" placeholder="Pour quel sujet ?"></span></label>
+  <div class="crc" id="oriThS"></div>
+  <label class="pflab">Commentaire<input class="fin" id="oriC" placeholder="Pourquoi, ce qui a été convenu…"></label>
+ </div>
+ <div class="trfoot"><button type="button" class="btn2 danger" id="oriDel">Supprimer</button><button class="save" id="oriOk">Enregistrer</button></div></div></div>
 <div class="ov" id="trM"><div class="modal trm">
   <div class="mh"><h2 id="trTitle">Traiter</h2><button class="x" id="trClose">✕</button></div>
   <div class="trsub" id="trSub"></div>

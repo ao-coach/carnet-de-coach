@@ -225,7 +225,7 @@ const siteLink=p=>p?.site?`<a class="site" href="${esc(webUrl(p.site))}" target=
 let PFTAB='sit';
 function openFiche(id,tab,focusSujet){PFID=pById(id)?.id;if(PFID==null)return;PFTAB=tab||'sit';NFF='';qFlag('fiche');if(PFTAB=='notes')qFlag('notes');pfAvMenu(false);renderFiche();$('pfM').classList.add('show');$('pfM').querySelector('.modal').scrollTop=0;pfTL();
  if(focusSujet)setTimeout(()=>{const s=$('pfSujet');s.focus();s.setSelectionRange(s.value.length,s.value.length)},60)}
-function pfTab(k){if(k=='kon'&&$('pfKT').classList.contains('hide'))k='sit';PFTAB=k;if(k=='notes')qFlag('notes');$('pfTabs').querySelectorAll('[data-pt]').forEach(b=>b.classList.toggle('on',b.dataset.pt==k));$('pfM').querySelectorAll('.pftab').forEach(x=>x.classList.toggle('on',x.dataset.pt==k))}
+function pfTab(k){if(k=='kon'&&$('pfKT').classList.contains('hide')||k=='pro'&&!MOD('activite'))k='sit';PFTAB=k;if(k=='notes')qFlag('notes');$('pfTabs').querySelectorAll('[data-pt]').forEach(b=>b.classList.toggle('on',b.dataset.pt==k));$('pfM').querySelectorAll('.pftab').forEach(x=>x.classList.toggle('on',x.dataset.pt==k))}
 $('pfTabs').querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>pfTab(b.dataset.pt));
 function closeFiche(){pfAvMenu(false);$('pfM').classList.remove('show');PFID=null;renderAll()}
 /* frise de l'en-tête : les échanges avec la personne, sans les débriefs (dessinée à la largeur réelle, une fois la fiche affichée) */
@@ -286,7 +286,7 @@ function renderFiche(){const p=pById(PFID);if(!p)return;const mk=()=>{p.maj=new 
    <label class="pflab">Durée<select class="fin" id="pfKM">${[1,2,3,4,5,6,9,12].map(m=>`<option value="${m}" ${m==K.e.engagement_mois?'selected':''}>${m} mois</option>`).join('')}</select></label></div>`;
   const up=()=>{K.e.maj=new Date().toISOString();touch();clearTimeout(up.t);up.t=setTimeout(renderFiche,0)};
   $('pfKD').onchange=e=>{K.e.debut=e.target.value||K.e.date;up()};$('pfKN').onchange=e=>{K.e.seances=+e.target.value||null;up()};$('pfKM').onchange=e=>{K.e.engagement_mois=+e.target.value;up()}}
- pfTab(PFTAB);renderFicheNet(p,mk);prsBtn(p);
+ pfTab(PFTAB);renderFicheNet(p,mk);renderFichePro(p,mk);prsBtn(p);
  $('pfArch').textContent=p.archive?'Réactiver':'Archiver';
  $('pfArch').onclick=()=>{p.archive=!p.archive;mk();renderFiche();toast(p.archive?`${p.nom} archivé`:`${p.nom} réactivé`)};
  $('pfSeeE').onclick=()=>{const id=p.id;closeFiche();F.p.clear();F.p.add(id);goTab('list')};

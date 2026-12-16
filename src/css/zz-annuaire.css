@@ -1,0 +1,19 @@
+/* ===== 4.3.0 : annuaire des professionnels (onglet Pro, orientations, vue Annuaire, vues Thématique et Métier) ===== */
+.prt-met{--c:#4E9A6A}.prt-app{--c:#8A63B5}.prt-th{--c:#508AA8}
+button.crp{cursor:pointer;font-family:inherit}
+#pfPT.on2::after{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--am);margin-left:6px;vertical-align:middle}
+.pfprc{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;margin:2px 0 4px}
+.pfpro .pfcols{margin-top:6px}.pfpro .pflab{margin-top:12px}
+.praffr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:7px 0;font-size:13.5px}
+.praffb{display:inline-flex;gap:4px}.praffb button{width:16px;height:16px;border-radius:50%;border:1px solid #D9CFB8;background:#F1ECE2;padding:0;cursor:pointer}
+.praffb button.on{background:#D9B66A;border-color:#C9A04E}.praffb:hover button{background:#F1ECE2;border-color:#D9CFB8}
+.praffb button:hover,.praffb button:has(~ button:hover){background:#E9D29C!important;border-color:#C9A04E!important}
+.praffd{display:inline-flex;gap:2px}.praffd i{width:7px;height:7px;border-radius:50%;background:#E3DED3}.praffd i.on{background:#D9B66A}
+.oric{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-bottom:8px}
+.oric>div:not(.orib){background:#F7F5F1;border-radius:10px;padding:6px 14px;text-align:center;font-size:12.5px;color:var(--grey)}.oric>div b{display:block;font-size:20px;color:var(--jet)}
+.orib{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.oric .orib{margin:0}
+.oril{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;border:0;border-left:3px solid #D9B66A;background:#FBF8F2;border-radius:0 8px 8px 0;padding:6px 10px;margin:5px 0;font:inherit;font-size:13.5px;cursor:pointer;color:var(--jet)}
+.oril.recu{border-left-color:#508AA8;background:#F3F7FA}.oril .s{font-weight:800;color:var(--grey)}.oril small{color:var(--grey)}.oril .crp{font-size:11.5px;padding:1px 8px}
+.oril:hover{filter:brightness(.97)}
+.orif .seg{margin:0 0 6px}.orif .pflab{display:block;margin-top:12px}.orif #oriL{margin-top:6px;max-width:320px}.orif .crc{margin-top:4px}.orif small{font-weight:400;color:var(--grey);text-transform:none;letter-spacing:0}
+.oriM .crp{font-size:12px}

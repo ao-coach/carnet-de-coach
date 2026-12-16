@@ -46,3 +46,84 @@ function proVals(k){const m=new Map(),add=c=>{const f=fold(c);if(!m.has(f))m.set
  DB.personnes.forEach(p=>(p.pro?.[k]||[]).forEach(c=>add(c).n++));if(k=='th')DB.personnes.forEach(p=>prbOf(p).forEach(c=>add(c)));
  return[...m.values()].sort((a,b)=>b.n-a.n||byName(a.c,b.c))}
 const affSum=p=>PROAX.reduce((s,[k])=>s+(+p.pro?.aff?.[k]||0),0);
+
+/* ---------- choix d'une étiquette (métier, approche, thématique) : valeurs déjà utilisées, ou création ; « A; B » en ajoute plusieurs ---------- */
+function tagOpen(anchor,k,mine,add){pkClose();const el=document.createElement('div');el.className='ppk';
+ el.innerHTML=`<input class="fin ppq" placeholder="${k=='met'?'Chercher ou créer un métier…':k=='app'?'Chercher ou créer une approche…':'Chercher ou créer une thématique…'}" autocomplete="off" spellcheck="false"><div class="ppl"></div>`;document.body.appendChild(el);
+ PK.el=el;PK.anchor=anchor;PK.cfg={};PK.inp=el.querySelector('.ppq');PK.items=[];PK.i=0;const inp=PK.inp;
+ const pick=v=>{const V=proVals(k),L=prbSplit(v).map(x=>{const ex=V.find(c=>fold(c.c)===fold(x));return ex?ex.c:x});if(!L.length)return;pkClose();add(L)};
+ const draw=()=>{const raw=inp.value.trim(),q=fold(raw.replace(/[;,]/g,' ')),M=new Set(mine().map(fold)),multi=/[;,]/.test(raw),V=proVals(k);
+  const L=multi?[]:V.filter(c=>!M.has(fold(c.c))&&(!q||fold(c.c).includes(q))).slice(0,8),exact=q&&V.some(c=>fold(c.c)===q);
+  PK.items=[...L.map(c=>c.c),...(q&&!exact?[raw]:[])];if(PK.i>=PK.items.length)PK.i=0;
+  el.querySelector('.ppl').innerHTML=L.map((c,n)=>`<button type="button" class="ppi ${n==PK.i?'on':''}" data-n="${n}"><span>${esc(c.c)}</span><small>${c.n?pl(c.n,'pro'):'problématique'}</small></button>`).join('')
+   +(q&&!exact?`<button type="button" class="ppi new ${L.length==PK.i?'on':''}" data-n="${L.length}"><span>${multi?'+ Ajouter':'+ Créer'}</span><span data-noi18n>« ${esc(prbSplit(raw).join(' » « '))} »</span></button>`:'')
+   +(!PK.items.length?`<div class="ppe">${k=='met'?'Tape un métier : psychologue, hypnothérapeute, coach…':k=='app'?'Tape une approche : TCC, orienté solution, systémique…':'Tape une thématique : confiance en soi, burn-out…'}</div>`:'');
+  el.querySelectorAll('.ppi').forEach(b=>{b.onpointerdown=e=>e.preventDefault();b.onclick=()=>pick(PK.items[+b.dataset.n])});pkPos()};
+ inp.oninput=()=>{PK.i=0;draw()};
+ inp.onkeydown=e=>{const n=PK.items.length;if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();if(n){PK.i=(PK.i+(e.key=='ArrowDown'?1:-1)+n)%n;draw()}}
+  else if(e.key=='Enter'){e.preventDefault();if(n)pick(PK.items[PK.i]);else pick(inp.value)}else if(e.key=='Escape'){e.preventDefault();e.stopPropagation();pkClose()}};
+ draw();inp.focus()}
+const proPill=(k,v,x)=>`<span class="crp prt-${k}">${esc(v)}${x?`<i data-tgx="${esc(v)}" title="Retirer">✕</i>`:''}</span>`;
+const affDots=v=>`<span class="praffd">${[1,2,3,4,5].map(i=>`<i class="${i<=v?'on':''}"></i>`).join('')}</span>`;
+
+/* ---------- onglet Pro de la fiche ---------- */
+function renderFichePro(p,mk){const rf=()=>renderFichePro(p,mk),P=()=>p.pro||(p.pro={on:false}),on=isPro(p);
+ $('pfPT').classList.toggle('on2',on);
+ $('pfProOn').checked=on;$('pfProOn').onchange=e=>{P().on=e.target.checked;if(!e.target.checked&&!PROK.some(k=>p.pro[k]?.length)&&!p.pro.quoi&&!p.pro.why&&!p.pro.aff)delete p.pro;mk();rf()};
+ $('pfProH').classList.toggle('hide',on);$('pfProB').classList.toggle('hide',!on);
+ [['pfProQ','quoi'],['pfProW','why']].forEach(([id,k])=>{$(id).value=p.pro?.[k]||'';$(id).oninput=e=>{const v=e.target.value;if(v.trim())P()[k]=v;else if(p.pro)delete p.pro[k];mk()}});
+ PROK.forEach(k=>{const id={met:'pfProMet',app:'pfProApp',th:'pfProTh'}[k],L=p.pro?.[k]||[];
+  $(id).innerHTML=L.map(v=>proPill(k,v,1)).join('')+`<button type="button" class="cradd" data-tga="${k}">+ ${PRO1[k]}</button>`;
+  $(id).querySelectorAll('[data-tgx]').forEach(i=>i.onclick=()=>{const R=L.filter(v=>v!==i.dataset.tgx);if(R.length)p.pro[k]=R;else delete p.pro[k];mk();rf()});
+  $(id).querySelector('[data-tga]').onclick=e=>tagOpen(e.currentTarget,k,()=>p.pro?.[k]||[],add=>{P()[k]=prbSplit([...(p.pro[k]||[]),...add]);mk();rf()})});
+ $('pfProAff').innerHTML=PROAX.map(([k,l])=>{const v=+p.pro?.aff?.[k]||0;return `<div class="praffr"><span>${l}</span><span class="praffb" role="group">${[1,2,3,4,5].map(i=>`<button type="button" class="${i<=v?'on':''}" data-af="${k}" data-v="${i}" title="${i} / 5"></button>`).join('')}</span></div>`}).join('');
+ $('pfProAff').querySelectorAll('[data-af]').forEach(b=>b.onclick=()=>{const A={...(P().aff||{})},k=b.dataset.af,v=+b.dataset.v;if(+A[k]===v)delete A[k];else A[k]=v;if(Object.keys(A).length)p.pro.aff=A;else delete p.pro.aff;mk();rf()});
+ /* orientations avec ce professionnel */
+ const O=oriOf(p.id),n=O.env.length+O.recu.length;$('pfProO').classList.toggle('hide',!on&&!n);
+ const L=[...O.env.map(o=>({o,date:o.date,qui:o.qui,s:'env'})),...O.recu.map(x=>({...x,s:'recu'}))].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ $('pfOri').innerHTML=`<div class="oric"><div><b>${O.env.length}</b>${O.env.length>1?'envoyées':'envoyée'}</div><div><b>${O.recu.length}</b>${O.recu.length>1?'reçues':'reçue'}</div>
+  <div class="orib"><button type="button" class="btn2" data-on="env">→ J'ai orienté quelqu'un vers ${esc(netFirst(p))}</button><button type="button" class="btn2" data-on="recu">← ${esc(netFirst(p))} m'a envoyé quelqu'un</button></div></div>`
+  +L.map(x=>{const q=x.qui!=null?pById(x.qui):null,who=q?esc(q.nom):x.o?.lib?esc(x.o.lib):'<i>anonyme</i>';
+   return `<button type="button" class="oril ${x.s}" ${x.o?`data-oe="${esc(x.o.id)}"`:`data-og="${esc(x.qui)}"`}><span class="s">${x.s=='env'?'→':'←'}</span><b>${x.date?dShort(x.date):'—'}</b><span>${who}${x.o?.th?` · <span class="crp prt-th">${esc(x.o.th)}</span>`:''}${x.o?.com?` <small>· ${esc(x.o.com)}</small>`:''}${x.rp?' <small>· recommandé·e par cette personne</small>':''}</span></button>`}).join('');
+ $('pfOri').querySelectorAll('[data-on]').forEach(b=>b.onclick=()=>oriOpen({sens:b.dataset.on,pro:p.id},renderFiche));
+ $('pfOri').querySelectorAll('[data-oe]').forEach(b=>b.onclick=()=>{const o=DB.orient.find(x=>String(x.id)===b.dataset.oe);if(o)oriOpen(o,renderFiche)});
+ $('pfOri').querySelectorAll('[data-og]').forEach(b=>b.onclick=()=>openFiche(b.dataset.og));
+ /* orientations vécues par cette personne (onglet Situation) */
+ const C=oriFor(p.id).sort((a,b)=>b.date.localeCompare(a.date)),showC=!isPro(p)||C.length;$('pfOriC').classList.toggle('hide',!showC);
+ if(showC){$('pfOriC').innerHTML=`<div class="pflab2">Orientations</div>`+C.map(o=>{const r=pById(o.pro);return `<button type="button" class="oril ${o.sens}" data-oe="${esc(o.id)}"><span class="s">${o.sens=='env'?'→':'←'}</span><b>${dShort(o.date)}</b><span>${o.sens=='env'?'Orienté·e vers':'Envoyé·e par'} ${esc(r?.nom||'?')}${o.th?` · <span class="crp prt-th">${esc(o.th)}</span>`:''}</span></button>`}).join('')
+  +`<div class="orib"><button type="button" class="lnk0" id="pfOriAdd">+ Noter une orientation</button></div>`;
+  $('pfOriC').querySelectorAll('[data-oe]').forEach(b=>b.onclick=()=>{const o=DB.orient.find(x=>String(x.id)===b.dataset.oe);if(o)oriOpen(o,renderFiche)});
+  $('pfOriAdd').onclick=()=>oriOpen({sens:'env',qui:p.id},renderFiche);}}
+
+/* ---------- carte d'orientation ---------- */
+const ORI={o:null,d:null,after:null};
+function oriOpen(o,after){pkClose();const isNew=!o.id;ORI.o=isNew?null:o;ORI.after=after;
+ ORI.d={sens:o.sens||'env',date:o.date||today(),pro:o.pro??null,qui:o.qui??null,lib:o.lib||'',th:o.th||'',com:o.com||''};
+ $('oriDel').classList.toggle('hide',isNew);$('oriD').value=ORI.d.date;$('oriL').value=ORI.d.lib;$('oriTh').value=ORI.d.th;$('oriC').value=ORI.d.com;
+ oriDraw();$('oriM').classList.add('show')}
+function oriPerson(box,key,ph,boost){const d=ORI.d,v=d[key]!=null?pById(d[key]):null;
+ if(v){box.innerHTML=`<span class="rpv">${avatar(v,26)}<span class="nm">${esc(v.nom)}</span><i data-x title="Retirer">✕</i></span>`;box.querySelector('[data-x]').onclick=()=>{d[key]=null;oriDraw()};return}
+ box.innerHTML=`<input class="fin" placeholder="${ph}" autocomplete="off">`;const q=box.querySelector('input');
+ const cfg=()=>({input:1,cur:null,boost:boost(),onPick:id=>{const o=key=='pro'?d.qui:d.pro;if(o!=null&&String(o)===String(id)){toast('Choisis une autre personne');return}d[key]=id;oriDraw()}});
+ q.oninput=()=>{PK.i=0;if(q.value.trim())pkOpen(q,cfg());else pkClose()};q.onfocus=()=>{if(q.value.trim())pkOpen(q,cfg())};q.onkeydown=e=>{if(PK.el&&PK.inp===q)pkKey(e)}}
+function oriDraw(){const d=ORI.d,pro=d.pro!=null?pById(d.pro):null;
+ $('oriT').textContent=d.sens=='env'?'J\'ai orienté quelqu\'un':'On m\'a envoyé quelqu\'un';
+ $('oriPL').textContent=d.sens=='env'?'Vers quel professionnel':'Quel professionnel';
+ $('oriS').querySelectorAll('[data-os]').forEach(b=>{b.classList.toggle('on',b.dataset.os==d.sens);b.onclick=()=>{d.sens=b.dataset.os;oriDraw()}});
+ oriPerson($('oriP'),'pro','Rechercher un professionnel…',()=>DB.personnes.filter(isPro).map(p=>p.id));
+ oriPerson($('oriQ'),'qui','Rechercher une personne…',()=>[]);$('oriL').classList.toggle('hide',d.qui!=null);
+ const T=pro?.pro?.th||[];$('oriThS').innerHTML=T.filter(t=>fold(t)!==fold($('oriTh').value)).map(t=>`<button type="button" class="crp prt-th" data-ot="${esc(t)}">${esc(t)}</button>`).join('');
+ $('oriThS').querySelectorAll('[data-ot]').forEach(b=>b.onclick=()=>{$('oriTh').value=b.dataset.ot;oriDraw()})}
+function oriClose(){pkClose();$('oriM').classList.remove('show');ORI.o=ORI.d=null}
+$('oriX').onclick=oriClose;$('oriM').onclick=e=>{if(e.target==$('oriM'))oriClose()};
+$('oriOk').onclick=()=>{const d=ORI.d;if(!d)return;if(d.pro==null){toast('Choisis le professionnel');$('oriP').querySelector('input')?.focus();return}
+ const date=$('oriD').value||today(),now=new Date().toISOString(),pro=pById(d.pro),o=ORI.o||{id:nextId(DB.orient=DB.orient||[])};
+ Object.assign(o,{date,sens:d.sens,pro:d.pro,qui:d.qui,maj:now});
+ [['lib',d.qui==null?$('oriL').value:''],['th',$('oriTh').value],['com',$('oriC').value]].forEach(([k,v])=>{v=String(v||'').replace(/\s+/g,' ').trim();if(v)o[k]=v;else delete o[k]});
+ if(!ORI.o)DB.orient.push(o);
+ /* le professionnel choisi rejoint l'annuaire ; une personne envoyée par lui est aussi « recommandée par » lui, si rien n'est encore noté */
+ if(pro&&!isPro(pro)){pro.pro={...(pro.pro||{}),on:true};pro.maj=now;toast(`${pro.nom} rejoint ton annuaire`)}
+ const q=d.qui!=null?pById(d.qui):null;if(d.sens=='recu'&&q&&!q.reco_par){q.reco_par={pid:d.pro,mode:'reco'};q.maj=now}
+ touch();const after=ORI.after;oriClose();if(after)after()};
+$('oriDel').onclick=()=>{const o=ORI.o;if(!o)return;const L=DB.orient,i=L.indexOf(o),after=ORI.after;if(i<0)return;L.splice(i,1);DB.supprimes.o=DB.supprimes.o||{};DB.supprimes.o[String(o.id)]=new Date().toISOString();touch();oriClose();if(after)after();
+ toast('Orientation supprimée','Annuler',()=>{if(DB.orient.some(x=>String(x.id)===String(o.id)))return;DB.orient.splice(Math.min(i,DB.orient.length),0,o);delete DB.supprimes.o[String(o.id)];touch();if(after)after()})};
