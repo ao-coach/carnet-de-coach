@@ -247,6 +247,7 @@ function migrate(d){
      trame des accords (Paramètres) ; rien d'existant n'est modifié, d'où pas de changement de version_schema */
   d.suivi=Array.isArray(d.suivi)?d.suivi.filter(x=>isObj(x)&&x.id!=null&&SUK.includes(x.k)):[];d.supprimes.s=isObj(d.supprimes.s)?d.supprimes.s:{};
   if(typeof c.accords!='string')c.accords=accDef();
+  annMigrate(d);   /* 4.3.0 : annuaire des professionnels et orientations */
   d.version_schema=VERSION;return d;
 }
 

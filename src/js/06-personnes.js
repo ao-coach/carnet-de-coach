@@ -394,6 +394,8 @@ function delPerson(p){const n=E().filter(e=>e.pid==p.id).length,en=LANG==='en';
   :`Supprimer ${p.nom} ?\n\n${n?`${n>1?`Ses ${n} saisies sont conservées`:'Sa saisie est conservée'} (tes heures et statistiques ne changent pas), sans personne associée.`:'Aucune saisie ne lui est liée.'}\nCette action est définitive.`;
  if(!confirm(msg))return;const now=new Date().toISOString();
  E().forEach(e=>{if(e.pid==p.id){e.pid=null;e.psup=true;e.maj=now}});(DB.actions||[]).forEach(a=>{if(a.pid==p.id){delete a.pid;a.maj=now}});suPerDel(DB,p.id,now);
+ /* 4.3.0 : ses orientations comme professionnel disparaissent ; orientée, elle devient anonyme */
+ DB.supprimes.o=DB.supprimes.o||{};DB.orient=(DB.orient||[]).filter(o=>{if(String(o.pro)===String(p.id)){DB.supprimes.o[String(o.id)]=now;return false}if(o.qui!=null&&String(o.qui)===String(p.id)){o.qui=null;o.maj=now}return true});
  DB.personnes=DB.personnes.filter(x=>x.id!==p.id);DB.supprimes.p[String(p.id)]=now;F.p.delete(p.id);
  closeFiche();toast(en?`${p.nom} deleted`:`${p.nom} supprimé·e`)}
 $('pfClose').onclick=closeFiche;$('pfOk').onclick=closeFiche;$('pfM').onclick=e=>{if(e.target==$('pfM'))closeFiche()};

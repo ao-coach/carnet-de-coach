@@ -2146,6 +2146,7 @@ function migrate(d){
      trame des accords (Paramètres) ; rien d'existant n'est modifié, d'où pas de changement de version_schema */
   d.suivi=Array.isArray(d.suivi)?d.suivi.filter(x=>isObj(x)&&x.id!=null&&SUK.includes(x.k)):[];d.supprimes.s=isObj(d.supprimes.s)?d.supprimes.s:{};
   if(typeof c.accords!='string')c.accords=accDef();
+  annMigrate(d);   /* 4.3.0 : annuaire des professionnels et orientations */
   d.version_schema=VERSION;return d;
 }
 
@@ -2323,7 +2324,7 @@ function inPlace(o,n){
 function adoptDB(n){if(!DB){DB=n;return}inPlace(DB,n)}
 function mergeDB(A,B,base,prefA){
   const [N,O]=(A.enregistre_le||'')>=(B.enregistre_le||'')?[A,B]:[B,A],R=JSON.parse(JSON.stringify(N));
-  const sup={e:{...(O.supprimes?.e||{}),...(N.supprimes?.e||{})},a:{...(O.supprimes?.a||{}),...(N.supprimes?.a||{})},p:{...(O.supprimes?.p||{}),...(N.supprimes?.p||{})},t:{...(O.supprimes?.t||{}),...(N.supprimes?.t||{})},m:{...(O.supprimes?.m||{}),...(N.supprimes?.m||{})},i:{...(O.supprimes?.i||{}),...(N.supprimes?.i||{})},s:{...(O.supprimes?.s||{}),...(N.supprimes?.s||{})}};R.supprimes=sup;
+  const sup={e:{...(O.supprimes?.e||{}),...(N.supprimes?.e||{})},a:{...(O.supprimes?.a||{}),...(N.supprimes?.a||{})},p:{...(O.supprimes?.p||{}),...(N.supprimes?.p||{})},t:{...(O.supprimes?.t||{}),...(N.supprimes?.t||{})},m:{...(O.supprimes?.m||{}),...(N.supprimes?.m||{})},i:{...(O.supprimes?.i||{}),...(N.supprimes?.i||{})},s:{...(O.supprimes?.s||{}),...(N.supprimes?.s||{})},o:{...(O.supprimes?.o||{}),...(N.supprimes?.o||{})}};R.supprimes=sup;
   const remap={},eremap={},fromO=new Set();let added=0;
   (O.personnes||[]).forEach(p=>{if(sup.p[String(p.id)])return;const q=R.personnes.find(x=>String(x.id)===String(p.id));
     if(q&&(byName(q.nom,p.nom)==0||(q.maj&&p.maj))){if((p.maj||'')>(q.maj||'')){Object.assign(q,JSON.parse(JSON.stringify(p)));fromO.add(q)}return}
@@ -2349,6 +2350,7 @@ function mergeDB(A,B,base,prefA){
   /* 4.2.0 : suivi des séances, élément par élément (le plus récent gagne) ; personnes et saisies renumérotées de l'autre copie suivies */
   {const mp=x=>{const y={...x};if(y.pid!=null&&remap[y.pid]!=null)y.pid=remap[y.pid];['eid','cid','sid'].forEach(k=>{if(y[k]!=null&&eremap[String(y[k])]!=null)y[k]=eremap[String(y[k])]});return y};
    R.suivi=mergeList(Array.isArray(R.suivi)?R.suivi:[],(O.suivi||[]).map(mp),'s',()=>true);Object.keys(sup.p).forEach(id=>suPerDel(R,id,''))}
+  annMerge(R,O,remap,sup,mergeList);   /* 4.3.0 : orientations */
   SECTIONS.forEach(k=>{if(A[k]===undefined&&B[k]===undefined)return;R[k]=base?m3(base[k],A[k],B[k]):prefA?m3(null,A[k],B[k]):m3(null,N[k],O[k])});
   /* 3.0.0 : transferts d'XP réunis par identifiant (fusion de la section pd), sans faire réapparaître un transfert annulé */
   if(isObj(R.pd)){const L=[...(Array.isArray(R.pd.transferts)?R.pd.transferts:[])],seen=new Set(L.map(t=>String(t?.id)));
@@ -3610,6 +3612,8 @@ function delPerson(p){const n=E().filter(e=>e.pid==p.id).length,en=LANG==='en';
   :`Supprimer ${p.nom} ?\n\n${n?`${n>1?`Ses ${n} saisies sont conservées`:'Sa saisie est conservée'} (tes heures et statistiques ne changent pas), sans personne associée.`:'Aucune saisie ne lui est liée.'}\nCette action est définitive.`;
  if(!confirm(msg))return;const now=new Date().toISOString();
  E().forEach(e=>{if(e.pid==p.id){e.pid=null;e.psup=true;e.maj=now}});(DB.actions||[]).forEach(a=>{if(a.pid==p.id){delete a.pid;a.maj=now}});suPerDel(DB,p.id,now);
+ /* 4.3.0 : ses orientations comme professionnel disparaissent ; orientée, elle devient anonyme */
+ DB.supprimes.o=DB.supprimes.o||{};DB.orient=(DB.orient||[]).filter(o=>{if(String(o.pro)===String(p.id)){DB.supprimes.o[String(o.id)]=now;return false}if(o.qui!=null&&String(o.qui)===String(p.id)){o.qui=null;o.maj=now}return true});
  DB.personnes=DB.personnes.filter(x=>x.id!==p.id);DB.supprimes.p[String(p.id)]=now;F.p.delete(p.id);
  closeFiche();toast(en?`${p.nom} deleted`:`${p.nom} supprimé·e`)}
 $('pfClose').onclick=closeFiche;$('pfOk').onclick=closeFiche;$('pfM').onclick=e=>{if(e.target==$('pfM'))closeFiche()};
@@ -4004,6 +4008,54 @@ function netFilter(k){NET.fil=NET.fil==k||k==null?null:k;netTipX();renderNet()}
  $('netLog').onclick=()=>$('openLog').click();
  $('netSide').addEventListener('click',ev=>{const a=ev.target.closest('[data-pid]');if(a){openFiche(a.dataset.pid);return}const g=ev.target.closest('[data-g]');if(g){netFilter(g.dataset.g);return}if(ev.target.id=='netFilX')netFilter(null)});
 })();
+/* =========================================================
+   ANNUAIRE DES PROFESSIONNELS (4.3.0) : onglet « Pro » de la fiche, orientations,
+   vue Annuaire de Personnes (« Vers qui orienter ? »), vues Thématique et Métier du Réseau.
+   Données :
+   - p.pro = {on, quoi, met:[], app:[], th:[], aff:{a,c,p} (0 à 5), why} : fiche pro de la personne
+     (on = dans l'annuaire ; décocher garde le reste) ;
+   - DB.orient = [{id, date, sens:'env'|'recu', pro:pid, qui:pid|null, lib, th, com, maj}] : cartes d'orientation,
+     registre de suppression supprimes.o. Une orientation reçue pour une personne qui a une fiche,
+     c'est aussi son « recommandé·e par » : comptée une seule fois.
+   Ajouts seulement : une version antérieure lit le carnet et garde ces champs (version_schema inchangé).
+   ========================================================= */
+const PROK=['met','app','th'];
+const PROL={met:'Métiers',app:'Approches',th:'Thématiques'},PRO1={met:'métier',app:'approche',th:'thématique'};
+const PROAX=[['a',"Approche de l'accompagnement"],['c','Complémentarité avec moi'],['p','Affinité personnelle']];
+const isPro=p=>!!(p&&p.pro&&p.pro.on);
+/* normalisation (migration, fusion) : listes en étiquettes sans « ; » ni « , », affinités entières de 0 à 5 */
+function proNorm(p){const P=p.pro;if(P==null)return;if(typeof P!='object'||Array.isArray(P)){delete p.pro;return}
+ P.on=!!P.on;['quoi','why'].forEach(k=>{if(P[k]==null)delete P[k];else P[k]=String(P[k])});
+ PROK.forEach(k=>{const L=prbSplit(P[k]);if(L.length)P[k]=L;else delete P[k]});
+ const A=isObj(P.aff)?P.aff:{},o={};PROAX.forEach(([k])=>{const v=Math.max(0,Math.min(5,Math.round(+A[k]||0)));if(v)o[k]=v});
+ if(Object.keys(o).length)P.aff=o;else delete P.aff}
+function oriNorm(L,P){const ids=new Set((P||[]).map(p=>String(p.id))),seen=new Set();
+ return(Array.isArray(L)?L:[]).filter(o=>o&&typeof o=='object'&&o.id!=null&&o.pro!=null&&ids.has(String(o.pro))&&/^\d{4}-\d\d-\d\d$/.test(String(o.date||''))&&!seen.has(String(o.id))&&seen.add(String(o.id)))
+  .map(o=>{o.sens=o.sens=='recu'?'recu':'env';if(o.qui!=null&&(!ids.has(String(o.qui))||String(o.qui)===String(o.pro)))o.qui=null;
+   ['lib','th','com'].forEach(k=>{if(o[k]==null||!String(o[k]).trim())delete o[k];else o[k]=String(o[k])});return o})}
+function annMigrate(d){d.personnes.forEach(proNorm);d.supprimes.o=isObj(d.supprimes.o)?d.supprimes.o:{};
+ d.orient=oriNorm(d.orient,d.personnes).filter(o=>!d.supprimes.o[String(o.id)])}
+/* fusion : cartes réunies par identifiant (renumérotées si deux cartes différentes ont le même), personnes suivies
+   dans leurs renumérotations ; une carte dont le professionnel a été supprimé disparaît, la personne orientée devient anonyme */
+function annMerge(R,O,remap,sup,mergeList){const rm=v=>v!=null&&remap[v]!=null?remap[v]:v;
+ R.orient=mergeList(Array.isArray(R.orient)?R.orient:[],(Array.isArray(O.orient)?O.orient:[]).map(o=>({...o,pro:rm(o.pro),qui:rm(o.qui)})),'o',
+  (r,x)=>r.date===x.date&&r.sens===x.sens&&String(r.pro)===String(x.pro)&&String(r.qui??'')===String(x.qui??'')&&(r.lib||'')===(x.lib||''));
+ R.orient=oriNorm(R.orient,R.personnes)}
+/* orientations d'un professionnel : envoyées (cartes) et reçues (cartes + « recommandé·e par » ce pro, sans doublon) */
+function oriOf(pid){const k=String(pid),C=(DB.orient||[]).filter(o=>String(o.pro)===k);
+ const env=C.filter(o=>o.sens=='env'),rc=C.filter(o=>o.sens=='recu'),R=[],seen=new Set();
+ rc.forEach(o=>{if(o.qui!=null)seen.add(String(o.qui));R.push({o,date:o.date,qui:o.qui})});
+ DB.personnes.forEach(x=>{if(x.reco_par&&String(x.reco_par.pid)===k&&!seen.has(String(x.id)))R.push({o:null,date:pEntries(x.id)[0]?.date||'',qui:x.id,rp:1})});
+ return{env,recu:R}}
+/* toutes les orientations datées d'une année (indicateur) */
+function oriYear(Y){let e=0,r=0;DB.personnes.filter(isPro).forEach(p=>{const O=oriOf(p.id);e+=O.env.filter(o=>!Y||o.date.startsWith(Y)).length;r+=O.recu.filter(x=>!Y||(x.date||'').startsWith(Y)).length});return{e,r}}
+/* orientations vécues par une personne (repères de sa fiche) */
+const oriFor=pid=>(DB.orient||[]).filter(o=>o.qui!=null&&String(o.qui)===String(pid));
+/* valeurs déjà utilisées d'une liste (les plus fréquentes d'abord) ; les thématiques partagent le vocabulaire des problématiques */
+function proVals(k){const m=new Map(),add=c=>{const f=fold(c);if(!m.has(f))m.set(f,{c,n:0});return m.get(f)};
+ DB.personnes.forEach(p=>(p.pro?.[k]||[]).forEach(c=>add(c).n++));if(k=='th')DB.personnes.forEach(p=>prbOf(p).forEach(c=>add(c)));
+ return[...m.values()].sort((a,b)=>b.n-a.n||byName(a.c,b.c))}
+const affSum=p=>PROAX.reduce((s,[k])=>s+(+p.pro?.aff?.[k]||0),0);
 /* =========================================================
    PRATIQUE DÉLIBÉRÉE (1.5.0) : boussole de pratique (XP depuis 3.0.0), focus, actions,
    remarques par compétence, préparation de la supervision
