@@ -114,7 +114,7 @@ Le reste se découvre en l'utilisant. Le **carnet de route**, en bas à droite, 
 
 | Chapitre | Missions |
 |---|---|
-| 1. Premiers pas | Enregistrer ton premier entretien, le relier à une personne, écrire une note, regarder ton suivi d'activité, ouvrir la fiche d'une personne, reprendre ton expérience d'avant l'outil (ou dire que tu débutes), choisir où ranger ton carnet, le protéger par un mot de passe. |
+| 1. Premiers pas | Enregistrer ton premier entretien, le relier à une personne, écrire une note, préparer une séance (module ①), regarder ton suivi d'activité, ouvrir la fiche d'une personne, reprendre ton expérience d'avant l'outil (ou dire que tu débutes), choisir où ranger ton carnet, le protéger par un mot de passe. |
 | 2. Développer ton activité | Comprendre ton pipeline (voir ci-dessous), enregistrer un contact réseau, donner un rythme de contact à une personne, enregistrer une invitation, envoyer une proposition, la suivre jusqu'à la réponse ; regarder ton réseau (module ③). |
 | 3. Pratiquer délibérément (module ②) | Compléter ton profil de coach (avec ④), nommer au moins 3 compétences, répartir tes premiers XP, choisir un focus, créer une action, noter une remarque et la retenir pour la supervision, enregistrer une supervision préparée. |
 | 4. Piloter (module ①) | Choisir tes indicateurs, fixer ton objectif prioritaire, renseigner tes coûts (avec ③). |
@@ -182,7 +182,7 @@ Le carnet s'ouvre sur **Aujourd'hui**. En haut, une barre sombre réunit le nom 
 
 | Où | Ce que tu y trouves |
 |---|---|
-| **Aujourd'hui** | Tes trois repères (heures de coaching, pratique délibérée, conversations), les premières personnes à relancer avec « Traiter », ton objectif prioritaire, ta prochaine action, ta dernière saisie, et trois portes vers les espaces. |
+| **Aujourd'hui** | Tes trois repères (heures de coaching, pratique délibérée, conversations), la carte « Préparer une séance » (module ①), les premières personnes à relancer avec « Traiter », ton objectif prioritaire, ta prochaine action, ta dernière saisie, et trois portes vers les espaces. |
 | **Piloter** | [Tableau de bord](#5-piloter--tableau-de-bord) (module ①), [Suivi d'activité](#6-piloter--suivi-dactivité) avec l'entonnoir (module ③) et tes statistiques détaillées (module ④), [Mes saisies](#7-piloter--mes-saisies). |
 | **Relations** | [Personnes](#8-relations--personnes-à-relancer-réseau) et leur pipeline, À relancer (la liste complète), Réseau (module ③). |
 | **Progresser** | [Compétences](#10-progresser--pratique-délibérée) (boussole, focus, actions), XP de pratique, Supervision (module ②). |
@@ -210,6 +210,14 @@ C'est le geste quotidien : après chaque entretien, clique sur **« + Enregistre
   - Elle est **obligatoire** pour une rencontre, une invitation, une conversation, une proposition, une séance ou un débrief ; facultative pour une supervision et pour les types que tu ajoutes. Le réglage se change type par type (voir [Paramètres](#13-paramètres-menu-), colonne « Personne »).
 - **Ce qu'on a vu.** Une ligne : thème, déclic, pattern repéré. Pour une rencontre réseau, la zone accepte plusieurs lignes (qui, dans quel contexte, ce qui s'est dit, la suite) et s'agrandit avec ton texte.
 - **Notes sur l'entretien.** Une grande zone facultative, pour tout ce que tu veux garder en mémoire. Elle se retrouve dans la fiche de la saisie (Mes saisies, bouton « Notes »), dans l'export CSV et dans l'import CSV (colonne « Notes »).
+  - Des conventions de texte simples la structurent : `---` trace un séparateur ; `#`, `##`, `###` font des titres ; `▸ Titre` crée un repliable, dont le contenu se met en retrait avec Tab (Maj+Tab le ressort) ; `▾ Titre`, un repliable déplié ; `▸ ## Titre` replie toute une partie, jusqu'au titre suivant de même niveau ou au séparateur ; `- ` fait une liste, `**gras**` du gras. Taper `> ` en début de ligne donne `▸`.
+  - Les boutons au-dessus de la zone insèrent un séparateur, un titre (un nouveau clic passe de `#` à `##`, puis `###`) ou un repliable ; **Aperçu** montre le rendu, **Grand écran** ouvre l'écriture en grand avec l'aperçu à côté. Ctrl+Z annule comme d'habitude, et le texte reste tel que tu l'as tapé.
+- **Suivi de séance** (module ①, type Session par défaut, réglable dans Paramètres › Suivi des séances), une fois la personne choisie :
+  - **Accords** : ceux dits ou prévus en début de séance, pré-remplis par ceux de la séance précédente, ou par la trame des Paramètres.
+  - **Depuis la dernière séance** : les engagements et les pistes encore ouverts. **Fait** / **Abandonné** et **Explorée** / **Laissée** les clôturent ; sans réponse, ils restent ouverts et reviennent à la séance suivante (« reporté 2 fois »). « À améliorer » de la séance précédente est considéré comme vu, sauf si tu cliques sur **Garder**.
+  - **Engagements pris aujourd'hui** et **Pistes à explorer** : « + Engagement », « + Piste » ; Entrée en ajoute un autre.
+  - **Auto-modélisation** : **Réussite, essai, apprentissage** (ce qui s'est bien passé, ce que tu as testé et appris), **Ce qui a été difficile** (case « Retenir pour la prochaine supervision », cochée par défaut) et **À améliorer la prochaine fois**, repris dans « Préparer la séance » suivante avec la même personne.
+  - Dans Mes saisies, la fiche de la saisie (partie **Séance**) permet de corriger les accords et le texte de ce qui a été noté, ou de le supprimer.
 - **Suivi.** Cases « CR envoyé » et « Synthèse écrite », pour les entretiens en face à face.
 - **Réponse** (Invitation). Case « Elle a dit non » si la personne décline. Tu peux la cocher plus tard, dans la fiche de la saisie (Mes saisies). Tes non sont comptés dans Suivi d'activité.
 - **Actions de pratique délibérée.** Pour chacune de tes actions en cours qui concerne ce type d'entretien : **Oui**, **En partie** ou **Non**. Un nouveau clic sur la réponse l'efface. C'est le plus rapide : commence par là.
@@ -465,6 +473,18 @@ Puis quatre onglets. La fiche s'ouvre sur **Situation** ; « Préparer », dans 
 
 Tout est enregistré pendant la frappe.
 
+### Préparer la séance
+
+« Préparer la séance » s'ouvre depuis la carte d'Aujourd'hui (tes clients en cours, celui vu il y a le plus longtemps d'abord), depuis le bouton en haut de la fiche d'un client, ou depuis la saisie d'une séance. Elle rassemble :
+
+- les **accords** prévus, modifiables (« Reprendre la trame » revient à celle des Paramètres) ;
+- les **engagements** et les **pistes** ouverts, à clore sur place, ou à ajouter ;
+- **Pour moi** : ce que tu voulais améliorer, et la réussite de la dernière séance ;
+- les **retours de supervision** nés de séances avec cette personne ;
+- les **dernières notes**, lisibles (titres, repliables).
+
+« Commencer la saisie de la séance » ouvre la saisie avec le type et la personne. Supprimer une personne supprime ses engagements et ses pistes ; tes notes d'auto-modélisation restent, sans personne.
+
 ### L'onglet Réseau (module ③)
 
 L'onglet **Réseau** dessine les personnes de ton carnet et ce qui les relie. Il est masqué sans le module ③ « Créer mon activité ». Rien n'y est saisi : tout vient des fiches (cercles, proximité, public, problématique, « Recommandé·e ou présenté·e par ») et de tes saisies.
@@ -559,10 +579,11 @@ En cliquant sur une compétence (boussole, focus, ou fiche) :
 
 ### Préparer la prochaine supervision
 
-- Toutes les remarques où tu as coché **« Retenir pour la prochaine supervision »** arrivent ici, de la plus récente à la plus ancienne.
+- Toutes les remarques où tu as coché **« Retenir pour la prochaine supervision »** arrivent ici, de la plus récente à la plus ancienne, avec ce que tu as retenu de ton auto-modélisation (réussite, difficile).
+- En haut, ajoute des **notes libres**, hors saisie : une question, un doute, une lecture.
 - **Décoche** celles que tu ne veux pas aborder.
 - Après la supervision, écris sous chaque remarque **ce que tu en retiens**. « → En faire une action » crée une action à partir de ce que tu as retenu.
-- **Enregistrer la supervision** ouvre la saisie de supervision : les remarques cochées et ce que tu en retiens y sont joints. Les remarques décochées sortent de la liste et restent dans l'historique de leur compétence.
+- **Enregistrer la supervision** ouvre la saisie de supervision : les remarques cochées et ce que tu en retiens y sont joints. Les éléments décochés, ou ceux que tu archives d'un clic (« Archiver »), vont dans les **Archives**, en bas, d'où « Restaurer » les remet dans la préparation ; les remarques restent aussi dans l'historique de leur compétence.
 - Ce que tu en retiens réapparaît dans l'historique de chaque compétence, comme retour de supervision.
 
 ### Langage d'influence (module ⑤)
@@ -739,6 +760,7 @@ Les blocs vont par deux, dans cet ordre ; **Mon carnet** (les modules et les rac
 Quelques précisions :
 
 - **Compte dans** décide dans quel indicateur les heures d'un type sont additionnées : heures de coaching, pratique délibérée, développement ou autre. Pour un type que tu as ajouté, il fixe aussi ses XP : ×2 en heures de coaching, ×1 en pratique délibérée, aucun sinon.
+- **Suivi des séances** (module ①) : la trame des accords, ce que tu rappelles en début de séance, et les types de saisie qui ont un suivi de séance (Session par défaut).
 - **Notes longues** : pour les types cochés, « Ce qu'on a vu » s'écrit sur plusieurs lignes (la touche Entrée passe à la ligne), dans la saisie comme dans Mes saisies. Cochée par défaut pour la rencontre réseau seulement.
 - **Personne** : obligatoire ou facultative à la saisie. Par défaut, obligatoire pour la rencontre, l'invitation, la conversation, la proposition, la séance et le débrief ; facultative pour la supervision et les types que tu ajoutes.
 - **Les couleurs des types** suivent automatiquement la palette et l'ordre d'importance, tant que tu ne retouches pas une couleur à la main.
@@ -838,7 +860,8 @@ Pour un usage commercial (revente, intégration dans une offre payante, marque b
 
 | Version | Date | Principales évolutions |
 |---|---|---|
-| **4.1.0** | 16/12/2026 | Module ⑤ **Langage d'influence** : citations, métaphores et histoires dans Progresser › Influence, liste collée et citations de départ ; une citation ou une métaphore en plein écran à l'ouverture du carnet (les moins vues d'abord) ; « Tirer une histoire », éléments d'histoire réglables, XP de pratique délibérée avec le type « Entraînement ». Niveau et rang du coach en haut à droite (module ④). |
+| **4.2.0** | 16/12/2026 | Notes d'entretien et suivi des séances : accords (trame dans les Paramètres, ajustés à chaque séance), engagements et pistes à explorer reportés jusqu'à leur clôture, écran « Préparer la séance » (Aujourd'hui, fiche d'un client, saisie) ; notes structurées par conventions de texte (titres, séparateurs, repliables et titres repliables, aperçu, grand écran) ; auto-modélisation (réussite, essai, apprentissage ; difficile → supervision ; à améliorer → séance suivante) ; notes de supervision libres et archives restaurables. |
+| 4.1.0 | 16/12/2026 | Module ⑤ **Langage d'influence** : citations, métaphores et histoires dans Progresser › Influence, liste collée et citations de départ ; une citation ou une métaphore en plein écran à l'ouverture du carnet (les moins vues d'abord) ; « Tirer une histoire », éléments d'histoire réglables, XP de pratique délibérée avec le type « Entraînement ». Niveau et rang du coach en haut à droite (module ④). |
 | 4.0.2 | 16/12/2026 | Correctif : le bandeau du haut ne recouvre plus « Enregistrer un temps » ni les autres fenêtres ; passage de niveau plus festif (confettis sur tout l'écran) et « Nouveau rang » sur une ligne. |
 | 4.0.1 | 09/12/2026 | Finitions : nom, logo et citation du carnet dans le bandeau, onglets de l'espace juste dessous (fil d'Ariane supprimé) ; « Transférer des XP » replié ; thème jeu des XP sans fonds blancs, barres brillantes ; espacements d'Aujourd'hui et des statistiques ; « Piloter » traduit « Manage ». |
 | 4.0.0 | 09/12/2026 | Navigation en trois espaces : le carnet s'ouvre sur Aujourd'hui (repères, personnes à relancer, prochaine action, trois portes) ; Piloter (tableau de bord, suivi d'activité, mes saisies), Relations (personnes, à relancer, réseau), Progresser (compétences, XP de pratique, supervision) ; Mon profil derrière l'avatar, avec la ligne d'essentiel et les victoires au premier plan ; Paramètres et À propos dans le menu ⚙ ; thème et langue dans Mon carnet ; boussole tenue à l'écran. |

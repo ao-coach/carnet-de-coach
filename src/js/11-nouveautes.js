@@ -3,6 +3,10 @@
    À chaque publication : APP_VERSION +1, mettre à jour APP_SEMVER, et ajouter une entrée ici (v = APP_VERSION, s = APP_SEMVER).
    ========================================================= */
 const NEWS=[
+ {v:68,s:'4.2.0',d:'16 décembre 2026',items:[
+  {t:"Préparer la séance",p:"Les accords dits en début de séance, les engagements de la personne et les pistes à explorer se notent dans la saisie d'une séance. Ce qui reste ouvert revient à chaque séance jusqu'à ce que tu le clôtures. « Préparer la séance », sur Aujourd'hui ou depuis la fiche d'un client, rassemble tout : accords, engagements, pistes, ce que tu voulais améliorer, retours de supervision et dernières notes."},
+  {t:"Des notes d'entretien structurées",p:"Titres (#, ##, ###), séparateurs (---) et repliables (▸), titres repliables compris, par de simples conventions de texte : les boutons au-dessus du champ les insèrent, « Aperçu » et « Grand écran » montrent le rendu, et la fiche de la personne les affiche lisibles. Ctrl+Z annule comme d'habitude."},
+  {t:"Auto-modélisation et supervision",p:"Après une séance : réussite, essai, apprentissage ; ce qui a été difficile ; à améliorer la prochaine fois. Le difficile part en supervision, l'amélioration revient à la séance suivante. Dans Supervision, ajoute des notes libres ; ce que tu ne gardes pas va dans les archives, d'où tu peux le restaurer. La trame des accords se règle dans Paramètres › Suivi des séances."}]},
  {v:67,s:'4.1.0',d:'16 décembre 2026',items:[
   {t:"Ton langage d'influence",p:"Nouveau module ⑤, à activer dans « Mon carnet » : tes citations, métaphores et histoires, réunies dans Progresser › Influence. Colle une liste d'un coup, ou pars de 10 citations d'auteurs classiques.",go:'inf',b:"Activer et voir"},
   {t:"Une citation à l'ouverture",p:"Quand tu ouvres ton carnet, une citation ou une métaphore s'affiche en grand, seule à l'écran. Les moins vues passent d'abord, sans revenir en boucle ; « Passer » au bout de 3 secondes."},

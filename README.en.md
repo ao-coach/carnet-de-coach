@@ -114,7 +114,7 @@ The rest is discovered by using it. The **roadmap**, at the bottom right, sugges
 
 | Chapter | Missions |
 |---|---|
-| 1. First steps | Log your first meeting, link it to a person, write a note, look at your activity, open a person's profile, bring in your experience from before the tool (or say you are just starting), choose where to keep your notebook, protect it with a password. |
+| 1. First steps | Log your first meeting, link it to a person, write a note, prepare a session (module ①), look at your activity, open a person's profile, bring in your experience from before the tool (or say you are just starting), choose where to keep your notebook, protect it with a password. |
 | 2. Grow your practice | Understand your pipeline (see below), log a network contact, give a person a contact frequency, log an invitation, send a proposal, follow it through to the answer; look at your network (module ③). |
 | 3. Practise deliberately (module ②) | Complete your coach profile (with ④), name at least 3 skills, assign your first XP, choose a focus, create an action, write a note and keep it for supervision, log a prepared supervision. |
 | 4. Manage (module ①) | Choose your indicators, set your priority goal, enter your costs (with ③). |
@@ -182,7 +182,7 @@ The notebook opens on **Today**. At the top, a dark bar gathers your notebook's 
 
 | Where | What you find there |
 |---|---|
-| **Today** | Your three markers (coaching hours, deliberate practice, conversations), the first people to follow up with “Handle”, your priority goal, your next action, your latest entry, and three doors to the spaces. |
+| **Today** | Your three markers (coaching hours, deliberate practice, conversations), the “Prepare a session” card (module ①), the first people to follow up with “Handle”, your priority goal, your next action, your latest entry, and three doors to the spaces. |
 | **Manage** | [Dashboard](#5-manage-dashboard) (module ①), [Activity](#6-manage-activity) with the funnel (module ③) and your detailed statistics (module ④), [My entries](#7-manage-my-entries). |
 | **Relationships** | [People](#8-relationships-people-follow-ups-network) and their pipeline, To follow up (the full list), Network (module ③). |
 | **Grow** | [Skills](#10-grow-deliberate-practice) (compass, focus, actions), Practice XP, Supervision (module ②). |
@@ -210,6 +210,14 @@ This is the everyday gesture: after each meeting, click **“+ Log time”**, to
   - It is **required** for a meeting, an invitation, a conversation, a proposal, a session or a debrief; optional for a supervision and for the types you add. The setting can be changed type by type (see [Settings](#13-settings--menu), “Person” column).
 - **What came up.** One line: theme, insight, pattern spotted. For a networking entry, the area takes several lines (who, in what context, what was said, what's next) and grows with your text.
 - **Meeting notes.** A large optional area, for anything you want to remember. It shows up in the entry card (My entries, “Notes” button), in the CSV export and in the CSV import (“Notes” column).
+  - Simple text conventions structure them: `---` draws a separator; `#`, `##`, `###` make headings; `▸ Title` creates a toggle, whose content you indent with Tab (Shift+Tab moves it back out); `▾ Title`, a toggle shown open; `▸ ## Title` folds a whole section, up to the next heading of the same level or the separator; `- ` makes a list, `**bold**` bold text. Typing `> ` at the start of a line gives `▸`.
+  - The buttons above the area insert a separator, a heading (another click goes from `#` to `##`, then `###`) or a toggle; **Preview** shows the result, **Full screen** opens a large writing area with the preview alongside. Ctrl+Z undoes as usual, and the text stays exactly as you typed it.
+- **Session follow-up** (module ①, Session type by default, adjustable in Settings › Session follow-up), once the person is chosen:
+  - **Agreements**: those said or planned at the start of the session, pre-filled with the previous session's, or with the template from Settings.
+  - **Since the last session**: the commitments and leads still open. **Done** / **Dropped** and **Explored** / **Set aside** close them; with no answer, they stay open and come back at the next session (“carried over ×2”). The previous session's “To improve” counts as seen unless you click **Keep**.
+  - **Commitments made today** and **Leads to explore**: “+ Commitment”, “+ Lead”; Enter adds another one.
+  - **Self-modelling**: **Success, experiment, learning** (what went well, what you tried and learned), **What was difficult** (“Keep for the next supervision” box, ticked by default) and **To improve next time**, shown in the next “Prepare the session” with the same person.
+  - In My entries, the entry card (**Session** part) lets you correct the agreements and the text of what was noted, or delete it.
 - **Follow-up.** “Notes sent” and “Summary written” boxes, for face-to-face meetings.
 - **Answer** (Invitation). “They said no” box if the person declines. You can tick it later, in the entry card (My entries). Your noes are counted in Activity.
 - **Deliberate practice actions.** For each of your actions in progress that concerns this meeting type: **Yes**, **Partly** or **No**. Clicking the answer again clears it. It is the quickest part: start there.
@@ -465,6 +473,18 @@ Then four tabs. The profile opens on **Overview**; “Prepare”, in “To follo
 
 Everything is saved as you type.
 
+### Prepare the session
+
+“Prepare the session” opens from the card on Today (your current clients, the one you have not seen for the longest first), from the button at the top of a client's profile, or from a session entry. It gathers:
+
+- the planned **agreements**, which you can edit (“Use the template” goes back to the one in Settings);
+- the open **commitments** and **leads**, to close on the spot, or to add;
+- **For me**: what you wanted to improve, and the success of the last session;
+- the **supervision feedback** that came from sessions with this person;
+- the **latest notes**, laid out (headings, toggles).
+
+“Start the session entry” opens the entry with the type and the person. Deleting a person deletes their commitments and leads; your self-modelling notes stay, with no person.
+
 ### The Network tab (module ③)
 
 The **Network** tab draws the people in your notebook and what links them. It is hidden without module ③ “Build my practice”. Nothing is entered there: everything comes from the profiles (circles, closeness, audience, topic, “Referred or introduced by”) and from your entries.
@@ -559,10 +579,11 @@ By clicking a skill (compass, focus, or profile):
 
 ### Prepare the next supervision
 
-- All the notes where you ticked **“Keep for the next supervision”** arrive here, newest first.
+- All the notes where you ticked **“Keep for the next supervision”** arrive here, newest first, with what you kept from your self-modelling (success, difficult).
+- At the top, add **free notes**, outside any entry: a question, a doubt, something you read.
 - **Untick** those you do not want to bring up.
 - After the supervision, write under each note **what you take from it**. “→ Turn it into an action” creates an action from what you kept.
-- **Save the supervision** opens the supervision entry: the ticked notes and what you take from them are attached. Unticked notes leave the list and stay in their skill's history.
+- **Save the supervision** opens the supervision entry: the ticked notes and what you take from them are attached. Unticked items, or those you archive with one click (“Archive”), go to the **Archive** at the bottom, where “Restore” puts them back in the preparation; notes also stay in their skill's history.
 - What you take from it reappears in each skill's history, as supervision feedback.
 
 ### Language of influence (module ⑤)
@@ -739,6 +760,7 @@ Blocks come in pairs, in this order; **My notebook** (the modules and the Essent
 A few details:
 
 - **Counts in** decides which indicator a type's hours are added to: coaching hours, deliberate practice, business development or other. For a type you added, it also sets its XP: ×2 for coaching hours, ×1 for deliberate practice, none otherwise.
+- **Session follow-up** (module ①): the agreements template, what you go over at the start of a session, and the entry types with session follow-up (Session by default).
 - **Long notes**: for the ticked types, “What came up” is written on several lines (the Enter key starts a new line), both when logging and in My entries. Ticked by default for networking only.
 - **Person**: required or optional when logging. By default, required for meetings, invitations, conversations, proposals, sessions and debriefs; optional for supervisions and the types you add.
 - **Type colours** automatically follow the palette and the order of importance, as long as you don't edit a colour by hand.
@@ -838,7 +860,8 @@ For commercial use (resale, inclusion in a paid offer, white label), contact All
 
 | Version | Date | Main changes |
 |---|---|---|
-| **4.1.0** | 16/12/2026 | Module ⑤ **Language of influence**: quotes, metaphors and stories in Grow › Influence, pasted list and starter quotes; a quote or a metaphor full screen when the notebook opens (least seen first); “Draw a story”, adjustable story elements, deliberate practice XP with the “Training” type. Coach level and rank top right (module ④). |
+| **4.2.0** | 16/12/2026 | Session notes and follow-up: agreements (template in Settings, adjusted at each session), commitments and leads to explore carried over until closed, “Prepare the session” screen (Today, a client's profile, the entry); notes structured with text conventions (headings, separators, toggles and toggle headings, preview, full screen); self-modelling (success, experiment, learning; difficult → supervision; to improve → next session); free supervision notes and a restorable archive. |
+| 4.1.0 | 16/12/2026 | Module ⑤ **Language of influence**: quotes, metaphors and stories in Grow › Influence, pasted list and starter quotes; a quote or a metaphor full screen when the notebook opens (least seen first); “Draw a story”, adjustable story elements, deliberate practice XP with the “Training” type. Coach level and rank top right (module ④). |
 | 4.0.2 | 16/12/2026 | Fix: the top bar no longer covers “Log time” or the other windows; more festive level-up (confetti over the whole screen) and “New rank” on one line. |
 | 4.0.1 | 09/12/2026 | Finishing touches: notebook name, logo and quote in the top bar, the space's tabs right below (breadcrumb removed); “Transfer XP” collapsed; game theme for XP without white backgrounds, shining bars; spacing on Today and statistics; “Piloter” translated “Manage”. |
 | 4.0.0 | 09/12/2026 | Navigation in three spaces: the notebook opens on Today (markers, people to follow up, next action, three doors); Manage (dashboard, activity, my entries), Relationships (people, follow-ups, network), Grow (skills, practice XP, supervision); My profile behind the avatar, with the one-line summary and victories first; Settings and About in the ⚙ menu; theme and language in My notebook; compass fits on screen. |
