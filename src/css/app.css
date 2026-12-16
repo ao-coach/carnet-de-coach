@@ -1317,3 +1317,11 @@ table.act select.ed:disabled{opacity:1;color:var(--jet);cursor:not-allowed}
 #pd.cf.jeu .xpbar i{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 50%,rgba(0,0,0,.18) 100%),#1FB7BF;box-shadow:0 0 7px rgba(43,193,200,.55)}
 #pd.cf.jeu .xpbar i::after{content:'';position:absolute;top:0;bottom:0;width:35%;left:-45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:cfsheen 3.2s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){#pd.cf.jeu .xpbar i::after{animation:none}}
+
+/* 4.0.2 : palier de niveau, « Nouveau rang » lisible (la pastille ronde .rk des tableaux ne s'applique plus) et confettis sur tout l'écran */
+.c2 .rk{width:auto;height:auto;display:inline-block;line-height:1.3;white-space:nowrap}
+.conf.big{position:fixed;inset:0;z-index:2}
+.conf.big i{top:-20px;animation-name:celfall2;animation-timing-function:linear;animation-iteration-count:infinite}
+@keyframes celfall2{to{transform:translate(var(--dx),110vh) rotate(720deg)}}
+.conf.big b{position:absolute;left:50%;top:45%;width:9px;height:9px;border-radius:2px;opacity:0;animation:celburst 1.2s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes celburst{0%{opacity:1;transform:translate(0,0) rotate(0) scale(.6)}75%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(400deg) scale(1)}}
