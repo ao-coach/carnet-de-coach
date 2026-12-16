@@ -47,13 +47,14 @@ function renderInf(){const box=$('infC');if(!box||!DB)return;const I=INF(),L=I.i
    :`<p class="hint">${L.length?'Rien dans cette catégorie pour l\'instant.':'Ton registre est vide. Ajoute les citations, métaphores et histoires qui te servent en séance : une citation ou une métaphore s\'affiche à chaque ouverture du carnet.'}</p>`}
   <div class="hint">« Vu » : nombre d'affichages à l'ouverture du carnet. Un élément ajouté démarre au plus petit compteur des autres : il rejoint le peloton, sans repasser en boucle.</div>
   <div class="infopts"><label class="small"><input type="checkbox" id="infAff" ${I.aff?'checked':''}> Afficher une citation ou une métaphore à l'ouverture du carnet</label>
+  ${MOD('competences')?`<label class="small">XP d'entraînement vers ${infMetSel('infMidP')}</label>`:''}
   <span class="infbtns"><button class="btn2" id="infPaste">Coller une liste</button>${n('c')?'':'<button class="btn2" id="infSeed">Ajouter 10 citations de départ</button>'}<button class="btn2" id="infElsB">Éléments d'histoire…</button></span></div>`;
  box.querySelectorAll('[data-if]').forEach(b=>b.onclick=()=>{INFF=b.dataset.if;renderInf()});
  box.querySelectorAll('[data-inew]').forEach(b=>b.onclick=()=>infEdit(null,b.dataset.inew));
  box.querySelectorAll('[data-ied]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();infEdit(b.dataset.ied)});
  box.querySelectorAll('tr[data-inf]').forEach(tr=>tr.onclick=()=>infEdit(tr.dataset.inf));
  box.querySelectorAll('[data-idel]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();infDel(b.dataset.idel)});
- $('infAff').onchange=()=>{INF().aff=$('infAff').checked;touch()};
+ $('infAff').onchange=()=>{INF().aff=$('infAff').checked;touch()};if($('infMidP'))$('infMidP').onchange=()=>{INF().mid=$('infMidP').value||null;touch()};
  $('infPaste').onclick=infPasteOpen;$('infElsB').onclick=infElsOpen;if($('infSeed'))$('infSeed').onclick=infSeed;if($('infDraw'))$('infDraw').onclick=()=>infDraw()}
 function infDel(id){const I=INF(),i=I.items.findIndex(x=>String(x.id)===String(id));if(i<0)return;const x=I.items[i];
  askBox({t:`Supprimer cet élément ?`,h:`<b>${INF_T[x.t]}</b> · ${esc(x.t=='h'?x.ti||'Sans titre':String(x.txt||'').slice(0,80))}<br>Les saisies d'entraînement déjà enregistrées restent. Tu pourras encore revenir en arrière juste après.`,ok:'Supprimer'},
@@ -86,8 +87,46 @@ function infSave(){const S=INFE;if(!S)return;const val=i=>($(i)?.value||'').trim
  if(x){if(o.el)o.el={...x.el,...o.el};Object.assign(x,o,{maj:new Date().toISOString()})}else x=infAdd({t:S.t,...o});
  const xp=S.t=='h'?infXpWritten(x):0;
  infClose();touch();renderAll();toast(`${INF_T[S.t]} enregistrée${xp?` · +${xp} XP`:''}`)}
-/* XP d'une histoire écrite : branché au point suivant */
-function infXpWritten(x){return 0}
+/* ---------- XP d'entraînement : une saisie « Entraînement » (pratique délibérée, 10 min = 1 XP) ----------
+   Histoire écrite : 10 min par élément rempli pour la première fois (1 XP chacun) ; x.xpEl garde les éléments déjà comptés, jamais recomptés
+   (modifier, vider puis remplir à nouveau ne rapporte rien). Histoire racontée : durée choisie, 5 min par défaut (1 XP).
+   Les XP vont à la compétence INF().mid si le module ② est affiché ; sinon ils attendent dans « XP à répartir ». */
+const infMets=()=>mActive().filter(m=>!m.fc);
+const infMid=()=>{const m=INF().mid;return m!=null&&infMets().some(x=>String(x.id)===String(m))?String(m):null};
+function infEntry(dur,com,iid){const e={id:nextId(E()),maj:new Date().toISOString(),date:today(),type:'entrainement',dur:Math.max(0,Math.round(+dur||0)),pid:null,com,inf:String(iid)};
+ const mid=infMid(),B=xpBudget(e);if(MOD('competences')&&mid&&B>0)e.xp={[mid]:B};E().push(e);return B}
+function infXpWritten(x){const N=infEls().filter(e=>infFill(x,e)&&!x.xpEl.includes(String(e.id))).map(e=>String(e.id));if(!N.length)return 0;
+ x.xpEl=[...x.xpEl,...N];return infEntry(N.length*10,(LANG==='en'?'Story written: ':'Histoire écrite : ')+(x.ti||''),x.id)}/* i18n-ok : texte de la saisie, enregistré dans la langue du carnet */
+function infMetSel(id){const M=infMets(),m=infMid();return `<select id="${id}"><option value="">${MOD('competences')?'À répartir plus tard':'XP à répartir'}</option>${M.map(x=>`<option value="${esc(x.id)}" ${String(x.id)===m?'selected':''}>${esc(x.l)}</option>`).join('')}</select>`}
+const INF_CMP='Langage d\'influence';
+function infCmpNew(){const C=CFG(),M=C.metriques,ex=M.find(m=>!m.fc&&fold(m.l)===fold(INF_CMP));if(ex){ex.actif=true;return String(ex.id)}
+ const n=[...M.map(m=>m.id),...Object.keys(DB.supprimes?.m||{})].reduce((a,id)=>Math.max(a,+String(id).slice(1)||0),0)+1;M.push({id:'m'+n,l:INF_CMP,actif:true,min:'',max:''});return 'm'+n}
+
+/* ---------- entraînement : tirer une histoire ---------- */
+let INFHD=[];
+function infDraw(id){const H=INF().items.filter(x=>x.t=='h');if(!H.length)return;
+ const x=id?H.find(y=>String(y.id)===String(id))||H[0]:infPick(H,y=>y.rac,INFHD);INFHD=[...INFHD.filter(d=>d!==String(x.id)),String(x.id)].slice(-5);
+ const val=e=>{const v=x.el?.[e.id];if(e.k=='vak')return INF_VAK.filter(([k])=>String(v||'').includes(k)).map(([,l])=>l).join(', ');return String(v||'').trim()};
+ infOpen('Tirer une histoire',`<div class="hint" style="margin-top:0">${x.rac?`Racontée ${x.rac} fois${x.racd?`, la dernière le ${dShort(x.racd)}`:''}.`:'Jamais racontée.'} Raconte-la à voix haute, puis déplie pour vérifier.</div>
+  <div class="infti">${esc(x.ti||'Sans titre')}</div>
+  ${infEls().map(e=>{const v=val(e);return `<details class="infd"><summary>${esc(e.l)}</summary><div>${v?esc(v).replace(/\n/g,'<br>'):'<i class="hint">Pas encore écrit.</i>'}</div></details>`}).join('')}
+  <div class="trfoot">${INF().items.filter(y=>y.t=='h').length>1?'<button class="btn2" id="infOther">Une autre</button>':''}<button class="btn2" id="infAll">Tout déplier</button><button class="save" id="infTold">✓ Je l'ai racontée</button></div>
+  <div id="infXp"></div>`,640);
+ if($('infOther'))$('infOther').onclick=()=>infDraw();
+ $('infAll').onclick=()=>{const D=[...$('infB').querySelectorAll('details')],o=!D.every(d=>d.open);D.forEach(d=>d.open=o)};
+ $('infTold').onclick=()=>{$('infTold').disabled=true;const d=TM.entrainement?.d||5;
+  $('infXp').innerHTML=`<div class="infxp"><b>Histoire racontée</b> · compte dans ta pratique délibérée (saisie « Entraînement »)
+   <div class="infxpr"><label><span class="lab">Durée (min)</span><input id="infDur" type="number" min="1" step="1" value="${d}"></label>
+   <label><span class="lab">XP vers la compétence</span>${infMetSel('infMid')}</label>${MOD('competences')&&!infMets().some(m=>fold(m.l)===fold(INF_CMP))?'<button class="btn2" id="infCmp">Créer « Langage d\'influence »</button>':''}</div>
+   <div class="hint" id="infXpN"></div><div class="trfoot"><button class="btn2" id="infXpNo">Annuler</button><button class="save" id="infXpOk">Enregistrer</button></div></div>`;
+  const upd=()=>{const b=Math.round((+$('infDur').value||0)/10);$('infXpN').textContent=b?`+${b} XP`:'Moins de 5 min : pas d\'XP, la saisie compte quand même.'};
+  $('infDur').oninput=upd;upd();
+  if($('infCmp'))$('infCmp').onclick=()=>{const id=infCmpNew();INF().mid=id;metChanged();touch();$('infMid').outerHTML=infMetSel('infMid');$('infCmp').remove();toast('Compétence « Langage d\'influence » créée')};
+  $('infXpNo').onclick=()=>{$('infXp').innerHTML='';$('infTold').disabled=false};
+  $('infXpOk').onclick=()=>{INF().mid=$('infMid').value||null;x.rac++;x.racd=today();x.maj=new Date().toISOString();
+   const B=infEntry(+$('infDur').value||0,(LANG==='en'?'Story told: ':'Histoire racontée : ')+(x.ti||''),x.id);/* i18n-ok : texte de la saisie */
+   infClose();touch();renderAll();toast(`Histoire racontée${B?` · +${B} XP`:''}`)};
+  $('infXp').scrollIntoView({block:'nearest'})}}
 
 /* éléments d'histoire réglables (communs au carnet) */
 function infElsOpen(){const L=INF().els.map(e=>({...e}));
