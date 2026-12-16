@@ -90,7 +90,8 @@
   },
   "crm": {
    "froid": 30
-  }
+  },
+  "accords": "Durée de la séance et heure de fin\nConfidentialité\nObjectif de la séance : qu'est-ce que tu veux en repartir ?\nRôles : tu choisis le sujet, je pose les questions\nEn fin de séance : un engagement concret"
  },
  "personnes": [
   {
@@ -222,7 +223,8 @@
    "titre": "Manager transverse, assurance",
    "provenance": "Atelier découverte",
    "public": "Managers de proximité",
-   "probl": "Équilibre pro / perso"
+   "probl": "Équilibre pro / perso",
+   "accords": "Durée de la séance et heure de fin\nConfidentialité\nObjectif de la séance : qu'est-ce que tu veux en repartir ?\nRôles : tu choisis le sujet, je pose les questions\nEn fin de séance : un engagement concret\nContrat de 8 séances : il en reste une, on prépare la suite"
   },
   {
    "id": 10,
@@ -4066,7 +4068,13 @@
    "xp": {
     "m3": 18,
     "m5": 9
-   }
+   },
+   "retours": [
+    {
+     "si": "demo-n2",
+     "t": "Rester dans l'exploration jusqu'à la séance 2."
+    }
+   ]
   },
   {
    "id": 58,
@@ -4127,7 +4135,7 @@
    "pa": {
     "1": 2
    },
-   "notes": "Beaucoup d'énergie ; elle a tenu ses deux engagements. Noter la phrase « je n'ai plus besoin de tout contrôler ».",
+   "notes": "Beaucoup d'énergie ; elle a tenu ses deux engagements. Noter la phrase « je n'ai plus besoin de tout contrôler ».\n---\n▸ Équilibre des temps de vie\n  Exploré : elle protège désormais ses mercredis.\n---\nCe qu'elle veut : être entendue en réunion.",
    "xp": {
     "m3": 12,
     "m1": 3,
@@ -4337,12 +4345,13 @@
    "pa": {
     "1": 2
    },
-   "notes": "Elle arrive avec un nouveau sujet : sa relation avec son associé. Je l'ai laissée choisir. Revenir la prochaine fois sur l'objectif de départ.",
+   "notes": "Elle arrive avec un nouveau sujet : sa relation avec son associé. Je l'ai laissée choisir. Revenir la prochaine fois sur l'objectif de départ.\n---\n# Séance 7\nSujet : préparer l'entretien avec son N+1.\n▸ ## Ce qu'elle a dit du N+1\n  « Il ne me laisse jamais finir. »\n  - coupe la parole en réunion\n  - ne répond pas à ses mails\n  ▸ Mon hypothèse\n    La même scène qu'avec son père ?\n▾ ## Ressenti de fin\n  Plus légère, veut agir cette semaine.\n---\n**Prochaine fois** : revenir sur « je dois tout porter ».",
    "xp": {
     "m3": 9,
     "m5": 4,
     "m4": 5
-   }
+   },
+   "accords": "Durée de la séance et heure de fin\nConfidentialité\nObjectif de la séance : qu'est-ce que tu veux en repartir ?\nRôles : tu choisis le sujet, je pose les questions\nEn fin de séance : un engagement concret\nContrat de 8 séances : il en reste une, on prépare la suite"
   },
   {
    "id": 246,
@@ -5251,5 +5260,147 @@
   ],
   "mid": "m6",
   "aff": true
- }
+ },
+ "suivi": [
+  {
+   "id": "demo-e1",
+   "k": "eng",
+   "t": "Tenir un journal des réunions où elle se tait",
+   "pid": 9,
+   "eid": 241,
+   "le": "2026-09-26",
+   "st": "fait",
+   "clos": "2026-10-13",
+   "cid": 243,
+   "maj": "2026-09-26T18:00:00.000Z"
+  },
+  {
+   "id": "demo-e2",
+   "k": "eng",
+   "t": "Demander un entretien de recadrage à son N+1",
+   "pid": 9,
+   "eid": 243,
+   "le": "2026-10-13",
+   "st": "ouvert",
+   "maj": "2026-10-13T18:00:00.000Z"
+  },
+  {
+   "id": "demo-e3",
+   "k": "eng",
+   "t": "Écrire les trois points à dire au N+1 avant jeudi",
+   "pid": 9,
+   "eid": 245,
+   "le": "2026-10-26",
+   "st": "ouvert",
+   "maj": "2026-10-26T18:00:00.000Z"
+  },
+  {
+   "id": "demo-p1",
+   "k": "piste",
+   "t": "Équilibre des temps de vie",
+   "pid": 9,
+   "eid": 241,
+   "le": "2026-09-26",
+   "st": "exploree",
+   "clos": "2026-10-13",
+   "cid": 243,
+   "maj": "2026-09-26T18:00:00.000Z"
+  },
+  {
+   "id": "demo-p2",
+   "k": "piste",
+   "t": "Son rapport à l'autorité",
+   "pid": 9,
+   "eid": 243,
+   "le": "2026-10-13",
+   "st": "ouvert",
+   "maj": "2026-10-13T18:00:00.000Z"
+  },
+  {
+   "id": "demo-p3",
+   "k": "piste",
+   "t": "« Je dois tout porter » : d'où vient cette croyance ?",
+   "pid": 9,
+   "eid": 245,
+   "le": "2026-10-26",
+   "st": "ouvert",
+   "maj": "2026-10-26T18:00:00.000Z"
+  },
+  {
+   "id": "demo-a1",
+   "k": "amel",
+   "t": "Moins reformuler, plus questionner",
+   "pid": 9,
+   "eid": 243,
+   "le": "2026-10-13",
+   "st": "vu",
+   "clos": "2026-10-26",
+   "cid": 245,
+   "maj": "2026-10-13T18:00:00.000Z"
+  },
+  {
+   "id": "demo-a2",
+   "k": "amel",
+   "t": "Laisser plus de silence après une question forte",
+   "pid": 9,
+   "eid": 245,
+   "le": "2026-10-26",
+   "st": "ouvert",
+   "maj": "2026-10-26T18:00:00.000Z"
+  },
+  {
+   "id": "demo-r1",
+   "k": "rea",
+   "t": "Reformulation du « je dois » : elle a souri, déclic visible. À refaire.",
+   "pid": 9,
+   "eid": 245,
+   "le": "2026-10-26",
+   "st": "ouvert",
+   "maj": "2026-10-26T18:00:00.000Z"
+  },
+  {
+   "id": "demo-d1",
+   "k": "diff",
+   "t": "Je me suis senti pris dans son urgence ; j'ai proposé une solution trop vite.",
+   "pid": 9,
+   "eid": 245,
+   "le": "2026-10-26",
+   "st": "ouvert",
+   "sup": true,
+   "maj": "2026-10-26T18:00:00.000Z"
+  },
+  {
+   "id": "demo-n1",
+   "k": "note",
+   "t": "Comment poser une limite quand une cliente m'écrit entre les séances ?",
+   "pid": null,
+   "eid": null,
+   "le": "2026-11-02",
+   "st": "ouvert",
+   "sup": true,
+   "maj": "2026-11-02T18:00:00.000Z"
+  },
+  {
+   "id": "demo-n2",
+   "k": "note",
+   "t": "Est-ce que je propose des outils trop vite en séance 1 ?",
+   "pid": null,
+   "eid": null,
+   "le": "2026-09-30",
+   "st": "ouvert",
+   "sup": true,
+   "sid": 263,
+   "maj": "2026-09-30T18:00:00.000Z"
+  },
+  {
+   "id": "demo-e9",
+   "k": "eng",
+   "t": "Préparer son pitch pour le comité de direction",
+   "pid": 1,
+   "eid": 176,
+   "le": "2026-06-09",
+   "st": "ouvert",
+   "maj": "2026-06-09T18:00:00.000Z"
+  }
+ ]
 }

@@ -30,7 +30,7 @@ function suClose(x,st,e){x.st=st;x.clos=e?e.date:today();if(e)x.cid=e.id;else de
 
 /* ---------- notes d'entretien : conventions de texte ----------
    ---  séparateur · # ## ### titres · ▸ Titre repliable (replié), ▾ Titre (déplié), contenu = bloc indenté ·
-   ▸ # Titre : titre repliable, contenu = lignes jusqu'au titre suivant de même niveau ou de niveau supérieur ·
+   ▸ # Titre : titre repliable, contenu = lignes jusqu'au titre suivant de même niveau ou de niveau supérieur, ou au séparateur ---
    - liste · **gras**. Le texte stocké est celui qu'on tape : rien n'est converti. */
 const nIn=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 const nInd=l=>l.match(/^[ \t]*/)[0].replace(/\t/g,'  ').length;
@@ -41,7 +41,7 @@ function nRender(L){let h='',i=0,ul=false;const cl=()=>{if(ul){h+='</ul>';ul=fal
   if(/^-{3,}$/.test(t)){cl();h+='<hr>';i++;continue}
   const g=t.match(/^([▸▾])\s*(.*)$/);
   if(g){cl();const hd=nHd(g[2]),me=nInd(l),B=[];i++;
-   if(hd){while(i<L.length){const m2=L[i].trim().match(/^(?:[▸▾]\s*)?(#{1,3})\s/);if(m2&&m2[1].length<=hd.n&&nInd(L[i])<=me)break;B.push(L[i]);i++}}
+   if(hd){while(i<L.length){const m2=L[i].trim().match(/^(?:[▸▾]\s*)?(#{1,3})\s/);if(((m2&&m2[1].length<=hd.n)||/^-{3,}$/.test(L[i].trim()))&&nInd(L[i])<=me)break;B.push(L[i]);i++}}
    else while(i<L.length&&(!L[i].trim()||nInd(L[i])>me)){B.push(L[i]);i++}
    while(B.length&&!B[B.length-1].trim())B.pop();
    const ws=B.filter(x=>x.trim()).map(nInd),mi=ws.length?Math.min(...ws):0;
@@ -67,7 +67,7 @@ function ntInput(ev){const ta=ev.target,s=ta.selectionStart;if(ev.inputType!='in
  if(/^[ \t]*> $/.test(v.slice(a,s))){const w=v.slice(a,s).match(/^[ \t]*/)[0];ntIns(ta,w+'▸ ',a,s)}}
 /* barre d'outils : séparateur, titre (# → ## → ### → rien), repliable (▸ ajouté / retiré), aperçu, grand écran */
 const ntBarH=()=>`<div class="ntbar"><button type="button" data-nt="sep" title="Ligne de séparation (---)">― Séparateur</button><button type="button" data-nt="hd" title="Titre : # puis ## puis ###, puis texte normal"># Titre</button><button type="button" data-nt="tg" title="Repliable : ▸ en début de ligne ; le contenu se met en retrait (Tab)">▸ Repliable</button><span class="ntsp"></span><button type="button" data-nt="pv">Aperçu</button><button type="button" data-nt="big" title="Écrire en grand, avec l'aperçu à côté">⤢ Grand écran</button><button type="button" class="ntq" data-nt="help" title="Aide">?</button></div>`;
-const NTHELP="--- : séparateur · # Titre, ## Sous-titre, ### Petit titre · ▸ Titre : repliable (replié), ▾ Titre : déplié ; son contenu se met en retrait avec Tab · ▸ # Titre : titre repliable, jusqu'au titre suivant de même niveau · - liste · **gras** · « > » puis espace en début de ligne donne ▸ · Échap puis Tab pour quitter le champ.";
+const NTHELP="--- : séparateur · # Titre, ## Sous-titre, ### Petit titre · ▸ Titre : repliable (replié), ▾ Titre : déplié ; son contenu se met en retrait avec Tab · ▸ # Titre : titre repliable, jusqu'au titre suivant de même niveau ou au séparateur · - liste · **gras** · « > » puis espace en début de ligne donne ▸ · Échap puis Tab pour quitter le champ.";
 function ntWire(bar,ta,pv){if(!bar||!ta)return;if(!ta.dataset.ntw){ta.dataset.ntw=1;ta.addEventListener('keydown',ntKey);ta.addEventListener('input',ntInput)}
  const lineOp=f=>{const{v,a,z}=ntLine(ta),l=v.slice(a,z),n=f(l);if(n!==l)ntIns(ta,n,a,z);ta.setSelectionRange(a+n.length,a+n.length)};
  bar.querySelectorAll('[data-nt]').forEach(b=>b.onclick=()=>{const k=b.dataset.nt;

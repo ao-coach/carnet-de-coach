@@ -90,7 +90,8 @@
   },
   "crm": {
    "froid": 30
-  }
+  },
+  "accords": "Session length and end time\nConfidentiality\nGoal of the session: what do you want to leave with?\nRoles: you choose the topic, I ask the questions\nAt the end: one concrete commitment"
  },
  "personnes": [
   {
@@ -222,7 +223,8 @@
    "titre": "Cross-functional manager, insurance",
    "provenance": "Discovery workshop",
    "public": "Front-line managers",
-   "probl": "Work-life balance"
+   "probl": "Work-life balance",
+   "accords": "Session length and end time\nConfidentiality\nGoal of the session: what do you want to leave with?\nRoles: you choose the topic, I ask the questions\nAt the end: one concrete commitment\n8-session contract: one left, let's prepare what comes next"
   },
   {
    "id": 10,
@@ -4066,7 +4068,13 @@
    "xp": {
     "m3": 18,
     "m5": 9
-   }
+   },
+   "retours": [
+    {
+     "si": "demo-n2",
+     "t": "Stay in exploration until session 2."
+    }
+   ]
   },
   {
    "id": 58,
@@ -4127,7 +4135,7 @@
    "pa": {
     "1": 2
    },
-   "notes": "Lots of energy; she kept both her commitments. Note the sentence “I no longer need to control everything”.",
+   "notes": "Lots of energy; she kept both her commitments. Note the sentence “I no longer need to control everything”.\n---\n▸ Work-life balance\n  Explored: she now protects her Wednesdays.\n---\nWhat she wants: to be heard in meetings.",
    "xp": {
     "m3": 12,
     "m1": 3,
@@ -4337,12 +4345,13 @@
    "pa": {
     "1": 2
    },
-   "notes": "She came with a new topic: her relationship with her partner. I let her choose. Next time, come back to the initial goal.",
+   "notes": "She came with a new topic: her relationship with her partner. I let her choose. Next time, come back to the initial goal.\n---\n# Session 7\nTopic: preparing the conversation with her manager.\n▸ ## What she said about her manager\n  “He never lets me finish.”\n  - interrupts her in meetings\n  - does not answer her emails\n  ▸ My hypothesis\n    The same scene as with her father?\n▾ ## How she felt at the end\n  Lighter, wants to act this week.\n---\n**Next time**: come back to “I have to carry everything”.",
    "xp": {
     "m3": 9,
     "m5": 4,
     "m4": 5
-   }
+   },
+   "accords": "Session length and end time\nConfidentiality\nGoal of the session: what do you want to leave with?\nRoles: you choose the topic, I ask the questions\nAt the end: one concrete commitment\n8-session contract: one left, let's prepare what comes next"
   },
   {
    "id": 246,
@@ -5252,5 +5261,147 @@
   ],
   "mid": "m6",
   "aff": true
- }
+ },
+ "suivi": [
+  {
+   "id": "demo-e1",
+   "k": "eng",
+   "t": "Keep a log of the meetings where she stays silent",
+   "pid": 9,
+   "eid": 241,
+   "le": "2026-09-26",
+   "st": "fait",
+   "clos": "2026-10-13",
+   "cid": 243,
+   "maj": "2026-09-26T18:00:00.000Z"
+  },
+  {
+   "id": "demo-e2",
+   "k": "eng",
+   "t": "Ask her manager for a one-to-one to reset expectations",
+   "pid": 9,
+   "eid": 243,
+   "le": "2026-10-13",
+   "st": "ouvert",
+   "maj": "2026-10-13T18:00:00.000Z"
+  },
+  {
+   "id": "demo-e3",
+   "k": "eng",
+   "t": "Write down the three points to tell her manager before Thursday",
+   "pid": 9,
+   "eid": 245,
+   "le": "2026-10-26",
+   "st": "ouvert",
+   "maj": "2026-10-26T18:00:00.000Z"
+  },
+  {
+   "id": "demo-p1",
+   "k": "piste",
+   "t": "Work-life balance",
+   "pid": 9,
+   "eid": 241,
+   "le": "2026-09-26",
+   "st": "exploree",
+   "clos": "2026-10-13",
+   "cid": 243,
+   "maj": "2026-09-26T18:00:00.000Z"
+  },
+  {
+   "id": "demo-p2",
+   "k": "piste",
+   "t": "Her relationship with authority",
+   "pid": 9,
+   "eid": 243,
+   "le": "2026-10-13",
+   "st": "ouvert",
+   "maj": "2026-10-13T18:00:00.000Z"
+  },
+  {
+   "id": "demo-p3",
+   "k": "piste",
+   "t": "“I have to carry everything”: where does this belief come from?",
+   "pid": 9,
+   "eid": 245,
+   "le": "2026-10-26",
+   "st": "ouvert",
+   "maj": "2026-10-26T18:00:00.000Z"
+  },
+  {
+   "id": "demo-a1",
+   "k": "amel",
+   "t": "Reframe less, ask more",
+   "pid": 9,
+   "eid": 243,
+   "le": "2026-10-13",
+   "st": "vu",
+   "clos": "2026-10-26",
+   "cid": 245,
+   "maj": "2026-10-13T18:00:00.000Z"
+  },
+  {
+   "id": "demo-a2",
+   "k": "amel",
+   "t": "Leave more silence after a powerful question",
+   "pid": 9,
+   "eid": 245,
+   "le": "2026-10-26",
+   "st": "ouvert",
+   "maj": "2026-10-26T18:00:00.000Z"
+  },
+  {
+   "id": "demo-r1",
+   "k": "rea",
+   "t": "Reframing her “I must”: she smiled, a visible shift. Do it again.",
+   "pid": 9,
+   "eid": 245,
+   "le": "2026-10-26",
+   "st": "ouvert",
+   "maj": "2026-10-26T18:00:00.000Z"
+  },
+  {
+   "id": "demo-d1",
+   "k": "diff",
+   "t": "I got caught up in her urgency and offered a solution too soon.",
+   "pid": 9,
+   "eid": 245,
+   "le": "2026-10-26",
+   "st": "ouvert",
+   "sup": true,
+   "maj": "2026-10-26T18:00:00.000Z"
+  },
+  {
+   "id": "demo-n1",
+   "k": "note",
+   "t": "How do I set a boundary when a client messages me between sessions?",
+   "pid": null,
+   "eid": null,
+   "le": "2026-11-02",
+   "st": "ouvert",
+   "sup": true,
+   "maj": "2026-11-02T18:00:00.000Z"
+  },
+  {
+   "id": "demo-n2",
+   "k": "note",
+   "t": "Do I offer tools too early in session 1?",
+   "pid": null,
+   "eid": null,
+   "le": "2026-09-30",
+   "st": "ouvert",
+   "sup": true,
+   "sid": 263,
+   "maj": "2026-09-30T18:00:00.000Z"
+  },
+  {
+   "id": "demo-e9",
+   "k": "eng",
+   "t": "Prepare her pitch for the leadership committee",
+   "pid": 1,
+   "eid": 176,
+   "le": "2026-06-09",
+   "st": "ouvert",
+   "maj": "2026-06-09T18:00:00.000Z"
+  }
+ ]
 }
