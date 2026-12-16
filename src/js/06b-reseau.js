@@ -6,7 +6,8 @@
 /* 3.2.1 : zoom et déplacement de la vue (z : échelle k, décalage x, y), remis à zéro à chaque ouverture de l'onglet comme le glisser des points */
 const NET={v:'cercles',reco:true,rel:true,arch:false,fil:null,L:null,key:'',pos:null,dk:'',drg:new Map(),drag:null,pan:null,z:{k:1,x:0,y:0}};
 const NETSANS='\u0001';
-const NETNONE={cercles:'Sans cercle',public:'Non renseigné',probl:'Non renseigné',orbites:'Sans cercle'};
+const NETNONE={cercles:'Sans cercle',public:'Non renseigné',probl:'Non renseigné',orbites:'Sans cercle',th:'Sans thématique',met:'Sans métier'};
+const NETPRO=v=>v=='th'||v=='met';   /* 4.3.0 : vues de l'annuaire, professionnels seulement */
 const NETGOLD='#D9B66A',NETARR='#C9A04E',NETRED='#C8414B',NETOFF='#C9CBCE';
 /* hasard reproductible : mulberry32 et hachage FNV d'un identifiant */
 function netRng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -16,12 +17,12 @@ function netCol(st){const c=ETC[st]||'#9A9DA1',m=/^var\((--[\w-]+)\)$/.exec(c);r
 const netFirst=p=>String(p.nom||'?').trim().split(/\s+/)[0];
 const netIni=p=>String(p.nom||'?').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
 /* groupes d'une personne selon le regroupement : cercles (liste), problématiques (liste, 3.3.0), public (texte, séparé par , ou ;) */
-function netGroups(p,v){const L=v=='cercles'||v=='orbites'?(p.cercles||[]):v=='probl'?prbOf(p):String(p[v]||'').split(/[;,]/),m=new Map();
+function netGroups(p,v){const L=v=='cercles'||v=='orbites'?(p.cercles||[]):v=='probl'?prbOf(p):NETPRO(v)?(p.pro?.[v]||[]):String(p[v]||'').split(/[;,]/),m=new Map();
  L.forEach(s=>{s=String(s||'').trim();const k=fold(s);if(k&&!m.has(k))m.set(k,s)});return[...m.entries()]}
 
 /* ---------- données du graphe ---------- */
 function netData(v){const rel=new Map();relItems().forEach(x=>{if(x.k=='ryt'||x.k=='cold')rel.set(String(x.p.id),x)});
- const P=[];DB.personnes.forEach(p=>{const st=stageOf(p),off=!!p.archive||st=='perdu';if(off&&!NET.arch)return;
+ const P=[];DB.personnes.forEach(p=>{if(NETPRO(v)&&!isPro(p))return;const st=stageOf(p),off=!!p.archive||st=='perdu';if(off&&!NET.arch)return;
   /* 3.3.0 : taille = nombre d'échanges avec la personne, sans les débriefs (comme la frise de la fiche) */
   const n=pfTLE(p.id).length;P.push({p,id:String(p.id),st,off,n,last:lastContact(p.id),r:Math.min(24,6+2.2*Math.sqrt(n)),rel:off?null:rel.get(String(p.id))||null,gk:[]})});
  const G=new Map(),sans={k:NETSANS,l:NETNONE[v],sans:true,m:[]};
@@ -161,7 +162,7 @@ function renderNet(){if(!DB||!$('netSvg'))return;netSize();const t0=performance.
  const dk=key+'|'+W+'x'+H;if(NET.dk!==dk){NET.dk=dk;NET.drg=new Map();NET.z={k:1,x:0,y:0}}NET.drg.forEach((q,id)=>{const x=D.byId.get(id);if(x){x.x=q[0];x.y=q[1]}});
  NET.key=key;NET.L=D;if(NET.fil!=null&&!D.G.some(g=>g.k==NET.fil))NET.fil=null;
  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
- if(!D.P.length){svg.innerHTML=`<text class="nempty" x="${W/2}" y="${H/2}" text-anchor="middle">Pas encore de personnes à afficher.</text>`;$('netLeg').innerHTML='';$('netSide').innerHTML=netSide(D);return}
+ if(!D.P.length){svg.innerHTML=`<text class="nempty" x="${W/2}" y="${H/2}" text-anchor="middle">${NETPRO(D.v)?'Pas encore de professionnels dans ton annuaire.':'Pas encore de personnes à afficher.'}</text>`;$('netLeg').innerHTML='';$('netSide').innerHTML=netSide(D);return}
  svg.innerHTML=`<defs><marker id="netArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="${NETARR}"/></marker></defs><rect class="nbg" x="0" y="0" width="${W}" height="${H}"/><g id="netVp">`+(D.v=='orbites'?netSvgOrbit(D):netSvgPivots(D))+'</g>';netZoomApply();
  $('netLeg').innerHTML=netLegend(D);$('netSide').innerHTML=netSide(D);NET.rms=Math.round(performance.now()-t0);
  /* la légende a pu changer de hauteur : nouvelle taille, et un seul nouveau rendu si besoin */
@@ -185,7 +186,7 @@ function netInsights(D){const A=D.P.filter(x=>!x.off),G=D.G.filter(g=>!g.sans).m
   warm:G.filter(z=>z.m.length>=2&&z.m.filter(x=>x.rel).length*2>=z.m.length).map(z=>({...z,k:z.m.filter(x=>x.rel).length})),
   dev:G.filter(z=>z.m.length>=2&&z.m.every(x=>x.st=='reseau'||x.st=='invite')),
   ch:netChains(D)}}
-function netSide(D){const I=netInsights(D),gl=new Map(D.G.map(g=>[g.k,g])),G=k=>{const g=gl.get(k);return `<span class="crp" style="--c:${g.c}" data-g="${esc(k)}"${g.sans?'':' data-noi18n'}>${esc(g.l)}</span>`};
+function netSide(D){if(NETPRO(D.v))return annSide(D);const I=netInsights(D),gl=new Map(D.G.map(g=>[g.k,g])),G=k=>{const g=gl.get(k);return `<span class="crp" style="--c:${g.c}" data-g="${esc(k)}"${g.sans?'':' data-noi18n'}>${esc(g.l)}</span>`};
  const who=x=>`<a class="npl" data-pid="${esc(x.id)}" data-noi18n>${esc(x.p.nom)}</a>`,more=(L,n)=>L.length>n?`<li class="nmore">${L.length-n>1?`et ${L.length-n} autres`:'et 1 autre'}</li>`:'';
  const grpW=D.v=='public'?'publics':D.v=='probl'?'problématiques':'cercles',nG=D.G.filter(g=>!g.sans).length;
  const sec=(t,n,hint,body,empty)=>`<div class="nsec2"><h3>${t}${n?` <span class="cntb">${n}</span>`:''}</h3>${n?`<p class="nhint">${hint}</p><ul>${body}</ul>`:`<p class="nhint">${empty}</p>`}</div>`;

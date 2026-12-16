@@ -161,3 +161,23 @@ function renderAnn(){const P=annList(),q=fold(PF.q),F=ANN.f,from=ANN.from!=null?
  if($('annFromX'))$('annFromX').onclick=()=>{ANN.from=null;PROK.forEach(k=>F[k].clear());renderAnn()}}
 /* depuis la fiche d'une personne : l'annuaire, ses problématiques cochées */
 function annFind(p){PROK.forEach(k=>ANN.f[k].clear());prbOf(p).forEach(v=>ANN.f.th.add(fold(v)));ANN.from=p.id;PF.view='ann';PF.q='';$('ppQ').value='';closeFiche();goTab('people')}
+
+/* ---------- Réseau, vues Thématique et Métier : panneau « Ce que montre ton annuaire » ----------
+   Croisement thématique × métier, trous (problématiques de tes clients que personne ne couvre), orientations de l'année. */
+function annSide(D){const A=D.P.filter(x=>!x.off),gl=new Map(D.G.map(g=>[g.k,g])),o=D.v=='th'?'met':'th';
+ const G=k=>{const g=gl.get(k);return `<span class="crp" style="--c:${g.c}" data-g="${esc(k)}"${g.sans?'':' data-noi18n'}>${esc(g.l)}</span>`};
+ const sec=(t,n,hint,body,empty)=>`<div class="nsec2"><h3>${t}${n?` <span class="cntb">${n}</span>`:''}</h3>${n?`<p class="nhint">${hint}</p><ul>${body}</ul>`:`<p class="nhint">${empty}</p>`}</div>`;
+ const fil=NET.fil!=null&&gl.get(NET.fil)?`<div class="nfil"><span>Filtre</span>${G(NET.fil)}<button class="lnk" id="netFilX">Tout afficher</button></div>`:'';
+ const GG=D.G.filter(g=>!g.sans).map(g=>{const m=g.m.filter(x=>!x.off),O=new Map();m.forEach(x=>(x.p.pro?.[o]||[]).forEach(v=>{const k=fold(v);if(!O.has(k))O.set(k,v)}));return{g,m,O:[...O.values()].sort(byName)}}).filter(z=>z.m.length);
+ /* trous : problématiques des personnes suivies (hors professionnels et archivées) qu'aucune thématique de l'annuaire ne couvre */
+ const cov=new Set(DB.personnes.filter(p=>isPro(p)&&!p.archive).flatMap(p=>(p.pro.th||[]).map(fold))),H=new Map();
+ DB.personnes.filter(p=>!isPro(p)&&!p.archive).forEach(p=>prbOf(p).forEach(v=>{const k=fold(v);if(cov.has(k))return;if(!H.has(k))H.set(k,{v,n:0});H.get(k).n++}));
+ const HL=[...H.values()].sort((a,b)=>b.n-a.n||byName(a.v,b.v)),Y=String(new Date().getFullYear()),X=oriYear(Y);
+ return `<h2>Ce que montre ton annuaire</h2>${fil}<div class="nsum"><span>${pl(A.length,'professionnel')}</span><span>${GG.length} ${D.v=='th'?(GG.length>1?'thématiques':'thématique'):(GG.length>1?'métiers':'métier')}</span></div>`
+  +sec(D.v=='th'?'Qui, par thématique':'Quoi, par métier',GG.length,D.v=='th'?'Les métiers présents sur chaque thématique : vers qui orienter, selon la demande.':'Les thématiques couvertes par chaque métier de ton annuaire.',
+   GG.slice(0,8).map(z=>`<li>${G(z.g.k)} <span>${z.m.length>1?z.m.length+' pros':'1 pro'}${z.O.length?' : '+z.O.map(esc).join(', '):''}</span></li>`).join('')+(GG.length>8?`<li class="nmore">et ${GG.length-8} autres</li>`:''),
+   D.v=='th'?"Aucune thématique pour l'instant : renseigne-les dans l'onglet Pro des fiches.":"Aucun métier pour l'instant : renseigne-les dans l'onglet Pro des fiches.")
+  +sec("Trous de l'annuaire",HL.length,'Des problématiques de tes clients et contacts que personne de ton annuaire ne couvre.',
+   HL.slice(0,6).map(h=>`<li><span class="crp prt-th" data-noi18n>${esc(h.v)}</span> <span>${h.n>1?h.n+' personnes':'1 personne'}</span></li>`).join('')+(HL.length>6?`<li class="nmore">et ${HL.length-6} autres</li>`:''),
+   'Aucun trou : chaque problématique notée a au moins un professionnel.')
+  +`<div class="nsec2"><h3>Orientations ${Y}</h3><p class="nhint"><b>${X.e}</b> ${X.e>1?'envoyées':'envoyée'} · <b>${X.r}</b> ${X.r>1?'reçues':'reçue'}</p></div>`}
