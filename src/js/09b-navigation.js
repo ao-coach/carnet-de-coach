@@ -3,9 +3,9 @@
    marche partout (missions, visite, nouveautés). Chaque vue est rangée dans un espace ; Progresser découpe la vue pd
    en trois pages (pd, pdxp, pdsup). Aujourd'hui (today) ouvre le carnet. Mon profil (coach), Paramètres et À propos
    sont hors espaces : avatar, logo et menu ⚙. */
-const NAVSP=[{k:'today',l:"Aujourd'hui",v:['today']},{k:'pil',l:'Piloter',v:['dash','metrics','list']},{k:'rel',l:'Relations',v:['people','relancer','reseau']},{k:'pro',l:'Progresser',v:['pd','pdxp','pdsup']}];
+const NAVSP=[{k:'today',l:"Aujourd'hui",v:['today']},{k:'pil',l:'Piloter',v:['dash','metrics','list']},{k:'rel',l:'Relations',v:['people','relancer','reseau']},{k:'pro',l:'Progresser',v:['pd','pdxp','pdsup','inf']}];
 const NAVV={today:['today',"Aujourd'hui"],dash:['dash','Tableau de bord'],metrics:['metrics',"Suivi d'activité"],list:['list','Mes saisies'],people:['people','Personnes'],relancer:['relancer','À relancer'],reseau:['reseau','Réseau'],
- pd:['pd','Compétences'],pdxp:['pd','XP de pratique'],pdsup:['pd','Supervision'],coach:['coach','Mon profil'],settings:['settings','Paramètres'],about:['about','À propos']};
+ pd:['pd','Compétences'],pdxp:['pd','XP de pratique'],pdsup:['pd','Supervision'],inf:['inf','Influence'],coach:['coach','Mon profil'],settings:['settings','Paramètres'],about:['about','À propos']};
 const NAVDIV=[...new Set(Object.values(NAVV).map(x=>x[0]))];
 const NAVLAST={};
 const navOk=v=>!(MODTAB[v]&&!MOD(MODTAB[v]));

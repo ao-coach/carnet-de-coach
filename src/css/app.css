@@ -1325,3 +1325,13 @@ table.act select.ed:disabled{opacity:1;color:var(--jet);cursor:not-allowed}
 @keyframes celfall2{to{transform:translate(var(--dx),110vh) rotate(720deg)}}
 .conf.big b{position:absolute;left:50%;top:45%;width:9px;height:9px;border-radius:2px;opacity:0;animation:celburst 1.2s cubic-bezier(.15,.7,.3,1) forwards}
 @keyframes celburst{0%{opacity:1;transform:translate(0,0) rotate(0) scale(.6)}75%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(400deg) scale(1)}}
+/* 4.1.0 : langage d'influence */
+.infhead,.infopts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.infopts{margin-top:14px;justify-content:space-between}
+.infbtns{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.inftab{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:14px}.inftab th{text-align:left;font-size:11.5px;color:var(--grey);font-weight:700;border-bottom:1px solid var(--line);padding:6px}
+.inftab td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:top}.inftab tbody tr{cursor:pointer}.inftab tbody tr:hover{background:var(--soft)}
+.inftab .num{text-align:right;white-space:nowrap}.inftab .infact{white-space:nowrap;text-align:right}.inftab .infq{font-family:'Noto Serif',serif}
+.infk{font-size:11px;font-weight:700;border-radius:10px;padding:2px 8px;white-space:nowrap}.infk-c{background:var(--bluebg)}.infk-m{background:#F3E7D0}.infk-h{background:var(--redbg)}
+.infm input:not([type=checkbox]),.infm textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:14px;background:#fff}.infm textarea{resize:vertical;line-height:1.45}
+.infvak{display:flex;flex-wrap:wrap;gap:6px}.infvak button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:4px 12px;font-size:12.5px;cursor:pointer}.infvak button.on{background:var(--jet);color:#fff;border-color:var(--jet)}
+.infels{display:flex;flex-direction:column;gap:8px;margin:12px 0}.infel{display:flex;gap:8px;align-items:center}.infel input:not([type=checkbox]){flex:1}

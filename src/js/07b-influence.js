@@ -24,3 +24,108 @@ function infMergeFix(R,A,B,sup){const all=[...(A?.items||[]),...(B?.items||[])].
   const rd=S.map(y=>y.racd||'').sort().pop();if(rd)x.racd=rd;
   x.xpEl=[...new Set(S.flatMap(y=>Array.isArray(y.xpEl)?y.xpEl.map(String):[]))]});
  R.der=(Array.isArray(R.der)?R.der:[]).map(String).filter((v,i,a)=>a.indexOf(v)===i).slice(-5)}
+
+/* ---------- page Progresser › Influence : registre ---------- */
+const INF=()=>DB.influence;
+let INFF='all',INFE=null;
+const infId=()=>'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const infEls=()=>INF().els.filter(e=>!e.off);
+const infFill=(x,e)=>String(x.el?.[e.id]||'').trim()!=='';
+/* un élément ajouté rejoint le peloton : il démarre au plus petit compteur des autres éléments de même famille */
+function infPeloton(t){const L=INF().items.filter(x=>t=='h'?x.t=='h':x.t!='h');return L.length?Math.min(...L.map(x=>t=='h'?x.rac:x.vu)):0}
+function infAdd(o){const x={id:infId(),t:o.t,txt:'',aut:'',note:'',el:{},vu:0,rac:0,xpEl:[],cree:today(),...o,maj:new Date().toISOString()};
+ if(x.t=='h')x.rac=infPeloton('h');else x.vu=infPeloton(x.t);INF().items.push(x);return x}
+function renderInf(){const box=$('infC');if(!box||!DB)return;const I=INF(),L=I.items,n=t=>L.filter(x=>x.t==t).length;
+ const F=INFF=='all'?L:L.filter(x=>x.t==INFF),cut=s=>{s=String(s||'');return s.length>110?s.slice(0,108)+'…':s};
+ const row=x=>`<tr data-inf="${esc(x.id)}"><td><span class="infk infk-${x.t}">${INF_T[x.t]}</span></td>
+  <td class="${x.t=='h'?'':'infq'}">${x.t=='h'?`<b>${esc(x.ti||'Sans titre')}</b>`:`« ${esc(cut(x.txt))} »`}</td><td>${esc(x.aut||'')}</td>
+  <td class="num">${x.t=='h'?'–':x.vu}</td><td class="num">${x.t=='h'?(x.rac?`${x.rac}${x.racd?' · '+dShort(x.racd):''}`:'0'):'–'}</td>
+  <td class="infact"><button class="ibtn" data-ied="${esc(x.id)}" title="Modifier">✎</button><button class="ibtn" data-idel="${esc(x.id)}" title="Supprimer">🗑</button></td></tr>`;
+ box.innerHTML=`<div class="infhead"><span class="seg" id="infSeg" style="margin-left:0">${[['all','Tout',L.length],['c','Citations',n('c')],['m','Métaphores',n('m')],['h','Histoires',n('h')]].map(([k,l,c])=>`<button data-if="${k}" class="${INFF==k?'on':''}">${l} (${c})</button>`).join('')}</span>
+  <span class="infbtns"><button class="btn2" data-inew="c">+ Citation</button><button class="btn2" data-inew="m">+ Métaphore</button><button class="btn2" data-inew="h">+ Histoire</button>${n('h')?'<button class="btn2" id="infDraw">🎲 Tirer une histoire</button>':''}</span></div>
+  ${F.length?`<table class="inftab"><thead><tr><th>Type</th><th>Texte ou titre</th><th>Auteur · source</th><th class="num">Vu</th><th class="num">Racontée</th><th></th></tr></thead><tbody>${F.map(row).join('')}</tbody></table>`
+   :`<p class="hint">${L.length?'Rien dans cette catégorie pour l\'instant.':'Ton registre est vide. Ajoute les citations, métaphores et histoires qui te servent en séance : une citation ou une métaphore s\'affiche à chaque ouverture du carnet.'}</p>`}
+  <div class="hint">« Vu » : nombre d'affichages à l'ouverture du carnet. Un élément ajouté démarre au plus petit compteur des autres : il rejoint le peloton, sans repasser en boucle.</div>
+  <div class="infopts"><label class="small"><input type="checkbox" id="infAff" ${I.aff?'checked':''}> Afficher une citation ou une métaphore à l'ouverture du carnet</label>
+  <span class="infbtns"><button class="btn2" id="infPaste">Coller une liste</button>${n('c')?'':'<button class="btn2" id="infSeed">Ajouter 10 citations de départ</button>'}<button class="btn2" id="infElsB">Éléments d'histoire…</button></span></div>`;
+ box.querySelectorAll('[data-if]').forEach(b=>b.onclick=()=>{INFF=b.dataset.if;renderInf()});
+ box.querySelectorAll('[data-inew]').forEach(b=>b.onclick=()=>infEdit(null,b.dataset.inew));
+ box.querySelectorAll('[data-ied]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();infEdit(b.dataset.ied)});
+ box.querySelectorAll('tr[data-inf]').forEach(tr=>tr.onclick=()=>infEdit(tr.dataset.inf));
+ box.querySelectorAll('[data-idel]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();infDel(b.dataset.idel)});
+ $('infAff').onchange=()=>{INF().aff=$('infAff').checked;touch()};
+ $('infPaste').onclick=infPasteOpen;$('infElsB').onclick=infElsOpen;if($('infSeed'))$('infSeed').onclick=infSeed;if($('infDraw'))$('infDraw').onclick=()=>infDraw()}
+function infDel(id){const I=INF(),i=I.items.findIndex(x=>String(x.id)===String(id));if(i<0)return;const x=I.items[i];
+ askBox({t:`Supprimer cet élément ?`,h:`<b>${INF_T[x.t]}</b> · ${esc(x.t=='h'?x.ti||'Sans titre':String(x.txt||'').slice(0,80))}<br>Les saisies d'entraînement déjà enregistrées restent. Tu pourras encore revenir en arrière juste après.`,ok:'Supprimer'},
+  ()=>{I.items.splice(i,1);DB.supprimes.i=DB.supprimes.i||{};DB.supprimes.i[x.id]=new Date().toISOString();touch();renderInf();
+   toast('Élément supprimé','Annuler',()=>{I.items.splice(i,0,x);delete DB.supprimes.i[x.id];touch();renderInf()})})}
+/* fenêtre commune : fiche, éléments d'histoire, liste collée, tirage */
+const infOpen=(t,h,w)=>{$('infT').textContent=t;$('infB').innerHTML=h;$('infM').querySelector('.modal').style.width=`min(${w||620}px,100%)`;$('infM').classList.add('show');$('infM').querySelector('.modal').scrollTop=0};
+const infClose=()=>{$('infM').classList.remove('show');INFE=null};
+$('infX').onclick=infClose;$('infM').onclick=e=>{if(e.target===$('infM'))infClose()};
+function infVakHTML(v){v=String(v||'');return `<span class="infvak">${INF_VAK.map(([k,l])=>`<button type="button" data-vak="${k}" class="${v.includes(k)?'on':''}">${l}</button>`).join('')}</span>`}
+function infEdit(id,t){const x=id!=null?INF().items.find(y=>String(y.id)===String(id)):null;if(id!=null&&!x)return;t=x?x.t:t;INFE={id:x?x.id:null,t};
+ const v=k=>esc(x?.[k]||''),E2=x?.el||{};
+ const body=t=='h'?`<label class="lab">Titre</label><input id="infTi" value="${v('ti')}" placeholder="Le titre qui te la rappelle">
+  ${infEls().map(e=>`<label class="lab">${esc(e.l)}</label>${e.k=='vak'?`<div data-iel="${esc(e.id)}" data-k="vak">${infVakHTML(E2[e.id])}</div>`:`<textarea data-iel="${esc(e.id)}" rows="2">${esc(E2[e.id]||'')}</textarea>`}`).join('')}
+  <label class="lab">Source <small>· facultatif</small></label><input id="infAut" value="${v('aut')}" placeholder="Personnelle, livre, film…">`
+  :`<label class="lab">${t=='c'?'Citation':'Métaphore'}</label><textarea id="infTxt" rows="3" placeholder="${t=='c'?'Le texte, sans les guillemets':'Ta métaphore'}">${v('txt')}</textarea>
+  <label class="lab">${t=='c'?'Auteur':'Source'} <small>${t=='c'?'':'· facultatif'}</small></label><input id="infAut" value="${v('aut')}" placeholder="${t=='c'?'Qui l\'a dit ou écrit':'D\'où elle vient'}">`;
+ infOpen(`${x?'Modifier':'Ajouter'} : ${INF_T[t].toLowerCase()}`,`${body}<label class="lab">Note <small>· facultatif</small></label><textarea id="infNote" rows="2" placeholder="Quand t'en servir, ce qu'elle t'évoque…">${v('note')}</textarea>
+  ${t=='h'?'<div class="hint">Chaque élément rempli pour la première fois rapporte 1 XP de pratique délibérée (une saisie « Entraînement »). Le modifier ensuite n\'en rapporte pas d\'autre.</div>':''}
+  <div class="trfoot">${x?'<button class="btn2" id="infDelB">Supprimer</button>':''}<button class="save" id="infSave">Enregistrer</button></div>`);
+ $('infB').querySelectorAll('[data-vak]').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
+ if($('infDelB'))$('infDelB').onclick=()=>{infClose();infDel(x.id)};
+ $('infSave').onclick=infSave;setTimeout(()=>($('infTi')||$('infTxt'))?.focus(),40)}
+function infSave(){const S=INFE;if(!S)return;const val=i=>($(i)?.value||'').trim();
+ const o={aut:val('infAut'),note:val('infNote')};
+ if(S.t=='h'){o.ti=val('infTi');const el={};$('infB').querySelectorAll('[data-iel]').forEach(n=>{const k=n.dataset.iel;el[k]=n.dataset.k=='vak'?[...n.querySelectorAll('[data-vak].on')].map(b=>b.dataset.vak).join(''):n.value.trim()});o.el=el;
+  if(!o.ti){toast('Donne un titre à ton histoire');return}}
+ else{o.txt=val('infTxt').replace(/^[«"“\s]+|[»"”\s]+$/g,'');if(!o.txt){toast(S.t=='c'?'Écris la citation':'Écris la métaphore');return}if(S.t=='c'&&!o.aut){toast('Indique l\'auteur de la citation');return}}
+ let x=S.id!=null?INF().items.find(y=>String(y.id)===String(S.id)):null;
+ if(x){if(o.el)o.el={...x.el,...o.el};Object.assign(x,o,{maj:new Date().toISOString()})}else x=infAdd({t:S.t,...o});
+ const xp=S.t=='h'?infXpWritten(x):0;
+ infClose();touch();renderAll();toast(`${INF_T[S.t]} enregistrée${xp?` · +${xp} XP`:''}`)}
+/* XP d'une histoire écrite : branché au point suivant */
+function infXpWritten(x){return 0}
+
+/* éléments d'histoire réglables (communs au carnet) */
+function infElsOpen(){const L=INF().els.map(e=>({...e}));
+ const draw=()=>{infOpen('Éléments d\'histoire',`<div class="hint" style="margin-top:0">Les éléments proposés dans chaque histoire. Masquer un élément garde son texte dans les histoires ; renommer ne change pas le texte.</div>
+  <div class="infels">${L.map((e,i)=>`<div class="infel"><input data-elv="${i}" value="${esc(e.l)}"><label class="small"><input type="checkbox" data-eloff="${i}" ${e.off?'':'checked'}> affiché</label>
+   <button class="ibtn" data-elu="${i}" title="Monter" ${i?'':'disabled'}>↑</button><button class="ibtn" data-eld="${i}" title="Descendre" ${i<L.length-1?'':'disabled'}>↓</button></div>`).join('')}</div>
+  <button class="btn2" id="infElAdd">+ Ajouter un élément</button>
+  <div class="trfoot"><button class="save" id="infElSave">Enregistrer</button></div>`,520);
+  const sync=()=>$('infB').querySelectorAll('[data-elv]').forEach(n=>L[+n.dataset.elv].l=n.value);
+  $('infB').querySelectorAll('[data-eloff]').forEach(n=>n.onchange=()=>{L[+n.dataset.eloff].off=!n.checked});
+  $('infB').querySelectorAll('[data-elu],[data-eld]').forEach(b=>b.onclick=()=>{sync();const i=+(b.dataset.elu??b.dataset.eld),j=b.dataset.elu!=null?i-1:i+1;[L[i],L[j]]=[L[j],L[i]];draw()});
+  $('infElAdd').onclick=()=>{sync();let n=1;while(L.some(e=>e.id=='e'+n))n++;L.push({id:'e'+n,l:'Nouvel élément',k:'txt'});draw()};
+  $('infElSave').onclick=()=>{sync();const K=L.filter(e=>String(e.l).trim()).map(e=>({...e,l:String(e.l).trim()}));if(!K.length){toast('Garde au moins un élément');return}
+   INF().els=K.map(e=>{const o={id:e.id,l:e.l,k:e.k};if(e.off)o.off=true;return o});touch();infClose();renderInf();toast('Éléments d\'histoire enregistrés')}};
+ draw()}
+
+/* coller une liste : une ligne par élément, « texte — auteur » */
+function infPasteOpen(){infOpen('Coller une liste',`<div class="hint" style="margin-top:0">Une ligne par élément. Ce qui suit le dernier tiret (— ou -) est l'auteur ou la source. Les lignes déjà présentes sont ignorées.</div>
+ <div class="seg" id="infPT" style="margin:10px 0 0"><button data-pt="c" class="on">Citations</button><button data-pt="m">Métaphores</button></div>
+ <textarea id="infPL" rows="9" placeholder="Connais-toi toi-même. — Socrate"></textarea><div class="hint" id="infPN"></div>
+ <div class="trfoot"><button class="save" id="infPS">Ajouter</button></div>`);let T='c';
+ const parse=()=>{const have=new Set(INF().items.map(x=>fold(String(x.txt||'')).trim()));const out=[];
+  $('infPL').value.split(/\r?\n/).forEach(l=>{l=l.trim();if(!l)return;const m=l.match(/^(.*\S)\s+[—–-]\s+([^—–-]+)$/);let txt=(m?m[1]:l).replace(/^[«"“\s]+|[»"”\s]+$/g,''),aut=m?m[2].trim():'';
+   const k=fold(txt).trim();if(!txt||have.has(k))return;have.add(k);out.push({txt,aut})});return out};
+ const upd=()=>{const P=parse(),na=P.filter(p=>!p.aut).length;$('infPN').textContent=P.length?`${pl(P.length,'élément')} à ajouter${T=='c'&&na?` · ${na} sans auteur`:''}`:''};
+ $('infPT').querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{T=b.dataset.pt;$('infPT').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));upd()});
+ $('infPL').oninput=upd;
+ $('infPS').onclick=()=>{const P=parse();if(!P.length){toast('Rien de nouveau à ajouter');return}P.forEach(p=>infAdd({t:T,...p}));touch();infClose();INFF='all';renderInf();toast(`${pl(P.length,'élément')} ajouté${P.length>1?'s':''}`)}}
+/* citations de départ : auteurs du domaine public */
+const INF_SEED=[["Ce n'est pas parce que les choses sont difficiles que nous n'osons pas, c'est parce que nous n'osons pas qu'elles sont difficiles.",'Sénèque'],
+ ["Ce qui trouble les hommes, ce ne sont pas les choses, mais les jugements qu'ils portent sur les choses.",'Épictète'],
+ ["Il n'est point de vent favorable pour celui qui ne sait où il va.",'Sénèque'],
+ ["Chaque homme porte la forme entière de l'humaine condition.",'Montaigne'],
+ ["Connais-toi toi-même.",'Socrate'],
+ ["Rien n'est permanent, sauf le changement.",'Héraclite'],
+ ["Le cœur a ses raisons que la raison ne connaît point.",'Pascal'],
+ ["Nous sommes ce que nous faisons de manière répétée.",'Aristote'],
+ ["Deviens ce que tu es.",'Pindare'],
+ ["Ce n'est pas le temps qui nous manque, c'est nous qui en perdons beaucoup.",'Sénèque']];
+function infSeed(){const have=new Set(INF().items.map(x=>fold(String(x.txt||'')).trim()));let n=0;
+ INF_SEED.forEach(([txt,aut])=>{if(have.has(fold(txt).trim()))return;infAdd({t:'c',txt,aut});n++});touch();renderInf();toast(`${pl(n,'citation')} ajoutée${n>1?'s':''}`)}

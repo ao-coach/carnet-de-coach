@@ -185,6 +185,7 @@ function renderAll(){
  if(TAB=='relancer')renderRel($('ppRelList'),$('ppRelN'));
  if(TAB=='pd'||TAB=='pdxp'||TAB=='pdsup')renderPD();
  if(TAB=='coach')renderCoach();
+ if(TAB=='inf')renderInf();
  if(CMP&&$('cmpM').classList.contains('show'))renderCmp();
  if(TAB=='metrics'){bigKPI('kpisM',true);smallKPI();renderYears();renderMonthly();renderBiz();$('mStats').innerHTML=statsHTML(CO().theme=='jeu')}
  if(TAB=='list')renderList();
