@@ -156,8 +156,9 @@ The **core** is always there: logging time, Activity, My entries, People (pipeli
 | ② **Sharpen my skills** | The **Deliberate practice** tab (compass, practice XP, transfers, supervision prep), the XP, focus and remarks block of the entry form and of the entry card, the “XP to assign” box and its list, the XP button in My entries, the XP invested with a person, Settings > Skills. |
 | ③ **Build my practice** | The **Network** tab, closeness, audience and topic in the profile, **Sales skills** (0 to 5 XP and a comment), the “Grow your practice” card (funnel), the **List** view of people, supervision costs, Settings > People tracking and Activity costs (real hourly rate). |
 | ④ **The game** (optional) | The **Coach profile** (rank, level, achievements, wins) and the **celebrations**. |
+| ⑤ **Language of influence** (optional) | The **Grow › Influence** page (quotes, metaphors, stories), the **quote when the notebook opens** and the “Draw a story” practice. Off at first, even for a notebook already on “All”. |
 
-Two shortcuts: **Essentials** (no module) and **All** (all four). As soon as one module is on, Settings also shows activity types and customisation (tool name, motto, banner image, colours).
+Two shortcuts: **Essentials** (no module) and **All** (all five). As soon as one module is on, Settings also shows activity types and customisation (tool name, motto, banner image, colours).
 
 You choose when you start (“What do you want to work on?”), then at any time with the **My notebook ▾** menu, top right, or in **Settings > My notebook**. The choice is saved in your notebook. **Nothing is lost**: a hidden module deletes nothing, and **what it hides stops flagging anything** (no XP “to assign”, no Sales skills comment required). If the open tab disappears, the notebook goes back to Activity.
 
@@ -564,6 +565,17 @@ By clicking a skill (compass, focus, or profile):
 - **Save the supervision** opens the supervision entry: the ticked notes and what you take from them are attached. Unticked notes leave the list and stay in their skill's history.
 - What you take from it reappears in each skill's history, as supervision feedback.
 
+### Language of influence (module ⑤)
+
+In **Grow › Influence**, with module ⑤: your register of **quotes** (with their author), **metaphors** (with an optional source) and **stories**.
+
+- **Add**: “+ Quote”, “+ Metaphor”, “+ Story”. **Paste a list** adds several quotes or metaphors at once, one per line, the author after the last dash (“Know thyself. — Socrates”); duplicates are skipped. A notebook without quotes also offers **10 starter quotes** by classical authors.
+- **A quote when you open**: when you open your notebook after it was closed, a quote or a metaphor fills the screen, alone. “**Skip**” becomes active after 3 seconds (Enter or Esc too). Nothing shows when you unlock the notebook after a lock, or when you reload the page. The “Show a quote or a metaphor when the notebook opens” box turns it off.
+- **Draw**: the least seen items come first (“Seen” column), never one of the last 5 shown. An item you add starts at the lowest count of the others: it **joins the pack** instead of coming back at every opening.
+- **Stories**: a title and **adjustable elements** for the whole notebook (by default Context, Trigger, Takeaway, VAKOG as boxes, Use). “Story elements…” renames, reorders, adds or hides them; a hidden element keeps its text.
+- **Draw a story**: the title in large type, each element folded away. Tell it out loud, unfold to check, then “**I told it**”.
+- **XP**: a story told creates a “**Training**” entry (deliberate practice, 5 minutes by default, i.e. 1 XP). A story written earns **1 XP per element filled in for the first time** (an entry of 10 minutes per element); editing an element already counted earns no more. The XP go to the chosen skill (“Training XP to”, or “Create “Language of influence””), otherwise they wait in “XP to allocate”.
+
 ---
 
 ## 11. My profile: your coach profile
@@ -826,7 +838,8 @@ For commercial use (resale, inclusion in a paid offer, white label), contact All
 
 | Version | Date | Main changes |
 |---|---|---|
-| **4.0.2** | 16/12/2026 | Fix: the top bar no longer covers “Log time” or the other windows; more festive level-up (confetti over the whole screen) and “New rank” on one line. |
+| **4.1.0** | 16/12/2026 | Module ⑤ **Language of influence**: quotes, metaphors and stories in Grow › Influence, pasted list and starter quotes; a quote or a metaphor full screen when the notebook opens (least seen first); “Draw a story”, adjustable story elements, deliberate practice XP with the “Training” type. |
+| 4.0.2 | 16/12/2026 | Fix: the top bar no longer covers “Log time” or the other windows; more festive level-up (confetti over the whole screen) and “New rank” on one line. |
 | 4.0.1 | 09/12/2026 | Finishing touches: notebook name, logo and quote in the top bar, the space's tabs right below (breadcrumb removed); “Transfer XP” collapsed; game theme for XP without white backgrounds, shining bars; spacing on Today and statistics; “Piloter” translated “Manage”. |
 | 4.0.0 | 09/12/2026 | Navigation in three spaces: the notebook opens on Today (markers, people to follow up, next action, three doors); Manage (dashboard, activity, my entries), Relationships (people, follow-ups, network), Grow (skills, practice XP, supervision); My profile behind the avatar, with the one-line summary and victories first; Settings and About in the ⚙ menu; theme and language in My notebook; compass fits on screen. |
 | 3.5.3 | 09/12/2026 | Fix: a renamed or moved data folder is reported by a banner offering to choose it in its new place; “Choose another folder” on the reconnect banner. |

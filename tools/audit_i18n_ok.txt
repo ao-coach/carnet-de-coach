@@ -68,3 +68,4 @@ en entier	# « {0} de charges · en entier : {1}/h »
 # --- textes affichés seulement avec ?cite=1 : la phrase complète a son entrée
 celle de Gianni Bergandi et Magali Wagner (Odyssée), et de Rich Litvin	# phrase complète de « La démarche » (deux versions) dans I18N_EN
 défendue par des coachs qui en vivent depuis des années	# idem
+#infC [data-inew=c]	# sélecteur

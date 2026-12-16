@@ -38,7 +38,7 @@ function infAdd(o){const x={id:infId(),t:o.t,txt:'',aut:'',note:'',el:{},vu:0,ra
 function renderInf(){const box=$('infC');if(!box||!DB)return;const I=INF(),L=I.items,n=t=>L.filter(x=>x.t==t).length;
  const F=INFF=='all'?L:L.filter(x=>x.t==INFF),cut=s=>{s=String(s||'');return s.length>110?s.slice(0,108)+'…':s};
  const row=x=>`<tr data-inf="${esc(x.id)}"><td><span class="infk infk-${x.t}">${INF_T[x.t]}</span></td>
-  <td class="${x.t=='h'?'':'infq'}">${x.t=='h'?`<b>${esc(x.ti||'Sans titre')}</b>`:`« ${esc(cut(x.txt))} »`}</td><td>${esc(x.aut||'')}</td>
+  <td class="${x.t=='h'?'':'infq'}">${x.t=='h'?`<b data-noi18n>${esc(x.ti||'')}</b>${x.ti?'':'<b>Sans titre</b>'}`:`<span data-noi18n>${LANG=='en'?'“':'« '}${esc(cut(x.txt))}${LANG=='en'?'”':' »'}</span>`}</td><td data-noi18n>${esc(x.aut||'')}</td>
   <td class="num">${x.t=='h'?'–':x.vu}</td><td class="num">${x.t=='h'?(x.rac?`${x.rac}${x.racd?' · '+dShort(x.racd):''}`:'0'):'–'}</td>
   <td class="infact"><button class="ibtn" data-ied="${esc(x.id)}" title="Modifier">✎</button><button class="ibtn" data-idel="${esc(x.id)}" title="Supprimer">🗑</button></td></tr>`;
  box.innerHTML=`<div class="infhead"><span class="seg" id="infSeg" style="margin-left:0">${[['all','Tout',L.length],['c','Citations',n('c')],['m','Métaphores',n('m')],['h','Histoires',n('h')]].map(([k,l,c])=>`<button data-if="${k}" class="${INFF==k?'on':''}">${l} (${c})</button>`).join('')}</span>
@@ -57,7 +57,7 @@ function renderInf(){const box=$('infC');if(!box||!DB)return;const I=INF(),L=I.i
  $('infAff').onchange=()=>{INF().aff=$('infAff').checked;touch()};if($('infMidP'))$('infMidP').onchange=()=>{INF().mid=$('infMidP').value||null;touch()};
  $('infPaste').onclick=infPasteOpen;$('infElsB').onclick=infElsOpen;if($('infSeed'))$('infSeed').onclick=infSeed;if($('infDraw'))$('infDraw').onclick=()=>infDraw()}
 function infDel(id){const I=INF(),i=I.items.findIndex(x=>String(x.id)===String(id));if(i<0)return;const x=I.items[i];
- askBox({t:`Supprimer cet élément ?`,h:`<b>${INF_T[x.t]}</b> · ${esc(x.t=='h'?x.ti||'Sans titre':String(x.txt||'').slice(0,80))}<br>Les saisies d'entraînement déjà enregistrées restent. Tu pourras encore revenir en arrière juste après.`,ok:'Supprimer'},
+ askBox({t:`Supprimer cet élément ?`,h:`<b>${INF_T[x.t]}</b> · <span data-noi18n>${esc(x.t=='h'?x.ti||'':String(x.txt||'').slice(0,80))}</span><br>Les saisies d'entraînement déjà enregistrées restent. Tu pourras encore revenir en arrière juste après.`,ok:'Supprimer'},
   ()=>{I.items.splice(i,1);DB.supprimes.i=DB.supprimes.i||{};DB.supprimes.i[x.id]=new Date().toISOString();touch();renderInf();
    toast('Élément supprimé','Annuler',()=>{I.items.splice(i,0,x);delete DB.supprimes.i[x.id];touch();renderInf()})})}
 /* fenêtre commune : fiche, éléments d'histoire, liste collée, tirage */
@@ -107,9 +107,9 @@ let INFHD=[];
 function infDraw(id){const H=INF().items.filter(x=>x.t=='h');if(!H.length)return;
  const x=id?H.find(y=>String(y.id)===String(id))||H[0]:infPick(H,y=>y.rac,INFHD);INFHD=[...INFHD.filter(d=>d!==String(x.id)),String(x.id)].slice(-5);
  const val=e=>{const v=x.el?.[e.id];if(e.k=='vak')return INF_VAK.filter(([k])=>String(v||'').includes(k)).map(([,l])=>l).join(', ');return String(v||'').trim()};
- infOpen('Tirer une histoire',`<div class="hint" style="margin-top:0">${x.rac?`Racontée ${x.rac} fois${x.racd?`, la dernière le ${dShort(x.racd)}`:''}.`:'Jamais racontée.'} Raconte-la à voix haute, puis déplie pour vérifier.</div>
-  <div class="infti">${esc(x.ti||'Sans titre')}</div>
-  ${infEls().map(e=>{const v=val(e);return `<details class="infd"><summary>${esc(e.l)}</summary><div>${v?esc(v).replace(/\n/g,'<br>'):'<i class="hint">Pas encore écrit.</i>'}</div></details>`}).join('')}
+ infOpen('Tirer une histoire',`<div class="hint" style="margin-top:0"><span>${x.rac?`Racontée ${x.rac} fois`:'Jamais racontée'}</span>${x.racd?` · <span>dernière fois :</span> <span data-noi18n>${dShort(x.racd)}</span>`:''}. <span>Raconte-la à voix haute, puis déplie pour vérifier.</span></div>
+  <div class="infti" data-noi18n>${esc(x.ti||'')}</div>
+  ${infEls().map(e=>{const v=val(e);return `<details class="infd"><summary>${esc(e.l)}</summary>${v?`<div data-noi18n>${esc(v).replace(/\n/g,'<br>')}</div>`:'<div><i class="hint">Pas encore écrit.</i></div>'}</details>`}).join('')}
   <div class="trfoot">${INF().items.filter(y=>y.t=='h').length>1?'<button class="btn2" id="infOther">Une autre</button>':''}<button class="btn2" id="infAll">Tout déplier</button><button class="save" id="infTold">✓ Je l'ai racontée</button></div>
   <div id="infXp"></div>`,640);
  if($('infOther'))$('infOther').onclick=()=>infDraw();
@@ -146,28 +146,29 @@ function infElsOpen(){const L=INF().els.map(e=>({...e}));
 /* coller une liste : une ligne par élément, « texte — auteur » */
 function infPasteOpen(){infOpen('Coller une liste',`<div class="hint" style="margin-top:0">Une ligne par élément. Ce qui suit le dernier tiret (— ou -) est l'auteur ou la source. Les lignes déjà présentes sont ignorées.</div>
  <div class="seg" id="infPT" style="margin:10px 0 0"><button data-pt="c" class="on">Citations</button><button data-pt="m">Métaphores</button></div>
- <textarea id="infPL" rows="9" placeholder="Connais-toi toi-même. — Socrate"></textarea><div class="hint" id="infPN"></div>
+ <textarea id="infPL" rows="9" placeholder="${LANG==='en'?'Know thyself. — Socrates':'Connais-toi toi-même. — Socrate'}"></textarea><div class="hint" id="infPN"></div><!-- i18n-ok : exemple FR ou EN -->
  <div class="trfoot"><button class="save" id="infPS">Ajouter</button></div>`);let T='c';
  const parse=()=>{const have=new Set(INF().items.map(x=>fold(String(x.txt||'')).trim()));const out=[];
   $('infPL').value.split(/\r?\n/).forEach(l=>{l=l.trim();if(!l)return;const m=l.match(/^(.*\S)\s+[—–-]\s+([^—–-]+)$/);let txt=(m?m[1]:l).replace(/^[«"“\s]+|[»"”\s]+$/g,''),aut=m?m[2].trim():'';
    const k=fold(txt).trim();if(!txt||have.has(k))return;have.add(k);out.push({txt,aut})});return out};
- const upd=()=>{const P=parse(),na=P.filter(p=>!p.aut).length;$('infPN').textContent=P.length?`${pl(P.length,'élément')} à ajouter${T=='c'&&na?` · ${na} sans auteur`:''}`:''};
+ const upd=()=>{const P=parse(),na=P.filter(p=>!p.aut).length;$('infPN').textContent=P.length?`${pl(P.length,'élément')} à ajouter${T=='c'&&na?` · ${na} sans auteur`:''}`:''};/* i18n-ok : clés {0} élément(s) / citation(s) au dictionnaire */
  $('infPT').querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{T=b.dataset.pt;$('infPT').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));upd()});
  $('infPL').oninput=upd;
- $('infPS').onclick=()=>{const P=parse();if(!P.length){toast('Rien de nouveau à ajouter');return}P.forEach(p=>infAdd({t:T,...p}));touch();infClose();INFF='all';renderInf();toast(`${pl(P.length,'élément')} ajouté${P.length>1?'s':''}`)}}
+ $('infPS').onclick=()=>{const P=parse();if(!P.length){toast('Rien de nouveau à ajouter');return}P.forEach(p=>infAdd({t:T,...p}));touch();infClose();INFF='all';renderInf();toast(`${pl(P.length,'élément')} ajouté${P.length>1?'s':''}`)}}/* i18n-ok : clés {0} élément(s) / citation(s) au dictionnaire */
 /* citations de départ : auteurs du domaine public */
-const INF_SEED=[["Ce n'est pas parce que les choses sont difficiles que nous n'osons pas, c'est parce que nous n'osons pas qu'elles sont difficiles.",'Sénèque'],
- ["Ce qui trouble les hommes, ce ne sont pas les choses, mais les jugements qu'ils portent sur les choses.",'Épictète'],
- ["Il n'est point de vent favorable pour celui qui ne sait où il va.",'Sénèque'],
- ["Chaque homme porte la forme entière de l'humaine condition.",'Montaigne'],
- ["Connais-toi toi-même.",'Socrate'],
- ["Rien n'est permanent, sauf le changement.",'Héraclite'],
- ["Le cœur a ses raisons que la raison ne connaît point.",'Pascal'],
- ["Nous sommes ce que nous faisons de manière répétée.",'Aristote'],
- ["Deviens ce que tu es.",'Pindare'],
- ["Ce n'est pas le temps qui nous manque, c'est nous qui en perdons beaucoup.",'Sénèque']];
+const INF_SEED=[/* [FR, EN, auteur FR, auteur EN] : choisies selon la langue du carnet */
+ ["Ce n'est pas parce que les choses sont difficiles que nous n'osons pas, c'est parce que nous n'osons pas qu'elles sont difficiles.","It is not because things are difficult that we do not dare; it is because we do not dare that they are difficult.",'Sénèque','Seneca'],/* i18n-ok */
+ ["Ce qui trouble les hommes, ce ne sont pas les choses, mais les jugements qu'ils portent sur les choses.","Men are disturbed not by things, but by the views they take of them.",'Épictète','Epictetus'],/* i18n-ok */
+ ["Il n'est point de vent favorable pour celui qui ne sait où il va.","No wind is favourable to the one who does not know where he is going.",'Sénèque','Seneca'],/* i18n-ok */
+ ["Chaque homme porte la forme entière de l'humaine condition.","Every man bears the whole form of the human condition.",'Montaigne','Montaigne'],/* i18n-ok */
+ ["Connais-toi toi-même.","Know thyself.",'Socrate','Socrates'],/* i18n-ok */
+ ["Rien n'est permanent, sauf le changement.","Nothing is permanent except change.",'Héraclite','Heraclitus'],/* i18n-ok */
+ ["Le cœur a ses raisons que la raison ne connaît point.","The heart has its reasons which reason knows nothing of.",'Pascal','Pascal'],/* i18n-ok */
+ ["Le bonheur de ta vie dépend de la qualité de tes pensées.","The happiness of your life depends upon the quality of your thoughts.",'Marc Aurèle','Marcus Aurelius'],/* i18n-ok */
+ ["Deviens ce que tu es.","Become who you are.",'Pindare','Pindar'],/* i18n-ok */
+ ["Ce n'est pas que nous ayons peu de temps, c'est que nous en perdons beaucoup.","It is not that we have a short time to live, but that we waste a lot of it.",'Sénèque','Seneca']];/* i18n-ok */
 function infSeed(){const have=new Set(INF().items.map(x=>fold(String(x.txt||'')).trim()));let n=0;
- INF_SEED.forEach(([txt,aut])=>{if(have.has(fold(txt).trim()))return;infAdd({t:'c',txt,aut});n++});touch();renderInf();toast(`${pl(n,'citation')} ajoutée${n>1?'s':''}`)}
+ const en=LANG==='en';INF_SEED.forEach(([f,g,af,ag])=>{const txt=en?g:f,aut=en?ag:af;if(have.has(fold(txt).trim()))return;infAdd({t:'c',txt,aut});n++});touch();renderInf();toast(`${pl(n,'citation')} ajoutée${n>1?'s':''}`)}/* i18n-ok : clés {0} élément(s) / citation(s) au dictionnaire */
 
 /* ---------- plein écran à l'ouverture du carnet ----------
    Seulement quand le carnet s'ouvre alors qu'il était fermé (premier démarrage de l'onglet ou de la fenêtre) : ni au déverrouillage
@@ -178,7 +179,7 @@ const INFSK='cdc_inf_vu';
 function infPick(L,cnt,der){if(!L.length)return null;const D=(der||[]).map(String),keep=Math.min(5,L.length-1),ex=new Set(keep>0?D.slice(-keep):[]);
  const C=L.filter(x=>!ex.has(String(x.id))),P=C.length?C:L,mn=Math.min(...P.map(cnt)),W=P.map(x=>1/(1+cnt(x)-mn)),S=W.reduce((a,b)=>a+b,0);
  let r=Math.random()*S;for(let i=0;i<P.length;i++){r-=W[i];if(r<=0)return P[i]}return P[P.length-1]}
-function infSplashOk(){try{if(sessionStorage.getItem(INFSK))return false}catch(e){}
+function infSplashOk(){if(SHOT)return false;try{if(sessionStorage.getItem(INFSK))return false}catch(e){}
  const I=DB?.influence;return !!(DB&&MOD('influence')&&I&&I.aff&&I.items.some(x=>x.t!='h'))}
 function infSplash(){const first=INFBOOT;INFBOOT=false;if(!first||!infSplashOk())return Promise.resolve();
  try{sessionStorage.setItem(INFSK,'1')}catch(e){}

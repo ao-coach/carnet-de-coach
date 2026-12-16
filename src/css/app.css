@@ -1346,3 +1346,4 @@ table.act select.ed:disabled{opacity:1;color:var(--jet);cursor:not-allowed}
 .infd{border:1px solid var(--line);border-radius:10px;margin:8px 0;background:#fff}.infd summary{padding:9px 12px;cursor:pointer;font-weight:700;font-size:14px}.infd>div{padding:0 12px 12px;font-size:14px;line-height:1.5}
 .infxp{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--soft);font-size:14px}
 .infxpr{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}.infxpr label{display:flex;flex-direction:column}.infxpr input{width:90px}.infxpr select,.infopts select{border:1px solid var(--line);border-radius:9px;padding:7px 9px;font-size:13.5px;background:#fff}
+html[lang=en] .inffs q{quotes:"“" "”"}

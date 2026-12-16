@@ -156,8 +156,9 @@ Le **socle** est toujours là : enregistrer un temps, Suivi d'activité, Mes sai
 | ② **Affûter mes compétences** | L'onglet **Pratique délibérée** (boussole, XP de pratique, transferts, préparation de la supervision), le bloc XP, focus et remarques de la saisie et de la fiche de la saisie, la case « XP à répartir » et sa liste, le bouton XP de Mes saisies, les XP investis avec une personne, Paramètres > Compétences. |
 | ③ **Créer mon activité** | L'onglet **Réseau**, la proximité, le public et la problématique dans la fiche, les **Facultés commerciales** (0 à 5 XP et commentaire), la carte « Développer ton activité » (entonnoir), la vue **Liste** des personnes, le coût des supervisions, Paramètres > Suivi des personnes et Coûts de l'activité (taux horaire réel). |
 | ④ **Le jeu** (en option) | La **fiche Coach** (rang, niveau, hauts faits, victoires) et les **célébrations**. |
+| ⑤ **Langage d'influence** (en option) | La page **Progresser › Influence** (citations, métaphores, histoires), la **citation à l'ouverture du carnet** et l'entraînement « Tirer une histoire ». Désactivé au départ, y compris pour un carnet déjà en « Tout ». |
 
-Deux raccourcis : **Essentiel** (aucun module) et **Tout** (les quatre). Dès qu'un module est actif, Paramètres montre aussi les types d'activité et la personnalisation (nom de l'outil, phrase de motivation, bandeau, couleurs).
+Deux raccourcis : **Essentiel** (aucun module) et **Tout** (les cinq). Dès qu'un module est actif, Paramètres montre aussi les types d'activité et la personnalisation (nom de l'outil, phrase de motivation, bandeau, couleurs).
 
 Le choix se fait au démarrage (« Sur quoi veux-tu travailler ? »), puis à tout moment avec le menu **Mon carnet ▾**, en haut à droite, ou dans **Paramètres > Mon carnet**. Il est enregistré dans ton carnet. **Rien n'est perdu** : un module masqué n'efface rien, et **ce qu'il masque ne te signale plus rien** (pas d'XP « à répartir », pas de commentaire de Facultés commerciales exigé). Si l'onglet ouvert disparaît, le carnet revient sur le Suivi d'activité.
 
@@ -564,6 +565,17 @@ En cliquant sur une compétence (boussole, focus, ou fiche) :
 - **Enregistrer la supervision** ouvre la saisie de supervision : les remarques cochées et ce que tu en retiens y sont joints. Les remarques décochées sortent de la liste et restent dans l'historique de leur compétence.
 - Ce que tu en retiens réapparaît dans l'historique de chaque compétence, comme retour de supervision.
 
+### Langage d'influence (module ⑤)
+
+Dans **Progresser › Influence**, avec le module ⑤ : ton registre de **citations** (avec leur auteur), de **métaphores** (avec leur source, facultative) et d'**histoires**.
+
+- **Ajouter** : « + Citation », « + Métaphore », « + Histoire ». **Coller une liste** ajoute plusieurs citations ou métaphores d'un coup, une par ligne, l'auteur après le dernier tiret (« Connais-toi toi-même. — Socrate ») ; les doublons sont ignorés. Un carnet sans citation propose aussi **10 citations de départ** d'auteurs classiques.
+- **Une citation à l'ouverture** : quand tu ouvres ton carnet alors qu'il était fermé, une citation ou une métaphore s'affiche en grand, seule à l'écran. « **Passer** » devient actif au bout de 3 secondes (Entrée ou Échap aussi). Rien ne s'affiche quand tu déverrouilles le carnet après un verrouillage, ni quand tu recharges la page. La case « Afficher une citation ou une métaphore à l'ouverture du carnet » le coupe.
+- **Tirage** : les éléments les moins vus passent d'abord (colonne « Vu »), jamais un des 5 derniers affichés. Un élément que tu ajoutes démarre au plus petit compteur des autres : il **rejoint le peloton** au lieu de revenir à chaque ouverture.
+- **Histoires** : un titre et des **éléments réglables** pour tout le carnet (par défaut Contexte, Déclencheur, Takeaway, VAKOG en cases, Usage). « Éléments d'histoire… » les renomme, les réordonne, en ajoute ou en masque ; un élément masqué garde son texte.
+- **Tirer une histoire** : le titre en grand, chaque élément replié. Tu la racontes à voix haute, tu déplies pour vérifier, puis « **Je l'ai racontée** ».
+- **XP** : une histoire racontée crée une saisie « **Entraînement** » (pratique délibérée, 5 minutes par défaut, soit 1 XP). Une histoire écrite rapporte **1 XP par élément rempli pour la première fois** (une saisie de 10 minutes par élément) ; modifier un élément déjà compté n'en rapporte pas d'autre. Les XP vont à la compétence choisie (« XP d'entraînement vers », ou « Créer « Langage d'influence » »), sinon ils attendent dans « XP à répartir ».
+
 ---
 
 ## 11. Mon profil : ta fiche de coach
@@ -826,7 +838,8 @@ Pour un usage commercial (revente, intégration dans une offre payante, marque b
 
 | Version | Date | Principales évolutions |
 |---|---|---|
-| **4.0.2** | 16/12/2026 | Correctif : le bandeau du haut ne recouvre plus « Enregistrer un temps » ni les autres fenêtres ; passage de niveau plus festif (confettis sur tout l'écran) et « Nouveau rang » sur une ligne. |
+| **4.1.0** | 16/12/2026 | Module ⑤ **Langage d'influence** : citations, métaphores et histoires dans Progresser › Influence, liste collée et citations de départ ; une citation ou une métaphore en plein écran à l'ouverture du carnet (les moins vues d'abord) ; « Tirer une histoire », éléments d'histoire réglables, XP de pratique délibérée avec le type « Entraînement ». |
+| 4.0.2 | 16/12/2026 | Correctif : le bandeau du haut ne recouvre plus « Enregistrer un temps » ni les autres fenêtres ; passage de niveau plus festif (confettis sur tout l'écran) et « Nouveau rang » sur une ligne. |
 | 4.0.1 | 09/12/2026 | Finitions : nom, logo et citation du carnet dans le bandeau, onglets de l'espace juste dessous (fil d'Ariane supprimé) ; « Transférer des XP » replié ; thème jeu des XP sans fonds blancs, barres brillantes ; espacements d'Aujourd'hui et des statistiques ; « Piloter » traduit « Manage ». |
 | 4.0.0 | 09/12/2026 | Navigation en trois espaces : le carnet s'ouvre sur Aujourd'hui (repères, personnes à relancer, prochaine action, trois portes) ; Piloter (tableau de bord, suivi d'activité, mes saisies), Relations (personnes, à relancer, réseau), Progresser (compétences, XP de pratique, supervision) ; Mon profil derrière l'avatar, avec la ligne d'essentiel et les victoires au premier plan ; Paramètres et À propos dans le menu ⚙ ; thème et langue dans Mon carnet ; boussole tenue à l'écran. |
 | 3.5.3 | 09/12/2026 | Correctif : dossier de données renommé ou déplacé signalé par un bandeau qui propose de le choisir à son nouvel emplacement ; « Choisir un autre dossier » sur le bandeau de reconnexion. |

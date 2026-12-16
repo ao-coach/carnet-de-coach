@@ -3,6 +3,10 @@
    À chaque publication : APP_VERSION +1, mettre à jour APP_SEMVER, et ajouter une entrée ici (v = APP_VERSION, s = APP_SEMVER).
    ========================================================= */
 const NEWS=[
+ {v:67,s:'4.1.0',d:'16 décembre 2026',items:[
+  {t:"Ton langage d'influence",p:"Nouveau module ⑤, à activer dans « Mon carnet » : tes citations, métaphores et histoires, réunies dans Progresser › Influence. Colle une liste d'un coup, ou pars de 10 citations d'auteurs classiques.",go:'inf',b:"Activer et voir"},
+  {t:"Une citation à l'ouverture",p:"Quand tu ouvres ton carnet, une citation ou une métaphore s'affiche en grand, seule à l'écran. Les moins vues passent d'abord, sans revenir en boucle ; « Passer » au bout de 3 secondes."},
+  {t:"Raconter, ça s'entraîne",p:"« Tirer une histoire » : le titre, les éléments repliés (contexte, déclencheur, takeaway, VAKOG…, réglables). Tu la racontes, tu déplies pour vérifier. Chaque histoire racontée, et chaque élément écrit pour la première fois, rapporte des XP de pratique délibérée, avec une saisie « Entraînement »."}]},
  {v:66,s:'4.0.2',d:'16 décembre 2026',items:[
   {t:"Le bandeau ne cache plus tes fenêtres",p:"Le bandeau du haut passait par-dessus « Enregistrer un temps » et les autres fenêtres, et en cachait le haut tant que la page n'avait pas défilé. Les fenêtres repassent devant."},
   {t:"Un passage de niveau plus festif",p:"Quand tu passes un niveau, les confettis jaillissent de la carte et pleuvent sur tout l'écran, et ton nouveau rang s'affiche proprement sur une ligne."}]},
@@ -208,7 +212,7 @@ function openNews(from,all){const L=NEWS.filter(n=>all?true:n.v>from).sort((a,b)
  $('nwTitle').textContent=all?'Nouveautés':'Quoi de neuf depuis ta dernière visite';
  $('nwLead').textContent=all?`Tu utilises la version ${APP_SEMVER}.`:`L'application est passée en version ${APP_SEMVER}. Voici ce qui a changé depuis ta dernière visite ; tes données n'ont pas bougé.`;
  $('nwBody').innerHTML=head.map(blk).join('')+(rest.length?`<details class="nwold"><summary>Versions précédentes (${rest.length})</summary>${rest.map(blk).join('')}</details>`:'');
- $('nwBody').querySelectorAll('[data-nwgo]').forEach(b=>b.onclick=()=>{const g=b.dataset.nwgo;closeNews();if(g=='tour')openWizard(WZ.indexOf('ident'),false);else if(g=='kcat')openKcat();else{goTab(g);window.scrollTo({top:0})}});
+ $('nwBody').querySelectorAll('[data-nwgo]').forEach(b=>b.onclick=()=>{const g=b.dataset.nwgo;closeNews();if(g=='tour')openWizard(WZ.indexOf('ident'),false);else if(g=='kcat')openKcat();else if(g=='inf'){if(!MOD('influence')){setMods({...Object.fromEntries(MODS.map(k=>[k,MOD(k)])),influence:true},true);toast('Module affiché.')}goTab('inf');window.scrollTo({top:0})}else{goTab(g);window.scrollTo({top:0})}});
  $('newsM').classList.add('show');return true}
 function closeNews(){$('newsM').classList.remove('show');if(DB&&!READONLY&&(+DB.prefs.nouveautes_vues||0)<APP_VERSION){DB.prefs.nouveautes_vues=APP_VERSION;touch()}}
 $('nwClose').onclick=closeNews;$('nwOk').onclick=closeNews;$('newsLink').onclick=()=>openNews(0,true);

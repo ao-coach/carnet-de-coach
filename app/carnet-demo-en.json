@@ -48,6 +48,13 @@
     "disc": "Coaching"
    },
    {
+    "id": "m6",
+    "l": "Language of influence",
+    "actif": true,
+    "min": "",
+    "max": ""
+   },
+   {
     "id": "fc",
     "l": "Sales skills",
     "actif": true,
@@ -4630,6 +4637,110 @@
     "fc": 4
    },
    "fcom": "Invitation made simply, without selling anything: an immediate yes."
+  },
+  {
+   "id": 9601,
+   "maj": "2026-10-06T18:00:00.000Z",
+   "date": "2026-10-06",
+   "type": "entrainement",
+   "dur": 50,
+   "pid": null,
+   "com": "Story written: The hurried gardener",
+   "inf": "ih1",
+   "xp": {
+    "m6": 5
+   }
+  },
+  {
+   "id": 9602,
+   "maj": "2026-10-13T19:00:00.000Z",
+   "date": "2026-10-13",
+   "type": "entrainement",
+   "dur": 5,
+   "pid": null,
+   "com": "Story told: The hurried gardener",
+   "inf": "ih1",
+   "xp": {
+    "m6": 1
+   }
+  },
+  {
+   "id": 9603,
+   "maj": "2026-10-21T19:00:00.000Z",
+   "date": "2026-10-21",
+   "type": "entrainement",
+   "dur": 5,
+   "pid": null,
+   "com": "Story told: The hurried gardener",
+   "inf": "ih1",
+   "xp": {
+    "m6": 1
+   }
+  },
+  {
+   "id": 9604,
+   "maj": "2026-10-29T19:00:00.000Z",
+   "date": "2026-10-29",
+   "type": "entrainement",
+   "dur": 5,
+   "pid": null,
+   "com": "Story told: The hurried gardener",
+   "inf": "ih1",
+   "xp": {
+    "m6": 1
+   }
+  },
+  {
+   "id": 9605,
+   "maj": "2026-10-13T18:00:00.000Z",
+   "date": "2026-10-13",
+   "type": "entrainement",
+   "dur": 50,
+   "pid": null,
+   "com": "Story written: The two stonecutters",
+   "inf": "ih2",
+   "xp": {
+    "m6": 5
+   }
+  },
+  {
+   "id": 9606,
+   "maj": "2026-10-21T19:00:00.000Z",
+   "date": "2026-10-21",
+   "type": "entrainement",
+   "dur": 5,
+   "pid": null,
+   "com": "Story told: The two stonecutters",
+   "inf": "ih2",
+   "xp": {
+    "m6": 1
+   }
+  },
+  {
+   "id": 9607,
+   "maj": "2026-10-29T19:00:00.000Z",
+   "date": "2026-10-29",
+   "type": "entrainement",
+   "dur": 5,
+   "pid": null,
+   "com": "Story told: The two stonecutters",
+   "inf": "ih2",
+   "xp": {
+    "m6": 1
+   }
+  },
+  {
+   "id": 9608,
+   "maj": "2026-10-21T18:00:00.000Z",
+   "date": "2026-10-21",
+   "type": "entrainement",
+   "dur": 40,
+   "pid": null,
+   "com": "Story written: The overfull suitcase",
+   "inf": "ih3",
+   "xp": {
+    "m6": 4
+   }
   }
  ],
  "objectifs": {
@@ -4878,12 +4989,268 @@
    "coacher": true,
    "competences": true,
    "activite": true,
-   "jeu": true
+   "jeu": true,
+   "influence": true
   },
   "cat_pd": 1
  },
  "types_en": true,
  "supprimes": {
-  "t": {}
+  "t": {},
+  "i": {}
+ },
+ "influence": {
+  "items": [
+   {
+    "id": "ic1",
+    "t": "c",
+    "txt": "It is not because things are difficult that we do not dare; it is because we do not dare that they are difficult.",
+    "aut": "Seneca",
+    "note": "",
+    "el": {},
+    "vu": 6,
+    "rac": 0,
+    "xpEl": [],
+    "cree": "2026-10-01"
+   },
+   {
+    "id": "ic2",
+    "t": "c",
+    "txt": "Men are disturbed not by things, but by the views they take of them.",
+    "aut": "Epictetus",
+    "note": "",
+    "el": {},
+    "vu": 5,
+    "rac": 0,
+    "xpEl": [],
+    "cree": "2026-10-01"
+   },
+   {
+    "id": "ic3",
+    "t": "c",
+    "txt": "Every man bears the whole form of the human condition.",
+    "aut": "Montaigne",
+    "note": "",
+    "el": {},
+    "vu": 5,
+    "rac": 0,
+    "xpEl": [],
+    "cree": "2026-10-01"
+   },
+   {
+    "id": "ic4",
+    "t": "c",
+    "txt": "Nothing is permanent except change.",
+    "aut": "Heraclitus",
+    "note": "",
+    "el": {},
+    "vu": 6,
+    "rac": 0,
+    "xpEl": [],
+    "cree": "2026-10-01"
+   },
+   {
+    "id": "ic5",
+    "t": "c",
+    "txt": "The heart has its reasons which reason knows nothing of.",
+    "aut": "Pascal",
+    "note": "",
+    "el": {},
+    "vu": 4,
+    "rac": 0,
+    "xpEl": [],
+    "cree": "2026-10-01"
+   },
+   {
+    "id": "ic6",
+    "t": "c",
+    "txt": "The happiness of your life depends upon the quality of your thoughts.",
+    "aut": "Marcus Aurelius",
+    "note": "",
+    "el": {},
+    "vu": 5,
+    "rac": 0,
+    "xpEl": [],
+    "cree": "2026-10-01"
+   },
+   {
+    "id": "ic7",
+    "t": "c",
+    "txt": "Become who you are.",
+    "aut": "Pindar",
+    "note": "",
+    "el": {},
+    "vu": 6,
+    "rac": 0,
+    "xpEl": [],
+    "cree": "2026-10-01"
+   },
+   {
+    "id": "ic8",
+    "t": "c",
+    "txt": "No wind is favourable to the one who does not know where he is going.",
+    "aut": "Seneca",
+    "note": "",
+    "el": {},
+    "vu": 4,
+    "rac": 0,
+    "xpEl": [],
+    "cree": "2026-10-01"
+   },
+   {
+    "id": "im1",
+    "t": "m",
+    "txt": "A coach is a lighthouse: it does not light the boat, it lights the coast.",
+    "aut": "Léa Fontaine",
+    "note": "",
+    "el": {},
+    "vu": 5,
+    "rac": 0,
+    "xpEl": [],
+    "cree": "2026-10-01"
+   },
+   {
+    "id": "im2",
+    "t": "m",
+    "txt": "Changing is like learning to swim: you don't do it from the side of the pool.",
+    "aut": "",
+    "note": "",
+    "el": {},
+    "vu": 4,
+    "rac": 0,
+    "xpEl": [],
+    "cree": "2026-10-01"
+   },
+   {
+    "id": "im3",
+    "t": "m",
+    "txt": "A habit is a path: the more you walk it, the clearer it gets.",
+    "aut": "Hugo Marchal",
+    "note": "",
+    "el": {},
+    "vu": 5,
+    "rac": 0,
+    "xpEl": [],
+    "cree": "2026-10-01"
+   },
+   {
+    "id": "im4",
+    "t": "m",
+    "txt": "Doubt is a trembling compass: it still points north.",
+    "aut": "",
+    "note": "",
+    "el": {},
+    "vu": 6,
+    "rac": 0,
+    "xpEl": [],
+    "cree": "2026-10-01"
+   },
+   {
+    "id": "ih1",
+    "t": "h",
+    "ti": "The hurried gardener",
+    "aut": "Personal",
+    "note": "",
+    "el": {
+     "ctx": "Every morning a gardener pulls on his young shoots to help them grow. After a week, they have all withered.",
+     "dec": "A client wants results from the second session.",
+     "take": "Change has its own pace: you create the conditions, you don't pull on it.",
+     "vak": "VK",
+     "use": "Impatience, wanting to skip steps."
+    },
+    "vu": 0,
+    "rac": 3,
+    "xpEl": [
+     "ctx",
+     "dec",
+     "take",
+     "vak",
+     "use"
+    ],
+    "cree": "2026-10-06",
+    "racd": "2026-10-29"
+   },
+   {
+    "id": "ih2",
+    "t": "h",
+    "ti": "The two stonecutters",
+    "aut": "Personal",
+    "note": "",
+    "el": {
+     "ctx": "Two stonecutters are asked what they are doing. The first: “I am cutting a stone.” The second: “I am building a cathedral.”",
+     "dec": "A client no longer sees the point of her work.",
+     "take": "The same gesture weighs differently depending on what you connect it to.",
+     "vak": "VA",
+     "use": "Loss of meaning, weariness."
+    },
+    "vu": 0,
+    "rac": 2,
+    "xpEl": [
+     "ctx",
+     "dec",
+     "take",
+     "vak",
+     "use"
+    ],
+    "cree": "2026-10-13",
+    "racd": "2026-10-29"
+   },
+   {
+    "id": "ih3",
+    "t": "h",
+    "ti": "The overfull suitcase",
+    "aut": "Personal",
+    "note": "",
+    "el": {
+     "ctx": "Before a long trip, Paul fills his suitcase with everything that might come in handy. It won't close; he has to choose.",
+     "dec": "A client wants to take on everything at once.",
+     "take": "Choosing also means letting go: lightness is a decision.",
+     "vak": "VKO",
+     "use": ""
+    },
+    "vu": 0,
+    "rac": 0,
+    "xpEl": [
+     "ctx",
+     "dec",
+     "take",
+     "vak"
+    ],
+    "cree": "2026-10-21"
+   }
+  ],
+  "els": [
+   {
+    "id": "ctx",
+    "l": "Context",
+    "k": "txt"
+   },
+   {
+    "id": "dec",
+    "l": "Trigger",
+    "k": "txt"
+   },
+   {
+    "id": "take",
+    "l": "Takeaway",
+    "k": "txt"
+   },
+   {
+    "id": "vak",
+    "l": "VAKOG",
+    "k": "vak"
+   },
+   {
+    "id": "use",
+    "l": "Use",
+    "k": "txt"
+   }
+  ],
+  "der": [
+   "ic4",
+   "im4"
+  ],
+  "mid": "m6",
+  "aff": true
  }
 }
