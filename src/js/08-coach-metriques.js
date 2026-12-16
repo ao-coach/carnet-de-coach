@@ -358,12 +358,13 @@ $('impCsv').onclick=()=>$('csvFile').click();
    prefs.modules = {coacher, competences, activite, jeu} ; aucun module = Essentiel (= ancien simplifié), tous = Tout (= ancien complet).
    Un module désactivé est seulement masqué : aucune donnée n'est touchée, et ce qu'il masque ne signale rien.
    prefs.simple reste écrit (true seulement en Essentiel) pour une application plus ancienne. Sans prefs.modules : comportement d'avant (simple). */
-const MODS=['coacher','competences','activite','jeu'];
-const MODTAB={dash:'coacher',pd:'competences',pdxp:'competences',pdsup:'competences',reseau:'activite'};
+const MODS=['coacher','competences','activite','jeu','influence'];
+const MODTAB={dash:'coacher',pd:'competences',pdxp:'competences',pdsup:'competences',reseau:'activite',inf:'influence'};
 const MODL={coacher:['① Coacher beaucoup','Tableau de bord, indicateurs, objectif prioritaire, plan d\'action.'],
  competences:['② Affûter mes compétences','Pratique délibérée, XP de pratique, boussole, supervision.'],
  activite:['③ Créer mon activité','Réseau, proximité, Facultés commerciales, entonnoir, coûts et taux horaire, vue Liste.'],
- jeu:['④ Le jeu','Fiche de coach, rang, hauts faits, célébrations.']};
+ jeu:['④ Le jeu','Fiche de coach, rang, hauts faits, célébrations.'],
+ influence:['⑤ Langage d\'influence','Citations, métaphores et histoires ; une citation à l\'ouverture du carnet ; entraînement à raconter.']};
 const MOD=k=>{const p=DB&&DB.prefs;if(!p)return true;const m=p.modules;return m&&typeof m=='object'?!!m[k]:!p.simple};
 const ESS=()=>!MODS.some(MOD);
 const modsAll=v=>Object.fromEntries(MODS.map(k=>[k,!!v]));
@@ -395,7 +396,7 @@ document.addEventListener('click',e=>{const m=$('modMenu');if(m&&!m.classList.co
 const TORD=['reseau','invitation','conversation','proposition','session','debrief','supervision'];
 const TDESC={reseau:"J'ai rencontré une personne de mon réseau (café, événement, appel)",invitation:"J'ai proposé à une personne de découvrir le coaching",conversation:"J'ai fait découvrir mon coaching lors d'une session offerte",proposition:"J'ai proposé un contrat de coaching",
  session:"J'ai coaché lors d'une session sous contrat signé",debrief:"J'ai pris le temps de revenir sur mon entretien (contenu, posture, pratique)",supervision:"Je me suis fait superviser dans ma pratique"};
-function renderTypeChips(){const main=TORD.filter(k=>TM[k]),rest=STACK.filter(k=>TM[k]&&!main.includes(k)),box=$('mTypes');
+function renderTypeChips(){const main=TORD.filter(k=>TM[k]),rest=STACK.filter(k=>TM[k]&&!main.includes(k)&&(k!='entrainement'||MOD('influence')||S.type===k)),box=$('mTypes');
  const btn=k=>`<button class="chip type ${k===S.type?'on':''}" data-ty="${k}" style="--c:${TM[k].c};--t:${tc(TM[k].c)}">${esc(TM[k].l)}</button>`;
  if(ESS()){box.className='tylist';box.innerHTML=main.map(k=>`<div class="tyrow">${btn(k)}<span>${TDESC[k]}</span></div>`).join('')+(rest.length?`<div class="tyrest">${rest.map(btn).join('')}</div>`:'')}
  else{box.className='chips tyseq';box.innerHTML=main.map(btn).join('<span class="tysep">›</span>')+(rest.length?'<span class="tybar"></span>'+rest.map(btn).join(''):'')}

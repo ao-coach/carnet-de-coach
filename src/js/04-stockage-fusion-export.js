@@ -60,7 +60,7 @@ function m3(b,l,r){const J=JSON.stringify,cl=x=>x===undefined?undefined:JSON.par
    r.forEach(x=>{const k=String(x.id);if(Lm.has(k))return;if(!(Bm.has(k)&&J(Bm.get(k))===J(x)))out.push(cl(x))});return out}
  if(!hasB&&emptyV(l)&&!emptyV(r))return cl(r);
  return cl(l)}
-const SECTIONS=['config','objectifs','priorites','prefs','pd','coach'];
+const SECTIONS=['config','objectifs','priorites','prefs','pd','coach','influence'];
 function inPlace(o,n){
   if(Array.isArray(o)&&Array.isArray(n)){const byId=new Map(o.filter(x=>isObj(x)&&x.id!=null).map(x=>[String(x.id),x]));
     const r=n.map((x,i)=>{if(!isObj(x))return x;const old=x.id!=null?byId.get(String(x.id)):(isObj(o[i])&&o[i].id==null?o[i]:null);if(old){inPlace(old,x);return old}return x});
@@ -70,7 +70,7 @@ function inPlace(o,n){
 function adoptDB(n){if(!DB){DB=n;return}inPlace(DB,n)}
 function mergeDB(A,B,base,prefA){
   const [N,O]=(A.enregistre_le||'')>=(B.enregistre_le||'')?[A,B]:[B,A],R=JSON.parse(JSON.stringify(N));
-  const sup={e:{...(O.supprimes?.e||{}),...(N.supprimes?.e||{})},a:{...(O.supprimes?.a||{}),...(N.supprimes?.a||{})},p:{...(O.supprimes?.p||{}),...(N.supprimes?.p||{})},t:{...(O.supprimes?.t||{}),...(N.supprimes?.t||{})},m:{...(O.supprimes?.m||{}),...(N.supprimes?.m||{})}};R.supprimes=sup;
+  const sup={e:{...(O.supprimes?.e||{}),...(N.supprimes?.e||{})},a:{...(O.supprimes?.a||{}),...(N.supprimes?.a||{})},p:{...(O.supprimes?.p||{}),...(N.supprimes?.p||{})},t:{...(O.supprimes?.t||{}),...(N.supprimes?.t||{})},m:{...(O.supprimes?.m||{}),...(N.supprimes?.m||{})},i:{...(O.supprimes?.i||{}),...(N.supprimes?.i||{})}};R.supprimes=sup;
   const remap={},eremap={},fromO=new Set();let added=0;
   (O.personnes||[]).forEach(p=>{if(sup.p[String(p.id)])return;const q=R.personnes.find(x=>String(x.id)===String(p.id));
     if(q&&(byName(q.nom,p.nom)==0||(q.maj&&p.maj))){if((p.maj||'')>(q.maj||'')){Object.assign(q,JSON.parse(JSON.stringify(p)));fromO.add(q)}return}
@@ -107,6 +107,8 @@ function mergeDB(A,B,base,prefA){
   cmpPurge(R);planLink(R);
   /* 3.5.0 : expérience avant l'outil réunie année par année (section coach) : les totaux recopiés suivent les années réunies */
   if(isObj(R.coach)&&isObj(R.coach.avant))avSync(R.coach.avant,R.entrees);
+  /* 4.1.0 : langage d'influence réuni élément par élément (section influence), sans faire revenir un élément supprimé ; compteurs au plus haut */
+  if(isObj(R.influence))infMergeFix(R.influence,A.influence,B.influence,sup.i);
   return{db:R,added}}
 
 function touch(){if(!DB)return;if(READONLY){toast('Lecture seule : cette version de l\'application est périmée. Recharge-la (Ctrl+F5).');return}

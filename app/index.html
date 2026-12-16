@@ -1813,7 +1813,8 @@ function i18nStart(){I18N_TITLE=document.title;document.documentElement.lang=LAN
 function i18nLocalizeDefaults(db){if(LANG!=='en'||!db?.config)return;const c=db.config;
  Object.values(c.types||{}).forEach(t=>{if(t?.l&&I18N_EN[t.l])t.l=I18N_EN[t.l]});
  (c.metriques||[]).forEach(m=>['l','min','max'].forEach(k=>{if(m?.[k]&&I18N_EN[m[k]])m[k]=I18N_EN[m[k]]}));
- ['nom','outil','sousTitre'].forEach(k=>{if(c[k]&&I18N_EN[c[k]])c[k]=I18N_EN[c[k]]})}
+ ['nom','outil','sousTitre'].forEach(k=>{if(c[k]&&I18N_EN[c[k]])c[k]=I18N_EN[c[k]]});
+ (db.influence?.els||[]).forEach(e=>{if(e?.l&&I18N_EN[e.l])e.l=I18N_EN[e.l]})}
 
 /* =========================================================
    Suivi de pratique de coaching : application générique et personnalisable.
@@ -1828,20 +1829,20 @@ const APP_SEMVER='4.0.2', APP_VERSION=66, APP_DATE='16 décembre 2026';
 let READONLY=false, LASTSEEN=null;
 
 /* ---------- structure fixe (rôle des types dans les calculs) ---------- */
-const BUILTIN=['conversation','proposition','session','reseau','debrief','supervision','annexe','invitation'];
+const BUILTIN=['conversation','proposition','session','reseau','debrief','supervision','annexe','invitation','entrainement'];
 let TYPE_KEYS=[...BUILTIN];
-const MAX_TYPES=11;
+const MAX_TYPES=12;
 /* rôle d'un type dans les calculs : intégrés = fixes ; types ajoutés = choisis par l'utilisateur */
 const ROLES={coaching:'Heures de coaching',delib:'Pratique délibérée',dev:'Développement',autre:'Autre'};
-const BUILTIN_ROLE={conversation:'coaching',session:'coaching',debrief:'delib',supervision:'delib',proposition:'dev',reseau:'dev',invitation:'dev',annexe:'autre'};
+const BUILTIN_ROLE={conversation:'coaching',session:'coaching',debrief:'delib',supervision:'delib',proposition:'dev',reseau:'dev',invitation:'dev',annexe:'autre',entrainement:'delib'};
 const typeRole=(k,C)=>C.types[k]?.role||BUILTIN_ROLE[k]||'autre';
 const keysOf=c=>[...BUILTIN,...Object.keys(c.types||{}).filter(k=>!BUILTIN.includes(k)&&c.types[k]?.perso)];
 const P_REQ_DEF=['conversation','session','proposition','debrief','reseau','invitation'];
 const pReq=k=>{const t=TM[k];if(!t?.p)return false;const v=CFG().types[k]?.pReq;return v==null?P_REQ_DEF.includes(k):!!v};
-const TYPE_ROLE={conversation:{p:1,cr:1},proposition:{p:1,prop:1},session:{p:1,cr:1},reseau:{p:1},debrief:{p:1},supervision:{p:1},invitation:{p:1},annexe:{}};
+const TYPE_ROLE={conversation:{p:1,cr:1},proposition:{p:1,prop:1},session:{p:1,cr:1},reseau:{p:1},debrief:{p:1},supervision:{p:1},invitation:{p:1},annexe:{},entrainement:{}};
 const KPI_DEFAULT=['h','delib','conv','coach','reg','caprop'];
 const KPI_ALL=['h','conv','coach','reg','newp','active','delib','disc','aism','caprop','transfo','pending','accept','basket','rate','late','target','share','inv','rnet','pvues','recos'];
-const DEF_ORDER=['session','supervision','debrief','proposition','conversation','invitation','reseau','annexe'];
+const DEF_ORDER=['session','supervision','debrief','entrainement','proposition','conversation','invitation','reseau','annexe'];
 let STACK=[...DEF_ORDER];
 let COACH=['conversation','session'],DELIB=['debrief','supervision'];
 const DURS=[30,45,60,75,90,120,135,150];
@@ -1858,12 +1859,14 @@ const PALETTES=[
  {n:'Lagune',c:{accent:'#E07A5F',fonce:'#0F3B3A',fond:'#F6FAF9',gris:'#76807F',bleu:'#2A9D8F'}}];
 /* 7 couleurs de stack, de la base (rang 1, la plus forte) au sommet, dérivées des couleurs de marque */
 function stackColors(K){return[K.accent,mix(K.accent,'#ffffff',.45),mix(K.fonce,K.bleu,.3),K.bleu,mix(K.bleu,'#ffffff',.45),mix(K.fonce,'#ffffff',.6),mix(K.gris,'#ffffff',.45),mix(K.accent,K.fonce,.45),mix(K.bleu,K.fonce,.55),mix(K.gris,'#ffffff',.15)]}
-function applyStackColors(C){const S=stackColors(C.couleurs);C.ordre.forEach((k,i)=>C.types[k].c=S[i])}
+function applyStackColors(C){const S=stackColors(C.couleurs);C.ordre.forEach((k,i)=>C.types[k].c=S[i%S.length])}
 function defaultConfig(){const K={...PALETTES[0].c},S=stackColors(K),col=k=>S[DEF_ORDER.indexOf(k)];return{
  nom:'Mon cabinet',outil:'Suivi de pratique',sousTitre:'',
  couleurs:K,couleursAuto:true,ordre:[...DEF_ORDER],
  types:{conversation:{l:'Conversation',c:col('conversation'),d:60,ais:true},proposition:{l:'Proposition',c:col('proposition'),d:60,ais:true},session:{l:'Session',c:col('session'),d:90,ais:true},
-  reseau:{l:'Rencontre réseau',c:col('reseau'),d:60,ais:true},debrief:{l:'Débrief',c:col('debrief'),d:90,ais:false},supervision:{l:'Supervision',c:col('supervision'),d:90,ais:false},annexe:{l:'Annexe',c:col('annexe'),d:60,ais:false},invitation:{l:'Invitation',c:col('invitation'),d:0,ais:false}},
+  reseau:{l:'Rencontre réseau',c:col('reseau'),d:60,ais:true},debrief:{l:'Débrief',c:col('debrief'),d:90,ais:false},supervision:{l:'Supervision',c:col('supervision'),d:90,ais:false},annexe:{l:'Annexe',c:col('annexe'),d:60,ais:false},invitation:{l:'Invitation',c:col('invitation'),d:0,ais:false},
+  /* 4.1.0 : entraînement au langage d'influence (histoire racontée, histoire écrite). perso et role : une version plus ancienne le lit comme un type ajouté (pratique délibérée) */
+  entrainement:{l:'Entraînement',c:col('entrainement'),d:5,ais:false,perso:true,role:'delib'}},
  logo:null,bandeau:null,
  metriques:[]}}
 /* reprise d'un fichier v2 (avant la personnalisation) */
@@ -1899,7 +1902,7 @@ const hasAis=e=>e.ais&&Object.values(e.ais).some(v=>v);
    Le budget n'est pas stocké : il se recalcule depuis la durée et le type. e.xp = {idCompétence: XP répartis}.
    Rencontre réseau, invitation, proposition : 0 XP de budget, mais 0 à 5 XP de Facultés commerciales (e.xp[idFC]) avec un commentaire (e.fcom). */
 const XP_COM=['reseau','invitation','proposition'];
-const XP_MULT={session:2,conversation:2,supervision:3,debrief:1,reseau:0,invitation:0,proposition:0,annexe:0},XP_ROLE={coaching:2,delib:1};
+const XP_MULT={session:2,conversation:2,supervision:3,debrief:1,entrainement:1,reseau:0,invitation:0,proposition:0,annexe:0},XP_ROLE={coaching:2,delib:1};
 const isCom=k=>XP_COM.includes(k);
 function xpMult(k,C){C=C||CFG();if(k in XP_MULT)return XP_MULT[k];return XP_ROLE[typeRole(k,C)]||0}
 const xpBudget=(e,C)=>Math.round((+e.dur||0)/10)*xpMult(e.type,C);
@@ -2040,7 +2043,7 @@ function migrate(d){
   if(d.config.sousTitre==="C'est en coachant délibérément et beaucoup qu'on devient un excellent coach")d.config.sousTitre="C'est en coachant beaucoup et en pratiquant délibérément qu'on devient un excellent coach";
   d.pd=(d.pd&&typeof d.pd=='object'&&!Array.isArray(d.pd))?d.pd:{};d.pd.focus=Array.isArray(d.pd.focus)?d.pd.focus.slice(0,3):[];d.pd.lib=Array.isArray(d.pd.lib)?d.pd.lib:[];d.pd.prep=(d.pd.prep&&typeof d.pd.prep=='object'&&!Array.isArray(d.pd.prep))?d.pd.prep:{};
   d.coach={nom:'',titre:'',naissance:'',debut:'',pitch:'',genre:'i',theme:'pro',...((d.coach&&typeof d.coach=='object')?d.coach:{})};['formation','parcours','victoires'].forEach(k=>{if(!Array.isArray(d.coach[k]))d.coach[k]=[]});if(!isObj(d.coach.avant))d.coach.avant={};avSync(d.coach.avant,d.entrees);
-  d.supprimes=d.supprimes||{};d.supprimes.e=d.supprimes.e||{};d.supprimes.a=d.supprimes.a||{};d.supprimes.p=d.supprimes.p||{};
+  d.supprimes=d.supprimes||{};d.supprimes.e=d.supprimes.e||{};d.supprimes.i=isObj(d.supprimes.i)?d.supprimes.i:{};d.supprimes.a=d.supprimes.a||{};d.supprimes.p=d.supprimes.p||{};
   /* 3.0.0 : XP de pratique. Compétence « Facultés commerciales » (non supprimable, renommable), transferts, conversion des notes de 1 à 5.
      La conversion ne touche que les saisies qui ont encore un « ais » : elle ne se rejoue pas, et une copie ancienne fusionnée est convertie à la volée. */
   if(!c.metriques.some(m=>m&&m.fc)){let id='fc',i=2;while(c.metriques.some(m=>String(m.id)===id))id='fc'+i++;
@@ -2057,6 +2060,7 @@ function migrate(d){
    else{delete P.modules;if(P.simple===true)P.modules=modsAll(false);else if(P.simple===false||P.onboarded||d.entrees.length)P.modules=modsAll(true)}
    if(P.modules)P.simple=!MODS.some(k=>P.modules[k])}
   d.supprimes.m=(d.supprimes.m&&typeof d.supprimes.m=='object'&&!Array.isArray(d.supprimes.m))?d.supprimes.m:{};cmpPurge(d);catPdMerge(d);planLink(d);
+  infMigrate(d);
   d.version_schema=VERSION;return d;
 }
 
@@ -2224,7 +2228,7 @@ function m3(b,l,r){const J=JSON.stringify,cl=x=>x===undefined?undefined:JSON.par
    r.forEach(x=>{const k=String(x.id);if(Lm.has(k))return;if(!(Bm.has(k)&&J(Bm.get(k))===J(x)))out.push(cl(x))});return out}
  if(!hasB&&emptyV(l)&&!emptyV(r))return cl(r);
  return cl(l)}
-const SECTIONS=['config','objectifs','priorites','prefs','pd','coach'];
+const SECTIONS=['config','objectifs','priorites','prefs','pd','coach','influence'];
 function inPlace(o,n){
   if(Array.isArray(o)&&Array.isArray(n)){const byId=new Map(o.filter(x=>isObj(x)&&x.id!=null).map(x=>[String(x.id),x]));
     const r=n.map((x,i)=>{if(!isObj(x))return x;const old=x.id!=null?byId.get(String(x.id)):(isObj(o[i])&&o[i].id==null?o[i]:null);if(old){inPlace(old,x);return old}return x});
@@ -2234,7 +2238,7 @@ function inPlace(o,n){
 function adoptDB(n){if(!DB){DB=n;return}inPlace(DB,n)}
 function mergeDB(A,B,base,prefA){
   const [N,O]=(A.enregistre_le||'')>=(B.enregistre_le||'')?[A,B]:[B,A],R=JSON.parse(JSON.stringify(N));
-  const sup={e:{...(O.supprimes?.e||{}),...(N.supprimes?.e||{})},a:{...(O.supprimes?.a||{}),...(N.supprimes?.a||{})},p:{...(O.supprimes?.p||{}),...(N.supprimes?.p||{})},t:{...(O.supprimes?.t||{}),...(N.supprimes?.t||{})},m:{...(O.supprimes?.m||{}),...(N.supprimes?.m||{})}};R.supprimes=sup;
+  const sup={e:{...(O.supprimes?.e||{}),...(N.supprimes?.e||{})},a:{...(O.supprimes?.a||{}),...(N.supprimes?.a||{})},p:{...(O.supprimes?.p||{}),...(N.supprimes?.p||{})},t:{...(O.supprimes?.t||{}),...(N.supprimes?.t||{})},m:{...(O.supprimes?.m||{}),...(N.supprimes?.m||{})},i:{...(O.supprimes?.i||{}),...(N.supprimes?.i||{})}};R.supprimes=sup;
   const remap={},eremap={},fromO=new Set();let added=0;
   (O.personnes||[]).forEach(p=>{if(sup.p[String(p.id)])return;const q=R.personnes.find(x=>String(x.id)===String(p.id));
     if(q&&(byName(q.nom,p.nom)==0||(q.maj&&p.maj))){if((p.maj||'')>(q.maj||'')){Object.assign(q,JSON.parse(JSON.stringify(p)));fromO.add(q)}return}
@@ -2271,6 +2275,8 @@ function mergeDB(A,B,base,prefA){
   cmpPurge(R);planLink(R);
   /* 3.5.0 : expérience avant l'outil réunie année par année (section coach) : les totaux recopiés suivent les années réunies */
   if(isObj(R.coach)&&isObj(R.coach.avant))avSync(R.coach.avant,R.entrees);
+  /* 4.1.0 : langage d'influence réuni élément par élément (section influence), sans faire revenir un élément supprimé ; compteurs au plus haut */
+  if(isObj(R.influence))infMergeFix(R.influence,A.influence,B.influence,sup.i);
   return{db:R,added}}
 
 function touch(){if(!DB)return;if(READONLY){toast('Lecture seule : cette version de l\'application est périmée. Recharge-la (Ctrl+F5).');return}
@@ -4399,6 +4405,32 @@ function renderXpPanel(){const box=$('pdXp');if(!box)return;const T=xpTotals(),G
  box.querySelectorAll('[data-xtx]').forEach(b=>b.onclick=()=>{const i=X.findIndex(t=>String(t.id)===b.dataset.xtx);if(i<0)return;const t=X[i];
   if((xpTotals()[t.vers]||0)<t.xp){toast('Annulation impossible : la compétence qui a reçu ces XP n\'en a plus assez');return}
   X.splice(i,1);DB.supprimes.t=DB.supprimes.t||{};DB.supprimes.t[t.id]=new Date().toISOString();touch();renderAll();toast('Transfert annulé')})}
+/* ---------- 4.1.0 : langage d'influence (module ⑤) ----------
+   DB.influence = {items, els, der, mid, aff}
+   items : {id, t:'c' citation | 'm' métaphore | 'h' histoire, txt, aut (auteur ou source), note, ti (titre d'histoire), el:{idÉlément: texte ; vak : lettres VAKOG},
+            vu (affichages à l'ouverture), rac (fois racontée), racd (dernière date), xpEl (éléments déjà comptés en XP : jamais recomptés), cree, maj}
+   els : éléments d'histoire réglables {id, l, k:'txt'|'vak', off (masqué : le texte reste dans chaque histoire)}
+   der : identifiants des derniers éléments affichés à l'ouverture (5 au plus) ; mid : compétence qui reçoit les XP ; aff : affichage à l'ouverture.
+   Suppression : supprimes.i[id]. Une histoire racontée ou écrite crée une saisie « Entraînement » (pratique délibérée) liée par e.inf. */
+const INF_ELS=[{id:'ctx',l:'Contexte',k:'txt'},{id:'dec',l:'Déclencheur',k:'txt'},{id:'take',l:'Takeaway',k:'txt'},{id:'vak',l:'VAKOG',k:'vak'},{id:'use',l:'Usage',k:'txt'}];
+const INF_VAK=[['V','Visuel'],['A','Auditif'],['K','Kinesthésique'],['O','Olfactif'],['G','Gustatif']];
+const INF_T={c:'Citation',m:'Métaphore',h:'Histoire'};
+function infMigrate(d){const I=isObj(d.influence)?d.influence:{};
+ I.items=(Array.isArray(I.items)?I.items:[]).filter(x=>isObj(x)&&x.id!=null&&['c','m','h'].includes(x.t)&&!d.supprimes?.i?.[String(x.id)]);
+ I.items.forEach(x=>{x.vu=Math.max(0,Math.round(+x.vu||0));x.rac=Math.max(0,Math.round(+x.rac||0));if(!isObj(x.el))x.el={};if(!Array.isArray(x.xpEl))x.xpEl=[]});
+ if(!Array.isArray(I.els)||!I.els.some(isObj))I.els=INF_ELS.map(e=>({...e}));
+ I.els=I.els.filter(e=>isObj(e)&&e.id!=null&&String(e.l||'').trim()).map(e=>({...e,k:e.k=='vak'?'vak':'txt'}));
+ I.der=(Array.isArray(I.der)?I.der:[]).map(String).slice(-5);
+ if(I.aff==null)I.aff=true;I.aff=!!I.aff;if(I.mid===undefined)I.mid=null;
+ d.influence=I}
+/* après la fusion section par section (m3) : rien ne revient de ce qui a été supprimé ; compteurs et éléments comptés en XP au plus haut */
+function infMergeFix(R,A,B,sup){const all=[...(A?.items||[]),...(B?.items||[])].filter(isObj);
+ R.items=(Array.isArray(R.items)?R.items:[]).filter(x=>isObj(x)&&!sup[String(x.id)]);
+ R.items.forEach(x=>{const S=all.filter(y=>String(y.id)===String(x.id));
+  x.vu=Math.max(0,...S.map(y=>+y.vu||0));x.rac=Math.max(0,...S.map(y=>+y.rac||0));
+  const rd=S.map(y=>y.racd||'').sort().pop();if(rd)x.racd=rd;
+  x.xpEl=[...new Set(S.flatMap(y=>Array.isArray(y.xpEl)?y.xpEl.map(String):[]))]});
+ R.der=(Array.isArray(R.der)?R.der:[]).map(String).filter((v,i,a)=>a.indexOf(v)===i).slice(-5)}
 /* =========================================================
    FICHE COACH (1.6.0) : identité, rang, niveaux, boussole, statistiques
    ========================================================= */
@@ -4759,12 +4791,13 @@ $('impCsv').onclick=()=>$('csvFile').click();
    prefs.modules = {coacher, competences, activite, jeu} ; aucun module = Essentiel (= ancien simplifié), tous = Tout (= ancien complet).
    Un module désactivé est seulement masqué : aucune donnée n'est touchée, et ce qu'il masque ne signale rien.
    prefs.simple reste écrit (true seulement en Essentiel) pour une application plus ancienne. Sans prefs.modules : comportement d'avant (simple). */
-const MODS=['coacher','competences','activite','jeu'];
-const MODTAB={dash:'coacher',pd:'competences',pdxp:'competences',pdsup:'competences',reseau:'activite'};
+const MODS=['coacher','competences','activite','jeu','influence'];
+const MODTAB={dash:'coacher',pd:'competences',pdxp:'competences',pdsup:'competences',reseau:'activite',inf:'influence'};
 const MODL={coacher:['① Coacher beaucoup','Tableau de bord, indicateurs, objectif prioritaire, plan d\'action.'],
  competences:['② Affûter mes compétences','Pratique délibérée, XP de pratique, boussole, supervision.'],
  activite:['③ Créer mon activité','Réseau, proximité, Facultés commerciales, entonnoir, coûts et taux horaire, vue Liste.'],
- jeu:['④ Le jeu','Fiche de coach, rang, hauts faits, célébrations.']};
+ jeu:['④ Le jeu','Fiche de coach, rang, hauts faits, célébrations.'],
+ influence:['⑤ Langage d\'influence','Citations, métaphores et histoires ; une citation à l\'ouverture du carnet ; entraînement à raconter.']};
 const MOD=k=>{const p=DB&&DB.prefs;if(!p)return true;const m=p.modules;return m&&typeof m=='object'?!!m[k]:!p.simple};
 const ESS=()=>!MODS.some(MOD);
 const modsAll=v=>Object.fromEntries(MODS.map(k=>[k,!!v]));
@@ -4796,7 +4829,7 @@ document.addEventListener('click',e=>{const m=$('modMenu');if(m&&!m.classList.co
 const TORD=['reseau','invitation','conversation','proposition','session','debrief','supervision'];
 const TDESC={reseau:"J'ai rencontré une personne de mon réseau (café, événement, appel)",invitation:"J'ai proposé à une personne de découvrir le coaching",conversation:"J'ai fait découvrir mon coaching lors d'une session offerte",proposition:"J'ai proposé un contrat de coaching",
  session:"J'ai coaché lors d'une session sous contrat signé",debrief:"J'ai pris le temps de revenir sur mon entretien (contenu, posture, pratique)",supervision:"Je me suis fait superviser dans ma pratique"};
-function renderTypeChips(){const main=TORD.filter(k=>TM[k]),rest=STACK.filter(k=>TM[k]&&!main.includes(k)),box=$('mTypes');
+function renderTypeChips(){const main=TORD.filter(k=>TM[k]),rest=STACK.filter(k=>TM[k]&&!main.includes(k)&&(k!='entrainement'||MOD('influence')||S.type===k)),box=$('mTypes');
  const btn=k=>`<button class="chip type ${k===S.type?'on':''}" data-ty="${k}" style="--c:${TM[k].c};--t:${tc(TM[k].c)}">${esc(TM[k].l)}</button>`;
  if(ESS()){box.className='tylist';box.innerHTML=main.map(k=>`<div class="tyrow">${btn(k)}<span>${TDESC[k]}</span></div>`).join('')+(rest.length?`<div class="tyrest">${rest.map(btn).join('')}</div>`:'')}
  else{box.className='chips tyseq';box.innerHTML=main.map(btn).join('<span class="tysep">›</span>')+(rest.length?'<span class="tybar"></span>'+rest.map(btn).join(''):'')}
