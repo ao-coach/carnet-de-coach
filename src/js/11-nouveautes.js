@@ -3,6 +3,8 @@
    À chaque publication : APP_VERSION +1, mettre à jour APP_SEMVER, et ajouter une entrée ici (v = APP_VERSION, s = APP_SEMVER).
    ========================================================= */
 const NEWS=[
+ {v:66,s:'4.0.2',d:'16 décembre 2026',items:[
+  {t:"Le bandeau ne cache plus tes fenêtres",p:"Le bandeau du haut passait par-dessus « Enregistrer un temps » et les autres fenêtres, et en cachait le haut tant que la page n'avait pas défilé. Les fenêtres repassent devant."}]},
  {v:65,s:'4.0.1',d:'9 décembre 2026',items:[
   {t:"Ton carnet en tête",p:"Le nom de ton carnet, ton logo et ta citation passent dans le bandeau du haut, avec « + Enregistrer un temps » ; les onglets de l'espace ouvert sont juste dessous, sur toutes les pages, Réseau compris."},
   {t:"XP de pratique plus lisibles",p:"« Transférer des XP » se replie et ne s'ouvre qu'à la demande. Dans le thème du jeu, plus de fonds blancs, et les barres d'XP brillent à nouveau. Les blocs d'Aujourd'hui et les statistiques respirent mieux."}]},
