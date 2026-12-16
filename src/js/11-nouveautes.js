@@ -238,7 +238,7 @@ function foldSums(){if(!DB)return;const C=CFG(),set=(id,t)=>{const el=document.q
  set('setSec',DEKK?`chiffré · verrouillage ${DB.prefs.autolock?'après '+DB.prefs.autolock+' min':'manuel'}`:'non chiffré');
  set('setStore',DIR?(LANG==='en'?`“${DIR.name}” folder${NEEDPERM?' (to reconnect)':''}`:`dossier « ${DIR.name} »${NEEDPERM?' (à reconnecter)':''}`):'aucun dossier relié');/* i18n-ok : nom de dossier, traduit sur place */
  set('setTypes',`${keysOf(C).length} types`);set('setMets',`${mActive().length} axes suivis`);
- set('setCrm',`alerte après ${C.crm.froid} j sans contact · plus tard : ${C.crm.reporter||14} j`);set('setKpi',`${kOrder().length} indicateurs, dont ${Math.min(3,kOrder().length)} principaux`);
+ set('setSea',seaSum());set('setCrm',`alerte après ${C.crm.froid} j sans contact · plus tard : ${C.crm.reporter||14} j`);set('setKpi',`${kOrder().length} indicateurs, dont ${Math.min(3,kOrder().length)} principaux`);
  try{const Y=today().slice(0,4),r=KPIDEF.rate.v(kctx());set('setFin',`${eur(supYearCost(Y)+urssafYear(Y)+linesTotal())} de charges · ${C.finances.mode=='prorata'?'au prorata':'en entier'} : ${r[0]} ${String(r[1]).replace(/<[^>]+>/g,'')}`)}catch(e){}}
 
 /* ---------- démarrage ---------- */

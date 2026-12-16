@@ -186,3 +186,14 @@ function renderTdSea(){const c=$('tdSea');if(!c)return;const P=MOD('coacher')?DB
  const R=P.map(p=>{const L=seEntries(p.id);return{p,d:L.length?L[L.length-1].date:'',n:suOpen(p.id,'eng').length,q:suOpen(p.id,'piste').length}}).sort((a,b)=>a.d.localeCompare(b.d)||byName(a.p.nom,b.p.nom));
  c.innerHTML=`<h2>Préparer une séance</h2>`+R.slice(0,5).map(r=>`<button type="button" class="tdse" data-prp="${esc(r.p.id)}"><b data-noi18n>${esc(r.p.nom)}</b><span>${r.d?`dernière séance le ${dShort(r.d)}`:'pas encore de séance'}${r.n?` · ${pl(r.n,'engagement')}`:''}${r.q?` · ${pl(r.q,'piste')}`:''}</span></button>`).join('')+(R.length>5?`<div class="hint" style="margin:6px 0 0">Les autres : depuis leur fiche, « Préparer la séance ».</div>`:'');
  c.querySelectorAll('[data-prp]').forEach(b=>b.onclick=()=>openPrep(b.dataset.prp))}
+/* ---------- Paramètres › Suivi des séances : trame des accords, types de saisie suivis ---------- */
+const seaSum=()=>{const n=T.filter(t=>SUIVI(t.k)).length;return `${n>1?n+' types suivis':n?'1 type suivi':'aucun type suivi'} · trame des accords`};
+function renderSetSea(){const b=$('setSeaB');if(!b)return;const C=CFG(),TP=T.filter(t=>t.p);
+ b.innerHTML=`<div class="field"><label>Trame des accords</label><div><div class="hint" style="margin:0 0 6px">Ce que tu rappelles en début de séance. Elle pré-remplit les accords d'une personne ; tu les ajustes ensuite dans « Préparer la séance » ou dans la saisie.</div>
+  <textarea class="fin pdta" id="setAcc" rows="4">${esc(C.accords||'')}</textarea>${C.accords!==accDef()?'<button type="button" class="lnk0 addr" id="setAcc0" style="margin-left:0">Reprendre la trame proposée</button>':''}</div></div>
+  <div class="field"><label>Types de saisie avec suivi de séance</label><div><div class="hint" style="margin:0 0 6px">Accords, engagements, pistes à explorer et auto-modélisation dans la saisie.</div>
+  <div class="chips">${TP.map(t=>`<label class="cb" style="margin:0 14px 4px 0"><input type="checkbox" data-sst="${esc(t.k)}" ${SUIVI(t.k)?'checked':''}><span>${esc(t.l)}</span></label>`).join('')}</div></div></div>`;
+ const ta=$('setAcc');fitTA(ta);ta.oninput=()=>{fitTA(ta);C.accords=ta.value;touch()};ta.onblur=()=>{renderSetSea();foldSums()};
+ $('setAcc0')?.addEventListener('click',()=>{C.accords=accDef();touch();renderSetSea()});
+ b.querySelectorAll('[data-sst]').forEach(c=>c.onchange=()=>{const k=c.dataset.sst;C.types[k]=C.types[k]||{};C.types[k].suivi=c.checked;touch();foldSums()})}
+

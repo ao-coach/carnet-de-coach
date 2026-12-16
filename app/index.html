@@ -1570,6 +1570,7 @@ textarea.ntx{tab-size:2}
     </div>
   </div>
   <div class="pgrid sec pcrm">
+    <div class="card fold m-coa" id="setSea" data-fold="0"><h2>Suivi des séances</h2><div id="setSeaB"></div></div>
     <div class="card fold" id="setCrm" data-fold="0"><h2>Suivi des personnes</h2>
       <div class="field"><label>Alerte « sans contact »</label><div style="display:flex;align-items:center;gap:10px"><input class="fin" type="number" min="7" id="crmFroid" style="width:100px"><span class="hint" style="margin:0">jours sans contact pour une personne en conversation ou en attente de réponse</span></div></div>
       <div class="field"><label>Plus tard</label><div style="display:flex;align-items:center;gap:10px"><input class="fin" type="number" min="1" id="crmRep" style="width:100px"><span class="hint" style="margin:0">jours de report quand tu choisis « Plus tard » dans À relancer (actions, propositions, personnes sans nouvelles, fins de contrat, relances au rythme)</span></div></div>
@@ -3117,6 +3118,7 @@ function renderSettings(){const C=CFG();renderModSet();renderAvSet();$('setModsN
   finUI()};
  finRows();
  $('finAdd').onclick=()=>{F.lignes.push({id:'c'+Date.now(),l:'',f:'',eur:0});touch();finRows();const ins=$('finRows').querySelectorAll('[data-fl=l]');ins[ins.length-1]?.focus()};
+ renderSetSea();
  $('crmFroid').value=C.crm.froid;$('crmFroid').onchange=e=>{C.crm.froid=Math.max(7,+e.target.value||30);touch()};
  $('crmRep').value=C.crm.reporter||14;$('crmRep').onchange=e=>{C.crm.reporter=Math.max(1,Math.round(+e.target.value)||14);e.target.value=C.crm.reporter;touch()};
  renderSecurity();
@@ -4912,6 +4914,17 @@ function renderTdSea(){const c=$('tdSea');if(!c)return;const P=MOD('coacher')?DB
  const R=P.map(p=>{const L=seEntries(p.id);return{p,d:L.length?L[L.length-1].date:'',n:suOpen(p.id,'eng').length,q:suOpen(p.id,'piste').length}}).sort((a,b)=>a.d.localeCompare(b.d)||byName(a.p.nom,b.p.nom));
  c.innerHTML=`<h2>Préparer une séance</h2>`+R.slice(0,5).map(r=>`<button type="button" class="tdse" data-prp="${esc(r.p.id)}"><b data-noi18n>${esc(r.p.nom)}</b><span>${r.d?`dernière séance le ${dShort(r.d)}`:'pas encore de séance'}${r.n?` · ${pl(r.n,'engagement')}`:''}${r.q?` · ${pl(r.q,'piste')}`:''}</span></button>`).join('')+(R.length>5?`<div class="hint" style="margin:6px 0 0">Les autres : depuis leur fiche, « Préparer la séance ».</div>`:'');
  c.querySelectorAll('[data-prp]').forEach(b=>b.onclick=()=>openPrep(b.dataset.prp))}
+/* ---------- Paramètres › Suivi des séances : trame des accords, types de saisie suivis ---------- */
+const seaSum=()=>{const n=T.filter(t=>SUIVI(t.k)).length;return `${n>1?n+' types suivis':n?'1 type suivi':'aucun type suivi'} · trame des accords`};
+function renderSetSea(){const b=$('setSeaB');if(!b)return;const C=CFG(),TP=T.filter(t=>t.p);
+ b.innerHTML=`<div class="field"><label>Trame des accords</label><div><div class="hint" style="margin:0 0 6px">Ce que tu rappelles en début de séance. Elle pré-remplit les accords d'une personne ; tu les ajustes ensuite dans « Préparer la séance » ou dans la saisie.</div>
+  <textarea class="fin pdta" id="setAcc" rows="4">${esc(C.accords||'')}</textarea>${C.accords!==accDef()?'<button type="button" class="lnk0 addr" id="setAcc0" style="margin-left:0">Reprendre la trame proposée</button>':''}</div></div>
+  <div class="field"><label>Types de saisie avec suivi de séance</label><div><div class="hint" style="margin:0 0 6px">Accords, engagements, pistes à explorer et auto-modélisation dans la saisie.</div>
+  <div class="chips">${TP.map(t=>`<label class="cb" style="margin:0 14px 4px 0"><input type="checkbox" data-sst="${esc(t.k)}" ${SUIVI(t.k)?'checked':''}><span>${esc(t.l)}</span></label>`).join('')}</div></div></div>`;
+ const ta=$('setAcc');fitTA(ta);ta.oninput=()=>{fitTA(ta);C.accords=ta.value;touch()};ta.onblur=()=>{renderSetSea();foldSums()};
+ $('setAcc0')?.addEventListener('click',()=>{C.accords=accDef();touch();renderSetSea()});
+ b.querySelectorAll('[data-sst]').forEach(c=>c.onchange=()=>{const k=c.dataset.sst;C.types[k]=C.types[k]||{};C.types[k].suivi=c.checked;touch();foldSums()})}
+
 /* =========================================================
    FICHE COACH (1.6.0) : identité, rang, niveaux, boussole, statistiques
    ========================================================= */
@@ -5958,7 +5971,7 @@ function foldSums(){if(!DB)return;const C=CFG(),set=(id,t)=>{const el=document.q
  set('setSec',DEKK?`chiffré · verrouillage ${DB.prefs.autolock?'après '+DB.prefs.autolock+' min':'manuel'}`:'non chiffré');
  set('setStore',DIR?(LANG==='en'?`“${DIR.name}” folder${NEEDPERM?' (to reconnect)':''}`:`dossier « ${DIR.name} »${NEEDPERM?' (à reconnecter)':''}`):'aucun dossier relié');/* i18n-ok : nom de dossier, traduit sur place */
  set('setTypes',`${keysOf(C).length} types`);set('setMets',`${mActive().length} axes suivis`);
- set('setCrm',`alerte après ${C.crm.froid} j sans contact · plus tard : ${C.crm.reporter||14} j`);set('setKpi',`${kOrder().length} indicateurs, dont ${Math.min(3,kOrder().length)} principaux`);
+ set('setSea',seaSum());set('setCrm',`alerte après ${C.crm.froid} j sans contact · plus tard : ${C.crm.reporter||14} j`);set('setKpi',`${kOrder().length} indicateurs, dont ${Math.min(3,kOrder().length)} principaux`);
  try{const Y=today().slice(0,4),r=KPIDEF.rate.v(kctx());set('setFin',`${eur(supYearCost(Y)+urssafYear(Y)+linesTotal())} de charges · ${C.finances.mode=='prorata'?'au prorata':'en entier'} : ${r[0]} ${String(r[1]).replace(/<[^>]+>/g,'')}`)}catch(e){}}
 
 /* ---------- démarrage ---------- */

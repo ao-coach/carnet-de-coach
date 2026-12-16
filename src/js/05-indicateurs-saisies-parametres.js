@@ -512,6 +512,7 @@ function renderSettings(){const C=CFG();renderModSet();renderAvSet();$('setModsN
   finUI()};
  finRows();
  $('finAdd').onclick=()=>{F.lignes.push({id:'c'+Date.now(),l:'',f:'',eur:0});touch();finRows();const ins=$('finRows').querySelectorAll('[data-fl=l]');ins[ins.length-1]?.focus()};
+ renderSetSea();
  $('crmFroid').value=C.crm.froid;$('crmFroid').onchange=e=>{C.crm.froid=Math.max(7,+e.target.value||30);touch()};
  $('crmRep').value=C.crm.reporter||14;$('crmRep').onchange=e=>{C.crm.reporter=Math.max(1,Math.round(+e.target.value)||14);e.target.value=C.crm.reporter;touch()};
  renderSecurity();
