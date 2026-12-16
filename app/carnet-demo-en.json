@@ -251,7 +251,28 @@
    "cercles": [
     "Coaching federation",
     "Coaching school"
-   ]
+   ],
+   "pro": {
+    "on": true,
+    "quoi": "Supervision of coaches and executive coaching",
+    "met": [
+     "Supervisor",
+     "Coach"
+    ],
+    "app": [
+     "Systemic"
+    ],
+    "th": [
+     "New role",
+     "Conflict management"
+    ],
+    "aff": {
+     "a": 5,
+     "c": 3,
+     "p": 4
+    },
+    "why": "For an executive who wants a more experienced coach than me."
+   }
   },
   {
    "id": 13,
@@ -347,7 +368,29 @@
     "Coaching school"
    ],
    "proximite": "proche",
-   "rythme": 1
+   "rythme": 1,
+   "pro": {
+    "on": true,
+    "quoi": "Coach for young managers, one to one",
+    "met": [
+     "Coach"
+    ],
+    "app": [
+     "Solution-focused",
+     "NLP"
+    ],
+    "th": [
+     "Self-confidence",
+     "Impostor syndrome",
+     "New role"
+    ],
+    "aff": {
+     "a": 4,
+     "c": 4,
+     "p": 5
+    },
+    "why": "Same school as me, very good on impostor syndrome."
+   }
   },
   {
    "id": 20,
@@ -437,7 +480,27 @@
    "proximite": "proche",
    "rythme": 3,
    "notes": "Training for his first marathon.",
-   "sujet": "His November marathon"
+   "sujet": "His November marathon",
+   "pro": {
+    "on": true,
+    "quoi": "Physiotherapist, local practice",
+    "met": [
+     "Physiotherapist"
+    ],
+    "app": [
+     "Relaxation"
+    ],
+    "th": [
+     "Stress",
+     "Back pain"
+    ],
+    "aff": {
+     "a": 2,
+     "c": 4,
+     "p": 4
+    },
+    "why": "When stress shows in the body."
+   }
   },
   {
    "id": 26,
@@ -450,7 +513,25 @@
    ],
    "proximite": "regulier",
    "rythme": 3,
-   "notes": "Same cohort as Maggie."
+   "notes": "Same cohort as Maggie.",
+   "pro": {
+    "on": true,
+    "quoi": "Team coach, training as a supervisor",
+    "met": [
+     "Coach"
+    ],
+    "app": [
+     "Systemic"
+    ],
+    "th": [
+     "Conflict management"
+    ],
+    "aff": {
+     "a": 4,
+     "c": 3,
+     "p": 3
+    }
+   }
   },
   {
    "id": 27,
@@ -494,6 +575,128 @@
    "public": "Executives",
    "notes": "Knows everyone at the club. Likes introducing people to each other.",
    "sujet": "Ask him who, at the club, is going through a handover"
+  },
+  {
+   "id": 30,
+   "nom": "Aline ROUSSEAU",
+   "titre": "Clinical psychologist",
+   "cercles": [
+    "Helping professionals"
+   ],
+   "proximite": "occasionnel",
+   "rythme": 6,
+   "pro": {
+    "on": true,
+    "quoi": "Clinical psychologist",
+    "met": [
+     "Psychologist"
+    ],
+    "app": [
+     "CBT"
+    ],
+    "th": [
+     "Anxiety",
+     "Burnout",
+     "Self-confidence"
+    ],
+    "aff": {
+     "a": 3,
+     "c": 5,
+     "p": 4
+    },
+    "why": "For what calls for care: exhaustion, settled anxiety."
+   }
+  },
+  {
+   "id": 31,
+   "nom": "Bruno LEFEVRE",
+   "titre": "Hypnotherapist",
+   "cercles": [
+    "Helping professionals"
+   ],
+   "proximite": "occasionnel",
+   "rythme": 6,
+   "pro": {
+    "on": true,
+    "quoi": "Hypnotherapist",
+    "met": [
+     "Hypnotherapist"
+    ],
+    "app": [
+     "Ericksonian hypnosis"
+    ],
+    "th": [
+     "Phobias",
+     "Self-confidence",
+     "Sleep"
+    ],
+    "aff": {
+     "a": 3,
+     "c": 5,
+     "p": 3
+    },
+    "why": "Very clear about what he does not take on; calls back within 48 hours."
+   }
+  },
+  {
+   "id": 32,
+   "nom": "Celine MOREAU",
+   "titre": "Couples therapist",
+   "cercles": [
+    "Helping professionals"
+   ],
+   "proximite": "occasionnel",
+   "rythme": 6,
+   "pro": {
+    "on": true,
+    "quoi": "Couples therapist",
+    "met": [
+     "Couples therapist",
+     "Psychologist"
+    ],
+    "app": [
+     "Attachment therapy",
+     "Systemic"
+    ],
+    "th": [
+     "Relationships",
+     "Conflict management"
+    ],
+    "aff": {
+     "a": 4,
+     "c": 5,
+     "p": 3
+    }
+   }
+  },
+  {
+   "id": 33,
+   "nom": "David NGUYEN",
+   "titre": "Sophrologist",
+   "cercles": [
+    "Helping professionals"
+   ],
+   "proximite": "occasionnel",
+   "rythme": 6,
+   "pro": {
+    "on": true,
+    "quoi": "Sophrologist",
+    "met": [
+     "Sophrologist"
+    ],
+    "app": [
+     "Relaxation"
+    ],
+    "th": [
+     "Stress",
+     "Sleep"
+    ],
+    "aff": {
+     "a": 3,
+     "c": 4,
+     "p": 2
+    }
+   }
   }
  ],
  "entrees": [
@@ -5006,7 +5209,8 @@
  "types_en": true,
  "supprimes": {
   "t": {},
-  "i": {}
+  "i": {},
+  "o": {}
  },
  "influence": {
   "items": [
@@ -5402,6 +5606,107 @@
    "le": "2026-06-09",
    "st": "ouvert",
    "maj": "2026-06-09T18:00:00.000Z"
+  }
+ ],
+ "orient": [
+  {
+   "id": 1,
+   "date": "2025-11-18",
+   "sens": "env",
+   "pro": 31,
+   "qui": null,
+   "lib": "M. T.",
+   "th": "Phobias",
+   "com": "Fear of flying, outside coaching"
+  },
+  {
+   "id": 2,
+   "date": "2026-01-22",
+   "sens": "env",
+   "pro": 30,
+   "qui": 5,
+   "th": "Burnout",
+   "com": "Exhaustion: care first"
+  },
+  {
+   "id": 3,
+   "date": "2026-02-10",
+   "sens": "recu",
+   "pro": 30,
+   "qui": null,
+   "com": "A manager who wants to regain confidence after sick leave"
+  },
+  {
+   "id": 4,
+   "date": "2026-03-05",
+   "sens": "env",
+   "pro": 19,
+   "qui": null,
+   "lib": "R. P.",
+   "th": "Impostor syndrome",
+   "com": "Too close to my network for me to coach"
+  },
+  {
+   "id": 5,
+   "date": "2026-04-14",
+   "sens": "env",
+   "pro": 32,
+   "qui": 8,
+   "th": "Conflict management",
+   "com": "The conflict is also at home"
+  },
+  {
+   "id": 6,
+   "date": "2026-05-20",
+   "sens": "recu",
+   "pro": 19,
+   "qui": null,
+   "lib": "C. D."
+  },
+  {
+   "id": 7,
+   "date": "2026-06-02",
+   "sens": "env",
+   "pro": 12,
+   "qui": 15,
+   "th": "New role",
+   "com": "Wants a coach who has led"
+  },
+  {
+   "id": 8,
+   "date": "2026-07-08",
+   "sens": "recu",
+   "pro": 31,
+   "qui": null,
+   "th": "Self-confidence",
+   "com": "Public speaking, after his hypnosis sessions"
+  },
+  {
+   "id": 9,
+   "date": "2026-09-16",
+   "sens": "env",
+   "pro": 33,
+   "qui": null,
+   "th": "Stress"
+  },
+  {
+   "id": 10,
+   "date": "2026-10-21",
+   "sens": "env",
+   "pro": 19,
+   "qui": 1,
+   "th": "Legitimacy",
+   "com": "For a peer group, alongside our sessions"
+  },
+  {
+   "id": 11,
+   "date": "2026-10-29",
+   "sens": "recu",
+   "pro": 12,
+   "qui": null,
+   "lib": "S. B.",
+   "th": "New role",
+   "com": "A plant director"
   }
  ]
 }

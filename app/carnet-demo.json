@@ -251,7 +251,28 @@
    "cercles": [
     "Fédération de coachs",
     "École de coaching"
-   ]
+   ],
+   "pro": {
+    "on": true,
+    "quoi": "Supervision de coachs et coaching de dirigeants",
+    "met": [
+     "Superviseur",
+     "Coach"
+    ],
+    "app": [
+     "Systémique"
+    ],
+    "th": [
+     "Prise de poste",
+     "Gestion des conflits"
+    ],
+    "aff": {
+     "a": 5,
+     "c": 3,
+     "p": 4
+    },
+    "why": "Pour un dirigeant qui veut un coach plus expérimenté que moi."
+   }
   },
   {
    "id": 13,
@@ -347,7 +368,29 @@
     "École de coaching"
    ],
    "proximite": "proche",
-   "rythme": 1
+   "rythme": 1,
+   "pro": {
+    "on": true,
+    "quoi": "Coach de jeunes managers, en individuel",
+    "met": [
+     "Coach"
+    ],
+    "app": [
+     "Orienté solution",
+     "PNL"
+    ],
+    "th": [
+     "Confiance en soi",
+     "Syndrome de l'imposteur",
+     "Prise de poste"
+    ],
+    "aff": {
+     "a": 4,
+     "c": 4,
+     "p": 5
+    },
+    "why": "Même école que moi, très bonne sur le syndrome de l'imposteur."
+   }
   },
   {
    "id": 20,
@@ -437,7 +480,27 @@
    "proximite": "proche",
    "rythme": 3,
    "notes": "Prépare son premier marathon.",
-   "sujet": "Son marathon de novembre"
+   "sujet": "Son marathon de novembre",
+   "pro": {
+    "on": true,
+    "quoi": "Kinésithérapeute, cabinet de quartier",
+    "met": [
+     "Kinésithérapeute"
+    ],
+    "app": [
+     "Relaxation"
+    ],
+    "th": [
+     "Stress",
+     "Douleurs de dos"
+    ],
+    "aff": {
+     "a": 2,
+     "c": 4,
+     "p": 4
+    },
+    "why": "Quand le stress passe par le corps."
+   }
   },
   {
    "id": 26,
@@ -450,7 +513,25 @@
    ],
    "proximite": "regulier",
    "rythme": 3,
-   "notes": "Même promotion que Margaux."
+   "notes": "Même promotion que Margaux.",
+   "pro": {
+    "on": true,
+    "quoi": "Coach d'équipes, en formation de superviseure",
+    "met": [
+     "Coach"
+    ],
+    "app": [
+     "Systémique"
+    ],
+    "th": [
+     "Gestion des conflits"
+    ],
+    "aff": {
+     "a": 4,
+     "c": 3,
+     "p": 3
+    }
+   }
   },
   {
    "id": 27,
@@ -494,6 +575,128 @@
    "public": "Dirigeants",
    "notes": "Connaît tout le monde au club. Aime présenter les gens entre eux.",
    "sujet": "Lui demander qui, au club, vit une transmission"
+  },
+  {
+   "id": 30,
+   "nom": "Aline ROUSSEAU",
+   "titre": "Psychologue clinicienne",
+   "cercles": [
+    "Professionnels de l'accompagnement"
+   ],
+   "proximite": "occasionnel",
+   "rythme": 6,
+   "pro": {
+    "on": true,
+    "quoi": "Psychologue clinicienne",
+    "met": [
+     "Psychologue"
+    ],
+    "app": [
+     "TCC"
+    ],
+    "th": [
+     "Anxiété",
+     "Burn-out",
+     "Confiance en soi"
+    ],
+    "aff": {
+     "a": 3,
+     "c": 5,
+     "p": 4
+    },
+    "why": "Pour ce qui relève du soin : épuisement, anxiété installée."
+   }
+  },
+  {
+   "id": 31,
+   "nom": "Bruno LEFÈVRE",
+   "titre": "Hypnothérapeute",
+   "cercles": [
+    "Professionnels de l'accompagnement"
+   ],
+   "proximite": "occasionnel",
+   "rythme": 6,
+   "pro": {
+    "on": true,
+    "quoi": "Hypnothérapeute",
+    "met": [
+     "Hypnothérapeute"
+    ],
+    "app": [
+     "Hypnose ericksonienne"
+    ],
+    "th": [
+     "Phobies",
+     "Confiance en soi",
+     "Sommeil"
+    ],
+    "aff": {
+     "a": 3,
+     "c": 5,
+     "p": 3
+    },
+    "why": "Très clair sur ce qu'il ne prend pas ; rappelle sous 48 h."
+   }
+  },
+  {
+   "id": 32,
+   "nom": "Céline MOREAU",
+   "titre": "Thérapeute de couple",
+   "cercles": [
+    "Professionnels de l'accompagnement"
+   ],
+   "proximite": "occasionnel",
+   "rythme": 6,
+   "pro": {
+    "on": true,
+    "quoi": "Thérapeute de couple",
+    "met": [
+     "Thérapeute de couple",
+     "Psychologue"
+    ],
+    "app": [
+     "Thérapie de l'attachement",
+     "Systémique"
+    ],
+    "th": [
+     "Couple",
+     "Gestion des conflits"
+    ],
+    "aff": {
+     "a": 4,
+     "c": 5,
+     "p": 3
+    }
+   }
+  },
+  {
+   "id": 33,
+   "nom": "David NGUYEN",
+   "titre": "Sophrologue",
+   "cercles": [
+    "Professionnels de l'accompagnement"
+   ],
+   "proximite": "occasionnel",
+   "rythme": 6,
+   "pro": {
+    "on": true,
+    "quoi": "Sophrologue",
+    "met": [
+     "Sophrologue"
+    ],
+    "app": [
+     "Relaxation"
+    ],
+    "th": [
+     "Stress",
+     "Sommeil"
+    ],
+    "aff": {
+     "a": 3,
+     "c": 4,
+     "p": 2
+    }
+   }
   }
  ],
  "entrees": [
@@ -5005,7 +5208,8 @@
  },
  "supprimes": {
   "t": {},
-  "i": {}
+  "i": {},
+  "o": {}
  },
  "influence": {
   "items": [
@@ -5401,6 +5605,107 @@
    "le": "2026-06-09",
    "st": "ouvert",
    "maj": "2026-06-09T18:00:00.000Z"
+  }
+ ],
+ "orient": [
+  {
+   "id": 1,
+   "date": "2025-11-18",
+   "sens": "env",
+   "pro": 31,
+   "qui": null,
+   "lib": "M. T.",
+   "th": "Phobies",
+   "com": "Peur de l'avion, hors coaching"
+  },
+  {
+   "id": 2,
+   "date": "2026-01-22",
+   "sens": "env",
+   "pro": 30,
+   "qui": 5,
+   "th": "Burn-out",
+   "com": "Épuisement : le soin d'abord"
+  },
+  {
+   "id": 3,
+   "date": "2026-02-10",
+   "sens": "recu",
+   "pro": 30,
+   "qui": null,
+   "com": "Une cadre qui veut reprendre confiance après un arrêt"
+  },
+  {
+   "id": 4,
+   "date": "2026-03-05",
+   "sens": "env",
+   "pro": 19,
+   "qui": null,
+   "lib": "R. P.",
+   "th": "Syndrome de l'imposteur",
+   "com": "Trop proche de mon réseau pour que je l'accompagne"
+  },
+  {
+   "id": 5,
+   "date": "2026-04-14",
+   "sens": "env",
+   "pro": 32,
+   "qui": 8,
+   "th": "Gestion des conflits",
+   "com": "Le conflit est aussi à la maison"
+  },
+  {
+   "id": 6,
+   "date": "2026-05-20",
+   "sens": "recu",
+   "pro": 19,
+   "qui": null,
+   "lib": "C. D."
+  },
+  {
+   "id": 7,
+   "date": "2026-06-02",
+   "sens": "env",
+   "pro": 12,
+   "qui": 15,
+   "th": "Prise de poste",
+   "com": "Veut un coach qui a dirigé"
+  },
+  {
+   "id": 8,
+   "date": "2026-07-08",
+   "sens": "recu",
+   "pro": 31,
+   "qui": null,
+   "th": "Confiance en soi",
+   "com": "Prise de parole, après ses séances d'hypnose"
+  },
+  {
+   "id": 9,
+   "date": "2026-09-16",
+   "sens": "env",
+   "pro": 33,
+   "qui": null,
+   "th": "Stress"
+  },
+  {
+   "id": 10,
+   "date": "2026-10-21",
+   "sens": "env",
+   "pro": 19,
+   "qui": 1,
+   "th": "Légitimité",
+   "com": "Pour un groupe de pairs, en plus de nos séances"
+  },
+  {
+   "id": 11,
+   "date": "2026-10-29",
+   "sens": "recu",
+   "pro": 12,
+   "qui": null,
+   "lib": "S. B.",
+   "th": "Prise de poste",
+   "com": "Un directeur d'usine"
   }
  ]
 }
