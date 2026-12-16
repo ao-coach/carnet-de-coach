@@ -6,7 +6,8 @@ const NEWS=[
  {v:67,s:'4.1.0',d:'16 décembre 2026',items:[
   {t:"Ton langage d'influence",p:"Nouveau module ⑤, à activer dans « Mon carnet » : tes citations, métaphores et histoires, réunies dans Progresser › Influence. Colle une liste d'un coup, ou pars de 10 citations d'auteurs classiques.",go:'inf',b:"Activer et voir"},
   {t:"Une citation à l'ouverture",p:"Quand tu ouvres ton carnet, une citation ou une métaphore s'affiche en grand, seule à l'écran. Les moins vues passent d'abord, sans revenir en boucle ; « Passer » au bout de 3 secondes."},
-  {t:"Raconter, ça s'entraîne",p:"« Tirer une histoire » : le titre, les éléments repliés (contexte, déclencheur, takeaway, VAKOG…, réglables). Tu la racontes, tu déplies pour vérifier. Chaque histoire racontée, et chaque élément écrit pour la première fois, rapporte des XP de pratique délibérée, avec une saisie « Entraînement »."}]},
+  {t:"Raconter, ça s'entraîne",p:"« Tirer une histoire » : le titre, les éléments repliés (contexte, déclencheur, takeaway, VAKOG…, réglables). Tu la racontes, tu déplies pour vérifier. Chaque histoire racontée, et chaque élément écrit pour la première fois, rapporte des XP de pratique délibérée, avec une saisie « Entraînement »."},
+  {t:"Ton niveau et ton rang, toujours en vue",p:"Avec le module ④ Le jeu, ton niveau de coach et ton rang s'affichent en haut à droite, à côté de ton avatar. Un clic ouvre Mon profil.",go:'coach',b:"Voir mon profil"}]},
  {v:66,s:'4.0.2',d:'16 décembre 2026',items:[
   {t:"Le bandeau ne cache plus tes fenêtres",p:"Le bandeau du haut passait par-dessus « Enregistrer un temps » et les autres fenêtres, et en cachait le haut tant que la page n'avait pas défilé. Les fenêtres repassent devant."},
   {t:"Un passage de niveau plus festif",p:"Quand tu passes un niveau, les confettis jaillissent de la carte et pleuvent sur tout l'écran, et ton nouveau rang s'affiche proprement sur une ligne."}]},

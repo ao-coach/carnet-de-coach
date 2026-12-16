@@ -155,7 +155,7 @@ The **core** is always there: logging time, Activity, My entries, People (pipeli
 | ① **Coach a lot** | The **dashboard** (indicators, priority goal, action plan, indicator tracking), indicators 4 to 6 below the banners, choosing and dragging indicators, Settings > Banner indicators. |
 | ② **Sharpen my skills** | The **Deliberate practice** tab (compass, practice XP, transfers, supervision prep), the XP, focus and remarks block of the entry form and of the entry card, the “XP to assign” box and its list, the XP button in My entries, the XP invested with a person, Settings > Skills. |
 | ③ **Build my practice** | The **Network** tab, closeness, audience and topic in the profile, **Sales skills** (0 to 5 XP and a comment), the “Grow your practice” card (funnel), the **List** view of people, supervision costs, Settings > People tracking and Activity costs (real hourly rate). |
-| ④ **The game** (optional) | The **Coach profile** (rank, level, achievements, wins) and the **celebrations**. |
+| ④ **The game** (optional) | The **Coach profile** (rank, level, achievements, wins), your **level and rank top right**, next to your avatar, and the **celebrations**. |
 | ⑤ **Language of influence** (optional) | The **Grow › Influence** page (quotes, metaphors, stories), the **quote when the notebook opens** and the “Draw a story” practice. Off at first, even for a notebook already on “All”. |
 
 Two shortcuts: **Essentials** (no module) and **All** (all five). As soon as one module is on, Settings also shows activity types and customisation (tool name, motto, banner image, colours).
@@ -838,7 +838,7 @@ For commercial use (resale, inclusion in a paid offer, white label), contact All
 
 | Version | Date | Main changes |
 |---|---|---|
-| **4.1.0** | 16/12/2026 | Module ⑤ **Language of influence**: quotes, metaphors and stories in Grow › Influence, pasted list and starter quotes; a quote or a metaphor full screen when the notebook opens (least seen first); “Draw a story”, adjustable story elements, deliberate practice XP with the “Training” type. |
+| **4.1.0** | 16/12/2026 | Module ⑤ **Language of influence**: quotes, metaphors and stories in Grow › Influence, pasted list and starter quotes; a quote or a metaphor full screen when the notebook opens (least seen first); “Draw a story”, adjustable story elements, deliberate practice XP with the “Training” type. Coach level and rank top right (module ④). |
 | 4.0.2 | 16/12/2026 | Fix: the top bar no longer covers “Log time” or the other windows; more festive level-up (confetti over the whole screen) and “New rank” on one line. |
 | 4.0.1 | 09/12/2026 | Finishing touches: notebook name, logo and quote in the top bar, the space's tabs right below (breadcrumb removed); “Transfer XP” collapsed; game theme for XP without white backgrounds, shining bars; spacing on Today and statistics; “Piloter” translated “Manage”. |
 | 4.0.0 | 09/12/2026 | Navigation in three spaces: the notebook opens on Today (markers, people to follow up, next action, three doors); Manage (dashboard, activity, my entries), Relationships (people, follow-ups, network), Grow (skills, practice XP, supervision); My profile behind the avatar, with the one-line summary and victories first; Settings and About in the ⚙ menu; theme and language in My notebook; compass fits on screen. |

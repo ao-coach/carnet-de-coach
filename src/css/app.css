@@ -1347,3 +1347,7 @@ table.act select.ed:disabled{opacity:1;color:var(--jet);cursor:not-allowed}
 .infxp{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--soft);font-size:14px}
 .infxpr{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}.infxpr label{display:flex;flex-direction:column}.infxpr input{width:90px}.infxpr select,.infopts select{border:1px solid var(--line);border-radius:9px;padding:7px 9px;font-size:13.5px;background:#fff}
 html[lang=en] .inffs q{quotes:"“" "”"}
+/* 4.1.0 : niveau et rang à côté de l'avatar */
+.avlvl{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;line-height:1.15;background:none;border:0;color:inherit;cursor:pointer;padding:0 2px;margin-right:-2px;font-family:Nunito,sans-serif}
+.avlvl b{font-size:13px;font-weight:800;color:#F1DCA4;white-space:nowrap}.avlvl small{font-size:11.5px;color:#C9D8DA;white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.avlvl.hide{display:none}@media(max-width:640px){.avlvl{display:none}}

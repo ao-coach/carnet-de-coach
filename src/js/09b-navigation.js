@@ -26,9 +26,11 @@ function navUI(){if(!DB)return;const cur=navSpOf(TAB);
  $('subtabs').innerHTML=V.map(v=>`<button class="${v==TAB?'on':''}" data-goto="${v}">${NAVV[v][1]}</button>`).join('')+(TAB=='today'?`<span class="sbdate">${date}</span>`:'');
  const C=CO(),ini=(C.nom||'?').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
  $('avBtn').innerHTML=C.photo?`<img src="${C.photo}" alt="">`:`<span>${esc(ini)}</span>`;$('avBtn').classList.toggle('on',TAB=='coach');
+ /* 4.1.0 : niveau et rang du coach à côté de l'avatar (module ④ Le jeu) */
+ {const b=$('avLvl'),on=MOD('jeu');b.classList.toggle('hide',!on);if(on){let L=0,r='';try{L=coachLevel().L;r=rangOf(L)}catch(e){}b.innerHTML=`<b>Niv. ${L}</b><small>${esc(r)}</small>`}}
  document.querySelectorAll('#subtabs [data-goto]').forEach(b=>b.onclick=()=>{goTab(b.dataset.goto);scrollTo(0,0)})}
 $('spTabs').querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{goTab(b.dataset.sp);scrollTo(0,0)});
-$('avBtn').onclick=()=>{goTab('coach');scrollTo(0,0)};
+$('avBtn').onclick=$('avLvl').onclick=()=>{goTab('coach');scrollTo(0,0)};
 document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>{goTab(b.dataset.goto);scrollTo(0,0)});
 /* menu ⚙ : Paramètres, À propos, Nouveautés, site, dossier, exports (les liens du pied restent) */
 function navMenus(gear){const g=$('gearMenu');g.classList.toggle('hide',!gear);$('gearBtn').classList.toggle('on',!!gear)}
