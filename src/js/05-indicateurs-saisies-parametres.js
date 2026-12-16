@@ -89,6 +89,9 @@ const KPIDEF={
    d:D=>{const a=pvN(D.win(89,0)),b=pvN(D.win(179,90));return `personnes distinctes en 90 jours · <b>${a-b>=0?'+':''}${a-b}</b> vs 90 j précédents`},sp:D=>D.monthly(pvN)},
  recos:{p:3,l:'Recommandations',w:'an',u:'Les personnes qui te sont recommandées ou présentées : ton réseau travaille pour toi.',v:D=>[recoOf(D.Y).length,''],
    d:D=>{const L=recoOf(D.Y),S=signedPids();return `recommandé·es ou présenté·es · <b>${L.filter(p=>S.has(String(p.id))).length}</b> devenu·es client·es`}},
+ /* 4.3.0 : orientations de l'année, envoyées vers les professionnels de l'annuaire et reçues d'eux */
+ orient:{p:3,l:'Orientations',w:'an',u:'Les personnes que tu orientes vers les professionnels de ton annuaire, et celles qu\'ils t\'envoient.',v:D=>[oriYear(D.Y).e,''],
+   d:D=>`orientations envoyées · <b>${oriYear(D.Y).r}</b> reçues`},
  share:{p:4,l:'Part du coaching',w:'an',u:'La place du coaching dans tout ton temps.',v:D=>{const h=H(yearData(D.Y));return[h?pct(D.s.h/h):'—',h?'%':'']},
    d:D=>{const h=H(yearData(D.Y));return h?`pratique délibérée <b>${pct(D.s.delib/h)} %</b> · annexe ${pct(H(yearData(D.Y).filter(e=>e.type=='annexe'))/h)} %`:'aucune saisie cette année'}}};
 /* 2.4.0 : indicateurs du réseau */
@@ -104,6 +107,7 @@ function kLevel(k){try{const key=KLV[k];let L=null,tot=null;
    tot=key=='ca'?eur(E().filter(e=>e.type=='proposition'&&e.statut=='acceptee'&&+e.eur>0).reduce((s,e)=>s+(+e.eur||0),0)+avN('ca')):fmtV(row[1],row[3])+row[3]}}
   else if(k=='newp')tot=String(Object.keys(firstCoach()).length);
   else if(k=='recos')tot=String(recoOf(null).length);
+  else if(k=='orient')tot=String(oriYear(null).e);
   else if(k=='pvues')tot=String(pvN(E()));
   else if(k=='aism'){const t=xpWin(E());L=xpLvl(t).L;tot=num(t)+' XP'}
   if(L==null&&tot==null)return'';
@@ -133,7 +137,7 @@ function tileBig(k,i,D,drag){const K=KPIDEF[k],[v,u]=K.v(D);
 function tileSmall(k,D){const K=KPIDEF[k],[v,u]=K.v(D);
  return `<div class="k2 drg" data-k="${k}" draggable="true"><span class="v">${v}${u?' '+u:''}</span><span class="l">${K.l.toLowerCase()}<span class="win">${winTxt[K.w](D)}</span></span><div class="d">${K.d(D)}</div></div>`}
 /* 3.2.0 : indicateurs propres à un module, absents des bandeaux quand le module est masqué (Essentiel = ancien simplifié) */
-const KMOD={disc:'competences',aism:'competences',rate:'activite',target:'coacher',late:'coacher'},SXK=Object.keys(KMOD),kOk=k=>!KMOD[k]||MOD(KMOD[k]);
+const KMOD={disc:'competences',aism:'competences',rate:'activite',orient:'activite',target:'coacher',late:'coacher'},SXK=Object.keys(KMOD),kOk=k=>!KMOD[k]||MOD(KMOD[k]);
 const kOrder3=()=>SXK.every(kOk)?kOrder().slice(0,3):[...new Set([...kOrder().filter(kOk),...KPI_DEFAULT.filter(kOk)])].slice(0,3);
 function bigKPI(el,drag){const D=kctx();if(!MOD('coacher'))drag=false;$(el).innerHTML=kOrder3().map((k,i)=>tileBig(k,i,D,drag)).join('');if(drag)bindKpiDrag()}
 function smallKPI(){const D=kctx(),o=kOrder().slice(3).filter(kOk);$('kpis2').innerHTML=o.map(k=>tileSmall(k,D)).join('');$('kpis2').classList.toggle('hide',!o.length);bindKpiDrag()}

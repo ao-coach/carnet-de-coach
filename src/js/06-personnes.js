@@ -202,7 +202,7 @@ const SVGI={mail:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" st
  tel:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>'};
 const IS_TOUCH=(()=>{try{return matchMedia('(pointer:coarse)').matches}catch(e){return false}})();
 /* frise des échanges : jj/mm au-dessus, année au milieu de son segment */
-function timelineSVG(all,W=520){if(!all.length)return '<div class="hint" style="margin:4px 0 0">Aucun échange pour l\'instant.</div>';
+function timelineSVG(all,W=520,ori=[]){if(!all.length)return '<div class="hint" style="margin:4px 0 0">Aucun échange pour l\'instant.</div>';
  const ms=d=>new Date(d+'T12:00:00').getTime(),t0=ms(all[0].date),t1=Math.max(ms(today()),ms(all.at(-1).date),t0+864e5),l=14,r=W-14,x=d=>l+(ms(d)-t0)/(t1-t0)*(r-l),y=34;let g=`<line x1="${l}" x2="${r}" y1="${y}" y2="${y}" stroke="#ECEAF0" stroke-width="3" stroke-linecap="round"/>`;
  const y0=+all[0].date.slice(0,4),y1=+new Date(t1).getFullYear();
  for(let a=y0;a<=y1;a++){const s=Math.max(t0,ms(a+'-01-01')),e=Math.min(t1,ms((a+1)+'-01-01'));if(e<=s)continue;const xs=l+(s-t0)/(t1-t0)*(r-l),xe=l+(e-t0)/(t1-t0)*(r-l);
@@ -210,6 +210,8 @@ function timelineSVG(all,W=520){if(!all.length)return '<div class="hint" style="
  /* pastilles : les types les moins importants d'abord, pour que le n° 1 (ex. Session) soit dessiné au-dessus */
  const rk=k=>{const i=STACK.indexOf(k);return i<0?99:i};
  [...all].sort((a,b)=>rk(b.type)-rk(a.type)||a.date.localeCompare(b.date)).forEach(e=>{const xx=x(e.date),c=TM[e.type]?.c||'#ccc';g+=`<circle cx="${xx}" cy="${y}" r="5.5" fill="${c}" stroke="#fff" stroke-width="1.5"><title>${dShort(e.date)} · ${esc(TM[e.type]?.l||e.type)}${e.com?' · '+esc(e.com):''}</title></circle>`});
+ /* 4.3.0 : orientations, en losanges dorés au-dessus de la ligne */
+ ori.forEach(o=>{const xx=Math.min(r,Math.max(l,x(o.date))),yy=y-4;g+=`<path d="M${xx} ${yy-6}L${xx+5} ${yy}L${xx} ${yy+6}L${xx-5} ${yy}Z" fill="#D9B66A" stroke="#fff" stroke-width="1.2"><title>${dShort(o.date)} · ${o.sens=='env'?'Orientation envoyée':'Orientation reçue'}</title></path>`});
  let last=-99;all.forEach(e=>{const xx=x(e.date),tx=Math.min(r-12,Math.max(l+12,xx));
   if(tx-last>=36){g+=`<text x="${tx}" y="${y-11}" text-anchor="middle" font-size="10" fill="#797D81">${e.date.slice(8,10)}/${e.date.slice(5,7)}</text>`;last=tx}});
  return `<svg viewBox="0 0 ${W} 56" width="100%" style="font-family:Nunito,sans-serif;display:block">${g}</svg>`}
@@ -231,10 +233,11 @@ function closeFiche(){pfAvMenu(false);$('pfM').classList.remove('show');PFID=nul
 /* frise de l'en-tête : les échanges avec la personne, sans les débriefs (dessinée à la largeur réelle, une fois la fiche affichée) */
 const pfTLE=pid=>pEntries(pid).filter(e=>e.type!='debrief');
 function pfTL(){const p=pById(PFID);if(!p)return;const L=pfTLE(p.id),nd=pEntries(p.id).length-L.length,w=$('pfTL').clientWidth;
- $('pfTL').innerHTML=timelineSVG(L,w>200?Math.round(w):760);
+ const OR=MOD('activite')?(DB.orient||[]).filter(o=>String(o.qui)===String(p.id)||String(o.pro)===String(p.id)):[];
+ $('pfTL').innerHTML=timelineSVG(L,w>200?Math.round(w):760,OR);
  $('pfTLn').textContent=L.length?(L.length>1?`${L.length} échanges`:'1 échange')+(nd?' · hors débriefs':''):'';
  const C={};L.forEach(e=>C[e.type]=(C[e.type]||0)+1);
- $('pfTLL').innerHTML=Object.keys(C).sort((a,b)=>C[b]-C[a]||(TM[a]?.l||a).localeCompare(TM[b]?.l||b)).map(k=>`<span><i style="background:${TM[k]?.c||'#ccc'}"></i>${esc(TM[k]?.l||k)} <b>${C[k]}</b></span>`).join('')}
+ $('pfTLL').innerHTML=Object.keys(C).sort((a,b)=>C[b]-C[a]||(TM[a]?.l||a).localeCompare(TM[b]?.l||b)).map(k=>`<span><i style="background:${TM[k]?.c||'#ccc'}"></i>${esc(TM[k]?.l||k)} <b>${C[k]}</b></span>`).join('')+(OR.length&&L.length?`<span><i class="orik"></i>Orientation <b>${OR.length}</b></span>`:'')}
 addEventListener('resize',()=>{if(PFID!=null&&$('pfM').classList.contains('show')){clearTimeout(pfTL.t);pfTL.t=setTimeout(pfTL,150)}});
 /* photo : sans photo, le clic ouvre le choix du fichier ; avec photo, un petit menu Changer / Retirer */
 function pfAvMenu(v){$('pfAvM').classList.toggle('show',!!v)}

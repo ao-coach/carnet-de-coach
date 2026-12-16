@@ -23,7 +23,7 @@ const P_REQ_DEF=['conversation','session','proposition','debrief','reseau','invi
 const pReq=k=>{const t=TM[k];if(!t?.p)return false;const v=CFG().types[k]?.pReq;return v==null?P_REQ_DEF.includes(k):!!v};
 const TYPE_ROLE={conversation:{p:1,cr:1},proposition:{p:1,prop:1},session:{p:1,cr:1},reseau:{p:1},debrief:{p:1},supervision:{p:1},invitation:{p:1},annexe:{},entrainement:{}};
 const KPI_DEFAULT=['h','delib','conv','coach','reg','caprop'];
-const KPI_ALL=['h','conv','coach','reg','newp','active','delib','disc','aism','caprop','transfo','pending','accept','basket','rate','late','target','share','inv','rnet','pvues','recos'];
+const KPI_ALL=['h','conv','coach','reg','newp','active','delib','disc','aism','caprop','transfo','pending','accept','basket','rate','late','target','share','inv','rnet','pvues','recos','orient'];
 const DEF_ORDER=['session','supervision','debrief','entrainement','proposition','conversation','invitation','reseau','annexe'];
 let STACK=[...DEF_ORDER];
 let COACH=['conversation','session'],DELIB=['debrief','supervision'];
