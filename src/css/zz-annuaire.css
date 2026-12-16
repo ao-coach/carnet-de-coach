@@ -18,3 +18,14 @@ button.crp{cursor:pointer;font-family:inherit}
 .orif .seg{margin:0 0 6px}.orif .pflab{display:block;margin-top:12px}.orif #oriL{margin-top:6px;max-width:320px}.orif .crc{margin-top:4px}.orif small{font-weight:400;color:var(--grey);text-transform:none;letter-spacing:0}
 .oriM .crp{font-size:12px}
 .pftll .orik{background:#D9B66A!important;border-radius:1px!important;transform:rotate(45deg) scale(.85)}
+.probadge{display:inline-block;border-radius:6px;padding:0 6px;font-size:11px;font-weight:800;background:#F4EBDB;color:#8A6A2E;margin-left:6px;vertical-align:middle}
+.ann{margin-top:14px}.annf{margin:6px 0;align-items:center}.annl{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--grey);margin-right:6px}
+.annclr{margin:2px 0 6px}.annn{font-size:12.5px;color:var(--grey);margin:10px 0 6px}
+.annfrom{display:flex;align-items:center;gap:10px;background:#F4EBDB;border-radius:10px;padding:8px 12px;margin-bottom:8px;font-size:13.5px}.annfrom .lnk{margin-left:auto}
+.annt{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.annr{display:grid;grid-template-columns:minmax(180px,1.4fr) minmax(140px,1.2fr) minmax(140px,1.4fr) auto auto auto;gap:14px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+.annr:last-child{border-bottom:0}.annr:hover{background:#FBFAF7}
+.annp{display:flex;gap:10px;align-items:center}.annp .nm{font-weight:800}.annp .ti{font-size:12.5px;color:var(--grey)}
+.annc{display:flex;flex-wrap:wrap;gap:4px}.annc .crp{font-size:11.5px;padding:1px 8px}.annc .crp.hit{box-shadow:0 0 0 2px #508AA8}
+.anna{display:flex;flex-direction:column;gap:3px}.anno{font-size:12.5px;color:var(--grey);white-space:nowrap}
+@media(max-width:900px){.annr{grid-template-columns:1fr 1fr}.annr>.btn2{justify-self:start}}

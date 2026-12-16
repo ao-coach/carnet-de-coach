@@ -165,20 +165,20 @@ function renderPipe(base){const t=today(),q=PF.q.trim().toLowerCase();
    p.etape=k==autoStage(p.id)?null:{v:k,at:new Date().toISOString()};p.maj=new Date().toISOString();touch();renderPeople();toast(`${p.nom} : ${ETL[k]}`)}})}
 function renderPeople(){if(!MOD('activite'))PF.view='pipe';const t=today();
  $('ppView').querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.v==PF.view);b.onclick=()=>{PF.view=b.dataset.v;renderPeople()}});
- $('ppList').classList.toggle('hide',PF.view!='list');$('ppPipe').classList.toggle('hide',PF.view!='pipe');$('ppSt').classList.toggle('hide',PF.view!='list');
+ $('ppList').classList.toggle('hide',PF.view!='list');$('ppPipe').classList.toggle('hide',PF.view!='pipe');$('ppAnn').classList.toggle('hide',PF.view!='ann');$('ppSt').classList.toggle('hide',PF.view!='list');
  const base=DB.personnes.filter(p=>PF.arch?p.archive:!p.archive).map(p=>({p,st:stageOf(p),last:lastContact(p.id),next:openActs(p.id)[0]}));
  $('ppSt').innerHTML=[['','Toutes']].concat(ETAPES,[['reseau','Contact réseau']]).map(([k,l])=>{const n=k?base.filter(x=>x.st==k).length:base.length;return `<button class="chip ${PF.st==k?'on':''}" data-st="${k}">${l} <small>${n}</small></button>`}).join('');
  $('ppSt').querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{PF.st=b.dataset.st;renderPeople()});
  const q=PF.q.trim().toLowerCase();
  const L=base.filter(x=>(!PF.st||x.st==PF.st)&&(!q||[x.p.nom,x.p.titre,x.p.provenance,x.p.notes,x.p.site,...(x.p.cercles||[])].join(' ').toLowerCase().includes(q)))
   .sort((a,b)=>(a.next?0:1)-(b.next?0:1)||(a.next?.d||'').localeCompare(b.next?.d||'')||(b.last?.date||'').localeCompare(a.last?.date||'')||byName(a.p.nom,b.p.nom));
- $('ppList').innerHTML=L.map(({p,st,last,next})=>`<div class="ppc" data-pf="${p.id}"><div class="top">${avatar(p,38)}<div class="tx"><div class="nm">${esc(p.nom)}</div><div class="r2">${stagePill(st)}${p.provenance?`<span class="ti">via ${esc(p.provenance)}</span>`:''}</div>
+ $('ppList').innerHTML=L.map(({p,st,last,next})=>`<div class="ppc" data-pf="${p.id}"><div class="top">${avatar(p,38)}<div class="tx"><div class="nm">${esc(p.nom)}</div><div class="r2">${stagePill(st)}${isPro(p)&&MOD('activite')?'<span class="probadge">Pro</span>':''}${p.provenance?`<span class="ti">via ${esc(p.provenance)}</span>`:''}</div>
   ${p.titre||p.site?`<div class="ti">${p.titre?esc(p.titre):''}${p.titre&&p.site?' · ':''}${siteLink(p)}</div>`:''}</div></div>
   <div class="ln">Dernier contact : <b>${last?dShort(last.date)+' · '+esc(TM[last.type]?.l||''):'—'}</b></div>
   ${st=='client'&&contractOf(p.id)?`<div class="ln">Contrat : <b>${contractTxt(contractOf(p.id))}</b>${contractBar(contractOf(p.id))}</div>`:''}
   <div class="ln ${next&&next.d&&next.d<t?'late':''}">Prochaine action : <b>${next?esc(next.a||'Action')+(next.d?' · '+dShort(next.d):''):'—'}</b></div></div>`).join('')||'<div class="empty">Personne pour ces critères.</div>';
  $('ppList').querySelectorAll('[data-pf]').forEach(c=>c.onclick=e=>{if(e.target.closest('a'))return;openFiche(c.dataset.pf)});
- if(PF.view=='pipe')renderPipe(base);
+ if(PF.view=='pipe')renderPipe(base);if(PF.view=='ann')renderAnn();
  /* 2.4.0 : contacts réseau et personnes sans saisie, hors pipeline */
  const out=base.filter(x=>x.st=='reseau'),nw=out.filter(x=>pEntries(x.p.id).length).length,ns=out.length-nw,o=$('ppOut');
  o.classList.toggle('hide',PF.view!='pipe'||!out.length);

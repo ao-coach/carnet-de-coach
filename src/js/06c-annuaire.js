@@ -91,9 +91,10 @@ function renderFichePro(p,mk){const rf=()=>renderFichePro(p,mk),P=()=>p.pro||(p.
  /* orientations vécues par cette personne (onglet Situation) */
  const C=oriFor(p.id).sort((a,b)=>b.date.localeCompare(a.date)),showC=!isPro(p)||C.length;$('pfOriC').classList.toggle('hide',!showC);
  if(showC){$('pfOriC').innerHTML=`<div class="pflab2">Orientations</div>`+C.map(o=>{const r=pById(o.pro);return `<button type="button" class="oril ${o.sens}" data-oe="${esc(o.id)}"><span class="s">${o.sens=='env'?'→':'←'}</span><b>${dShort(o.date)}</b><span>${o.sens=='env'?'Orienté·e vers':'Envoyé·e par'} ${esc(r?.nom||'?')}${o.th?` · <span class="crp prt-th">${esc(o.th)}</span>`:''}</span></button>`}).join('')
-  +`<div class="orib"><button type="button" class="lnk0" id="pfOriAdd">+ Noter une orientation</button></div>`;
+  +`<div class="orib"><button type="button" class="btn2" id="pfOriFind">Vers qui orienter ?</button><button type="button" class="lnk0" id="pfOriAdd">+ Noter une orientation</button></div>`;
   $('pfOriC').querySelectorAll('[data-oe]').forEach(b=>b.onclick=()=>{const o=DB.orient.find(x=>String(x.id)===b.dataset.oe);if(o)oriOpen(o,renderFiche)});
-  $('pfOriAdd').onclick=()=>oriOpen({sens:'env',qui:p.id},renderFiche);}}
+  $('pfOriAdd').onclick=()=>oriOpen({sens:'env',qui:p.id},renderFiche);
+  $('pfOriFind').onclick=()=>annFind(p);}}
 
 /* ---------- carte d'orientation ---------- */
 const ORI={o:null,d:null,after:null};
@@ -127,3 +128,36 @@ $('oriOk').onclick=()=>{const d=ORI.d;if(!d)return;if(d.pro==null){toast('Choisi
  touch();const after=ORI.after;oriClose();if(after)after()};
 $('oriDel').onclick=()=>{const o=ORI.o;if(!o)return;const L=DB.orient,i=L.indexOf(o),after=ORI.after;if(i<0)return;L.splice(i,1);DB.supprimes.o=DB.supprimes.o||{};DB.supprimes.o[String(o.id)]=new Date().toISOString();touch();oriClose();if(after)after();
  toast('Orientation supprimée','Annuler',()=>{if(DB.orient.some(x=>String(x.id)===String(o.id)))return;DB.orient.splice(Math.min(i,DB.orient.length),0,o);delete DB.supprimes.o[String(o.id)];touch();if(after)after()})};
+
+/* ---------- vue Annuaire de Personnes : « Vers qui orienter ? » ----------
+   Filtres : au moins une valeur cochée dans chaque liste où l'on a coché (ou dans une liste, et entre les listes).
+   Tri : thématiques cochées couvertes, puis affinités, puis nom. Les professionnels archivés n'y sont pas. */
+const ANN={f:{th:new Set(),met:new Set(),app:new Set()},from:null};
+function annList(){return DB.personnes.filter(p=>isPro(p)&&!p.archive)}
+function renderAnn(){const P=annList(),q=fold(PF.q),F=ANN.f,from=ANN.from!=null?pById(ANN.from):null;if(!from)ANN.from=null;
+ const has=(p,k,v)=>(p.pro[k]||[]).some(x=>fold(x)===v);
+ const L=P.filter(p=>PROK.every(k=>!F[k].size||[...F[k]].some(v=>has(p,k,v)))&&(!q||fold([p.nom,p.titre,p.pro.quoi,p.pro.why,...PROK.flatMap(k=>p.pro[k]||[])].join(' ')).includes(q)))
+  .map(p=>({p,m:[...F.th].filter(v=>has(p,'th',v)).length,a:affSum(p),O:oriOf(p.id)})).sort((a,b)=>b.m-a.m||b.a-a.a||byName(a.p.nom,b.p.nom));
+ /* étiquettes proposées : celles des professionnels (les plus fréquentes d'abord), plus celles cochées */
+ const chips=k=>{const V=proVals(k).filter(c=>c.n||F[k].has(fold(c.c)));if(!V.length)return'';
+  return `<div class="chips annf"><span class="annl">${PROL[k]}</span>${V.map(c=>`<button class="chip ${F[k].has(fold(c.c))?'on':''}" data-af="${k}" data-v="${esc(fold(c.c))}">${esc(c.c)} <small>${c.n}</small></button>`).join('')}</div>`};
+ const any=PROK.some(k=>F[k].size);
+ $('ppAnn').innerHTML=!P.length?`<div class="empty">Ton annuaire est vide. Pour y ajouter quelqu'un, ouvre sa fiche, onglet <b>Pro</b>, et coche « Dans mon annuaire des professionnels ».</div>`
+  :(from?`<div class="annfrom">${avatar(from,26)}<span>Vers qui orienter <b>${esc(from.nom)}</b> ? Ses problématiques sont cochées.</span><button type="button" class="lnk" id="annFromX">Effacer</button></div>`:'')
+  +PROK.map(chips).reverse().join('')+(any&&!from?`<button type="button" class="lnk annclr" id="annClr">Tout décocher</button>`:'')
+  +`<div class="annn">${L.length===P.length?pl(P.length,'professionnel'):`${L.length} sur ${P.length}`}</div>`
+  +(L.length?`<div class="annt">${L.map(({p,O})=>`<div class="annr" data-pf="${p.id}">
+   <div class="annp">${avatar(p,38)}<div><div class="nm">${esc(p.nom)}</div>${p.pro.quoi||p.titre?`<div class="ti">${esc(p.pro.quoi||p.titre)}</div>`:''}</div></div>
+   <div class="annc">${(p.pro.met||[]).map(v=>proPill('met',v)).join('')}${(p.pro.app||[]).map(v=>proPill('app',v)).join('')}</div>
+   <div class="annc">${(p.pro.th||[]).map(v=>`<span class="crp prt-th ${F.th.has(fold(v))?'hit':''}">${esc(v)}</span>`).join('')}</div>
+   <div class="anna" title="${PROAX.map(([k,l])=>`${l} : ${+p.pro.aff?.[k]||0} / 5`).join('\n')}">${PROAX.map(([k])=>affDots(+p.pro.aff?.[k]||0)).join('')}</div>
+   <div class="anno" title="Orientations envoyées / reçues">→ ${O.env.length} · ← ${O.recu.length}</div>
+   <button type="button" class="btn2" data-ao="${p.id}">→ Orienter</button></div>`).join('')}</div>`:`<div class="empty">Aucun professionnel pour ces critères.${any?' <button type="button" class="lnk" id="annAll">Voir tout l\'annuaire</button>':''}</div>`);
+ $('ppAnn').querySelectorAll('[data-af]').forEach(b=>b.onclick=()=>{const S=F[b.dataset.af],v=b.dataset.v;S.has(v)?S.delete(v):S.add(v);renderAnn()});
+ $('ppAnn').querySelectorAll('[data-pf]').forEach(r=>r.onclick=e=>{if(e.target.closest('button'))return;openFiche(r.dataset.pf,'pro')});
+ $('ppAnn').querySelectorAll('[data-ao]').forEach(b=>b.onclick=()=>oriOpen({sens:'env',pro:pById(b.dataset.ao)?.id,qui:ANN.from},()=>{renderPeople()}));
+ if($('annAll'))$('annAll').onclick=()=>{PROK.forEach(k=>F[k].clear());renderAnn()};
+ if($('annClr'))$('annClr').onclick=()=>{PROK.forEach(k=>F[k].clear());renderAnn()};
+ if($('annFromX'))$('annFromX').onclick=()=>{ANN.from=null;PROK.forEach(k=>F[k].clear());renderAnn()}}
+/* depuis la fiche d'une personne : l'annuaire, ses problématiques cochées */
+function annFind(p){PROK.forEach(k=>ANN.f[k].clear());prbOf(p).forEach(v=>ANN.f.th.add(fold(v)));ANN.from=p.id;PF.view='ann';PF.q='';$('ppQ').value='';closeFiche();goTab('people')}

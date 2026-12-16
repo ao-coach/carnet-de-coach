@@ -1428,6 +1428,17 @@ button.crp{cursor:pointer;font-family:inherit}
 .orif .seg{margin:0 0 6px}.orif .pflab{display:block;margin-top:12px}.orif #oriL{margin-top:6px;max-width:320px}.orif .crc{margin-top:4px}.orif small{font-weight:400;color:var(--grey);text-transform:none;letter-spacing:0}
 .oriM .crp{font-size:12px}
 .pftll .orik{background:#D9B66A!important;border-radius:1px!important;transform:rotate(45deg) scale(.85)}
+.probadge{display:inline-block;border-radius:6px;padding:0 6px;font-size:11px;font-weight:800;background:#F4EBDB;color:#8A6A2E;margin-left:6px;vertical-align:middle}
+.ann{margin-top:14px}.annf{margin:6px 0;align-items:center}.annl{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--grey);margin-right:6px}
+.annclr{margin:2px 0 6px}.annn{font-size:12.5px;color:var(--grey);margin:10px 0 6px}
+.annfrom{display:flex;align-items:center;gap:10px;background:#F4EBDB;border-radius:10px;padding:8px 12px;margin-bottom:8px;font-size:13.5px}.annfrom .lnk{margin-left:auto}
+.annt{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.annr{display:grid;grid-template-columns:minmax(180px,1.4fr) minmax(140px,1.2fr) minmax(140px,1.4fr) auto auto auto;gap:14px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+.annr:last-child{border-bottom:0}.annr:hover{background:#FBFAF7}
+.annp{display:flex;gap:10px;align-items:center}.annp .nm{font-weight:800}.annp .ti{font-size:12.5px;color:var(--grey)}
+.annc{display:flex;flex-wrap:wrap;gap:4px}.annc .crp{font-size:11.5px;padding:1px 8px}.annc .crp.hit{box-shadow:0 0 0 2px #508AA8}
+.anna{display:flex;flex-direction:column;gap:3px}.anno{font-size:12.5px;color:var(--grey);white-space:nowrap}
+@media(max-width:900px){.annr{grid-template-columns:1fr 1fr}.annr>.btn2{justify-self:start}}
 </style></head><body>
 <div class="side" id="side"></div>
 <main id="main">
@@ -1518,10 +1529,11 @@ button.crp{cursor:pointer;font-family:inherit}
 
 <!-- ===== PERSONNES ===== -->
 <div id="people" class="hide">
-  <div class="card"><div class="pphead"><span class="seg big" id="ppView" style="margin-left:0"><button data-v="pipe" class="on">Pipeline</button><button data-v="list">Liste</button></span><button class="btn2 pphelp" id="ppHelp" title="Comprendre ton pipeline">? Les étapes</button><input class="fin" id="ppQ" placeholder="Rechercher : nom, fonction, cercle, provenance, notes…" style="max-width:420px"><label class="small"><input type="checkbox" id="ppArch"> Personnes archivées</label><button class="cta" id="ppNew">+ Nouvelle personne</button></div>
+  <div class="card"><div class="pphead"><span class="seg big" id="ppView" style="margin-left:0"><button data-v="pipe" class="on">Pipeline</button><button data-v="list">Liste</button><button data-v="ann" class="m-act">Annuaire</button></span><button class="btn2 pphelp" id="ppHelp" title="Comprendre ton pipeline">? Les étapes</button><input class="fin" id="ppQ" placeholder="Rechercher : nom, fonction, cercle, provenance, notes…" style="max-width:420px"><label class="small"><input type="checkbox" id="ppArch"> Personnes archivées</label><button class="cta" id="ppNew">+ Nouvelle personne</button></div>
   <div class="chips" id="ppSt" style="margin-top:14px"></div></div>
   <div class="ppgrid sec" id="ppList"></div>
   <div class="pipe sec hide" id="ppPipe"></div>
+  <div class="ann sec hide" id="ppAnn"></div>
   <div class="pipeout hide" id="ppOut"></div>
 </div>
 
@@ -3436,20 +3448,20 @@ function renderPipe(base){const t=today(),q=PF.q.trim().toLowerCase();
    p.etape=k==autoStage(p.id)?null:{v:k,at:new Date().toISOString()};p.maj=new Date().toISOString();touch();renderPeople();toast(`${p.nom} : ${ETL[k]}`)}})}
 function renderPeople(){if(!MOD('activite'))PF.view='pipe';const t=today();
  $('ppView').querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.v==PF.view);b.onclick=()=>{PF.view=b.dataset.v;renderPeople()}});
- $('ppList').classList.toggle('hide',PF.view!='list');$('ppPipe').classList.toggle('hide',PF.view!='pipe');$('ppSt').classList.toggle('hide',PF.view!='list');
+ $('ppList').classList.toggle('hide',PF.view!='list');$('ppPipe').classList.toggle('hide',PF.view!='pipe');$('ppAnn').classList.toggle('hide',PF.view!='ann');$('ppSt').classList.toggle('hide',PF.view!='list');
  const base=DB.personnes.filter(p=>PF.arch?p.archive:!p.archive).map(p=>({p,st:stageOf(p),last:lastContact(p.id),next:openActs(p.id)[0]}));
  $('ppSt').innerHTML=[['','Toutes']].concat(ETAPES,[['reseau','Contact réseau']]).map(([k,l])=>{const n=k?base.filter(x=>x.st==k).length:base.length;return `<button class="chip ${PF.st==k?'on':''}" data-st="${k}">${l} <small>${n}</small></button>`}).join('');
  $('ppSt').querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{PF.st=b.dataset.st;renderPeople()});
  const q=PF.q.trim().toLowerCase();
  const L=base.filter(x=>(!PF.st||x.st==PF.st)&&(!q||[x.p.nom,x.p.titre,x.p.provenance,x.p.notes,x.p.site,...(x.p.cercles||[])].join(' ').toLowerCase().includes(q)))
   .sort((a,b)=>(a.next?0:1)-(b.next?0:1)||(a.next?.d||'').localeCompare(b.next?.d||'')||(b.last?.date||'').localeCompare(a.last?.date||'')||byName(a.p.nom,b.p.nom));
- $('ppList').innerHTML=L.map(({p,st,last,next})=>`<div class="ppc" data-pf="${p.id}"><div class="top">${avatar(p,38)}<div class="tx"><div class="nm">${esc(p.nom)}</div><div class="r2">${stagePill(st)}${p.provenance?`<span class="ti">via ${esc(p.provenance)}</span>`:''}</div>
+ $('ppList').innerHTML=L.map(({p,st,last,next})=>`<div class="ppc" data-pf="${p.id}"><div class="top">${avatar(p,38)}<div class="tx"><div class="nm">${esc(p.nom)}</div><div class="r2">${stagePill(st)}${isPro(p)&&MOD('activite')?'<span class="probadge">Pro</span>':''}${p.provenance?`<span class="ti">via ${esc(p.provenance)}</span>`:''}</div>
   ${p.titre||p.site?`<div class="ti">${p.titre?esc(p.titre):''}${p.titre&&p.site?' · ':''}${siteLink(p)}</div>`:''}</div></div>
   <div class="ln">Dernier contact : <b>${last?dShort(last.date)+' · '+esc(TM[last.type]?.l||''):'—'}</b></div>
   ${st=='client'&&contractOf(p.id)?`<div class="ln">Contrat : <b>${contractTxt(contractOf(p.id))}</b>${contractBar(contractOf(p.id))}</div>`:''}
   <div class="ln ${next&&next.d&&next.d<t?'late':''}">Prochaine action : <b>${next?esc(next.a||'Action')+(next.d?' · '+dShort(next.d):''):'—'}</b></div></div>`).join('')||'<div class="empty">Personne pour ces critères.</div>';
  $('ppList').querySelectorAll('[data-pf]').forEach(c=>c.onclick=e=>{if(e.target.closest('a'))return;openFiche(c.dataset.pf)});
- if(PF.view=='pipe')renderPipe(base);
+ if(PF.view=='pipe')renderPipe(base);if(PF.view=='ann')renderAnn();
  /* 2.4.0 : contacts réseau et personnes sans saisie, hors pipeline */
  const out=base.filter(x=>x.st=='reseau'),nw=out.filter(x=>pEntries(x.p.id).length).length,ns=out.length-nw,o=$('ppOut');
  o.classList.toggle('hide',PF.view!='pipe'||!out.length);
@@ -4157,9 +4169,10 @@ function renderFichePro(p,mk){const rf=()=>renderFichePro(p,mk),P=()=>p.pro||(p.
  /* orientations vécues par cette personne (onglet Situation) */
  const C=oriFor(p.id).sort((a,b)=>b.date.localeCompare(a.date)),showC=!isPro(p)||C.length;$('pfOriC').classList.toggle('hide',!showC);
  if(showC){$('pfOriC').innerHTML=`<div class="pflab2">Orientations</div>`+C.map(o=>{const r=pById(o.pro);return `<button type="button" class="oril ${o.sens}" data-oe="${esc(o.id)}"><span class="s">${o.sens=='env'?'→':'←'}</span><b>${dShort(o.date)}</b><span>${o.sens=='env'?'Orienté·e vers':'Envoyé·e par'} ${esc(r?.nom||'?')}${o.th?` · <span class="crp prt-th">${esc(o.th)}</span>`:''}</span></button>`}).join('')
-  +`<div class="orib"><button type="button" class="lnk0" id="pfOriAdd">+ Noter une orientation</button></div>`;
+  +`<div class="orib"><button type="button" class="btn2" id="pfOriFind">Vers qui orienter ?</button><button type="button" class="lnk0" id="pfOriAdd">+ Noter une orientation</button></div>`;
   $('pfOriC').querySelectorAll('[data-oe]').forEach(b=>b.onclick=()=>{const o=DB.orient.find(x=>String(x.id)===b.dataset.oe);if(o)oriOpen(o,renderFiche)});
-  $('pfOriAdd').onclick=()=>oriOpen({sens:'env',qui:p.id},renderFiche);}}
+  $('pfOriAdd').onclick=()=>oriOpen({sens:'env',qui:p.id},renderFiche);
+  $('pfOriFind').onclick=()=>annFind(p);}}
 
 /* ---------- carte d'orientation ---------- */
 const ORI={o:null,d:null,after:null};
@@ -4193,6 +4206,39 @@ $('oriOk').onclick=()=>{const d=ORI.d;if(!d)return;if(d.pro==null){toast('Choisi
  touch();const after=ORI.after;oriClose();if(after)after()};
 $('oriDel').onclick=()=>{const o=ORI.o;if(!o)return;const L=DB.orient,i=L.indexOf(o),after=ORI.after;if(i<0)return;L.splice(i,1);DB.supprimes.o=DB.supprimes.o||{};DB.supprimes.o[String(o.id)]=new Date().toISOString();touch();oriClose();if(after)after();
  toast('Orientation supprimée','Annuler',()=>{if(DB.orient.some(x=>String(x.id)===String(o.id)))return;DB.orient.splice(Math.min(i,DB.orient.length),0,o);delete DB.supprimes.o[String(o.id)];touch();if(after)after()})};
+
+/* ---------- vue Annuaire de Personnes : « Vers qui orienter ? » ----------
+   Filtres : au moins une valeur cochée dans chaque liste où l'on a coché (ou dans une liste, et entre les listes).
+   Tri : thématiques cochées couvertes, puis affinités, puis nom. Les professionnels archivés n'y sont pas. */
+const ANN={f:{th:new Set(),met:new Set(),app:new Set()},from:null};
+function annList(){return DB.personnes.filter(p=>isPro(p)&&!p.archive)}
+function renderAnn(){const P=annList(),q=fold(PF.q),F=ANN.f,from=ANN.from!=null?pById(ANN.from):null;if(!from)ANN.from=null;
+ const has=(p,k,v)=>(p.pro[k]||[]).some(x=>fold(x)===v);
+ const L=P.filter(p=>PROK.every(k=>!F[k].size||[...F[k]].some(v=>has(p,k,v)))&&(!q||fold([p.nom,p.titre,p.pro.quoi,p.pro.why,...PROK.flatMap(k=>p.pro[k]||[])].join(' ')).includes(q)))
+  .map(p=>({p,m:[...F.th].filter(v=>has(p,'th',v)).length,a:affSum(p),O:oriOf(p.id)})).sort((a,b)=>b.m-a.m||b.a-a.a||byName(a.p.nom,b.p.nom));
+ /* étiquettes proposées : celles des professionnels (les plus fréquentes d'abord), plus celles cochées */
+ const chips=k=>{const V=proVals(k).filter(c=>c.n||F[k].has(fold(c.c)));if(!V.length)return'';
+  return `<div class="chips annf"><span class="annl">${PROL[k]}</span>${V.map(c=>`<button class="chip ${F[k].has(fold(c.c))?'on':''}" data-af="${k}" data-v="${esc(fold(c.c))}">${esc(c.c)} <small>${c.n}</small></button>`).join('')}</div>`};
+ const any=PROK.some(k=>F[k].size);
+ $('ppAnn').innerHTML=!P.length?`<div class="empty">Ton annuaire est vide. Pour y ajouter quelqu'un, ouvre sa fiche, onglet <b>Pro</b>, et coche « Dans mon annuaire des professionnels ».</div>`
+  :(from?`<div class="annfrom">${avatar(from,26)}<span>Vers qui orienter <b>${esc(from.nom)}</b> ? Ses problématiques sont cochées.</span><button type="button" class="lnk" id="annFromX">Effacer</button></div>`:'')
+  +PROK.map(chips).reverse().join('')+(any&&!from?`<button type="button" class="lnk annclr" id="annClr">Tout décocher</button>`:'')
+  +`<div class="annn">${L.length===P.length?pl(P.length,'professionnel'):`${L.length} sur ${P.length}`}</div>`
+  +(L.length?`<div class="annt">${L.map(({p,O})=>`<div class="annr" data-pf="${p.id}">
+   <div class="annp">${avatar(p,38)}<div><div class="nm">${esc(p.nom)}</div>${p.pro.quoi||p.titre?`<div class="ti">${esc(p.pro.quoi||p.titre)}</div>`:''}</div></div>
+   <div class="annc">${(p.pro.met||[]).map(v=>proPill('met',v)).join('')}${(p.pro.app||[]).map(v=>proPill('app',v)).join('')}</div>
+   <div class="annc">${(p.pro.th||[]).map(v=>`<span class="crp prt-th ${F.th.has(fold(v))?'hit':''}">${esc(v)}</span>`).join('')}</div>
+   <div class="anna" title="${PROAX.map(([k,l])=>`${l} : ${+p.pro.aff?.[k]||0} / 5`).join('\n')}">${PROAX.map(([k])=>affDots(+p.pro.aff?.[k]||0)).join('')}</div>
+   <div class="anno" title="Orientations envoyées / reçues">→ ${O.env.length} · ← ${O.recu.length}</div>
+   <button type="button" class="btn2" data-ao="${p.id}">→ Orienter</button></div>`).join('')}</div>`:`<div class="empty">Aucun professionnel pour ces critères.${any?' <button type="button" class="lnk" id="annAll">Voir tout l\'annuaire</button>':''}</div>`);
+ $('ppAnn').querySelectorAll('[data-af]').forEach(b=>b.onclick=()=>{const S=F[b.dataset.af],v=b.dataset.v;S.has(v)?S.delete(v):S.add(v);renderAnn()});
+ $('ppAnn').querySelectorAll('[data-pf]').forEach(r=>r.onclick=e=>{if(e.target.closest('button'))return;openFiche(r.dataset.pf,'pro')});
+ $('ppAnn').querySelectorAll('[data-ao]').forEach(b=>b.onclick=()=>oriOpen({sens:'env',pro:pById(b.dataset.ao)?.id,qui:ANN.from},()=>{renderPeople()}));
+ if($('annAll'))$('annAll').onclick=()=>{PROK.forEach(k=>F[k].clear());renderAnn()};
+ if($('annClr'))$('annClr').onclick=()=>{PROK.forEach(k=>F[k].clear());renderAnn()};
+ if($('annFromX'))$('annFromX').onclick=()=>{ANN.from=null;PROK.forEach(k=>F[k].clear());renderAnn()}}
+/* depuis la fiche d'une personne : l'annuaire, ses problématiques cochées */
+function annFind(p){PROK.forEach(k=>ANN.f[k].clear());prbOf(p).forEach(v=>ANN.f.th.add(fold(v)));ANN.from=p.id;PF.view='ann';PF.q='';$('ppQ').value='';closeFiche();goTab('people')}
 /* =========================================================
    PRATIQUE DÉLIBÉRÉE (1.5.0) : boussole de pratique (XP depuis 3.0.0), focus, actions,
    remarques par compétence, préparation de la supervision
