@@ -1393,3 +1393,4 @@ textarea.ntx{tab-size:2}
 #prsM{z-index:34}#ntM{z-index:36}
 .toast.show{z-index:40}
 .spadd{display:flex;gap:8px;align-items:flex-start;margin:0 0 10px}.spadd textarea{flex:1}
+.fsse{margin:8px 0 0}.fsser{display:flex;gap:6px;align-items:flex-start;margin-top:3px}.fsser textarea{flex:1}.fssed{color:var(--grey);font-size:14px;padding:6px 4px}

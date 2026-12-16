@@ -142,6 +142,7 @@ function prepRetours(pid){const R=[];E().forEach(s=>(s.retours||[]).forEach(x=>{
   let src=null,lab='';if(x.si!=null){const it=SU().find(y=>String(y.id)===String(x.si));if(!it||!samePid(it.pid,pid))return;src=E().find(y=>String(y.id)===String(it.eid));lab=SULAB[it.k]||''}
   else{src=E().find(y=>String(y.id)===String(x.eid));if(!src||!samePid(src.pid,pid))return;const m=mById(x.mid);lab=m?.l||''}
   R.push({d:s.date,t:x.t,lab,src})}));return R.sort((a,b)=>b.d.localeCompare(a.d))}
+const SUSTL={fait:'Fait',abandonne:'Abandonné',exploree:'Explorée',laissee:'Laissée',vu:'Vu'};
 const SULAB={eng:'Engagement',piste:'Piste',amel:'À améliorer',diff:'Difficile',rea:'Réussite, essai, apprentissage',note:'Note libre'};
 function renderPrep(){const p=pById(PRS?.pid);if(!p){$('prsM').classList.remove('show');PRS=null;return}
  const L=seEntries(p.id),last=L[L.length-1],OE=suOpen(p.id,'eng'),OP=suOpen(p.id,'piste'),OA=suOpen(p.id,'amel'),RE=last?SU().filter(x=>x.k=='rea'&&String(x.eid)===String(last.id)):[],RT=prepRetours(p.id);
