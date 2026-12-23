@@ -71,7 +71,7 @@ async function dxLoad(){const w=DX={st:'load',c:null,base:{},err:null,note:'',pi
    if(got&&got.length&&!READONLY){await txWrite(tx.id,c);txDrop(DB,{id:got[0],a:got.slice(1)});if(left.length)tx.a=left;else delete tx.a;touch();if(DX!==w)return}
    if(!READONLY)dxMark(tx,{r:!!c.r.trim(),t:!!c.t.trim(),b:dxPend(c)})}
   w.base={r:w.c.rm||'',t:w.c.tm||''};w.st='ok'}
- catch(e){if(DX!==w)return;w.st='err';w.err=e;if(e.k=='absent'||e.k=='illisible')w.cop=await txCopies(tx.id);if(DX!==w)return}
+ catch(e){if(DX!==w)return;/* l'état ne change qu'une fois tout prêt à afficher */if(tx&&(e.k=='absent'||e.k=='illisible'))w.cop=await txCopies(tx.id).catch(()=>[]);if(DX!==w)return;w.err=e;w.st='err'}
  docsDraw()}
 /* textes en cours de frappe : dans leur fichier, à la place du brouillon ; faux si rien n'a pu être écrit (gardés alors en mémoire) */
 async function docFlush(){clearTimeout(DXT);DXT=null;if(!SF||!DX||DX.st!='ok'||READONLY)return true;const w=DX,p={},V=[];

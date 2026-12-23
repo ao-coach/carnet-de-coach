@@ -29,13 +29,15 @@ async function txDec(k,o){try{return txNorm(JSON.parse(dec.decode(await aesDec(k
 async function txOpen(raw){let o;try{o=JSON.parse(raw)}catch(e){throw new TxErr('illisible')}if(!isTx(o))throw new TxErr('illisible');
  if(o.format===TXF){if(!isObj(o.c))throw new TxErr('illisible');return{o,c:txNorm(o.c)}}
  const c=DEKK?await txDec(DEKK,o):null;if(!c){const e=new TxErr('cle');e.o=o;throw e}return{o,c}}
-async function txRaw(id,bk){let t='';try{const d=await txDir(false,bk);t=await(await(await d.getFileHandle(id)).getFile()).text()}
+/* lecture tombée pendant qu'un fichier est remplacé (enregistrement du carnet, autre fenêtre, synchronisation) : le navigateur la refuse un court instant ; on relit avant de conclure */
+async function txTry(f){for(let i=0;;i++)try{return await f()}catch(e){if(e.name==='NotAllowedError'||e.name==='SecurityError'||e.k||i>=(e.name==='NotFoundError'?1:5))throw e;await new Promise(r=>setTimeout(r,40*(i+1)))}}
+async function txRaw(id,bk){let t='';try{const d=await txDir(false,bk);t=await txTry(async()=>(await(await d.getFileHandle(id)).getFile()).text())}
  catch(e){if(e.name==='NotFoundError'){if(await dirLost(DIR))throw new TxErr('perdu');throw new TxErr('absent')}throw new TxErr(e.name==='NotAllowedError'||e.name==='SecurityError'?'acces':'illisible')}
  /* fichier créé mais jamais rempli (écriture interrompue) : comme s'il n'existait pas */if(!t.trim())throw new TxErr('absent');return t}
 async function txPut(dir,name,txt){try{await writeFile(dir,name,txt)}catch(e){throw new TxErr(e.name==='NotAllowedError'?'acces':'ecriture')}
- if(await readFile(dir,name)!==txt)throw new TxErr('ecriture')}
+ let t=await readFile(dir,name);for(let i=0;t===null&&i<4;i++){await new Promise(r=>setTimeout(r,40*(i+1)));t=await readFile(dir,name)}if(t!==txt)throw new TxErr('ecriture')}
 /* le carnet a pu être chiffré ou déchiffré dans une autre fenêtre : ne rien écrire dans un état périmé */
-async function txCheck(){let h='';try{h=await(await(await DIR.getFileHandle(FILE)).getFile()).slice(0,200).text()}catch(e){if(e.name!=='NotFoundError')throw new TxErr('acces');if(await dirLost(DIR))throw new TxErr('perdu');return}
+async function txCheck(){let h='';try{h=await txTry(async()=>(await(await DIR.getFileHandle(FILE)).getFile()).slice(0,200).text())}catch(e){if(e.name!=='NotFoundError')throw new TxErr('acces');if(await dirLost(DIR))throw new TxErr('perdu');return}
  if(h&&h.includes('"'+FMT+'"')!==!!DEKK)throw new TxErr('ailleurs')}
 /* version précédente : une par heure ; force : une de plus, quoi qu'il arrive (conflit) */
 async function txKeep(id,raw,force){const d=new Date(),b=await txDir(true,true),n=`${id}_${today()}_${pad(d.getHours())}h${force?pad(d.getMinutes())+pad(d.getSeconds()):''}.json`;
