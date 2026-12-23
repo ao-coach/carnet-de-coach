@@ -47,7 +47,7 @@ function brRemap(b,rm){if(!isObj(b.d))return b;const D=b.d=JSON.parse(JSON.strin
 function suPerDel44(D,pid,now){const S=D.supprimes;
  [['globales','g'],['brouillons','b']].forEach(([l,k])=>{if(!Array.isArray(D[l]))return;S[k]=S[k]||{};
   D[l]=D[l].filter(x=>{if(!samePid(x.pid,pid)){if(x.d?.pers)delete x.d.pers[String(pid)];return true}
-   S[k][String(x.id)]=S[k][String(x.id)]||now||new Date().toISOString();return false})})}
+   S[k][String(x.id)]=S[k][String(x.id)]||now||new Date().toISOString();if(k=='b'&&now)txDrop(D,x.d?.tx,now);return false})})}
 
 /* ---------- modélisation globale ---------- */
 const globOf=pid=>(DB.globales||[]).filter(v=>samePid(v.pid,pid)).sort((a,b)=>(a.d||'').localeCompare(b.d||'')||String(a.maj||'').localeCompare(String(b.maj||'')));

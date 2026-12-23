@@ -248,6 +248,7 @@ function migrate(d){
   d.suivi=Array.isArray(d.suivi)?d.suivi.filter(x=>isObj(x)&&x.id!=null&&SUK.includes(x.k)):[];d.supprimes.s=isObj(d.supprimes.s)?d.supprimes.s:{};
   if(typeof c.accords!='string')c.accords=accDef();
   suMigrate44(d);  /* 4.4.0 : engagements à quatre états avec journal, versions de la modélisation globale, brouillons */
+  txMigrate(d);   /* 4.5.0 : textes de séance (fichiers à part), termes à anonymiser */
   annMigrate(d);   /* 4.3.0 : annuaire des professionnels et orientations */
   d.version_schema=VERSION;return d;
 }

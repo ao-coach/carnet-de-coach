@@ -1510,6 +1510,25 @@ button.crp{cursor:pointer;font-family:inherit}
  .sfduo,.gros,.deb{grid-template-columns:minmax(0,1fr)}.sftheme{flex-wrap:wrap;gap:8px 18px}.sf textarea.sfbig{flex-basis:100%;font-size:21px}.sec{padding:0 10px 10px}.sh{top:-12px}.sh span{display:none}
  .gros{height:auto}.gros .bloc{height:560px}.nu .gros .bloc{height:calc(100vh - 290px);min-height:320px}.eng .seg{flex-wrap:wrap}.bt{flex-wrap:wrap}.bt .r{white-space:normal;margin-left:0;flex:0 1 auto;flex-wrap:wrap}.outils{white-space:normal}}
 @media(max-width:560px){.sfft{flex-wrap:nowrap}.sfft .sfd{flex:1 1 60px;font-size:11.5px;line-height:1.25}.sfft>span[style]{display:none}.sfft .save{padding:10px 16px}.sfft .btn2{padding:9px 10px}.deb .xprs{grid-template-columns:1fr}}
+/* 4.5.0 : onglets Résumé et Transcript */
+.docp.on{display:flex;flex-direction:column;gap:10px}.docp.off>.tb,.docp.off>.trw{display:none}
+.docst{margin:auto;max-width:560px;text-align:center;padding:24px}.docst b{font:600 20px/1.35 'Noto Serif',Georgia,serif;font-weight:600}.docst p{margin:8px 0 16px;line-height:1.55;color:#4A5960}.docst>div{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.docst .save{width:auto;margin:0;padding:9px 18px;font-size:14px}
+.docn{flex:none;background:#FFF8EC;border:1px solid #EAD9BB;border-radius:10px;padding:7px 13px;font-size:13px;display:flex;flex-direction:column;gap:3px}
+.tb{display:flex;gap:8px;align-items:center;flex-wrap:wrap;flex:none}.tb .q{width:min(300px,100%);padding:8px 12px;font-size:14px}.tb .n{color:#4A5960;font-size:13px;min-width:74px}.tb .hint{margin:0}.tb .btn2{margin:0}.tb .save{width:auto;margin:0;padding:8px 18px;font-size:14px}
+.trw{flex:1;min-height:0;display:flex;gap:16px}
+.tr{position:relative;flex:1;min-width:0;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:18px 26px;font-size:15.5px;line-height:1.65;background:#fff;color:var(--jet)}
+textarea.tr{resize:none;width:100%;font:inherit;font-size:15px;line-height:1.6}
+.trt{max-width:92ch;margin:0 0 11px;padding-left:80px;position:relative}.trt .u{white-space:pre-wrap;overflow-wrap:anywhere}.ts{position:absolute;left:0;color:#8A5A00;font-variant-numeric:tabular-nums;font-size:14px}
+.qui{font-weight:800}.qui.co{color:#2F6785}.qui.cl{color:#822239}.qui.v0{color:#2F7A4C}.qui.v1{color:#6A5490}.qui.v2{color:#4B5B8C}.qui.v3{color:#5d6368}.tr h2{font:600 18px 'Noto Serif',Georgia,serif;margin:0 0 14px}.tr h2:not(:first-child){margin-top:22px}
+.docp mark{background:#FFE9A8;border-radius:3px;color:inherit}.docp mark.c{background:#F2B84B}.docp .an{background:#DDEBDF;border-radius:4px;padding:0 3px;font-weight:700}
+.tps{flex:1 1 420px;min-width:240px;display:flex;align-items:center;gap:12px}.tps.vide{visibility:hidden}.tps output{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;color:#4A5960}
+.rail{position:relative;flex:1;min-width:0;height:38px}.rail input{position:absolute;left:0;top:0;width:100%;margin:0;height:20px;accent-color:var(--am);cursor:pointer}
+.reps button{position:absolute;top:19px;transform:translateX(-50%);border:0;background:none;padding:0 3px;min-width:12px;min-height:18px;font:600 11px/1.1 Nunito,sans-serif;color:#4A5960;cursor:pointer;white-space:nowrap}.reps button:before{content:'';display:block;width:1px;height:5px;background:#8FA3AC;margin:0 auto 1px}.reps button:hover{color:var(--jet)}.reps button:hover:before{background:var(--jet)}
+.docp .bloc{flex:1;min-width:0}.docp .bloc .ed{padding:16px 24px;font-size:15px}.docp .bloc .ed.ro{background:#fff;border-radius:12px}.docp .bloc .l{max-width:92ch}
+.ano{width:370px;flex:none;border:1px solid var(--line);border-radius:12px;padding:12px 15px;overflow:auto;background:#fff}.ano .anh{margin:2px 0 9px}.anb{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.anb .btn2{margin:0}
+.an2{display:grid;grid-template-columns:1fr 14px 1fr 24px;gap:5px;align-items:center;margin-bottom:5px}.an2 .fin{padding:5px 8px;font-size:13px;min-width:0}.an2 button{border:0;background:none;color:#5d6368;cursor:pointer}
+.sus{border:1px dashed #C98B3C;background:#FFF8EC;border-radius:12px;padding:2px 9px;font:inherit;font-weight:700;font-size:12.5px;margin:0 4px 5px 0;cursor:pointer;color:var(--jet)}
+@media(max-width:900px){.trt{padding-left:0}.ts{position:static;margin-right:8px}.docp .trw{flex-direction:column}.docp.on{overflow:auto}.ano{width:auto;overflow:visible}.docp .tr,.docp .bloc{min-height:46vh}.docp .trw:has(.ano:not(.hide)) .tr,.docp .trw:has(.ano:not(.hide)) .bloc{flex:none;height:52vh}.tr{padding:12px 14px}.docp .bloc .ed{padding:12px 14px}.tps{flex-basis:100%}.tb .q{flex:1 1 150px;width:auto}.tb .n{min-width:0}}
 </style></head><body>
 <div class="side" id="side"></div>
 <main id="main">
@@ -1777,6 +1796,9 @@ button.crp{cursor:pointer;font-family:inherit}
      <div class="bloc" style="--b:#4B5B8C"><div class="bt"><b>Pistes à explorer</b></div><div class="lst" id="lPis"></div></div></div></div>
   </section>
   <section class="sfp" id="sfP3" role="tabpanel" data-p="p3"><div class="deb" id="debB"></div></section>
+  <!-- 4.5.0 : résumé et transcript, remplis par docMake (07e-documents.js) -->
+  <section class="sfp docp" id="sfP4" role="tabpanel" data-p="p4"></section>
+  <section class="sfp docp" id="sfP5" role="tabpanel" data-p="p5"></section>
   <div class="sfft"><span class="sfd" id="sfD"></span><button type="button" class="lnk0 hide" id="sfDx"></button><span style="flex:1"></span><button type="button" class="btn2 hide" id="sfGo">Commencer la saisie ›</button><button class="save" id="mSave">Enregistrer</button></div>
 </div></div>
 <!-- 4.4.0 : relire des notes (dernière séance) ou les versions de la modélisation globale -->
@@ -2297,6 +2319,7 @@ function migrate(d){
   d.suivi=Array.isArray(d.suivi)?d.suivi.filter(x=>isObj(x)&&x.id!=null&&SUK.includes(x.k)):[];d.supprimes.s=isObj(d.supprimes.s)?d.supprimes.s:{};
   if(typeof c.accords!='string')c.accords=accDef();
   suMigrate44(d);  /* 4.4.0 : engagements à quatre états avec journal, versions de la modélisation globale, brouillons */
+  txMigrate(d);   /* 4.5.0 : textes de séance (fichiers à part), termes à anonymiser */
   annMigrate(d);   /* 4.3.0 : annuaire des professionnels et orientations */
   d.version_schema=VERSION;return d;
 }
@@ -2382,22 +2405,26 @@ function showRecoveryKey(key){return new Promise(res=>{$('recKey').textContent=k
 /* ---------- actions de sécurité ---------- */
 async function enableEncryption(){
   const pwd=await askNewPassword('Activer le chiffrement');if(!pwd)return;
-  toast('Chiffrement en cours…');await setDEK(crypto.getRandomValues(new Uint8Array(32)));
-  const key=newRecoveryKey();ENV={cles:{mdp:await wrapWith(pwd,IT_PWD),secours:await wrapWith(normRec(key),IT_REC)}};
-  DB.prefs.autolock=DB.prefs.autolock??15;touch();clearTimeout(saveT);await persist();
-  const n=await encryptOldBackups();renderSettings();updLockBtn();
-  await showRecoveryKey(key);toast(`Chiffrement activé${n?` · ${n} sauvegarde(s) chiffrée(s)`:''}`)}
+  toast('Chiffrement en cours…');/* 4.5.0 : la clé ne sert qu'une fois ses deux enveloppes prêtes (un enregistrement pouvait tomber entre les deux et échouer) */
+  DEK=crypto.getRandomValues(new Uint8Array(32));const key=newRecoveryKey();ENV={cles:{mdp:await wrapWith(pwd,IT_PWD),secours:await wrapWith(normRec(key),IT_REC)}};await setDEK(DEK);
+  DB.prefs.autolock=DB.prefs.autolock??15;txFlag();/* 4.5.0 : si la suite est interrompue, les textes de séance sont repris au démarrage */clearTimeout(saveT);await persist();
+  const n=await encryptOldBackups(),x=await txResume();renderSettings();updLockBtn();
+  await showRecoveryKey(key);toast(`Chiffrement activé${n?` · ${n} sauvegarde(s) chiffrée(s)`:''}${x&&x.n?` · ${x.n} texte(s) de séance chiffré(s)`:''}`)}
 async function changePassword(){
   const ok=await askSecret({title:'Mot de passe actuel',text:'Confirme ton mot de passe actuel.',allowRec:false,cancelable:true,verify:s=>unwrap(s,ENV.cles.mdp)});if(!ok)return;
   const pwd=await askNewPassword('Nouveau mot de passe');if(!pwd)return;
-  ENV.cles.mdp=await wrapWith(pwd,IT_PWD);touch();toast('Mot de passe changé')}
+  ENV.cles={...ENV.cles,mdp:await wrapWith(pwd,IT_PWD)};txFlag();toast('Mot de passe changé');txResume()}
 async function newRecovery(){
   const ok=await askSecret({title:'Nouvelle clé de secours',text:'Confirme ton mot de passe. L\'ancienne clé de secours ne fonctionnera plus pour le fichier courant.',allowRec:false,cancelable:true,verify:s=>unwrap(s,ENV.cles.mdp)});if(!ok)return;
-  const key=newRecoveryKey();ENV.cles.secours=await wrapWith(normRec(key),IT_REC);touch();await showRecoveryKey(key)}
+  const key=newRecoveryKey();ENV.cles={...ENV.cles,secours:await wrapWith(normRec(key),IT_REC)};txFlag();txResume();await showRecoveryKey(key)}
 async function disableEncryption(){
   const ok=await askSecret({title:'Désactiver le chiffrement',text:'Ton fichier redeviendra lisible en clair. Les sauvegardes déjà chiffrées le restent. Confirme ton mot de passe.',allowRec:false,cancelable:true,verify:s=>unwrap(s,ENV.cles.mdp)});if(!ok)return;
-  await setDEK(null);ENV=null;touch();renderSettings();updLockBtn();toast('Chiffrement désactivé')}
-async function lock(){if(!DEKK||!DB)return;closeM(true);/* le brouillon rejoint le carnet, puis la fenêtre est vidée */clearTimeout(saveT);await persist();closeWizard();DB=null;await setDEK(null);ENV=null;$('main').style.visibility='hidden';boot()}
+  /* 4.5.0 : les textes de séance d'abord ; tant qu'un seul reste chiffré, le carnet garde sa clé */
+  if(txAll(DB).size)toast('Déchiffrement des textes de séance…');
+  try{if(!await txClearAll()){toast("Chiffrement gardé : les textes de séance n'ont pas pu être déchiffrés. Reconnecte ton dossier et recommence.");return}
+   await setDEK(null);ENV=null;delete DB.prefs.textes_reprise;touch();clearTimeout(saveT);await persist()}finally{TXPLAIN=false}
+  renderSettings();updLockBtn();toast('Chiffrement désactivé')}
+async function lock(){if(!DEKK||!DB)return;await docFlush();if(!DEKK||!DB)return;closeM(true);/* le brouillon rejoint le carnet, puis la fenêtre est vidée */clearTimeout(saveT);await persist();closeWizard();DB=null;await setDEK(null);ENV=null;$('main').style.visibility='hidden';boot()}
 function updLockBtn(){$('lockBtn').classList.toggle('hide',!DEKK)}
 $('lockBtn').onclick=lock;
 let lastAct=Date.now();['mousemove','keydown','click','scroll','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{lastAct=Date.now()},{passive:true}));
@@ -2475,7 +2502,7 @@ function inPlace(o,n){
 function adoptDB(n){if(!DB){DB=n;return}inPlace(DB,n)}
 function mergeDB(A,B,base,prefA){
   const [N,O]=(A.enregistre_le||'')>=(B.enregistre_le||'')?[A,B]:[B,A],R=JSON.parse(JSON.stringify(N));
-  const sup={e:{...(O.supprimes?.e||{}),...(N.supprimes?.e||{})},a:{...(O.supprimes?.a||{}),...(N.supprimes?.a||{})},p:{...(O.supprimes?.p||{}),...(N.supprimes?.p||{})},t:{...(O.supprimes?.t||{}),...(N.supprimes?.t||{})},m:{...(O.supprimes?.m||{}),...(N.supprimes?.m||{})},i:{...(O.supprimes?.i||{}),...(N.supprimes?.i||{})},s:{...(O.supprimes?.s||{}),...(N.supprimes?.s||{})},o:{...(O.supprimes?.o||{}),...(N.supprimes?.o||{})},g:{...(O.supprimes?.g||{}),...(N.supprimes?.g||{})},b:{...(O.supprimes?.b||{}),...(N.supprimes?.b||{})}};R.supprimes=sup;
+  const sup={e:{...(O.supprimes?.e||{}),...(N.supprimes?.e||{})},a:{...(O.supprimes?.a||{}),...(N.supprimes?.a||{})},p:{...(O.supprimes?.p||{}),...(N.supprimes?.p||{})},t:{...(O.supprimes?.t||{}),...(N.supprimes?.t||{})},m:{...(O.supprimes?.m||{}),...(N.supprimes?.m||{})},i:{...(O.supprimes?.i||{}),...(N.supprimes?.i||{})},s:{...(O.supprimes?.s||{}),...(N.supprimes?.s||{})},o:{...(O.supprimes?.o||{}),...(N.supprimes?.o||{})},g:{...(O.supprimes?.g||{}),...(N.supprimes?.g||{})},b:{...(O.supprimes?.b||{}),...(N.supprimes?.b||{})},x:{...(O.supprimes?.x||{}),...(N.supprimes?.x||{})}};R.supprimes=sup;
   const remap={},eremap={},fromO=new Set();let added=0;
   (O.personnes||[]).forEach(p=>{if(sup.p[String(p.id)])return;const q=R.personnes.find(x=>String(x.id)===String(p.id));
     if(q&&(byName(q.nom,p.nom)==0||(q.maj&&p.maj))){if((p.maj||'')>(q.maj||'')){Object.assign(q,JSON.parse(JSON.stringify(p)));fromO.add(q)}return}
@@ -2486,7 +2513,7 @@ function mergeDB(A,B,base,prefA){
   const mergeList=(dst,src,key,isSame)=>{src.forEach(x=>{const k=String(x.id),r=dst.find(y=>String(y.id)===k);
     if(!r){if(sup[key][k])return;dst.push(x);added+=key=='e';return}
     if(strip(r)===strip(x))return;
-    if(isSame(r,x)){if((x.maj||'')>(r.maj||''))Object.assign(r,x);return}
+    if(isSame(r,x)){const tx=key=='e'?txJoin(r.tx,x.tx):null;if((x.maj||'')>(r.maj||''))Object.assign(r,x);if(tx)r.tx=tx;return}
     const nid=nextId(dst);if(key=='e')eremap[k]=nid;dst.push({...x,id:nid});added+=key=='e'});
     return dst.filter(x=>!sup[key][String(x.id)])};
   R.entrees=mergeList(R.entrees,(O.entrees||[]).map(e=>e.pid!=null&&sup.p[String(e.pid)]?{...e,pid:null,psup:true}:e).map(e=>({...e,pid:e.pid!=null&&remap[e.pid]!=null?remap[e.pid]:e.pid})),'e',(r,x)=>sig(r)===sig(x));
@@ -2505,6 +2532,7 @@ function mergeDB(A,B,base,prefA){
    R.suivi=mergeList(Array.isArray(R.suivi)?R.suivi:[],OS,'s',()=>true);R.suivi.forEach(x=>{const u=JU[String(x.id)];if(u){x.j=u;engSync(x)}});
    R.globales=mergeList(Array.isArray(R.globales)?R.globales:[],(O.globales||[]).map(mp),'g',()=>true);
    R.brouillons=mergeList(Array.isArray(R.brouillons)?R.brouillons:[],(O.brouillons||[]).map(mp).map(y=>brRemap(y,remap)),'b',()=>true);Object.keys(sup.p).forEach(id=>suPerDel(R,id,''))}
+  txMergeFix(R,sup.x);   /* 4.5.0 : textes de séance */
   annMerge(R,O,remap,sup,mergeList);   /* 4.3.0 : orientations */
   SECTIONS.forEach(k=>{if(A[k]===undefined&&B[k]===undefined)return;R[k]=base?m3(base[k],A[k],B[k]):prefA?m3(null,A[k],B[k]):m3(null,N[k],O[k])});
   /* 3.0.0 : transferts d'XP réunis par identifiant (fusion de la section pd), sans faire réapparaître un transfert annulé */
@@ -2560,7 +2588,10 @@ async function connectDir(useExisting){
   const cur=DB||await idb.get('data');let other=f&&cur&&!sameBook(f,cur);
   if(other&&!prevDir&&!confirm(`Ce dossier contient un autre carnet.\nTon carnet actuel n'est enregistré que dans ce navigateur : il sera remplacé. Exporte-le d'abord (Exporter JSON) si tu veux le garder.\n\nOuvrir le carnet de ce dossier ?`))return;
   if(DB&&!other){clearTimeout(saveT);await idb.set('data',await payload())}
+  /* 4.5.0 : les textes de séance suivent le carnet dans son nouveau dossier */
+  let txm=0;if(DB&&!other&&!DB.demo)try{txm=await txMove(DIR||prevDir,nd)}catch(e){txm=txAll(DB).size}
   DIR=nd;LASTSEEN=null;BASE=null;NEEDPERM=false;PERMSTUCK=false;DIRLOST=false;await idb.set('dir',nd);
+  if(txm)setTimeout(()=>toast(`${txm} texte(s) de séance ne sont pas dans ce dossier : recopies-y le sous-dossier « seances » de l'ancien`,'OK',()=>{}),1200);
   if(other){await idb.set('data',null);DB=null;await setDEK(null);ENV=null;toast(LANG==='en'?`Notebook from the “${nd.name}” folder opened`:`Carnet du dossier « ${nd.name} » ouvert`)}/* i18n-ok : nom de dossier, traduit sur place */
   boot()}
 async function startFresh(){const c=await idb.get('data'),d=await idb.get('dir');
@@ -2587,7 +2618,8 @@ function banner(kind){const b=$('banner'),b2=$('bannerBtn2');if(!kind){b.classLi
 
 /* ---------- export / import ---------- */
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-async function exportJson(){download(`coaching-data_export_${today()}.json`,JSON.stringify(await payload(),null,1),'application/json');if(DEKK)toast('Export chiffré avec ton mot de passe actuel')}
+async function exportJson(){download(`coaching-data_export_${today()}.json`,JSON.stringify(await payload(),null,1),'application/json');const n=DB.demo?0:E().filter(e=>e.tx&&(e.tx.r||e.tx.t)).length;
+  if(n)toast(`Résumés et transcripts non compris : ils restent dans le sous-dossier « seances », à recopier avec le carnet`,'OK',()=>{});else if(DEKK)toast('Export chiffré avec ton mot de passe actuel')}
 function exportCsv(){if(DEKK&&!confirm('L\'export CSV est lisible en clair (noms, commentaires). Continuer ?'))return;
   const q=v=>`"${String(v??'').replace(/"/g,'""')}"`,M=metrics();
   /* 3.0.0 : XP gagnés, XP non répartis, XP par compétence, commentaire des Facultés commerciales */
@@ -2611,6 +2643,7 @@ async function openDemo(){let d;try{const r=await fetch(LANG==='en'?'carnet-demo
   if(DB&&!DB.demo){clearTimeout(saveT);await persist()}
   DIR=null;NEEDPERM=false;await idb.set('dir',null);await idb.set('data',null);await setDEK(null);ENV=null;DB=null;await importData(d);INFBOOT=true;infSplash()}
 async function importData(d){
+  if(isTx(d)){await txImport(d);return}
   if(!DB){const c=await idb.get('data'),dd=await idb.get('dir');if(c&&!dd&&!confirm("Le carnet actuel n'est enregistré que dans ce navigateur et sera remplacé. Continuer ?"))return;DIR=null;await idb.set('dir',null);await setDEK(null);ENV=null}
   if(isEnc(d)){const r=await askSecret({title:'Fichier chiffré',text:'Saisis le mot de passe de ce fichier, ou sa clé de secours.',cancelable:true,verify:(s,w)=>openEnv(d,s,w,!DEKK&&!DB)});if(!r)return;d=r.r}
   if(!d.entrees){toast('Fichier JSON non reconnu');return}
@@ -2767,6 +2800,154 @@ $('chDir').onclick=()=>FS_OK?connectDir(false):toast('Utilise Chrome ou Edge pou
 $('expModel').onclick=()=>{const c=JSON.parse(JSON.stringify(CFG()));c.nom='Mon cabinet';c.logo=null;c.bandeau=null;
   download(`modele-suivi-coaching_${today()}.json`,JSON.stringify({version_schema:VERSION,enregistre_le:'',config:c,personnes:[],entrees:[],objectifs:{},priorites:[],actions:[],prefs:{}},null,1),'application/json')};
 
+/* =========================================================
+   TEXTES DE SÉANCE (4.5.0) : résumé et transcript, un fichier par séance dans /seances, à côté du carnet.
+   Jamais dans coaching-data.json, ni dans un brouillon, ni dans le stockage du navigateur ; le nom du fichier est un identifiant au hasard.
+   Saisie (ou brouillon) : tx = {id, r, t, b?, a?} : fichier, résumé présent, transcript présent, b = textes pas encore enregistrés ('r', 't', 'rt'), autres fichiers à réunir (fusion de deux copies).
+   Fichier en clair : {format:TXF, v:1, id, carnet, maj, c:{r,rm,t,tm,br,bt}} ; br / bt = modification pas encore enregistrée {x,b,le}
+   (b = date du texte dont elle part). Fichier chiffré : même en-tête, `cles` et `donnees` à la place de c. `cles` est celui du carnet :
+   un fichier retrouvé seul s'ouvre avec le mot de passe ou la clé de secours.
+   Écriture : createWritable écrit à côté puis remplace d'un coup ; l'ancien contenu survit à une écriture interrompue. On relit après écriture.
+   Version précédente : /sauvegardes/seances (une par heure, KEEP jours). Suppression : registre supprimes.x ; le fichier part KEEP jours
+   plus tard, jamais tant qu'une saisie ou un brouillon le cite. Un fichier que rien ne cite et qui n'est pas au registre n'est jamais effacé.
+   ========================================================= */
+const TXF='suivi-coaching-seance',TXFC='suivi-coaching-seance-chiffre',TXDIR='seances',TXN=/^(x[a-z0-9]{8,40})\.json$/,TXB=/^(x[a-z0-9]{8,40})_(\d{4}-\d{2}-\d{2})_.*\.json$/;
+const txEmpty=()=>({r:'',rm:'',t:'',tm:'',br:null,bt:null});
+const txId=()=>'x'+[...crypto.getRandomValues(new Uint8Array(12))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const isTx=o=>!!o&&(o.format===TXF||o.format===TXFC);
+class TxErr extends Error{constructor(k){super(k);this.k=k}}   /* k = dossier | acces | perdu | absent | illisible | cle | ailleurs | lecture | ecriture */
+/* TXMEM : textes du carnet de démonstration, en mémoire seulement. TXW : modifications qui n'ont pas pu être écrites, scellées si le carnet est chiffré. */
+const TXMEM=new Map(),TXW=new Map();let TXPLAIN=false,TXQ=Promise.resolve();
+/* une opération à la fois, y compris entre deux onglets */
+function txLock(f){const g=()=>navigator.locks?navigator.locks.request('cdc-textes',f):f();const p=TXQ.then(g,g);TXQ=p.catch(()=>{});return p}
+/* où en est l'accès : ok | demo | navigateur | dossier | acces | perdu */
+const txState=()=>DB?.demo?'demo':!FS_OK?'navigateur':!DIR?'dossier':NEEDPERM?(DIRLOST?'perdu':'acces'):'ok';
+const txDir=async(mk,bk)=>{const d=bk?await DIR.getDirectoryHandle(BKDIR,{create:mk}):DIR;return d.getDirectoryHandle(TXDIR,{create:mk})};
+async function txSeal(id,c,maj){const h={format:TXFC,v:1,id,carnet:DB?.id||'',maj};
+ return JSON.stringify(DEKK&&!TXPLAIN?{...h,algo:ALGO,cles:ENV.cles,donnees:await aesEnc(DEKK,enc.encode(JSON.stringify(c)))}:{...h,format:TXF,c})}
+const txNorm=c=>({...txEmpty(),...(isObj(c)?c:{})});
+async function txDec(k,o){try{return txNorm(JSON.parse(dec.decode(await aesDec(k,o.donnees))))}catch(e){return null}}
+/* texte du fichier → {o: enveloppe, c: contenu} ; TxErr 'cle' : chiffré avec une autre clé */
+async function txOpen(raw){let o;try{o=JSON.parse(raw)}catch(e){throw new TxErr('illisible')}if(!isTx(o))throw new TxErr('illisible');
+ if(o.format===TXF){if(!isObj(o.c))throw new TxErr('illisible');return{o,c:txNorm(o.c)}}
+ const c=DEKK?await txDec(DEKK,o):null;if(!c){const e=new TxErr('cle');e.o=o;throw e}return{o,c}}
+async function txRaw(id,bk){let t='';try{const d=await txDir(false,bk);t=await(await(await d.getFileHandle(id)).getFile()).text()}
+ catch(e){if(e.name==='NotFoundError'){if(await dirLost(DIR))throw new TxErr('perdu');throw new TxErr('absent')}throw new TxErr(e.name==='NotAllowedError'||e.name==='SecurityError'?'acces':'illisible')}
+ /* fichier créé mais jamais rempli (écriture interrompue) : comme s'il n'existait pas */if(!t.trim())throw new TxErr('absent');return t}
+async function txPut(dir,name,txt){try{await writeFile(dir,name,txt)}catch(e){throw new TxErr(e.name==='NotAllowedError'?'acces':'ecriture')}
+ if(await readFile(dir,name)!==txt)throw new TxErr('ecriture')}
+/* le carnet a pu être chiffré ou déchiffré dans une autre fenêtre : ne rien écrire dans un état périmé */
+async function txCheck(){let h='';try{h=await(await(await DIR.getFileHandle(FILE)).getFile()).slice(0,200).text()}catch(e){if(e.name!=='NotFoundError')throw new TxErr('acces');if(await dirLost(DIR))throw new TxErr('perdu');return}
+ if(h&&h.includes('"'+FMT+'"')!==!!DEKK)throw new TxErr('ailleurs')}
+/* version précédente : une par heure ; force : une de plus, quoi qu'il arrive (conflit) */
+async function txKeep(id,raw,force){const d=new Date(),b=await txDir(true,true),n=`${id}_${today()}_${pad(d.getHours())}h${force?pad(d.getMinutes())+pad(d.getSeconds()):''}.json`;
+ if(!force){try{await b.getFileHandle(n);return}catch(e){}}await txPut(b,n,raw)}
+
+/* ---------- lire, écrire ---------- */
+const txMemGet=id=>txNorm(TXMEM.get(id)||DB.demo_textes?.[id]);
+/* modifications restées en mémoire (dossier inaccessible, verrouillage) : remises par-dessus le fichier */
+async function txStash(id,p){const o=TXW.get(id),s=JSON.stringify({...(o?await txUnstash(o):{}),...p});TXW.set(id,DEKK?await aesEnc(DEKK,enc.encode(s)):{s})}
+async function txUnstash(o){try{return JSON.parse(o.s!=null?o.s:dec.decode(await aesDec(DEKK,o)))}catch(e){return{}}}
+async function txLoad1(id){const w=TXW.get(id);let c;try{const x=await txOpen(await txRaw(id+'.json'));c=x.c;
+  /* resté en clair dans un carnet chiffré (copié à la main, balayage interrompu) : rechiffré dès qu'on le lit */
+  if(DEKK&&!TXPLAIN&&!READONLY&&x.o.format===TXF)try{await txCheck();await txPut(await txDir(true),id+'.json',await txSeal(id,c,x.o.maj))}catch(e){}}
+  catch(e){if(!w||e.k!=='absent')throw e;c=txEmpty()}
+ return w?{...c,...await txUnstash(w)}:c}
+/* lit les textes d'une saisie ; réunit les fichiers de deux copies fusionnées : rien n'est écarté, deux textes différents se suivent */
+function txLoad(tx){const st=txState();if(st==='demo')return Promise.resolve({c:txMemGet(tx.id),left:[]});if(st!=='ok')return Promise.reject(new TxErr(st));
+ return txLock(async()=>{let c,miss=null;try{c=await txLoad1(tx.id)}catch(e){if(e.k!=='absent')throw e;miss=e;c=txEmpty()}
+  const left=[],got=[];for(const id of tx.a||[]){try{const x=await txLoad1(id);got.push(id);miss=null;
+    ['r','t'].forEach(k=>{const m=k+'m',b='b'+k;if(x[k].trim()&&x[k]!==c[k]){if(!c[k].trim()){c[k]=x[k];c[m]=x[m]}else if(!c[k].includes(x[k])){c[k]=c[k].replace(/\s+$/,'')+`\n\n# ${TR('Autre version')}${x[m]?' ('+isoDay(x[m])+')':''}\n\n`+x[k];c[m]=new Date().toISOString()}}
+     if(x[b]&&!c[b])c[b]={...x[b],b:c[m]}})}catch(e){left.push(id)}}
+  /* absent alors que la saisie annonce un texte : le dire ; absent et rien d'annoncé : une feuille vide */
+  if(miss&&(tx.r||tx.t))throw miss;return{c,left,got}})}
+/* modifie des champs d'un fichier : relit, compare, garde la version précédente, écrit, relit.
+   o.base = {rm|tm: date connue} : si le texte a changé ailleurs entre-temps, TxErr 'conflit' (sauf o.force : l'autre version est gardée) */
+function txWrite(id,p,o={}){const st=txState();if(st==='demo'){TXMEM.set(id,{...txMemGet(id),...p});return Promise.resolve()}
+ if(READONLY)return Promise.reject(new TxErr('lecture'));if(st!=='ok')return Promise.reject(new TxErr(st));
+ return txLock(async()=>{await txCheck();let raw=null,c=txEmpty();try{raw=await txRaw(id+'.json');c=(await txOpen(raw)).c}catch(e){if(e.k!=='absent')throw e}
+  let cf=false;for(const m in o.base||{}){const k=m[0];if((c[m]||'')!==(o.base[m]||'')&&k in p&&c[k]!==p[k])cf=true}if(cf&&!o.force){const e=new TxErr('conflit');throw e}
+  const w=TXW.get(id),n={...c,...(w?await txUnstash(w):{}),...p};if(raw&&['r','t'].some(k=>c[k].trim()&&c[k]!==n[k]))await txKeep(id,raw,cf);
+  await txPut(await txDir(true),id+'.json',await txSeal(id,n,new Date().toISOString()));TXW.delete(id)})}
+/* fichier chiffré avec une autre clé : s'ouvre avec son propre mot de passe, puis rejoint la clé du carnet */
+async function txUnlock(id,o){const r=await askSecret({title:'Texte chiffré autrement',text:"Ce fichier a été chiffré avec un autre mot de passe. Saisis celui qui était en vigueur à l'époque, ou la clé de secours.",cancelable:true,verify:(s,w)=>txUnwrap(o,s,w)});
+ if(!r)return false;await txLock(async()=>{const d=await txDir(true);await txPut(d,id+'.json',await txSeal(id,r.r,o.maj||''))});return true}
+async function txUnwrap(o,s,w){const raw=await unwrap(w=='secours'?normRec(s):s,o.cles[w]),c=await txDec(await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']),o);if(!c)throw new Error('cle');return c}
+/* copies gardées d'un texte, la plus récente d'abord */
+async function txCopies(id){const L=[];try{for await(const[n]of(await txDir(false,true)).entries()){const m=n.match(TXB);if(m&&m[1]===id)L.push(n)}}catch(e){}return L.sort().reverse()}
+
+/* ---------- références : saisies, brouillons, registre ---------- */
+const txIds=tx=>isObj(tx)&&tx.id?[tx.id,...(tx.a||[])]:[];
+const txAll=D=>new Set([...(D.entrees||[]).flatMap(e=>txIds(e.tx)),...(D.brouillons||[]).flatMap(b=>txIds(b.d?.tx))]);
+function txDrop(D,tx,now){const S=D.supprimes;S.x=S.x||{};txIds(tx).forEach(i=>S.x[i]=now||new Date().toISOString())}
+const txBack=tx=>txIds(tx).forEach(i=>delete DB.supprimes.x?.[i]);
+/* personne supprimée : les textes de ses séances partent avec elle (les saisies restent, sans personne) */
+function txPerDel(D,pid,now){let n=0;(D.entrees||[]).forEach(e=>{if(samePid(e.pid,pid)&&e.tx){if(e.tx.r||e.tx.t)n++;txDrop(D,e.tx,now);delete e.tx}});return n}
+const txPerN=pid=>E().filter(e=>samePid(e.pid,pid)&&e.tx&&(e.tx.r||e.tx.t)).length;
+function txMigrate(d){d.supprimes.x=isObj(d.supprimes.x)?d.supprimes.x:{};if(!d.demo)delete d.demo_textes;
+ const fix=o=>{if(o.tx==null)return;const t=o.tx;if(!isObj(t)||!TXN.test(t.id+'.json')){delete o.tx;return}if(t.a&&!(Array.isArray(t.a)&&(t.a=t.a.filter(i=>TXN.test(i+'.json'))).length))delete t.a};
+ d.entrees.forEach(fix);d.brouillons.forEach(b=>fix(b.d));
+ d.personnes.forEach(p=>{if('anon' in p)p.anon=Array.isArray(p.anon)?p.anon.filter(x=>isObj(x)&&typeof x.t=='string').map(x=>({t:x.t,m:String(x.m??'')})):undefined;if(p.anon===undefined)delete p.anon})}
+/* fusion : la référence suit la saisie quel que soit le côté le plus récent ; deux fichiers différents sont gardés tous les deux */
+function txJoin(a,b){if(!isObj(a)||!a.id)return isObj(b)&&b.id?J1(b):undefined;if(!isObj(b)||!b.id)return J1(a);
+ const o=[...new Set([...txIds(a),...txIds(b)])].filter(i=>i!==a.id),t={id:a.id,r:!!(a.r||b.r),t:!!(a.t||b.t)};if(o.length)t.a=o;return t}
+function txMergeFix(R,x){R.entrees.forEach(e=>{if(!e.tx)return;const L=txIds(e.tx).filter(i=>!x[i]);if(!L.length){delete e.tx;return}e.tx.id=L[0];if(L.length>1)e.tx.a=L.slice(1);else delete e.tx.a})}
+
+/* ---------- chiffrement : mettre tous les fichiers dans l'état du carnet ---------- */
+/* chaque fichier est lu, réécrit d'un coup et relu ; interrompu, tout reste lisible et le drapeau prefs.textes_reprise relance au démarrage.
+   Rend {n: réécrits, bad: illisibles avec la clé actuelle, stop: interrompu} */
+async function txSweep(plain){const K=DEKK,R={n:0,bad:0,stop:false};if(txState()!=='ok'){R.stop=true;return R}
+ for(const bk of plain?[false]:[false,true]){let d;try{d=await txDir(false,bk)}catch(e){if(e.name==='NotFoundError')continue;R.stop=true;return R}
+  const L=[];try{for await(const[n]of d.entries())if((bk?TXB:TXN).test(n))L.push(n)}catch(e){R.stop=true;return R}
+  for(const n of L){if(DEKK!==K||!DB){R.stop=true;return R}
+   try{await txLock(async()=>{if(DEKK!==K)throw new TxErr('stop');const raw=await txRaw(n,bk);let o;try{o=JSON.parse(raw)}catch(e){throw new TxErr('illisible')}if(!isTx(o))return;
+     const e=o.format===TXFC;if(plain||!K){if(!e)return;const c=(await txOpen(raw)).c;await txPut(d,n,JSON.stringify({format:TXF,v:1,id:o.id,carnet:o.carnet,maj:o.maj,c}))}
+     else if(!e)await txPut(d,n,await txSeal(o.id,txNorm(o.c),o.maj));
+     else{if(JSON.stringify(o.cles)===JSON.stringify(ENV.cles))return;await txOpen(raw);o.cles=ENV.cles;await txPut(d,n,JSON.stringify(o))}
+     R.n++})}
+   catch(e){if(e.k==='cle'||e.k==='illisible')R.bad++;else if(e.k!=='absent'){R.stop=true;return R}}}}
+ return R}
+const txFlag=()=>{DB.prefs.textes_reprise=new Date().toISOString();touch()};
+/* après activation, changement de mot de passe ou de clé de secours ; et au démarrage si c'était resté en plan */
+async function txResume(){if(!DB?.prefs?.textes_reprise||DB.demo||READONLY||txState()!=='ok')return null;const R=await txSweep(false);if(!R.stop&&DB){delete DB.prefs.textes_reprise;touch()}return R}
+/* avant de désactiver : tous les textes en clair, sinon on ne touche pas au carnet (rend faux, et rechiffre ce qui a été ouvert) */
+async function txClearAll(){if(!txAll(DB).size&&txState()!=='ok')return true;if(txState()!=='ok')return false;txFlag();clearTimeout(saveT);await persist();
+ TXPLAIN=true;const R=await txSweep(true);if(R.stop){TXPLAIN=false;await txResume();return false}return true}
+
+/* ---------- ménage ---------- */
+async function txPurge(){if(!DB||DB.demo||READONLY||txState()!=='ok')return 0;const lim=Date.now()-KEEP*86400e3,X=DB.supprimes.x||{},use=txAll(DB);let k=0;
+ return txLock(async()=>{try{const d=await txDir(false),L=[];for await(const[n]of d.entries()){const m=n.match(TXN);if(m&&X[m[1]]&&Date.parse(X[m[1]])<lim&&!use.has(m[1]))L.push(n)}for(const n of L){await d.removeEntry(n);k++}}catch(e){}
+  try{const d=await txDir(false,true),L=[];for await(const[n]of d.entries()){const m=n.match(TXB);if(m&&Date.parse(m[2])<lim)L.push(n)}for(const n of L)await d.removeEntry(n)}catch(e){}return k})}
+const txBoot=async()=>{try{for(const id of [...TXW.keys()])await txWrite(id,{});await txResume();await txPurge()}catch(e){}};
+/* remet une copie gardée à la place d'un fichier absent ou illisible (l'illisible est gardé avec les copies) */
+const txRestore=(id,n)=>txLock(async()=>{await txCheck();const c=(await txOpen(await txRaw(n,true))).c;let raw=null;try{raw=await txRaw(id+'.json')}catch(e){if(e.k!=='absent')throw e}
+ if(raw)await txKeep(id,raw,true);await txPut(await txDir(true),id+'.json',await txSeal(id,c,new Date().toISOString()))});
+/* le carnet change de dossier : ses textes le suivent ; ce qui existe déjà à l'arrivée n'est jamais remplacé. Rend le nombre de textes qui manquent */
+async function txMove(from,to){const need=DB?txAll(DB):new Set();if(!need.size||!from)return need.size;try{if(await from.isSameEntry(to))return 0}catch(e){}let miss=0;
+ for(const bk of [false,true]){let A,B;try{A=bk?await(await from.getDirectoryHandle(BKDIR)).getDirectoryHandle(TXDIR):await from.getDirectoryHandle(TXDIR)}catch(e){A=null}
+  const L=[];if(A)try{for await(const[n]of A.entries())if((bk?TXB:TXN).test(n))L.push(n)}catch(e){}
+  if(L.length||!bk){B=bk?await(await to.getDirectoryHandle(BKDIR,{create:true})).getDirectoryHandle(TXDIR,{create:true}):await to.getDirectoryHandle(TXDIR,{create:true})}
+  for(const n of L){try{await B.getFileHandle(n);continue}catch(e){}const t=await readFile(A,n);try{if(t==null)throw 0;await txPut(B,n,t)}catch(e){}}
+  if(!bk)for(const id of need){try{await B.getFileHandle(id+'.json')}catch(e){miss++}}}
+ return miss}
+/* « Importer un JSON » : une copie de texte (dossier seances ou sauvegardes/seances) revient dans sa saisie */
+async function txImport(o){if(!DB){toast("Ouvre d'abord ton carnet, puis importe ce texte");return}const e=E().find(x=>txIds(x.tx).includes(o.id));
+ if(!e){toast('Aucune saisie de ce carnet ne correspond à ce texte');return}if(txState()!=='ok'){toast(TXMSG[txState()]?.[0]||'Dossier inaccessible');return}
+ let c;try{c=(await txOpen(JSON.stringify(o))).c}catch(x){if(x.k!=='cle'){toast('Fichier JSON non reconnu');return}const r=await askSecret({title:'Texte chiffré autrement',text:"Ce fichier a été chiffré avec un autre mot de passe. Saisis celui qui était en vigueur à l'époque, ou la clé de secours.",cancelable:true,verify:(s,w)=>txUnwrap(o,s,w)});if(!r)return;c=r.r}
+ askBox({t:'Reprendre cette copie ?',h:`<b>${esc(TM[e.type]?.l||e.type)} · ${dShort(e.date)}</b>${e.pid!=null?' · <span data-noi18n>'+esc(pname(e.pid))+'</span>':''}<br><span>Son résumé et son transcript reviennent à l'état de cette copie. La version actuelle est gardée dans les sauvegardes.</span>`,ok:'Reprendre'},async()=>{
+  const now=new Date().toISOString();try{await txWrite(e.tx.id,{r:c.r,rm:now,t:c.t,tm:now},{base:{rm:'?',tm:'?'},force:true});e.tx.r=!!c.r.trim();e.tx.t=!!c.t.trim();txBack(e.tx);touch();toast('Texte repris')}catch(x){toast(txSay(x))}})}
+
+/* ---------- ce qu'on dit quand ce n'est pas possible ---------- */
+const TXMSG={navigateur:["Ce navigateur ne peut pas garder de résumé ni de transcript","Ils sont rangés dans un fichier à part, à côté de ton carnet, et ce navigateur ne sait pas écrire dans un dossier. Ouvre ton carnet dans Chrome ou Edge, sur ordinateur. Le reste de la saisie fonctionne ici normalement."],
+ dossier:['Choisis d\'abord un dossier pour ton carnet','Les résumés et les transcripts sont rangés dans un fichier à part, à côté du carnet, jamais dans le navigateur. Sans dossier, ils ne peuvent pas être gardés.'],
+ acces:['Le dossier de ton carnet n\'est pas accessible','Le navigateur attend ton autorisation. Reconnecte le dossier pour lire et écrire les textes de cette séance.'],
+ perdu:['Le dossier de ton carnet est introuvable','Il a peut-être été renommé ou déplacé. Choisis-le à son nouvel emplacement.'],
+ absent:['Le fichier de cette séance est introuvable','Le carnet annonce un texte, mais son fichier n\'est pas dans le sous-dossier « seances ». S\'il vient d\'un autre ordinateur, attends la fin de la synchronisation, ou recopie ce sous-dossier à côté du carnet.'],
+ illisible:['Le fichier de cette séance est illisible','Il n\'a pas été modifié. Il est peut-être en cours de synchronisation, ou abîmé.'],
+ cle:['Ce texte est chiffré avec un autre mot de passe','Il date d\'une période où le carnet avait un autre chiffrement. Il s\'ouvre avec le mot de passe de l\'époque, ou avec la clé de secours.'],
+ ailleurs:['Le chiffrement du carnet a changé dans une autre fenêtre','Rien n\'a été écrit. Copie ton texte si besoin, puis recharge cette page.'],
+ lecture:['Lecture seule','Cette version de l\'application est périmée. Recharge-la (Ctrl+F5).'],ecriture:['Écriture du fichier impossible','Ton texte est toujours à l\'écran, rien n\'est perdu. Vérifie la place disponible et le dossier, puis réessaie.']};
+const txSay=e=>(TXMSG[e?.k]||TXMSG.ecriture)[0];
 /* ---------- calculs ---------- */
 const H=a=>a.reduce((s,e)=>s+(e.dur||0),0)/60;
 function stats(list){const c=t=>list.filter(e=>t.includes(e.type)),P=c(['proposition']),A=P.filter(e=>e.statut=='acceptee');return{
@@ -3205,7 +3386,7 @@ function renderRows(L){
   tr.querySelectorAll('[data-pde]').forEach(b=>b.onclick=()=>openPdEdit(e.id,b.dataset.sec));
   /* 3.2.2 : confirmation avant de supprimer (date et type rappelés) ; le toast « Annuler » reste après la suppression */
   tr.querySelector('.del').onclick=()=>askBox({t:'Supprimer cette saisie ?',h:`<b>${esc(TM[e.type]?.l||e.type)} · ${dShort(e.date)}</b>${e.pid!=null?' · '+esc(pname(e.pid)):''}<br>Tu pourras encore revenir en arrière juste après.`,ok:'Supprimer'},
-   ()=>{const idx=E().indexOf(e);if(idx<0)return;E().splice(idx,1);DB.supprimes.e[e.id]=new Date().toISOString();touch();renderList();toast('Saisie supprimée','Annuler',()=>{E().splice(idx,0,e);delete DB.supprimes.e[e.id];touch();renderList()})});
+   ()=>{const idx=E().indexOf(e);if(idx<0)return;E().splice(idx,1);DB.supprimes.e[e.id]=new Date().toISOString();txDrop(DB,e.tx);touch();renderList();toast('Saisie supprimée','Annuler',()=>{E().splice(idx,0,e);delete DB.supprimes.e[e.id];txBack(e.tx);touch();renderList()})});
   const p=tr.querySelector('.pflt');if(p)p.onclick=()=>{const v=DB.personnes.find(x=>String(x.id)===p.dataset.p)?.id;if(v==null)return;F.p.has(v)?F.p.delete(v):F.p.add(v);renderList();window.scrollTo({top:0,behavior:'smooth'})}})}
 
 /* ---------- types ajoutés par l'utilisateur ---------- */
@@ -3771,10 +3952,10 @@ function prOpen(anchor,p,done){pkClose();const el=document.createElement('div');
  inp.onkeydown=e=>{const n=PK.items.length;if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();if(n){PK.i=(PK.i+(e.key=='ArrowDown'?1:-1)+n)%n;draw()}}
   else if(e.key=='Enter'){e.preventDefault();if(n)pick(PK.items[PK.i]);else pick(inp.value)}else if(e.key=='Escape'){e.preventDefault();e.stopPropagation();pkClose()}};
  draw();inp.focus()}
-function delPerson(p){const n=E().filter(e=>e.pid==p.id).length,en=LANG==='en';
- const msg=en?`Delete ${p.nom}?\n\n${n?`${n} entr${n>1?'ies are':'y is'} kept (your hours and statistics do not change), with no person attached.`:'No entry is linked to this person.'}\nThis cannot be undone.`
-  :`Supprimer ${p.nom} ?\n\n${n?`${n>1?`Ses ${n} saisies sont conservées`:'Sa saisie est conservée'} (tes heures et statistiques ne changent pas), sans personne associée.`:'Aucune saisie ne lui est liée.'}\nCette action est définitive.`;
- if(!confirm(msg))return;const now=new Date().toISOString();
+function delPerson(p){const tn=txPerN(p.id),n=E().filter(e=>e.pid==p.id).length,en=LANG==='en';
+ const msg=en?`Delete ${p.nom}?\n\n${n?`${n} entr${n>1?'ies are':'y is'} kept (your hours and statistics do not change), with no person attached.`:'No entry is linked to this person.'}${tn?`\nThe summaries and transcripts of ${tn} session${tn>1?'s':''} are deleted too.`:''}\nThis cannot be undone.`
+  :`Supprimer ${p.nom} ?\n\n${n?`${n>1?`Ses ${n} saisies sont conservées`:'Sa saisie est conservée'} (tes heures et statistiques ne changent pas), sans personne associée.`:'Aucune saisie ne lui est liée.'}${tn?`\nLes résumés et transcripts de ${tn} séance${tn>1?'s':''} sont effacés aussi.`:''}\nCette action est définitive.`;
+ if(!confirm(msg))return;const now=new Date().toISOString();txPerDel(DB,p.id,now);
  E().forEach(e=>{if(e.pid==p.id){e.pid=null;e.psup=true;e.maj=now}});(DB.actions||[]).forEach(a=>{if(a.pid==p.id){delete a.pid;a.maj=now}});suPerDel(DB,p.id,now);
  /* 4.3.0 : ses orientations comme professionnel disparaissent ; orientée, elle devient anonyme */
  DB.supprimes.o=DB.supprimes.o||{};DB.orient=(DB.orient||[]).filter(o=>{if(String(o.pro)===String(p.id)){DB.supprimes.o[String(o.id)]=now;return false}if(o.qui!=null&&String(o.qui)===String(p.id)){o.qui=null;o.maj=now}return true});
@@ -4770,7 +4951,7 @@ function brRemap(b,rm){if(!isObj(b.d))return b;const D=b.d=JSON.parse(JSON.strin
 function suPerDel44(D,pid,now){const S=D.supprimes;
  [['globales','g'],['brouillons','b']].forEach(([l,k])=>{if(!Array.isArray(D[l]))return;S[k]=S[k]||{};
   D[l]=D[l].filter(x=>{if(!samePid(x.pid,pid)){if(x.d?.pers)delete x.d.pers[String(pid)];return true}
-   S[k][String(x.id)]=S[k][String(x.id)]||now||new Date().toISOString();return false})})}
+   S[k][String(x.id)]=S[k][String(x.id)]||now||new Date().toISOString();if(k=='b'&&now)txDrop(D,x.d?.tx,now);return false})})}
 
 /* ---------- modélisation globale ---------- */
 const globOf=pid=>(DB.globales||[]).filter(v=>samePid(v.pid,pid)).sort((a,b)=>(a.d||'').localeCompare(b.d||'')||String(a.maj||'').localeCompare(String(b.maj||'')));
@@ -5277,11 +5458,12 @@ document.addEventListener('selectionchange',()=>{const n=getSelection().anchorNo
    modélisation globale) : changer de personne ne mélange jamais deux suivis. SF = état de la fenêtre :
    {mode: new | edit | prep, e: saisie modifiée, dr: brouillon, tab, …}. Rien n'est écrit dans les saisies avant « Enregistrer » ;
    le brouillon (DB.brouillons) passe par touch(), donc par l'enregistrement normal du carnet, chiffré s'il l'est.
-   Ajouter un onglet (4.5.0) : une ligne dans SFTABS, une <section class="sfp" data-p="p4"> et sa fonction de rendu.
+   S.tx (4.5.0) : fichier des textes de la séance, son identifiant seulement ; en modification, c'est SF.e.tx.
+   Ajouter un onglet : une ligne dans SFTABS, une <section class="sfp" data-p="p4"> et sa fonction de rendu.
    ========================================================= */
 const SFTX=['acc','focus','plan','chg'],AMK=[['rea','Réussite, essai, apprentissage',"Ce qui s'est bien passé, ce que j'ai testé, ce que j'ai appris et veux retenir…"],['diff','Ce qui a été difficile','Où je me suis senti en difficulté…'],['amel','À améliorer la prochaine fois','Ce que je ferai autrement à la prochaine séance…']];
 const sfBlank=(type,dur)=>({type:type||'session',date:today(),dur:dur??60,pid:null,psup:false,com:'',notes:'',cr:false,syn:false,eur:'',seances:'',cdur:3,statut:'attente',non:false,gratuit:false,cout:'',join:true,
- xp:{},pa:{},rem:{},fcom:'',ret:[],pers:{},foc:{},neng:[],npis:[],pend:{eng:'',pis:''},quiMoi:false,rea:[{t:'',sup:false}],diff:[{t:'',sup:true}],amel:[{t:''}],del:[]});
+ xp:{},pa:{},rem:{},fcom:'',ret:[],pers:{},foc:{},neng:[],npis:[],pend:{eng:'',pis:''},quiMoi:false,rea:[{t:'',sup:false}],diff:[{t:'',sup:true}],amel:[{t:''}],del:[],tx:null});
 const S=sfBlank();let SF=null,NEWP=[],MREC=[],SFT=null,SFLAST='session';
 const J1=x=>JSON.parse(JSON.stringify(x)),sfKey=pid=>pid==null?'':String(pid),flat1=t=>String(t||'').replace(/\s*\n+\s*/g,' ').trim();
 const sfData=()=>{const o={...S};delete o._B;return J1(o)};
@@ -5291,7 +5473,10 @@ const sfOne=()=>S.type=='annexe';
 const SFTABS=[
  {p:'p1',l:'Saisie',on:()=>SF.mode!='prep',draw:()=>sfDraw1()},
  {p:'p2',l:'Notes',on:()=>SF.mode=='prep'||!sfOne(),draw:()=>sfDraw2()},
- {p:'p3',l:'Débrief',on:()=>SF.mode!='prep'&&!sfOne()&&S.type!='proposition'&&(sfFull()||!!pdHTML()),draw:()=>sfDraw3()}];
+ {p:'p3',l:'Débrief',on:()=>SF.mode!='prep'&&!sfOne()&&S.type!='proposition'&&(sfFull()||!!pdHTML()),draw:()=>sfDraw3()},
+ /* 4.5.0 : textes gardés dans un fichier à part (07e-documents.js) */
+ {p:'p4',l:'Résumé',on:()=>dxOn(),draw:()=>docTab('r')},
+ {p:'p5',l:'Transcript',on:()=>dxOn(),draw:()=>docTab('t')}];
 
 /* ---------- partie propre à la personne ---------- */
 function ppNew(pid){const P={acc:'',focus:'',plan:'',chg:'',ej:{},pj:{},glob:null,gk:'',am:[],prep:null,pm:'',pb:null,o:{}},e=SF.e;
@@ -5335,9 +5520,11 @@ const SECTAB={infos:'p1',k:'p1',notes:'p2',se:'p2',xp:'p3'};
 function openPdEdit(id,sec){const e=E().find(x=>String(x.id)===String(id));if(!e)return;sfOpen('edit',{e,tab:SECTAB[sec||'notes']||'p2',dr:brLast(b=>b.k=='edit'&&String(b.eid)===String(id))})}
 function openPrep(pid){const p=pById(pid);if(!p)return;qFlag('prep');const L=suEntries(p.id),l=L[L.length-1];sfOpen('prep',{dr:prepOfP(p.id),pid:p.id,type:l?l.type:'session'})}
 function sfAfter(){if(PFID!=null&&$('pfM').classList.contains('show'))renderFiche();if(!$('today').classList.contains('hide'))renderToday()}
-function sfHide(){pkClose();sfStop();$('ov').classList.remove('show');$('verM').classList.remove('show');SF=null;sfSet(sfBlank());/* rien ne reste à l'écran après la fermeture */
+function sfHide(){pkClose();sfStop();docReset();$('ov').classList.remove('show');$('verM').classList.remove('show');SF=null;sfSet(sfBlank());/* rien ne reste à l'écran après la fermeture */
  Object.values(ED).forEach(x=>x.edLoad(''));['mCom','sfTh2'].forEach(i=>$(i).value='');['debB','lEngC','lEngN','lPis','verB','mRet','mPDin','mPropB'].forEach(i=>$(i).innerHTML='');document.querySelectorAll('#ov .ref').forEach(r=>r.innerHTML='')}
 function closeM(quiet){if(!SF){$('ov').classList.remove('show');return}
+ /* 4.5.0 : un texte en cours de frappe rejoint son fichier avant de fermer */
+ if(docDirty()){const s=SF;if(quiet===true)docFlush();else{docFlush().then(ok=>{if(SF!==s)return;if(ok){closeM();if(!SF)toast('Texte gardé : rouvre la saisie pour l\'enregistrer')}else askBox({t:'Fermer sans garder ce texte ?',h:`<span>${txSay(DX?.werr)}.</span> <span>Copie ton texte avant de fermer : il n'est écrit nulle part.</span>`,ok:'Fermer quand même',no:'Revenir au texte'},()=>{Object.values(DOCS).forEach(o=>o.fl=o.val());closeM()})});return}}
  if(READONLY&&sfDirty()&&quiet!==true){askBox({t:'Quitter sans enregistrer ?',h:'Le carnet est en lecture seule : ce que tu as écrit ici sera perdu.',ok:'Quitter sans enregistrer',no:'Revenir à la fiche'},sfHide);return}
  sfFlush();const kept=SF.dr,m=SF.mode;sfHide();if(quiet===true)return;if(DB)sfAfter();
  if(kept)toast(m=='prep'?'Préparation gardée pour la prochaine séance':m=='edit'?'Modifications gardées en brouillon : rouvre la saisie pour les enregistrer':'Brouillon gardé : « Saisir » le reprend')}
@@ -5358,7 +5545,7 @@ function sfFlush(){sfStop();if(!SF||!DB||READONLY)return false;
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden'&&SF&&sfFlush()){clearTimeout(saveT);persist()}});
 addEventListener('beforeunload',ev=>{if(!SF)return;if(sfFlush()){clearTimeout(saveT);persist();ev.preventDefault();ev.returnValue=''}else if(READONLY&&sfDirty()){ev.preventDefault();ev.returnValue=''}});
 function sfDrop(){const m=SF.mode;askBox({t:m=='edit'?'Annuler tes modifications ?':m=='prep'?'Effacer cette préparation ?':'Effacer ce brouillon ?',h:m=='edit'?'La saisie revient à sa version enregistrée.':'Ce que tu as écrit ici sera perdu.',ok:m=='edit'?'Annuler mes modifications':'Effacer',no:'Garder'},()=>{
-  const e=SF.e,t=S.type,p=S.pid,tab=SF.tab;brDel(SF.dr);touch();sfHide();if(m=='edit'){if(E().includes(e))sfOpen('edit',{e,tab})}else if(m=='new')sfOpen('new',{type:t,pid:p});else sfAfter()})}
+  const e=SF.e,t=S.type,p=S.pid,tab=SF.tab;if(m=='edit')docUndo();else txDrop(DB,S.tx);brDel(SF.dr);touch();sfHide();if(m=='edit'){if(E().includes(e))sfOpen('edit',{e,tab})}else if(m=='new')sfOpen('new',{type:t,pid:p});else sfAfter()})}
 
 /* ---------- éditeurs ---------- */
 const ED={};
@@ -5397,9 +5584,11 @@ function sfMsg(){const M=[],b=brGet(SF.dr);
  if(SF.back&&b&&SF.mode=='edit')M.push(`<span>${SF.moved?'Modifications non enregistrées reprises. Cette saisie a aussi été modifiée ailleurs depuis : vérifie avant d\'enregistrer.':'Modifications non enregistrées reprises.'}</span>`);
  if(SF.mode=='new'&&sfP().prep!=null)M.push('<span>Ta préparation est reprise dans cette saisie.</span>');
  if(SF.mode=='new')BRS().filter(x=>x.k=='new'&&String(x.id)!==String(SF.dr)).forEach(x=>M.push(`<span><span>Autre brouillon :</span> <b data-noi18n>${esc([TR(TM[x.d.type]?.l||''),x.d.pid!=null?pname(x.d.pid):'',dShort(x.d.date)].filter(Boolean).join(' · '))}</b> <button type="button" data-brr="${esc(x.id)}">Reprendre</button> <button type="button" data-brx="${esc(x.id)}">Supprimer</button></span>`));
+ /* 4.5.0 : un texte pas encore enregistré attend dans son onglet */
+ if(SF.mode!='prep'&&dxTx()?.b&&(!DX||DX.st!='ok'))M.push(`<span>${dxTx().b=='r'?'Un résumé pas encore enregistré t\'attend dans l\'onglet Résumé.':dxTx().b=='t'?'Un transcript pas encore enregistré t\'attend dans l\'onglet Transcript.':'Un résumé et un transcript pas encore enregistrés t\'attendent dans leurs onglets.'}</span>`);
  const m=$('sfMsg');m.classList.toggle('hide',!M.length);m.innerHTML=M.join('');
  m.querySelectorAll('[data-brr]').forEach(x=>x.onclick=()=>{const b=brGet(x.dataset.brr);if(b)sfOpen('new',{dr:b})});
- m.querySelectorAll('[data-brx]').forEach(x=>x.onclick=()=>askBox({t:'Effacer ce brouillon ?',h:'Ce que tu y avais écrit sera perdu.',ok:'Effacer',no:'Garder'},()=>{brDel(x.dataset.brx);touch();if(SF)sfMsg()}))}
+ m.querySelectorAll('[data-brx]').forEach(x=>x.onclick=()=>askBox({t:'Effacer ce brouillon ?',h:'Ce que tu y avais écrit sera perdu.',ok:'Effacer',no:'Garder'},()=>{txDrop(DB,brGet(x.dataset.brx)?.d?.tx);brDel(x.dataset.brx);touch();if(SF)sfMsg()}))}
 const isoDay=s=>{const d=new Date(s);return isNaN(d)?String(s).slice(0,10):`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
 function sfTab(p){SF.tab=p;sfRender()}
 function sfRender(){if(!SF)return;sfHead();sfMsg();const x=SFTABS.find(x=>x.p==SF.tab);if(x)x.draw()}
@@ -5558,6 +5747,7 @@ function sfCommit(){const now=new Date().toISOString(),t=TM[S.type]||{},P=sfP(),
  if(!isNew){e=E().find(x=>String(x.id)===String(e.id));if(!e){isNew=true}}/* supprimée ailleurs entre-temps : elle est recréée plutôt que perdue */
  const pd=cleanPd(S);['eng','pis'].forEach(k=>{const v=(S.pend[k]||'').trim();if(v)(k=='eng'?S.neng:S.npis).push({t:v,...(k=='eng'?{moi:S.quiMoi}:{})});S.pend[k]=''});
  if(isNew){e={id:nextId(E()),maj:now,date:S.date,type:S.type,dur:+S.dur,pid:t.p?S.pid:null,com:S.com.trim(),cr:!!t.cr&&S.cr,syn:!!t.cr&&S.syn};if(hasTxt(S.notes))e.notes=noTail(S.notes);if(S.psup&&S.pid==null)e.psup=true;
+  {const x=SF.mode=='edit'?SF.e.tx:S.tx;if(x){e.tx=J1(x);txBack(x)}}
   if(isCom(S.type)?AC:C2){const x=xpClean(S,S.type,S.dur,false);if(x)e.xp=x;if(isCom(S.type)&&(S.fcom||'').trim())e.fcom=S.fcom.trim()}
   if(S.type=='supervision'){if(S.gratuit){e.gratuit=true;e.cout=0}else if(+S.cout>0)e.cout=+S.cout}
   if(S.type=='invitation'&&S.non)e.non=true;if(t.prop){if(+S.seances)e.seances=+S.seances;e.eur=+S.eur||0;e.engagement_mois=+S.cdur||3;e.statut=S.statut||'attente'}
@@ -5596,9 +5786,10 @@ function sfCommit(){const now=new Date().toISOString(),t=TM[S.type]||{},P=sfP(),
  brDel(SF.dr);if(isNew&&P.prep!=null)brDel(P.prep);return{e,isNew}}
 $('mSave').onclick=()=>{if(!SF)return;if(SF.mode=='prep'){closeM();return}if(READONLY){toast('Lecture seule : cette version de l\'application est périmée. Recharge-la (Ctrl+F5).');return}
  const k=sfCheck();if(k){toast(k.m);sfNeed(k.p,k.sel);return}
- sfStop();const join=S.join,{e,isNew}=sfCommit();let n=0;if(isNew&&e.type=='supervision'&&MOD('competences')&&join&&supPool().length)n=attachSup(e);
+ if(docWait()){docCommit(sfSaveGo);return}sfSaveGo()};
+function sfSaveGo(){if(!SF)return;sfStop();const join=S.join,{e,isNew}=sfCommit();let n=0;if(isNew&&e.type=='supervision'&&MOD('competences')&&join&&supPool().length)n=attachSup(e);
  if(isNew)SFLAST=e.type;sfHide();touch();renderAll();sfAfter();if($('xpqM').classList.contains('show'))renderXpQ();
- toast(isNew?`${TM[e.type].l}${e.dur?' · '+fmtD(e.dur):''} enregistrée${n?` · ${n} remarque${n>1?'s':''} jointe${n>1?'s':''}`:''}`:'Saisie mise à jour')};
+ toast(isNew?`${TM[e.type].l}${e.dur?' · '+fmtD(e.dur):''} enregistrée${n?` · ${n} remarque${n>1?'s':''} jointe${n>1?'s':''}`:''}`:'Saisie mise à jour')}
 $('sfGo').onclick=()=>{const p=S.pid,t=S.type;closeM(true);if($('pfM').classList.contains('show'))closeFiche();openM(t,p);SF.tab='p2';sfRender();toast(sfP().prep!=null?'Ta préparation est reprise dans la saisie':'Saisie commencée')};
 $('sfDx').onclick=sfDrop;$('openLog').onclick=()=>openM();$('closeLog').onclick=()=>closeM();$('ov').onclick=e=>{if(e.target==$('ov'))closeM()};
 /* Échap : la fenêtre du dessus d'abord */
@@ -5608,6 +5799,200 @@ document.addEventListener('keydown',e=>{if(e.key!='Escape'||$('askM').classList.
 
 /* ---------- fiche personne : « Ce qui a changé » ---------- */
 function renderChg(p){const b=$('pfChg');if(!b)return;const L=p?chgOf(p.id).reverse():[];b.innerHTML=L.length?`<div class="nfflt" style="margin:0 0 4px"><b>Ce qui a changé</b><button type="button" class="lnk nfall" data-cop>Copier pour un bilan</button></div><ul class="chgl">${L.map(e=>`<li><b>${dShort(e.date)}</b> · <span data-noi18n>${esc(e.chg)}</span></li>`).join('')}</ul>`:'';const c=b.querySelector('[data-cop]');if(c)c.onclick=()=>chgCopy(p.id)}
+/* =========================================================
+   ONGLETS RÉSUMÉ ET TRANSCRIPT (4.5.0) : coller, enregistrer, relire, chercher, parcourir, anonymiser.
+   Les textes vivent dans un fichier par séance (04b-textes.js). DX = textes de la fenêtre ouverte {st: load | ok | err, c, base, …} ;
+   DOCS.r (onglet 4) et DOCS.t (onglet 5). « Enregistrer le transcript » écrit le fichier tout de suite ; un texte en cours de frappe
+   est gardé dans ce même fichier (br / bt), jamais dans le brouillon du carnet.
+   ========================================================= */
+/* ---------- comparaison sans accents ni majuscules ; m = position d'origine de chaque caractère comparé ---------- */
+function pli(s){let t='';const m=[];for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);
+  if(c<128){t+=c>64&&c<91?String.fromCharCode(c+32):s[i];m.push(i);continue}
+  for(const z of s[i].normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[’‘]/g,"'").replace('œ','oe').replace('æ','ae').replace(/[\u00a0\u202f]/g,' ')){t+=z;m.push(i)}}
+ m.push(s.length);return{t,m}}
+function pliFind(F,q){const R=[];let i=0;while((i=F.t.indexOf(q,i))>=0){R.push([F.m[i],F.m[i+q.length-1]+1]);i+=q.length}return R}
+
+/* ---------- lecture d'un transcript ----------
+   « **[00:12:34] Coach :** texte », une réplique par paragraphe ; tolère [12:34], l'absence de gras, les lignes sans horodatage ou sans nom.
+   Rend [{h}] titres et [{s,w,x}] répliques : s = secondes, w = qui parle, x = texte. Rien n'est écarté. */
+const TRHO=/^(\*\*)?\s*\[(?:(\d{1,2}):)?(\d{1,3}):(\d{2})\]\s*(.*)$/,TRW=/^(\*\*)?\s*([^*:]{1,40}?)\s*(\*\*)?\s*:\s*(\*\*)?\s*(.*)$/s,
+ TRK=/^(coach|client|cliente|coache|coachee|\[[^\]]+\]|(voix|voice|speaker|locuteur|intervenant|participant)\s*\d*)$/;
+function trParse(txt){const L=String(txt||'').replace(/\r/g,'').split('\n').map(l=>l.trim()),N={};
+ const cut=l=>{const m=l.match(TRHO);return m?{b:!!m[1],s:(+m[2]||0)*3600+ +m[3]*60+ +m[4],x:m[5]}:{b:/^\*\*/.test(l),s:null,x:l.replace(/^\*\*/,'')}};
+ const P=L.map(l=>{if(!l)return null;const h=l.match(/^#+\s+(.*)$/);if(h)return{h:h[1]};const c=cut(l),m=c.x.match(TRW);
+  if(m&&/[\p{L}\d]/u.test(m[2])){c.w=m[2];c.k=pli(m[2]).t;c.g=c.b&&!!(m[3]||m[4]);c.y=m[5];N[c.k]=(N[c.k]||0)+1}return c});
+ /* un nom suivi de « : » n'est un nom que s'il est connu, écrit en gras, ou revient (« Je voulais dire : … » reste du texte) */
+ const who=c=>c.w!=null&&(TRK.test(c.k)||c.g||(N[c.k]>1&&c.k.split(' ').length<4&&/^\p{Lu}/u.test(c.w)));
+ const R=[];P.forEach((c,i)=>{if(!c)return;if(c.h!=null){R.push({h:c.h});return}const ok=who(c),x=ok?c.y:c.b&&c.s!=null?c.x.replace(/^\*\*|\*\*$/g,''):c.s==null?L[i]:c.x,z=R[R.length-1];
+  if(c.s==null&&!ok&&i&&P[i-1]&&z&&z.h==null){z.x+='\n'+x;return}R.push({...(c.s!=null?{s:c.s}:{}),...(ok?{w:c.w}:{}),x})});return R}
+const hms=v=>[v/3600|0,v%3600/60|0,v%60|0].map((x,i)=>i?pad(x):x).join(':');
+
+/* ---------- anonymiser : règles de Transcrire ----------
+   une seule passe (un masque posé n'est jamais remplacé) ; e-mails, téléphones et liens d'abord, puis les termes, du plus long au plus court,
+   mots entiers, sans tenir compte des accents ni des majuscules ; à égalité, l'écriture exacte l'emporte. Masque vide = garder tel quel. */
+const AW='\\p{L}\\p{M}\\p{N}_',ANC=[['[Email]',`(?<![${AW}.+-])[${AW}.+-]+@[${AW}-]+(?:\\.[${AW}-]+)+(?![${AW}])`],
+ ['[Téléphone]',`(?<![${AW}])(?:\\+33[\\s.-]?(?:\\(0\\)\\s?)?|0033[\\s.-]?|0)[1-9](?:[\\s.-]?\\d{2}){4}(?!\\d)`],['[URL]',`(?<![${AW}])(?:https?://|www\\.)[^\\s<>\\])"']*[^\\s<>\\])"'.,;:!?…]`]];
+const ANV={};{for(let i=0xC0;i<0x1F00;i++){if(i==0x250)i=0x1E00;const c=String.fromCharCode(i),b=c.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();if(b.length==1&&/[a-z]/.test(b)&&b!==c.toLowerCase())ANV[b]=(ANV[b]||'')+c}}
+const anPat=t=>[...t.trim().replace(/\s+/g,' ')].map(c=>{if(c==' ')return'\\s+';if(/['’‘]/.test(c))return"['’‘]";const b=c.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();return ANV[b]?`[${b}${ANV[b]}]`:c.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')}).join('');
+const anKey=t=>pli(String(t).trim().replace(/\s+/g,' ')).t;
+function anoT(s,L){s=String(s||'').normalize('NFC').replace(/^# Transcription brute - /,'# Transcription anonymisée - ');
+ const T=(L||[]).filter(x=>x.t.trim()&&x.m.trim()).map(x=>({k:anKey(x.t.normalize('NFC')),t:x.t.trim().normalize('NFC'),m:x.m.trim()})).sort((a,b)=>b.t.length-a.t.length);
+ const re=new RegExp([...ANC.map(c=>`(${c[1]})`),...(T.length?[`((?<![${AW}])(?:${T.map(x=>anPat(x.t)).join('|')})(?![${AW}]))`]:[])].join('|'),'giu');
+ return s.replace(re,(m,a,b,c)=>{if(a)return ANC[0][0];if(b)return ANC[1][0];if(c)return ANC[2][0];const k=anKey(m);return(T.find(x=>x.t===m)||T.find(x=>x.k===k)||{m}).m})}
+/* mots courants qui portent souvent une majuscule sans être un nom propre */
+const ANCOM=new Set(('coach client cliente madame monsieur mme lundi mardi mercredi jeudi vendredi samedi dimanche janvier fevrier mars avril mai juin juillet aout septembre octobre novembre decembre noel '
+ +'bonjour merci oui non bon alors donc voila ouais okay super bref enfin euh bah ben '
+ +'monday tuesday wednesday thursday friday saturday sunday january february march april may june july august september october november december christmas yes hello thanks well okay').split(' '));
+/* noms propres peut-être oubliés : majuscule ailleurs qu'en début de phrase ; mots qui se suivent réunis (« Nova Conseil ») ; un nom repéré une fois est compté partout */
+function anSus(s,L){const kn=new Set((L||[]).flatMap(x=>[anKey(x.t),...anKey(x.t).split(' ')])),W='\\p{Lu}[\\p{L}\\p{M}]{2,}(?:-\\p{Lu}[\\p{L}\\p{M}]+)*',C=new Map();
+ let b=s.replace(/\[[^\[\]\n]{1,60}\]/g,m=>'\u0001'.repeat(m.length));const no=w=>ANCOM.has(anKey(w))||kn.has(anKey(w)),add=w=>{const V=w.split(' ');while(V.length&&no(V[0]))V.shift();while(V.length&&no(V[V.length-1]))V.pop();if(V.length&&!V.every(no))C.set(anKey(V.join(' ')),V.join(' '))};
+ for(const m of b.matchAll(new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])${W}(?: ${W})*`,'gu'))){const p=b.slice(Math.max(0,m.index-12),m.index),q=p.replace(/[ \t\u00a0\u202f«»“”"(*#▾▸•–—-]+$/,'');
+  if(!q||/[.!?:\n…]$/.test(q)||/[«“"]\s*$/.test(p)){const r=m[0].split(' ').slice(1).join(' ');if(r)add(r)}else add(m[0])}
+ /* les plus longs d'abord : « Conseil » ne compte pas une deuxième fois ce que « Nova Conseil » a déjà pris */
+ return[...C.values()].sort((x,y)=>y.length-x.length).map(w=>{let n=0;b=b.replace(new RegExp(`(?<![${AW}])${w}(?![${AW}])`,'gu'),m=>{n++;return'\u0001'.repeat(m.length)});return{w,n}}).filter(x=>x.n).sort((x,y)=>y.n-x.n||byName(x.w,y.w))}
+/* termes de la personne ; tant qu'elle n'en a pas, son prénom et son nom sont proposés */
+function anTerms(){const p=S.pid!=null?pById(S.pid):null;if(!p)return J1(SF.anon||[]);if(Array.isArray(p.anon))return J1(p.anon);
+ const [a,...z]=p.nom.trim().split(/\s+/),en=LANG==='en';return[...(a?[{t:a,m:en?'[First name]':'[Prénom]'}]:[]),...(z.length?[{t:z.join(' '),m:en?'[Last name]':'[Nom]'}]:[])]}/* i18n-ok : masques, dans la langue du carnet */
+let ANT=null;
+function anSave(now){clearTimeout(ANT);ANT=null;if(!DX||!DX.terCh||!DB)return;const go=()=>{ANT=null;if(!DX||!DX.terCh||!DB)return;DX.terCh=false;const L=J1(DX.ter.filter(x=>x.t.trim())),p=DX.pid!=null?pById(DX.pid):null;
+  if(!p){if(SF)SF.anon=L;return}if(READONLY||JSON.stringify(p.anon)===JSON.stringify(L))return;p.anon=L;p.maj=new Date().toISOString();touch()};now?go():ANT=setTimeout(go,1500)}
+
+/* ---------- textes de la fenêtre ouverte ---------- */
+let DX=null,DXT=null;
+const dxTx=()=>SF.mode=='edit'?SF.e.tx:S.tx;
+const dxOn=()=>SF.mode!='prep'&&(SUIVI(S.type)||!!dxTx());
+/* la référence part dans le carnet avant le premier texte : un fichier écrit n'est jamais orphelin */
+function dxRef(){let t=dxTx();if(t)return t;t={id:txId(),r:false,t:false};if(SF.mode=='edit'){SF.e.tx=t;touch()}else{S.tx=t;sfFlush()}DX.fresh=true;return t}
+function dxMark(t,p){let c=false;for(const k in p){const v=p[k];if(k=='b'&&!v){if(t.b){delete t.b;c=true}}else if(t[k]!==v){t[k]=v;c=true}}if(!c||!DB)return;if(SF&&SF.mode!='edit'&&S.tx===t)sfFlush();else touch()}
+const dxPend=(c,t)=>['r','t'].filter(k=>c['b'+k]).join('');
+async function dxLoad(){const w=DX={st:'load',c:null,base:{},err:null,note:'',pid:null,ter:null},tx=dxTx(),st=txState();docsDraw();
+ try{if(!tx){if(st!='ok'&&st!='demo')throw new TxErr(st);w.c=txEmpty()}
+  else{const{c,left,got}=await txLoad(tx);if(DX!==w)return;w.c=c;
+   if(left.length)w.note='Un autre fichier de cette séance n\'a pas pu être lu : il est gardé, et sera réuni à celui-ci dès qu\'il sera lisible.';
+   if(got&&got.length&&!READONLY){await txWrite(tx.id,c);txDrop(DB,{id:got[0],a:got.slice(1)});if(left.length)tx.a=left;else delete tx.a;touch();if(DX!==w)return}
+   if(!READONLY)dxMark(tx,{r:!!c.r.trim(),t:!!c.t.trim(),b:dxPend(c)})}
+  w.base={r:w.c.rm||'',t:w.c.tm||''};w.st='ok'}
+ catch(e){if(DX!==w)return;w.st='err';w.err=e;if(e.k=='absent'||e.k=='illisible')w.cop=await txCopies(tx.id);if(DX!==w)return}
+ docsDraw()}
+/* textes en cours de frappe : dans leur fichier, à la place du brouillon ; faux si rien n'a pu être écrit (gardés alors en mémoire) */
+async function docFlush(){clearTimeout(DXT);DXT=null;if(!SF||!DX||DX.st!='ok'||READONLY)return true;const w=DX,p={},V=[];
+ for(const o of Object.values(DOCS)){if(!o.edit)continue;const v=o.val();if(v===o.fl)continue;const same=v===w.c[o.k];if(same&&!w.c['b'+o.k]){o.fl=v;continue}p['b'+o.k]=same?null:{x:v,b:w.base[o.k]||'',le:new Date().toISOString()};V.push([o,v])}
+ if(!V.length)return true;const t=dxRef(),n=dxPend({...w.c,...p});
+ try{if(w.fresh&&!DB.demo){w.fresh=false;clearTimeout(saveT);await persist()}await txWrite(t.id,p)}catch(e){await txStash(t.id,p);w.werr=e;if(DX===w)docsNote();return false}
+ w.werr=null;Object.assign(w.c,p);if(DX===w)V.forEach(([o,v])=>o.fl=v);dxMark(t,{b:n});if(DX===w)docsNote();return true}
+const docDirty=()=>!!SF&&!!DX&&DX.st=='ok'&&Object.values(DOCS).some(o=>o.edit&&o.val()!==o.fl);
+function docTouch(){if(!SF||DXT)return;DXT=setTimeout(()=>{DXT=null;const f=()=>{if(DX)DX.lf=Date.now()};docFlush().then(f,f)},Math.max(1200,(DX?.lf||0)+8000-Date.now()))}
+/* « Enregistrer le résumé / le transcript » ; then : suite, après confirmation si le texte a changé ailleurs */
+async function docSave(o,force,then){const w=DX,k=o.k,v=o.val(),now=new Date().toISOString();if(!w||w.st!='ok'||o.busy)return false;if(READONLY){toast(TXMSG.lecture[0]);return false}
+ if(v===w.c[k]&&!w.c['b'+k]){o.mode(false);if(then)then();return true}
+ o.busy=true;clearTimeout(DXT);DXT=null;const t=dxRef(),p={[k]:v,[k+'m']:now,['b'+k]:null};
+ try{if(w.fresh&&!DB.demo){w.fresh=false;clearTimeout(saveT);await persist()}await txWrite(t.id,p,{base:{[k+'m']:w.base[k]||''},force})}
+ catch(e){o.busy=false;if(DX!==w){await txStash(t.id,{['b'+k]:{x:v,b:w.base[k]||'',le:now}});return false}
+  if(e.k=='conflit')askBox({t:'Ce texte a changé ailleurs',h:'Il a été modifié dans une autre fenêtre ou sur un autre ordinateur depuis que tu l\'as ouvert. Enregistrer garde ta version ; l\'autre reste dans les sauvegardes.',ok:'Enregistrer ma version',no:'Revenir'},()=>docSave(o,true,then));
+  else{w.werr=e;docsNote();toast(txSay(e))}return false}
+ o.busy=false;Object.assign(w.c,p);w.base[k]=now;w.werr=null;dxMark(t,{[k]:!!v.trim(),b:dxPend(w.c)});
+ if(DX===w){o.fl=v;/* tapé pendant l'écriture : on reste en modification */if(o.val()===v)o.mode(!v.trim());docsNote();sfMsg()}if(then)then();return true}
+/* « Enregistrer » la saisie enregistre aussi un texte resté en modification */
+const docWait=()=>{if(!SF||SF.mode=='prep')return false;const t=dxTx();if(!DX||DX.st!='ok')return !!(t&&t.b)&&!(DX&&DX.st=='err');return Object.values(DOCS).some(o=>!!DX.c['b'+o.k]||(o.edit&&o.val()!==DX.c[o.k]))};
+async function docCommit(then){if(!DX)await dxLoad();if(!SF||!DX)return;if(DX.st=='load')return;if(DX.st!='ok'){SF.tab=(dxTx()?.b||'t')[0]=='r'?'p4':'p5';sfRender();toast(txSay(DX.err));return}
+ Object.values(DOCS).forEach(o=>o.draw());/* un texte en attente dans un onglet pas encore ouvert compte aussi */
+ const L=Object.values(DOCS).filter(o=>o.edit&&(o.val()!==DX.c[o.k]||DX.c['b'+o.k])),go=i=>{if(i>=L.length)return then();docSave(L[i],false,()=>go(i+1)).then(ok=>{if(!ok&&SF){SF.tab=L[i].p;sfRender()}})};go(0)}
+/* « Annuler mes modifications » : les textes en attente partent aussi */
+function docUndo(){const t=SF&&dxTx();if(!t||!t.b)return;clearTimeout(DXT);DXT=null;delete t.b;touch();txWrite(t.id,{br:null,bt:null}).catch(()=>{});if(DX&&DX.c)DX.c.br=DX.c.bt=null;Object.values(DOCS).forEach(o=>{o.fl=o.val()})}
+/* fermeture de la fenêtre : plus aucun texte à l'écran ni en mémoire */
+function docReset(){anSave(true);clearTimeout(DXT);DXT=null;DX=null;Object.values(DOCS).forEach(o=>o.wipe())}
+addEventListener('beforeunload',ev=>{if(TXW.size||docDirty()){docFlush();ev.preventDefault();ev.returnValue=''}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden'&&docDirty())docFlush()});
+
+/* ---------- écran ---------- */
+/* entoure des passages [a,b] du texte d'un élément */
+function wrapR(el,R,mk){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),N=[];let n,p=0;while(n=w.nextNode()){N.push([n,p]);p+=n.data.length}
+ for(const[n,o]of N){const s=n.data,z=o+s.length,F=document.createDocumentFragment();let q=0,hit=false;R.forEach(([a,b],i)=>{if(b<=o||a>=z)return;hit=true;const x=Math.max(a-o,0),y=Math.min(b-o,s.length);if(x>q)F.append(s.slice(q,x));const e=mk(i);e.textContent=s.slice(x,y);F.append(e);q=y});if(!hit)continue;if(q<s.length)F.append(s.slice(q));n.replaceWith(F)}}
+const DOCS={};
+function docMake(k,p,o){const root=document.querySelector(`#ov .sfp[data-p="${p}"]`),q=x=>root.querySelector(x),D={k,p,edit:false,anon:false,fl:'',busy:false,drawn:false};let U=[],H=[],qi=0,TO=[],TP=[],dur=0,auto=0,qT=null,rT=null;
+ root.innerHTML=`<div class="docst hide"></div><div class="docn hide"></div>
+ <div class="tb tv"><input class="fin q" type="search" placeholder="Rechercher…" title="Sans tenir compte des accents ni des majuscules" autocomplete="off"><span class="n" aria-live="polite"></span><button type="button" class="btn2 up" aria-label="Occurrence précédente">↑</button><button type="button" class="btn2 dn" aria-label="Occurrence suivante">↓</button>${o.tr?'<div class="tps"><div class="rail"><input type="range" min="0" step="1" aria-label="Position dans la séance"><div class="reps" data-noi18n></div></div><output data-noi18n></output></div>':'<span style="flex:1"></span>'}<button type="button" class="btn2 mod">Modifier</button><button type="button" class="btn2 ano0">Anonymiser</button></div>
+ <div class="tb te hide"><span class="hint">${o.aide}</span><span style="flex:1"></span><button type="button" class="btn2 no">Annuler</button><button type="button" class="save ok">${o.ok}</button></div>
+ <div class="trw">${o.tr?'<div class="tr vue" tabindex="0" data-noi18n></div><textarea class="tr sai hide" aria-label="Transcript" placeholder="Colle ici le transcript…" spellcheck="false"></textarea>':'<div class="bloc"><div class="bt hide"><b>Résumé</b><span class="r"><span class="outils"></span></span></div><div class="vue" aria-label="Résumé"></div></div>'}
+ <div class="ano hide"><b>Anonymiser</b><div class="hint anh"></div><div class="ter"></div><button type="button" class="lk plus">+ Ajouter un terme</button><div class="lab" style="margin:14px 0 5px">À vérifier <span class="lab0">· noms propres peut-être oubliés, clique pour les masquer</span></div><div class="susp"></div><div class="anb"><button type="button" class="btn2 cop">Copier</button><button type="button" class="btn2 sav">Enregistrer sous…</button></div></div></div>`;
+ const vue=q('.vue'),sai=q('.sai');
+ if(o.tr)sai.oninput=docTouch;else{edSetup(vue,{ph:'Colle ou écris le résumé ici…',onChange:()=>{if(D.edit)docTouch()}});edBar(q('.outils'),vue)}
+ D.val=()=>o.tr?sai.value:vue.edValue();
+ const src=()=>DX?.c?.[k]||'',txt=()=>D.anon?anoT(src(),DX.ter):src();
+ /* affiche le texte (original ou anonymisé) */
+ function rend(keep){if(!DX||DX.st!='ok')return;const top=vue.scrollTop,t=txt();H=[];
+  if(o.tr){TO=trParse(t);const V=[];vue.innerHTML=TO.map(x=>{if(x.h!=null)return`<h2 class="u">${esc(x.h)}</h2>`;let c='';if(x.w!=null){const f=pli(x.w).t;c=f=='coach'?'co':/^(\[|client|coache)/.test(f)?'cl':'v'+((V.includes(f)?V.indexOf(f):V.push(f)-1)%4)}
+    return`<div class="trt"${x.s!=null?' data-s="'+x.s+'"':''}>${x.s!=null?`<span class="ts">${pad(x.s/3600|0)}${hms(x.s).slice(-6)}</span>`:''}${x.w!=null?`<span class="qui ${c}">${esc(x.w)}</span> `:''}<span class="u">${esc(x.x)}</span></div>`}).join('');
+   U=[...vue.querySelectorAll('.u')].map(el=>({el}))}
+  else{vue.edLoad(t);vue.edRO(true);U=edKids(vue).filter(l=>l.dataset.k!='hr').map(el=>({el}))}
+  if(D.anon)U.forEach(u=>{const R=[...u.el.textContent.matchAll(/\[[^\[\]\n]{1,60}\]/g)].map(m=>[m.index,m.index+m[0].length]);if(R.length)wrapR(u.el,R,()=>{const e=document.createElement('span');e.className='an';return e})});
+  if(o.tr)rail();cherche(true);if(keep)vue.scrollTop=top;else vue.scrollTop=0;if(o.tr)suit()}
+ /* recherche : à partir de deux caractères */
+ function cherche(stay){H.forEach(h=>{if(!h.u.mk)return;h.u.mk=false;h.u.el.querySelectorAll('mark').forEach(m=>m.replaceWith(...m.childNodes));h.u.el.normalize()});H=[];
+  const v=pli(q('.q').value.trim()).t;if(v.length>1)U.forEach(u=>{if(!u.f)u.f=pli(u.el.textContent);const R=pliFind(u.f,v);if(!R.length)return;const b=H.length;R.forEach(()=>H.push({u}));u.mk=true;wrapR(u.el,R,i=>{const e=document.createElement('mark');e.dataset.m=b+i;(H[b+i].els=H[b+i].els||[]).push(e);return e})});
+  if(!stay)qi=0;vise(0,stay)}
+ function vise(d,stay){const v=q('.q').value.trim();H[qi]?.els?.forEach(e=>e.classList.remove('c'));qi=H.length?((qi+d)%H.length+H.length)%H.length:0;q('.n').textContent=v.length>1?(H.length?`${qi+1} sur ${H.length}`:'Aucun résultat'):'';const h=H[qi];if(!h||!h.els)return;h.els.forEach(e=>e.classList.add('c'));if(stay)return;
+  /* dans un repliable replié : on l'ouvre */
+  const l=h.els[0].closest('.l.cache');if(l){let x=l;while(l.classList.contains('cache')&&(x=x.previousElementSibling))if(x.dataset.t=='1'&&x.dataset.f=='1'){edSet(x,{f:0});edFold(vue)}}
+  const r=h.els[0].getBoundingClientRect(),z=vue.getBoundingClientRect();if(r.top<z.top+20||r.bottom>z.bottom-20)vue.scrollTop+=r.top-z.top-z.height/3}
+ /* curseur : repères toutes les 10 minutes, étiquettes espacées selon la place */
+ function rail(){const T=TO.filter(x=>x.s!=null);dur=T.reduce((m,x)=>Math.max(m,x.s),0);q('.tps').classList.toggle('vide',!dur);TP=[];if(!dur)return;const R=q('.rail'),i=R.querySelector('input'),n=Math.floor(dur/600);i.max=dur;
+  const st=[1,2,3,6,12].find(z=>(R.clientWidth||400)/(dur/600)*z>=46)||12;
+  q('.reps').innerHTML=Array.from({length:n+1},(_,m)=>{const t=m*10,l=t<60?(t?t+' min':'0'):`${t/60|0} h${t%60?' '+t%60:''}`;return`<button type="button" tabindex="-1" data-v="${m*600}" title="${l}" style="left:calc(8px + (100% - 16px) * ${m*600/dur})">${m%st?'':l}</button>`}).join('');
+  q('.reps').querySelectorAll('button').forEach(b=>b.onclick=()=>{i.value=b.dataset.v;va(+b.dataset.v)})}
+ const tops=()=>TP.length?TP:TP=[...vue.querySelectorAll('.trt[data-s]')].map(e=>({y:e.offsetTop,s:+e.dataset.s}));
+ const lit=v=>{const t=`${hms(v)} / ${hms(dur)}`;q('output').textContent=t;q('.rail input').setAttribute('aria-valuetext',t)};
+ /* va au dernier passage commencé avant v */
+ function va(v){let c=null;tops().forEach(t=>{if(t.s<=v&&(!c||t.s>c.s))c=t});auto=Date.now();lit(v);vue.scrollTop=c?c.y-14:0}
+ function suit(){if(!dur||Date.now()-auto<250)return;const T=tops();if(!T.length)return;const y=vue.scrollTop+20;let a=0,b=T.length-1;while(a<b){const m=(a+b+1)>>1;if(T[m].y<=y)a=m;else b=m-1}if(vue.scrollTop>0&&vue.scrollTop+vue.clientHeight>=vue.scrollHeight-2)a=T.length-1;D.cur=a;q('.rail input').value=T[a].s;lit(T[a].s)}
+ if(o.tr){vue.addEventListener('scroll',suit,{passive:true});const i=q('.rail input');i.oninput=()=>va(+i.value);i.onkeydown=e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(!d)return;e.preventDefault();const T=tops();let a=0;T.forEach((t,n)=>{if(t.s<=+i.value)a=n});const t=T[Math.max(0,Math.min(T.length-1,a+d))];if(t){i.value=t.s;va(t.s)}};
+  new ResizeObserver(()=>{if(!D.edit&&D.drawn&&vue.clientWidth){rail();suit()}}).observe(vue)}
+ /* lecture ⇄ modification */
+ D.mode=(on,text)=>{D.edit=on;q('.tv').classList.toggle('hide',on);q('.te').classList.toggle('hide',!on);if(on){anon(false);const v=text!=null?text:src();if(o.tr)sai.value=v;else{vue.edLoad(v);vue.edRO(false)}D.fl=D.val();q('.no').classList.toggle('hide',!src().trim())}
+  if(o.tr){vue.classList.toggle('hide',on);sai.classList.toggle('hide',!on);if(!on)sai.value=''}else q('.bt').classList.toggle('hide',!on);if(!on)rend()};
+ function anon(on){if(D.anon===on)return;D.anon=on;q('.ano').classList.toggle('hide',!on);q('.ano0').textContent=on?"Revoir l'original":'Anonymiser';q('.ano0').setAttribute('aria-pressed',on);if(on)ter()}
+ q('.q').oninput=()=>{clearTimeout(qT);qT=setTimeout(()=>cherche(),120)};q('.q').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();if(qT&&!H.length)cherche();else vise(e.shiftKey?-1:1)}};q('.up').onclick=()=>vise(-1);q('.dn').onclick=()=>vise(1);
+ q('.mod').onclick=()=>{D.mode(true);(o.tr?sai:vue).focus();if(o.tr){sai.setSelectionRange(0,0);sai.scrollTop=0}};q('.ok').onclick=()=>docSave(D).then(ok=>{if(ok&&src().trim())toast('Enregistré, en lecture seule')});
+ q('.no').onclick=()=>{const go=()=>{const b='b'+k,t=dxTx();clearTimeout(DXT);DXT=null;DX.base[k]=DX.c[k+'m']||'';if(DX.c[b]){DX.c[b]=null;dxMark(t,{b:dxPend(DX.c)});txWrite(t.id,{[b]:null}).catch(e=>{DX&&(DX.werr=e);docsNote()})}D.bk=false;D.mode(false);docsNote()};if(D.val()===src())go();else askBox({t:'Annuler tes modifications ?',h:'Le texte revient à sa version enregistrée.',ok:'Annuler mes modifications',no:'Revenir'},go)};
+ /* termes */
+ function ter(){const p=S.pid!=null?pById(S.pid):null;if(!DX.ter||DX.pid!==(S.pid??null)){anSave(true);DX.pid=S.pid??null;DX.ter=anTerms()}
+  q('.anh').innerHTML=(p?`<span>Termes gardés dans la fiche de</span> <span data-noi18n>${esc(p.nom.split(/\s+/)[0])}</span><span>, communs au résumé et au transcript, et retenus pour ses prochaines séances.</span>`:'<span>Sans personne liée à la saisie, ces termes ne sont pas retenus.</span>')+' <span>E-mails, téléphones et liens sont masqués d\'office. Un masque vide garde le mot tel quel. L\'original n\'est pas modifié.</span>';
+  const b=q('.ter');b.innerHTML=DX.ter.map((t,n)=>`<div class="an2"><input class="fin" data-n="${n}" data-c="t" value="${esc(t.t)}" aria-label="Terme"><span>→</span><input class="fin" data-n="${n}" data-c="m" value="${esc(t.m)}" aria-label="Remplacé par" placeholder="gardé tel quel"><button type="button" data-x="${n}" aria-label="Retirer">✕</button></div>`).join('');
+  b.querySelectorAll('input').forEach(i=>i.oninput=()=>{DX.ter[+i.dataset.n][i.dataset.c]=i.value;chg(true)});b.querySelectorAll('[data-x]').forEach(z=>z.onclick=()=>{DX.ter.splice(+z.dataset.x,1);ter();chg()});susp()}
+ function chg(late){DX.terCh=true;anSave();const f=()=>{rT=null;if(!D.anon||!DX)return;rend(true);susp()};clearTimeout(rT);if(late)rT=setTimeout(f,220);else f()}
+ function susp(){const a=anoT(src(),DX.ter),L=anSus(o.tr?trParse(a).filter(x=>x.h==null).map(x=>x.x).join('\n'):a,DX.ter),b=q('.susp');b.innerHTML=L.length?`<span data-noi18n>${L.slice(0,60).map((x,n)=>`<button type="button" class="sus" data-n="${n}">${esc(x.w)} · ${x.n}</button>`).join('')}</span>`:'<span class="hint">Rien de suspect trouvé. Relis quand même avant de partager.</span>';
+  b.querySelectorAll('.sus').forEach(z=>z.onclick=()=>{DX.ter.push({t:L[+z.dataset.n].w,m:'[…]'});ter();chg()})}
+ q('.plus').onclick=()=>{DX.ter.push({t:'',m:'[…]'});ter();const I=q('.ter').querySelectorAll('input');I[I.length-2].focus()};
+ q('.ano0').onclick=()=>{anon(!D.anon);rend(true)};
+ q('.cop').onclick=()=>sfCopy(txt(),'Version anonymisée copiée');
+ q('.sav').onclick=async()=>{const n=`${TR(o.f)}-${S.date}.md`,t=txt();if(!window.showSaveFilePicker){download(n,t,'text/markdown');return}
+  let h;try{h=await showSaveFilePicker({suggestedName:n,types:[{description:'Markdown',accept:{'text/markdown':['.md']}}]})}catch(e){if(e.name!='AbortError')download(n,t,'text/markdown');return}
+  try{const w=await h.createWritable();await w.write(t);await w.close();toast('Version anonymisée enregistrée')}catch(e){toast(TXMSG.ecriture[0])}};
+ /* état de la fenêtre → écran ; ne refait rien si le texte est déjà là */
+ D.draw=()=>{const ok=DX&&DX.st=='ok',b=q('.docst');root.classList.toggle('off',!ok);b.classList.toggle('hide',!!ok);
+  if(!ok){D.drawn=false;if(!DX||DX.st=='load'){b.innerHTML='<div class="hint">Lecture du fichier…</div>';return}docErr(b);return}
+  if(D.anon&&DX.pid!==(S.pid??null)){ter();rend(true)}
+  if(!D.drawn){D.drawn=true;const r=DX.c['b'+k];q('.mod').classList.toggle('hide',READONLY);if(r&&!READONLY){D.mode(true,r.x);D.bk=true;if((r.b||'')!==(DX.base[k]||''))D.bk='x';DX.base[k]=r.b||''}else{D.bk=false;D.mode(!src().trim()&&!READONLY)}docsNote()}
+  if(o.tr&&!D.edit){if(!TP.length||TP.every(t=>!t.y)){TP=[];rail()}suit()}};
+ D.wipe=()=>{clearTimeout(qT);clearTimeout(rT);D.edit=D.anon=D.drawn=D.busy=false;D.bk=false;D.fl='';U=[];H=[];TO=[];TP=[];dur=0;qi=0;if(o.tr){vue.innerHTML='';sai.value=''}else vue.edLoad('');q('.q').value='';q('.n').textContent='';q('.ter').innerHTML=q('.susp').innerHTML=q('.docst').innerHTML='';q('.ano').classList.add('hide');q('.ano0').textContent='Anonymiser';vue.scrollTop=0};
+ D.note=()=>{const m=[],n=q('.docn');if(DX&&DX.st=='ok'){if(D.edit&&D.bk)m.push(D.bk=='x'?'Modifications non enregistrées reprises. Ce texte a aussi changé ailleurs depuis : compare avant d\'enregistrer.':'Texte non enregistré repris.');
+   if(DX.werr&&D.edit)m.push(`${txSay(DX.werr)}. Ton texte est encore à l'écran : copie-le avant de fermer.`);if(DX.note)m.push(DX.note);if(D.edit&&txState()=='demo')m.push('Carnet de démonstration : ce que tu écris ici n\'est pas gardé.')}
+  n.classList.toggle('hide',!m.length);n.innerHTML=m.map(x=>`<span>${x}</span>`).join('')};
+ return DOCS[k]=D}
+const docsDraw=()=>{Object.values(DOCS).forEach(o=>{if(SF&&SF.tab==o.p)o.draw()})},docsNote=()=>Object.values(DOCS).forEach(o=>o.note());
+/* appelé par SFTABS */
+function docTab(k){if(!DX){dxLoad();return}DOCS[k].draw()}
+/* rien à afficher : pourquoi, et quoi faire */
+function docErr(b){const e=DX.err,k=TXMSG[e?.k]?e.k:'ecriture',M=TXMSG[k],B=[],tx=dxTx(),re=()=>{DX=null;dxLoad()};
+ const dir=u=>async()=>{const id=SF.mode=='edit'?SF.e.id:null,tab=SF.tab;closeM(true);await connectDir(u);if(!DB||SF)return;if(id!=null)openPdEdit(id);else openM();if(SF){SF.tab=tab;sfRender()}};
+ if(k=='dossier'||k=='perdu')B.push(['Choisir le dossier',dir(false),1]);if(k=='acces')B.push([PERMSTUCK?'Choisir le dossier':'Reconnecter le dossier',dir(!PERMSTUCK),1]);
+ if(k=='cle')B.push(['Saisir ce mot de passe',()=>txUnlock(tx.id,e.o).then(ok=>{if(ok)re()}).catch(x=>toast(txSay(x))),1]);
+ if(!['navigateur','dossier','perdu','acces','cle'].includes(k))B.push(['Réessayer',re,1]);
+ if((k=='absent'||k=='illisible')&&!READONLY){if(DX.cop?.length){const m=DX.cop[0].match(TXB);B.push([`Reprendre la copie du ${dShort(m[2])}`,()=>txRestore(tx.id,DX.cop[0]).then(re,x=>toast(txSay(x)))])}
+  B.push(['Écrire un nouveau texte',()=>{tx.a=txIds(tx);tx.id=txId();tx.r=tx.t=false;delete tx.b;if(SF.mode!='edit')sfFlush();else touch();re()}])}
+ b.innerHTML=`<b>${M[0]}</b><p>${M[1]}</p><div>${B.map(([l,,p],i)=>`<button type="button" class="${p?'save':'btn2'}" data-i="${i}">${l}</button>`).join('')}</div>`;b.querySelectorAll('[data-i]').forEach(x=>x.onclick=B[+x.dataset.i][1])}
+docMake('r','p4',{ok:'Enregistrer le résumé',f:'resume-anonymise',aide:"Colle le résumé en Markdown, ou écris-le ici. Enregistré, il passe en lecture seule."});
+docMake('t','p5',{tr:1,ok:'Enregistrer le transcript',f:'transcript-anonymise',aide:"Colle le transcript de Transcrire, puis enregistre-le : il passe en lecture seule."});
 /* =========================================================
    FICHE COACH (1.6.0) : identité, rang, niveaux, boussole, statistiques
    ========================================================= */
@@ -6709,7 +7094,7 @@ async function boot(){setTimeout(()=>{try{if(/[?&]demo=1/.test(location.search)&
  if(other){const op=await open(other,false);if(op){const m=mergeDB(DB,migrate(op));DB=m.db;added=m.added}}
  if(DB.prefs.nouveautes_vues==null){DB.prefs.nouveautes_vues=+plain.app_version||9;added=added||0}
  READONLY=(+plain.app_version||0)>APP_VERSION;LASTSEEN=fileRaw?fileRaw.enregistre_le||'':null;
- const spl=infSplash();await afterLoad();if(READONLY){banner('old');setStatus('err','Lecture seule');return}
+ const spl=infSplash();await afterLoad();if(!READONLY)setTimeout(txBoot,1500);if(READONLY){banner('old');setStatus('err','Lecture seule');return}
  if(added)toast(`${added} saisie(s) gardée(s) dans ce navigateur ont été réunies dans ton carnet`);
  /* 3.0.0 : avant le passage aux XP, copie de sécurité du carnet tel qu'il était (une seule fois : ensuite version_schema vaut 4) */
  if((+plain.version_schema||0)<4&&(plain.entrees||[]).length&&!plain.demo){let ok=false;

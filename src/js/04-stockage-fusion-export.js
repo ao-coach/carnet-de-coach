@@ -70,7 +70,7 @@ function inPlace(o,n){
 function adoptDB(n){if(!DB){DB=n;return}inPlace(DB,n)}
 function mergeDB(A,B,base,prefA){
   const [N,O]=(A.enregistre_le||'')>=(B.enregistre_le||'')?[A,B]:[B,A],R=JSON.parse(JSON.stringify(N));
-  const sup={e:{...(O.supprimes?.e||{}),...(N.supprimes?.e||{})},a:{...(O.supprimes?.a||{}),...(N.supprimes?.a||{})},p:{...(O.supprimes?.p||{}),...(N.supprimes?.p||{})},t:{...(O.supprimes?.t||{}),...(N.supprimes?.t||{})},m:{...(O.supprimes?.m||{}),...(N.supprimes?.m||{})},i:{...(O.supprimes?.i||{}),...(N.supprimes?.i||{})},s:{...(O.supprimes?.s||{}),...(N.supprimes?.s||{})},o:{...(O.supprimes?.o||{}),...(N.supprimes?.o||{})},g:{...(O.supprimes?.g||{}),...(N.supprimes?.g||{})},b:{...(O.supprimes?.b||{}),...(N.supprimes?.b||{})}};R.supprimes=sup;
+  const sup={e:{...(O.supprimes?.e||{}),...(N.supprimes?.e||{})},a:{...(O.supprimes?.a||{}),...(N.supprimes?.a||{})},p:{...(O.supprimes?.p||{}),...(N.supprimes?.p||{})},t:{...(O.supprimes?.t||{}),...(N.supprimes?.t||{})},m:{...(O.supprimes?.m||{}),...(N.supprimes?.m||{})},i:{...(O.supprimes?.i||{}),...(N.supprimes?.i||{})},s:{...(O.supprimes?.s||{}),...(N.supprimes?.s||{})},o:{...(O.supprimes?.o||{}),...(N.supprimes?.o||{})},g:{...(O.supprimes?.g||{}),...(N.supprimes?.g||{})},b:{...(O.supprimes?.b||{}),...(N.supprimes?.b||{})},x:{...(O.supprimes?.x||{}),...(N.supprimes?.x||{})}};R.supprimes=sup;
   const remap={},eremap={},fromO=new Set();let added=0;
   (O.personnes||[]).forEach(p=>{if(sup.p[String(p.id)])return;const q=R.personnes.find(x=>String(x.id)===String(p.id));
     if(q&&(byName(q.nom,p.nom)==0||(q.maj&&p.maj))){if((p.maj||'')>(q.maj||'')){Object.assign(q,JSON.parse(JSON.stringify(p)));fromO.add(q)}return}
@@ -81,7 +81,7 @@ function mergeDB(A,B,base,prefA){
   const mergeList=(dst,src,key,isSame)=>{src.forEach(x=>{const k=String(x.id),r=dst.find(y=>String(y.id)===k);
     if(!r){if(sup[key][k])return;dst.push(x);added+=key=='e';return}
     if(strip(r)===strip(x))return;
-    if(isSame(r,x)){if((x.maj||'')>(r.maj||''))Object.assign(r,x);return}
+    if(isSame(r,x)){const tx=key=='e'?txJoin(r.tx,x.tx):null;if((x.maj||'')>(r.maj||''))Object.assign(r,x);if(tx)r.tx=tx;return}
     const nid=nextId(dst);if(key=='e')eremap[k]=nid;dst.push({...x,id:nid});added+=key=='e'});
     return dst.filter(x=>!sup[key][String(x.id)])};
   R.entrees=mergeList(R.entrees,(O.entrees||[]).map(e=>e.pid!=null&&sup.p[String(e.pid)]?{...e,pid:null,psup:true}:e).map(e=>({...e,pid:e.pid!=null&&remap[e.pid]!=null?remap[e.pid]:e.pid})),'e',(r,x)=>sig(r)===sig(x));
@@ -100,6 +100,7 @@ function mergeDB(A,B,base,prefA){
    R.suivi=mergeList(Array.isArray(R.suivi)?R.suivi:[],OS,'s',()=>true);R.suivi.forEach(x=>{const u=JU[String(x.id)];if(u){x.j=u;engSync(x)}});
    R.globales=mergeList(Array.isArray(R.globales)?R.globales:[],(O.globales||[]).map(mp),'g',()=>true);
    R.brouillons=mergeList(Array.isArray(R.brouillons)?R.brouillons:[],(O.brouillons||[]).map(mp).map(y=>brRemap(y,remap)),'b',()=>true);Object.keys(sup.p).forEach(id=>suPerDel(R,id,''))}
+  txMergeFix(R,sup.x);   /* 4.5.0 : textes de séance */
   annMerge(R,O,remap,sup,mergeList);   /* 4.3.0 : orientations */
   SECTIONS.forEach(k=>{if(A[k]===undefined&&B[k]===undefined)return;R[k]=base?m3(base[k],A[k],B[k]):prefA?m3(null,A[k],B[k]):m3(null,N[k],O[k])});
   /* 3.0.0 : transferts d'XP réunis par identifiant (fusion de la section pd), sans faire réapparaître un transfert annulé */
@@ -155,7 +156,10 @@ async function connectDir(useExisting){
   const cur=DB||await idb.get('data');let other=f&&cur&&!sameBook(f,cur);
   if(other&&!prevDir&&!confirm(`Ce dossier contient un autre carnet.\nTon carnet actuel n'est enregistré que dans ce navigateur : il sera remplacé. Exporte-le d'abord (Exporter JSON) si tu veux le garder.\n\nOuvrir le carnet de ce dossier ?`))return;
   if(DB&&!other){clearTimeout(saveT);await idb.set('data',await payload())}
+  /* 4.5.0 : les textes de séance suivent le carnet dans son nouveau dossier */
+  let txm=0;if(DB&&!other&&!DB.demo)try{txm=await txMove(DIR||prevDir,nd)}catch(e){txm=txAll(DB).size}
   DIR=nd;LASTSEEN=null;BASE=null;NEEDPERM=false;PERMSTUCK=false;DIRLOST=false;await idb.set('dir',nd);
+  if(txm)setTimeout(()=>toast(`${txm} texte(s) de séance ne sont pas dans ce dossier : recopies-y le sous-dossier « seances » de l'ancien`,'OK',()=>{}),1200);
   if(other){await idb.set('data',null);DB=null;await setDEK(null);ENV=null;toast(LANG==='en'?`Notebook from the “${nd.name}” folder opened`:`Carnet du dossier « ${nd.name} » ouvert`)}/* i18n-ok : nom de dossier, traduit sur place */
   boot()}
 async function startFresh(){const c=await idb.get('data'),d=await idb.get('dir');
@@ -182,7 +186,8 @@ function banner(kind){const b=$('banner'),b2=$('bannerBtn2');if(!kind){b.classLi
 
 /* ---------- export / import ---------- */
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-async function exportJson(){download(`coaching-data_export_${today()}.json`,JSON.stringify(await payload(),null,1),'application/json');if(DEKK)toast('Export chiffré avec ton mot de passe actuel')}
+async function exportJson(){download(`coaching-data_export_${today()}.json`,JSON.stringify(await payload(),null,1),'application/json');const n=DB.demo?0:E().filter(e=>e.tx&&(e.tx.r||e.tx.t)).length;
+  if(n)toast(`Résumés et transcripts non compris : ils restent dans le sous-dossier « seances », à recopier avec le carnet`,'OK',()=>{});else if(DEKK)toast('Export chiffré avec ton mot de passe actuel')}
 function exportCsv(){if(DEKK&&!confirm('L\'export CSV est lisible en clair (noms, commentaires). Continuer ?'))return;
   const q=v=>`"${String(v??'').replace(/"/g,'""')}"`,M=metrics();
   /* 3.0.0 : XP gagnés, XP non répartis, XP par compétence, commentaire des Facultés commerciales */
@@ -206,6 +211,7 @@ async function openDemo(){let d;try{const r=await fetch(LANG==='en'?'carnet-demo
   if(DB&&!DB.demo){clearTimeout(saveT);await persist()}
   DIR=null;NEEDPERM=false;await idb.set('dir',null);await idb.set('data',null);await setDEK(null);ENV=null;DB=null;await importData(d);INFBOOT=true;infSplash()}
 async function importData(d){
+  if(isTx(d)){await txImport(d);return}
   if(!DB){const c=await idb.get('data'),dd=await idb.get('dir');if(c&&!dd&&!confirm("Le carnet actuel n'est enregistré que dans ce navigateur et sera remplacé. Continuer ?"))return;DIR=null;await idb.set('dir',null);await setDEK(null);ENV=null}
   if(isEnc(d)){const r=await askSecret({title:'Fichier chiffré',text:'Saisis le mot de passe de ce fichier, ou sa clé de secours.',cancelable:true,verify:(s,w)=>openEnv(d,s,w,!DEKK&&!DB)});if(!r)return;d=r.r}
   if(!d.entrees){toast('Fichier JSON non reconnu');return}

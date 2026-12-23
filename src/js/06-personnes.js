@@ -392,10 +392,10 @@ function prOpen(anchor,p,done){pkClose();const el=document.createElement('div');
  inp.onkeydown=e=>{const n=PK.items.length;if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();if(n){PK.i=(PK.i+(e.key=='ArrowDown'?1:-1)+n)%n;draw()}}
   else if(e.key=='Enter'){e.preventDefault();if(n)pick(PK.items[PK.i]);else pick(inp.value)}else if(e.key=='Escape'){e.preventDefault();e.stopPropagation();pkClose()}};
  draw();inp.focus()}
-function delPerson(p){const n=E().filter(e=>e.pid==p.id).length,en=LANG==='en';
- const msg=en?`Delete ${p.nom}?\n\n${n?`${n} entr${n>1?'ies are':'y is'} kept (your hours and statistics do not change), with no person attached.`:'No entry is linked to this person.'}\nThis cannot be undone.`
-  :`Supprimer ${p.nom} ?\n\n${n?`${n>1?`Ses ${n} saisies sont conservées`:'Sa saisie est conservée'} (tes heures et statistiques ne changent pas), sans personne associée.`:'Aucune saisie ne lui est liée.'}\nCette action est définitive.`;
- if(!confirm(msg))return;const now=new Date().toISOString();
+function delPerson(p){const tn=txPerN(p.id),n=E().filter(e=>e.pid==p.id).length,en=LANG==='en';
+ const msg=en?`Delete ${p.nom}?\n\n${n?`${n} entr${n>1?'ies are':'y is'} kept (your hours and statistics do not change), with no person attached.`:'No entry is linked to this person.'}${tn?`\nThe summaries and transcripts of ${tn} session${tn>1?'s':''} are deleted too.`:''}\nThis cannot be undone.`
+  :`Supprimer ${p.nom} ?\n\n${n?`${n>1?`Ses ${n} saisies sont conservées`:'Sa saisie est conservée'} (tes heures et statistiques ne changent pas), sans personne associée.`:'Aucune saisie ne lui est liée.'}${tn?`\nLes résumés et transcripts de ${tn} séance${tn>1?'s':''} sont effacés aussi.`:''}\nCette action est définitive.`;
+ if(!confirm(msg))return;const now=new Date().toISOString();txPerDel(DB,p.id,now);
  E().forEach(e=>{if(e.pid==p.id){e.pid=null;e.psup=true;e.maj=now}});(DB.actions||[]).forEach(a=>{if(a.pid==p.id){delete a.pid;a.maj=now}});suPerDel(DB,p.id,now);
  /* 4.3.0 : ses orientations comme professionnel disparaissent ; orientée, elle devient anonyme */
  DB.supprimes.o=DB.supprimes.o||{};DB.orient=(DB.orient||[]).filter(o=>{if(String(o.pro)===String(p.id)){DB.supprimes.o[String(o.id)]=now;return false}if(o.qui!=null&&String(o.qui)===String(p.id)){o.qui=null;o.maj=now}return true});

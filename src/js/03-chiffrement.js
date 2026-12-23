@@ -59,22 +59,26 @@ function showRecoveryKey(key){return new Promise(res=>{$('recKey').textContent=k
 /* ---------- actions de sécurité ---------- */
 async function enableEncryption(){
   const pwd=await askNewPassword('Activer le chiffrement');if(!pwd)return;
-  toast('Chiffrement en cours…');await setDEK(crypto.getRandomValues(new Uint8Array(32)));
-  const key=newRecoveryKey();ENV={cles:{mdp:await wrapWith(pwd,IT_PWD),secours:await wrapWith(normRec(key),IT_REC)}};
-  DB.prefs.autolock=DB.prefs.autolock??15;touch();clearTimeout(saveT);await persist();
-  const n=await encryptOldBackups();renderSettings();updLockBtn();
-  await showRecoveryKey(key);toast(`Chiffrement activé${n?` · ${n} sauvegarde(s) chiffrée(s)`:''}`)}
+  toast('Chiffrement en cours…');/* 4.5.0 : la clé ne sert qu'une fois ses deux enveloppes prêtes (un enregistrement pouvait tomber entre les deux et échouer) */
+  DEK=crypto.getRandomValues(new Uint8Array(32));const key=newRecoveryKey();ENV={cles:{mdp:await wrapWith(pwd,IT_PWD),secours:await wrapWith(normRec(key),IT_REC)}};await setDEK(DEK);
+  DB.prefs.autolock=DB.prefs.autolock??15;txFlag();/* 4.5.0 : si la suite est interrompue, les textes de séance sont repris au démarrage */clearTimeout(saveT);await persist();
+  const n=await encryptOldBackups(),x=await txResume();renderSettings();updLockBtn();
+  await showRecoveryKey(key);toast(`Chiffrement activé${n?` · ${n} sauvegarde(s) chiffrée(s)`:''}${x&&x.n?` · ${x.n} texte(s) de séance chiffré(s)`:''}`)}
 async function changePassword(){
   const ok=await askSecret({title:'Mot de passe actuel',text:'Confirme ton mot de passe actuel.',allowRec:false,cancelable:true,verify:s=>unwrap(s,ENV.cles.mdp)});if(!ok)return;
   const pwd=await askNewPassword('Nouveau mot de passe');if(!pwd)return;
-  ENV.cles.mdp=await wrapWith(pwd,IT_PWD);touch();toast('Mot de passe changé')}
+  ENV.cles={...ENV.cles,mdp:await wrapWith(pwd,IT_PWD)};txFlag();toast('Mot de passe changé');txResume()}
 async function newRecovery(){
   const ok=await askSecret({title:'Nouvelle clé de secours',text:'Confirme ton mot de passe. L\'ancienne clé de secours ne fonctionnera plus pour le fichier courant.',allowRec:false,cancelable:true,verify:s=>unwrap(s,ENV.cles.mdp)});if(!ok)return;
-  const key=newRecoveryKey();ENV.cles.secours=await wrapWith(normRec(key),IT_REC);touch();await showRecoveryKey(key)}
+  const key=newRecoveryKey();ENV.cles={...ENV.cles,secours:await wrapWith(normRec(key),IT_REC)};txFlag();txResume();await showRecoveryKey(key)}
 async function disableEncryption(){
   const ok=await askSecret({title:'Désactiver le chiffrement',text:'Ton fichier redeviendra lisible en clair. Les sauvegardes déjà chiffrées le restent. Confirme ton mot de passe.',allowRec:false,cancelable:true,verify:s=>unwrap(s,ENV.cles.mdp)});if(!ok)return;
-  await setDEK(null);ENV=null;touch();renderSettings();updLockBtn();toast('Chiffrement désactivé')}
-async function lock(){if(!DEKK||!DB)return;closeM(true);/* le brouillon rejoint le carnet, puis la fenêtre est vidée */clearTimeout(saveT);await persist();closeWizard();DB=null;await setDEK(null);ENV=null;$('main').style.visibility='hidden';boot()}
+  /* 4.5.0 : les textes de séance d'abord ; tant qu'un seul reste chiffré, le carnet garde sa clé */
+  if(txAll(DB).size)toast('Déchiffrement des textes de séance…');
+  try{if(!await txClearAll()){toast("Chiffrement gardé : les textes de séance n'ont pas pu être déchiffrés. Reconnecte ton dossier et recommence.");return}
+   await setDEK(null);ENV=null;delete DB.prefs.textes_reprise;touch();clearTimeout(saveT);await persist()}finally{TXPLAIN=false}
+  renderSettings();updLockBtn();toast('Chiffrement désactivé')}
+async function lock(){if(!DEKK||!DB)return;await docFlush();if(!DEKK||!DB)return;closeM(true);/* le brouillon rejoint le carnet, puis la fenêtre est vidée */clearTimeout(saveT);await persist();closeWizard();DB=null;await setDEK(null);ENV=null;$('main').style.visibility='hidden';boot()}
 function updLockBtn(){$('lockBtn').classList.toggle('hide',!DEKK)}
 $('lockBtn').onclick=lock;
 let lastAct=Date.now();['mousemove','keydown','click','scroll','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{lastAct=Date.now()},{passive:true}));
