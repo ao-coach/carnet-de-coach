@@ -3,7 +3,7 @@
    notes d'entretien (titres, séparateurs, repliables), « Préparer la séance »,
    notes de supervision libres et archives (voir aussi renderSupPrep / attachSup)
    Données : DB.suivi = [{id,k,t,pid,eid,le,st,clos?,cid?,sup?,sid?,maj}] ; k = eng | piste | amel | diff | rea | note ;
-   st = ouvert | fait | abandonne | exploree | laissee | vu | archive. Trame des accords : config.accords ;
+   st = ouvert | exploree | laissee | vu | archive (engagements : voir 07a-suivi-modele.js). Trame des accords : config.accords ;
    accords prévus pour la prochaine séance : p.accords ; accords de la séance : e.accords.
    ========================================================= */
 const SUK=['eng','piste','amel','diff','rea','note'];
@@ -13,20 +13,24 @@ const suId=()=>'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)
 const accDef=()=>typeof LANG!=='undefined'&&LANG==='en'?"Session length and end time\nConfidentiality\nGoal of the session: what do you want to leave with?\nRoles: you choose the topic, I ask the questions\nAt the end: one concrete commitment"/* i18n-ok */
  :"Durée de la séance et heure de fin\nConfidentialité\nObjectif de la séance : qu'est-ce que tu veux en repartir ?\nRôles : tu choisis le sujet, je pose les questions\nEn fin de séance : un engagement concret";/* i18n-ok */
 /* types de saisie avec suivi de séance : Séance par défaut, réglable par type (Paramètres › Suivi des séances) ; module ① */
-const SUIVI=k=>{if(!MOD('coacher')||!TM[k]?.p)return false;const v=CFG().types[k]?.suivi;return v==null?k=='session':!!v};
+const SUIVI=k=>{if(!MOD('coacher')||!TM[k]?.p)return false;const v=CFG().types[k]?.suivi;return v==null?k=='session'||k=='conversation':!!v};
 const samePid=(a,b)=>a!=null&&b!=null&&String(a)===String(b);
-const suOpen=(pid,k)=>SU().filter(x=>x.k==k&&samePid(x.pid,pid)&&x.st=='ouvert').sort((a,b)=>(a.le||'').localeCompare(b.le||'')||String(a.id).localeCompare(String(b.id)));
-const seEntries=pid=>E().filter(e=>samePid(e.pid,pid)&&SUIVI(e.type)).sort(byDate);
+const suOpen=(pid,k)=>SU().filter(x=>x.k==k&&samePid(x.pid,pid)&&suIsOpen(x)).sort((a,b)=>(a.le||'').localeCompare(b.le||'')||String(a.id).localeCompare(String(b.id)));
+const suEntries=pid=>E().filter(e=>samePid(e.pid,pid)&&SUIVI(e.type)).sort(byDate);
+/* les séances proprement dites : une conversation ne compte que si elle est cochée dans les Paramètres */
+const seEntries=pid=>suEntries(pid).filter(e=>e.type!='conversation'||CFG().types.conversation?.suivi===true);
 const accFor=pid=>{const p=pById(pid);return p&&typeof p.accords=='string'?p.accords:(CFG().accords||'')};
 /* nombre de séances passées depuis que l'élément est ouvert */
 const suRep=x=>E().filter(e=>samePid(e.pid,x.pid)&&SUIVI(e.type)&&e.date>(x.le||'')&&String(e.id)!==String(x.eid)).length;
-const SUST={eng:[['fait','Fait'],['abandonne','Abandonné']],piste:[['exploree','Explorée'],['laissee','Laissée']],amel:[['vu','Vu']]};
+const SUST={eng:[['termine','Terminé'],['abandonne','Abandonné']],piste:[['exploree','Explorée'],['laissee','Laissée']],amel:[['vu','Vu']]};
 /* suppression d'une personne : ses engagements et pistes partent (registre supprimes.s) ; tes propres notes (auto-modélisation) restent, sans personne */
 function suPerDel(D,pid,now){if(!Array.isArray(D.suivi))return;const S=D.supprimes||(D.supprimes={});S.s=S.s||{};
  D.suivi=D.suivi.filter(x=>{if(x.pid==null||String(x.pid)!==String(pid))return true;
   if(x.k=='eng'||x.k=='piste'){S.s[String(x.id)]=S.s[String(x.id)]||now||new Date().toISOString();return false}
-  x.pid=null;x.psup=true;if(now)x.maj=now;return true})}
-function suClose(x,st,e){x.st=st;x.clos=e?e.date:today();if(e)x.cid=e.id;else delete x.cid;x.maj=new Date().toISOString()}
+  x.pid=null;x.psup=true;if(now)x.maj=now;return true});
+ suPerDel44(D,pid,now)}
+function suClose(x,st,e){if(x.k=='eng'){if(e)engPut(x,e,st,'',new Date().toISOString());else{(x.j=x.j||[]).push({id:suId(),d:today(),st,c:'',maj:new Date().toISOString()});engSync(x);x.maj=new Date().toISOString()}return}
+ x.st=st;x.clos=e?e.date:today();if(e)x.cid=e.id;else delete x.cid;x.maj=new Date().toISOString()}
 
 /* ---------- notes d'entretien : conventions de texte ----------
    ---  séparateur · # ## ### titres · ▸ Titre repliable (replié), ▾ Titre (déplié), contenu = bloc indenté ·
@@ -127,9 +131,9 @@ function seAdd(k){const A=SE[k];if(A.length&&!A[A.length-1].trim()){seRender();$
 function seSave(e){if(!SUIVI(e.type)||e.pid==null||!samePid(SE.pid,e.pid))return 0;const now=new Date().toISOString(),p=pById(e.pid);let n=0;
  const acc=(SE.acc||'').replace(/\s+$/,'');if(acc.trim())e.accords=acc;
  if(p&&acc!==accFor(p.id)){p.accords=acc;p.maj=now}
- Object.entries(SE.cl).forEach(([id,st])=>{const x=SU().find(y=>String(y.id)===id);if(x&&x.st=='ouvert')suClose(x,st,e)});
+ Object.entries(SE.cl).forEach(([id,st])=>{const x=SU().find(y=>String(y.id)===id);if(x&&suIsOpen(x))suClose(x,st,e)});
  suOpen(e.pid,'amel').forEach(x=>{if(!SE.keep[x.id]&&String(x.eid)!==String(e.id))suClose(x,'vu',e)});
- const mk=(k,t,o)=>{t=String(t||'').trim();if(!t)return;SU().push({id:suId(),k,t,pid:e.pid,eid:e.id,le:e.date,st:'ouvert',...(o||{}),maj:now});n++};
+ const mk=(k,t,o)=>{t=String(t||'').trim();if(!t)return;SU().push({id:suId(),k,t,pid:e.pid,eid:e.id,le:e.date,st:k=='eng'?'nondem':'ouvert',...(o||{}),maj:now});n++};
  SE.neng.forEach(t=>mk('eng',t));SE.npis.forEach(t=>mk('piste',t));
  mk('rea',SE.rea,SE.rsup&&MOD('competences')?{sup:true}:null);mk('diff',SE.diff,SE.dsup&&MOD('competences')?{sup:true}:null);mk('amel',SE.amel);
  SE=seNew();return n}
@@ -143,7 +147,7 @@ function prepRetours(pid){const R=[];E().forEach(s=>(s.retours||[]).forEach(x=>{
   let src=null,lab='';if(x.si!=null){const it=SU().find(y=>String(y.id)===String(x.si));if(!it||!samePid(it.pid,pid))return;src=E().find(y=>String(y.id)===String(it.eid));lab=SULAB[it.k]||''}
   else{src=E().find(y=>String(y.id)===String(x.eid));if(!src||!samePid(src.pid,pid))return;const m=mById(x.mid);lab=m?.l||''}
   R.push({d:s.date,t:x.t,lab,src})}));return R.sort((a,b)=>b.d.localeCompare(a.d))}
-const SUSTL={fait:'Fait',abandonne:'Abandonné',exploree:'Explorée',laissee:'Laissée',vu:'Vu'};
+const SUSTL={nondem:'Non démarré',cours:'En cours',termine:'Terminé',abandonne:'Abandonné',exploree:'Explorée',laissee:'Laissée',vu:'Vu'};
 const SULAB={eng:'Engagement',piste:'Piste',amel:'À améliorer',diff:'Difficile',rea:'Réussite, essai, apprentissage',note:'Note libre'};
 function renderPrep(){const p=pById(PRS?.pid);if(!p){$('prsM').classList.remove('show');PRS=null;return}
  const L=seEntries(p.id),last=L[L.length-1],OE=suOpen(p.id,'eng'),OP=suOpen(p.id,'piste'),OA=suOpen(p.id,'amel'),RE=last?SU().filter(x=>x.k=='rea'&&String(x.eid)===String(last.id)):[],RT=prepRetours(p.id);
@@ -165,10 +169,10 @@ function renderPrep(){const p=pById(PRS?.pid);if(!p){$('prsM').classList.remove(
  ta.onblur=()=>renderPrep();
  B.querySelector('[data-pracc0]')?.addEventListener('click',()=>{delete p.accords;p.maj=now();touch();renderPrep()});
  B.querySelectorAll('[data-prcl]').forEach(b=>b.onclick=()=>{const x=SU().find(y=>String(y.id)===b.dataset.prcl);if(!x)return;suClose(x,b.dataset.v,null);touch();renderPrep();
-  toast('Élément clos','Annuler',()=>{x.st='ouvert';delete x.clos;delete x.cid;x.maj=now();touch();if(PRS)renderPrep()})});
+  toast('Élément clos','Annuler',()=>{if(x.k=='eng'){x.j.pop();x.st='nondem'}else x.st='ouvert';delete x.clos;delete x.cid;engSync(x);x.maj=now();touch();if(PRS)renderPrep()})});
  B.querySelectorAll('[data-pradd0]').forEach(b=>b.onclick=()=>{PRS.add=b.dataset.pradd0;renderPrep();B.querySelector('[data-pradd]')?.focus()});
  const put=k=>{const i=B.querySelector(`[data-pradd="${k}"]`),t=(i?.value||'').trim();if(!t){PRS.add=null;renderPrep();return}
-  SU().push({id:suId(),k,t,pid:p.id,eid:null,le:today(),st:'ouvert',maj:now()});touch();renderPrep();B.querySelector(`[data-pradd="${k}"]`)?.focus()};
+  SU().push({id:suId(),k,t,pid:p.id,eid:null,le:today(),st:k=='eng'?'nondem':'ouvert',maj:now()});touch();renderPrep();B.querySelector(`[data-pradd="${k}"]`)?.focus()};
  B.querySelectorAll('[data-prok]').forEach(b=>b.onclick=()=>put(b.dataset.prok));
  B.querySelectorAll('[data-pradd]').forEach(i=>i.onkeydown=ev=>{if(ev.key=='Enter'){ev.preventDefault();put(i.dataset.pradd)}if(ev.key=='Escape'){ev.preventDefault();ev.stopPropagation();PRS.add=null;renderPrep()}});
  B.querySelector('[data-prall]')?.addEventListener('click',()=>{PRS.all=!PRS.all;renderPrep()});

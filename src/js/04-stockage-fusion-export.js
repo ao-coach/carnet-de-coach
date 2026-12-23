@@ -70,7 +70,7 @@ function inPlace(o,n){
 function adoptDB(n){if(!DB){DB=n;return}inPlace(DB,n)}
 function mergeDB(A,B,base,prefA){
   const [N,O]=(A.enregistre_le||'')>=(B.enregistre_le||'')?[A,B]:[B,A],R=JSON.parse(JSON.stringify(N));
-  const sup={e:{...(O.supprimes?.e||{}),...(N.supprimes?.e||{})},a:{...(O.supprimes?.a||{}),...(N.supprimes?.a||{})},p:{...(O.supprimes?.p||{}),...(N.supprimes?.p||{})},t:{...(O.supprimes?.t||{}),...(N.supprimes?.t||{})},m:{...(O.supprimes?.m||{}),...(N.supprimes?.m||{})},i:{...(O.supprimes?.i||{}),...(N.supprimes?.i||{})},s:{...(O.supprimes?.s||{}),...(N.supprimes?.s||{})},o:{...(O.supprimes?.o||{}),...(N.supprimes?.o||{})}};R.supprimes=sup;
+  const sup={e:{...(O.supprimes?.e||{}),...(N.supprimes?.e||{})},a:{...(O.supprimes?.a||{}),...(N.supprimes?.a||{})},p:{...(O.supprimes?.p||{}),...(N.supprimes?.p||{})},t:{...(O.supprimes?.t||{}),...(N.supprimes?.t||{})},m:{...(O.supprimes?.m||{}),...(N.supprimes?.m||{})},i:{...(O.supprimes?.i||{}),...(N.supprimes?.i||{})},s:{...(O.supprimes?.s||{}),...(N.supprimes?.s||{})},o:{...(O.supprimes?.o||{}),...(N.supprimes?.o||{})},g:{...(O.supprimes?.g||{}),...(N.supprimes?.g||{})},b:{...(O.supprimes?.b||{}),...(N.supprimes?.b||{})}};R.supprimes=sup;
   const remap={},eremap={},fromO=new Set();let added=0;
   (O.personnes||[]).forEach(p=>{if(sup.p[String(p.id)])return;const q=R.personnes.find(x=>String(x.id)===String(p.id));
     if(q&&(byName(q.nom,p.nom)==0||(q.maj&&p.maj))){if((p.maj||'')>(q.maj||'')){Object.assign(q,JSON.parse(JSON.stringify(p)));fromO.add(q)}return}
@@ -95,7 +95,11 @@ function mergeDB(A,B,base,prefA){
   R.actions=mergeList(R.actions,(O.actions||[]).map(a=>({...a})),'a',(r,x)=>r.a===x.a);
   /* 4.2.0 : suivi des séances, élément par élément (le plus récent gagne) ; personnes et saisies renumérotées de l'autre copie suivies */
   {const mp=x=>{const y={...x};if(y.pid!=null&&remap[y.pid]!=null)y.pid=remap[y.pid];['eid','cid','sid'].forEach(k=>{if(y[k]!=null&&eremap[String(y[k])]!=null)y[k]=eremap[String(y[k])]});return y};
-   R.suivi=mergeList(Array.isArray(R.suivi)?R.suivi:[],(O.suivi||[]).map(mp),'s',()=>true);Object.keys(sup.p).forEach(id=>suPerDel(R,id,''))}
+   /* 4.4.0 : les journaux d'engagement s'additionnent, l'état suit la ligne la plus récente ; versions globales et brouillons, élément par élément */
+   const OS=(O.suivi||[]).map(mp).map(y=>engRemap(y,eremap)),JU=engUnion(R.suivi,OS);
+   R.suivi=mergeList(Array.isArray(R.suivi)?R.suivi:[],OS,'s',()=>true);R.suivi.forEach(x=>{const u=JU[String(x.id)];if(u){x.j=u;engSync(x)}});
+   R.globales=mergeList(Array.isArray(R.globales)?R.globales:[],(O.globales||[]).map(mp),'g',()=>true);
+   R.brouillons=mergeList(Array.isArray(R.brouillons)?R.brouillons:[],(O.brouillons||[]).map(mp).map(y=>brRemap(y,remap)),'b',()=>true);Object.keys(sup.p).forEach(id=>suPerDel(R,id,''))}
   annMerge(R,O,remap,sup,mergeList);   /* 4.3.0 : orientations */
   SECTIONS.forEach(k=>{if(A[k]===undefined&&B[k]===undefined)return;R[k]=base?m3(base[k],A[k],B[k]):prefA?m3(null,A[k],B[k]):m3(null,N[k],O[k])});
   /* 3.0.0 : transferts d'XP réunis par identifiant (fusion de la section pd), sans faire réapparaître un transfert annulé */
