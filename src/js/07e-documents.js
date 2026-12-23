@@ -7,7 +7,7 @@
 /* ---------- comparaison sans accents ni majuscules ; m = position d'origine de chaque caractère comparé ---------- */
 function pli(s){let t='';const m=[];for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);
   if(c<128){t+=c>64&&c<91?String.fromCharCode(c+32):s[i];m.push(i);continue}
-  for(const z of s[i].normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[’‘]/g,"'").replace('œ','oe').replace('æ','ae').replace(/[\u00a0\u202f]/g,' ')){t+=z;m.push(i)}}
+  for(const z of s[i].normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[’‘]/g,"'").replace('œ','oe').replace('\u00e6','ae').replace(/[\u00a0\u202f]/g,' ')){t+=z;m.push(i)}}
  m.push(s.length);return{t,m}}
 function pliFind(F,q){const R=[];let i=0;while((i=F.t.indexOf(q,i))>=0){R.push([F.m[i],F.m[i+q.length-1]+1]);i+=q.length}return R}
 
@@ -34,10 +34,10 @@ const AW='\\p{L}\\p{M}\\p{N}_',ANC=[['[Email]',`(?<![${AW}.+-])[${AW}.+-]+@[${AW
 const ANV={};{for(let i=0xC0;i<0x1F00;i++){if(i==0x250)i=0x1E00;const c=String.fromCharCode(i),b=c.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();if(b.length==1&&/[a-z]/.test(b)&&b!==c.toLowerCase())ANV[b]=(ANV[b]||'')+c}}
 const anPat=t=>[...t.trim().replace(/\s+/g,' ')].map(c=>{if(c==' ')return'\\s+';if(/['’‘]/.test(c))return"['’‘]";const b=c.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();return ANV[b]?`[${b}${ANV[b]}]`:c.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')}).join('');
 const anKey=t=>pli(String(t).trim().replace(/\s+/g,' ')).t;
-function anoT(s,L){s=String(s||'').normalize('NFC').replace(/^# Transcription brute - /,'# Transcription anonymisée - ');
+function anoT(s,L){s=String(s||'').normalize('NFC').replace(/^# Transcription brute - /,'# '+TR('Transcription anonymisée')+' - ');
  const T=(L||[]).filter(x=>x.t.trim()&&x.m.trim()).map(x=>({k:anKey(x.t.normalize('NFC')),t:x.t.trim().normalize('NFC'),m:x.m.trim()})).sort((a,b)=>b.t.length-a.t.length);
  const re=new RegExp([...ANC.map(c=>`(${c[1]})`),...(T.length?[`((?<![${AW}])(?:${T.map(x=>anPat(x.t)).join('|')})(?![${AW}]))`]:[])].join('|'),'giu');
- return s.replace(re,(m,a,b,c)=>{if(a)return ANC[0][0];if(b)return ANC[1][0];if(c)return ANC[2][0];const k=anKey(m);return(T.find(x=>x.t===m)||T.find(x=>x.k===k)||{m}).m})}
+ return s.replace(re,(m,a,b,c)=>{if(a)return ANC[0][0];if(b)return TR(ANC[1][0]);if(c)return TR(ANC[2][0]);const k=anKey(m);return(T.find(x=>x.t===m)||T.find(x=>x.k===k)||{m}).m})}
 /* mots courants qui portent souvent une majuscule sans être un nom propre */
 const ANCOM=new Set(('coach client cliente madame monsieur mme lundi mardi mercredi jeudi vendredi samedi dimanche janvier fevrier mars avril mai juin juillet aout septembre octobre novembre decembre noel '
  +'bonjour merci oui non bon alors donc voila ouais okay super bref enfin euh bah ben '
@@ -112,7 +112,7 @@ function docMake(k,p,o){const root=document.querySelector(`#ov .sfp[data-p="${p}
  root.innerHTML=`<div class="docst hide"></div><div class="docn hide"></div>
  <div class="tb tv"><input class="fin q" type="search" placeholder="Rechercher…" title="Sans tenir compte des accents ni des majuscules" autocomplete="off"><span class="n" aria-live="polite"></span><button type="button" class="btn2 up" aria-label="Occurrence précédente">↑</button><button type="button" class="btn2 dn" aria-label="Occurrence suivante">↓</button>${o.tr?'<div class="tps"><div class="rail"><input type="range" min="0" step="1" aria-label="Position dans la séance"><div class="reps" data-noi18n></div></div><output data-noi18n></output></div>':'<span style="flex:1"></span>'}<button type="button" class="btn2 mod">Modifier</button><button type="button" class="btn2 ano0">Anonymiser</button></div>
  <div class="tb te hide"><span class="hint">${o.aide}</span><span style="flex:1"></span><button type="button" class="btn2 no">Annuler</button><button type="button" class="save ok">${o.ok}</button></div>
- <div class="trw">${o.tr?'<div class="tr vue" tabindex="0" data-noi18n></div><textarea class="tr sai hide" aria-label="Transcript" placeholder="Colle ici le transcript…" spellcheck="false"></textarea>':'<div class="bloc"><div class="bt hide"><b>Résumé</b><span class="r"><span class="outils"></span></span></div><div class="vue" aria-label="Résumé"></div></div>'}
+ <div class="trw">${o.tr?'<div class="tr vue" tabindex="0" data-noi18n></div><textarea class="tr sai hide" aria-label="Transcript" placeholder="Colle ici le transcript…" spellcheck="false"></textarea>':'<div class="bloc"><div class="bt hide"><b>Résumé</b><span class="r"><span class="outils"></span></span></div><div class="vue" aria-label="'+TR('Résumé')+'" data-noi18n></div></div>'}
  <div class="ano hide"><b>Anonymiser</b><div class="hint anh"></div><div class="ter"></div><button type="button" class="lk plus">+ Ajouter un terme</button><div class="lab" style="margin:14px 0 5px">À vérifier <span class="lab0">· noms propres peut-être oubliés, clique pour les masquer</span></div><div class="susp"></div><div class="anb"><button type="button" class="btn2 cop">Copier</button><button type="button" class="btn2 sav">Enregistrer sous…</button></div></div></div>`;
  const vue=q('.vue'),sai=q('.sai');
  if(o.tr)sai.oninput=docTouch;else{edSetup(vue,{ph:'Colle ou écris le résumé ici…',onChange:()=>{if(D.edit)docTouch()}});edBar(q('.outils'),vue)}
@@ -175,7 +175,7 @@ function docMake(k,p,o){const root=document.querySelector(`#ov .sfp[data-p="${p}
   if(o.tr&&!D.edit){if(!TP.length||TP.every(t=>!t.y)){TP=[];rail()}suit()}};
  D.wipe=()=>{clearTimeout(qT);clearTimeout(rT);D.edit=D.anon=D.drawn=D.busy=false;D.bk=false;D.fl='';U=[];H=[];TO=[];TP=[];dur=0;qi=0;if(o.tr){vue.innerHTML='';sai.value=''}else vue.edLoad('');q('.q').value='';q('.n').textContent='';q('.ter').innerHTML=q('.susp').innerHTML=q('.docst').innerHTML='';q('.ano').classList.add('hide');q('.ano0').textContent='Anonymiser';vue.scrollTop=0};
  D.note=()=>{const m=[],n=q('.docn');if(DX&&DX.st=='ok'){if(D.edit&&D.bk)m.push(D.bk=='x'?'Modifications non enregistrées reprises. Ce texte a aussi changé ailleurs depuis : compare avant d\'enregistrer.':'Texte non enregistré repris.');
-   if(DX.werr&&D.edit)m.push(`${txSay(DX.werr)}. Ton texte est encore à l'écran : copie-le avant de fermer.`);if(DX.note)m.push(DX.note);if(D.edit&&txState()=='demo')m.push('Carnet de démonstration : ce que tu écris ici n\'est pas gardé.')}
+   if(DX.werr&&D.edit)m.push(TR(txSay(DX.werr))+'. '+TR('Ton texte est encore à l\'écran : copie-le avant de fermer.'));if(DX.note)m.push(DX.note);if(D.edit&&txState()=='demo')m.push('Carnet de démonstration : ce que tu écris ici n\'est pas gardé.')}
   n.classList.toggle('hide',!m.length);n.innerHTML=m.map(x=>`<span>${x}</span>`).join('')};
  return DOCS[k]=D}
 const docsDraw=()=>{Object.values(DOCS).forEach(o=>{if(SF&&SF.tab==o.p)o.draw()})},docsNote=()=>Object.values(DOCS).forEach(o=>o.note());
