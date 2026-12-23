@@ -136,7 +136,8 @@ function sfMsg(){const M=[],b=brGet(SF.dr);
  m.querySelectorAll('[data-brr]').forEach(x=>x.onclick=()=>{const b=brGet(x.dataset.brr);if(b)sfOpen('new',{dr:b})});
  m.querySelectorAll('[data-brx]').forEach(x=>x.onclick=()=>askBox({t:'Effacer ce brouillon ?',h:'Ce que tu y avais écrit sera perdu.',ok:'Effacer',no:'Garder'},()=>{txDrop(DB,brGet(x.dataset.brx)?.d?.tx);brDel(x.dataset.brx);touch();if(SF)sfMsg()}))}
 const isoDay=s=>{const d=new Date(s);return isNaN(d)?String(s).slice(0,10):`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
-function sfTab(p){SF.tab=p;sfRender()}
+/* sur téléphone, la rangée d'onglets défile : l'onglet ouvert reste visible */
+function sfTab(p){SF.tab=p;sfRender();const n=$('sfTabs'),b=n.querySelector('.on');if(b)n.scrollLeft=b.offsetLeft-n.offsetLeft-(n.clientWidth-b.offsetWidth)/2}
 function sfRender(){if(!SF)return;sfHead();sfMsg();const x=SFTABS.find(x=>x.p==SF.tab);if(x)x.draw()}
 /* va à l'onglet d'un champ à corriger */
 const sfNeed=(p,sel)=>{if(SFTABS.find(x=>x.p==p&&x.on()))SF.tab=p;else SF.tab=SFTABS.find(x=>x.on()).p;sfRender();const i=sel&&$('ov').querySelector(sel);if(i)i.focus()};
