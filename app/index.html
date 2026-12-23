@@ -5280,7 +5280,7 @@ document.addEventListener('selectionchange',()=>{const n=getSelection().anchorNo
    Ajouter un onglet (4.5.0) : une ligne dans SFTABS, une <section class="sfp" data-p="p4"> et sa fonction de rendu.
    ========================================================= */
 const SFTX=['acc','focus','plan','chg'],AMK=[['rea','Réussite, essai, apprentissage',"Ce qui s'est bien passé, ce que j'ai testé, ce que j'ai appris et veux retenir…"],['diff','Ce qui a été difficile','Où je me suis senti en difficulté…'],['amel','À améliorer la prochaine fois','Ce que je ferai autrement à la prochaine séance…']];
-const sfBlank=(type,dur)=>({type:type||'session',date:today(),dur:dur||60,pid:null,psup:false,com:'',notes:'',cr:false,syn:false,eur:'',seances:'',cdur:3,statut:'attente',non:false,gratuit:false,cout:'',join:true,
+const sfBlank=(type,dur)=>({type:type||'session',date:today(),dur:dur??60,pid:null,psup:false,com:'',notes:'',cr:false,syn:false,eur:'',seances:'',cdur:3,statut:'attente',non:false,gratuit:false,cout:'',join:true,
  xp:{},pa:{},rem:{},fcom:'',ret:[],pers:{},foc:{},neng:[],npis:[],pend:{eng:'',pis:''},quiMoi:false,rea:[{t:'',sup:false}],diff:[{t:'',sup:true}],amel:[{t:''}],del:[]});
 const S=sfBlank();let SF=null,NEWP=[],MREC=[],SFT=null,SFLAST='session';
 const J1=x=>JSON.parse(JSON.stringify(x)),sfKey=pid=>pid==null?'':String(pid),flat1=t=>String(t||'').replace(/\s*\n+\s*/g,' ').trim();
@@ -5385,7 +5385,7 @@ function sfPid(pid){if(sfKey(pid)===sfKey(S.pid)&&!(S.psup&&pid==null))return;co
 function sfHead(){const t=TM[S.type]||{l:S.type},pr=SF.mode=='prep',n=S.pid!=null?pname(S.pid):'',N=S.type=='session'&&S.pid!=null?E().filter(e=>e.type=='session'&&samePid(e.pid,S.pid)&&(!SF.e||String(e.id)!==String(SF.e.id))&&(e.date<S.date||(e.date===S.date&&(!SF.e||+e.id<+SF.e.id)))).length+1:0;
  const nth=N?(N==1?'1re séance':`${N}e séance`):'';
  $('sfT').textContent=pr?'Préparer la séance':n?`${t.l} avec ${n}`:t.l;
- $('sfS').innerHTML=(pr?[`<span data-noi18n>${esc(n)}</span>`,nth&&`<span>${nth}</span>`,'<span>ne compte pas encore dans tes heures</span>']:[`<span>${dLong(S.date)}</span>`,`<span>${fmtD(+S.dur)}</span>`,nth&&`<span>${nth}</span>`]).filter(Boolean).join(' · ');
+ $('sfS').innerHTML=(pr?[`<span data-noi18n>${esc(n)}</span>`,nth&&`<span>${nth}</span>`,'<span>ne compte pas encore dans tes heures</span>']:[`<span>${dLong(S.date)}</span>`,+S.dur>0&&`<span>${fmtD(+S.dur)}</span>`,nth&&`<span>${nth}</span>`]).filter(Boolean).join(' · ');
  const L=SFTABS.filter(x=>x.on());if(!L.some(x=>x.p==SF.tab))SF.tab=SF.tab=='p3'&&!pr?'p1':L[0].p;
  $('sfTabs').classList.toggle('hide',L.length<2);$('sfTabs').innerHTML=L.map(x=>`<button type="button" role="tab" id="sfTab_${x.p}" data-tab="${x.p}" aria-selected="${x.p==SF.tab}" tabindex="${x.p==SF.tab?0:-1}" class="${x.p==SF.tab?'on':''}">${SFTABS.indexOf(x)+1} · ${x.l}</button>`).join('');
  $('sfTabs').querySelectorAll('[data-tab]').forEach((b,i,A)=>{b.onclick=()=>sfTab(b.dataset.tab);b.onkeydown=ev=>{const d=ev.key=='ArrowRight'?1:ev.key=='ArrowLeft'?-1:0;if(d){ev.preventDefault();sfTab(L[(i+d+L.length)%L.length].p);$('sfTabs').querySelector('.on').focus()}}});
@@ -5547,7 +5547,7 @@ function xpOverAsk(e){if(!MOD('competences')||xpLeft(e)>=0)return;const B=xpBudg
 /* ---------- enregistrer ---------- */
 /* ce qui manque : {m: message, p: onglet, sel: champ} */
 function sfCheck(){const p3=SFTABS[2].on()?'p3':'p1';
- if(!S.date)return{m:'Indique la date de la saisie',p:'p1',sel:'#fDate'};if(!(+S.dur>0))return{m:'Indique la durée de la saisie',p:'p1',sel:'#mDurX'};
+ if(!S.date)return{m:'Indique la date de la saisie',p:'p1',sel:'#fDate'};/* une invitation peut rester sans durée (0) */if(S.dur!=null&&!(+S.dur>=0))return{m:'Indique la durée de la saisie',p:'p1',sel:'#mDurX'};
  if(pReq(S.type)&&S.pid==null&&!S.psup)return{m:'Choisis la personne : elle est obligatoire pour ce type de saisie',p:'p1',sel:'#mPQ'};
  const o=sfOver();if(o&&(SF.mode=='edit'||!isCom(S.type)))return{m:`Retire ${o.n} XP de la répartition : la saisie n'en rapporte que ${o.B}`,p:p3};
  /* commentaire des Facultés commerciales : obligatoire ; sur une ancienne saisie, seulement si l'on change leurs XP ou efface le commentaire */
@@ -5565,7 +5565,7 @@ function sfCommit(){const now=new Date().toISOString(),t=TM[S.type]||{},P=sfP(),
   E().push(e)}
  else{/* seulement ce qui a changé, pour ne rien ajouter aux anciennes saisies */
   const I=JSON.parse(SF.init),ch=k=>JSON.stringify(S[k]??null)!==JSON.stringify(I[k]??null),put=(k,v)=>{if((e[k]??null)!==(v??null))e[k]=v},flag=(k,v)=>{if(v)e[k]=true;else delete e[k]};
-  put('date',S.date);put('type',S.type);put('dur',+S.dur);if((S.pid??null)!==(e.pid??null)&&(ch('pid')||S.pid!=null)){e.pid=S.pid;if(S.pid!=null)delete e.psup}
+  put('date',S.date);put('type',S.type);if(ch('dur'))put('dur',+S.dur);if((S.pid??null)!==(e.pid??null)&&(ch('pid')||S.pid!=null)){e.pid=S.pid;if(S.pid!=null)delete e.psup}
   if(t.cr){if(!!e.cr!==!!S.cr)e.cr=!!S.cr;if(!!e.syn!==!!S.syn)e.syn=!!S.syn}if((e.com||'')!==S.com)e.com=S.com;
   if(S.type=='proposition'){put('statut',S.statut);put('eur',S.eur===''?null:+S.eur);put('engagement_mois',+S.cdur||3);put('seances',S.seances===''?null:+S.seances)}
   if(S.type=='invitation')flag('non',S.non);if(S.type=='supervision'&&AC){flag('gratuit',S.gratuit);put('cout',S.gratuit?0:S.cout===''?null:+S.cout)}
