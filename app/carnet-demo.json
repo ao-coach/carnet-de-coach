@@ -4343,7 +4343,8 @@
     "m3": 12,
     "m1": 3,
     "m2": 3
-   }
+   },
+   "chg": "« J'ai dit non à une réunion du mercredi, et rien ne s'est écroulé. »"
   },
   {
    "id": 252,
@@ -4554,7 +4555,22 @@
     "m5": 4,
     "m4": 5
    },
-   "accords": "Durée de la séance et heure de fin\nConfidentialité\nObjectif de la séance : qu'est-ce que tu veux en repartir ?\nRôles : tu choisis le sujet, je pose les questions\nEn fin de séance : un engagement concret\nContrat de 8 séances : il en reste une, on prépare la suite"
+   "accords": "Durée de la séance et heure de fin\nConfidentialité\nObjectif de la séance : qu'est-ce que tu veux en repartir ?\nRôles : tu choisis le sujet, je pose les questions\nEn fin de séance : un engagement concret\nContrat de 8 séances : il en reste une, on prépare la suite",
+   "chg": "Elle prend la parole en premier dans une réunion sur deux.",
+   "focus": "- Moins reformuler, plus questionner\n- Rester dans son rythme",
+   "plan": "Revenir sur le journal des réunions\nPréparer l'entretien avec le N+1",
+   "foc": [
+    {
+     "t": "Moins reformuler, plus questionner",
+     "r": 2,
+     "c": "Trois questions de suite sans reformuler"
+    },
+    {
+     "t": "Rester dans son rythme",
+     "r": 1,
+     "c": "J'ai accéléré à la fin"
+    }
+   ]
   },
   {
    "id": 246,
@@ -5473,7 +5489,16 @@
    "pid": 9,
    "eid": 241,
    "le": "2026-09-26",
-   "st": "fait",
+   "st": "termine",
+   "j": [
+    {
+     "eid": 243,
+     "d": "2026-10-13",
+     "st": "termine",
+     "c": "Tenu dix jours : elle se tait surtout quand son N+1 est là",
+     "maj": "2026-10-13T18:00:00.000Z"
+    }
+   ],
    "clos": "2026-10-13",
    "cid": 243,
    "maj": "2026-09-26T18:00:00.000Z"
@@ -5485,7 +5510,16 @@
    "pid": 9,
    "eid": 243,
    "le": "2026-10-13",
-   "st": "ouvert",
+   "st": "cours",
+   "j": [
+    {
+     "eid": 245,
+     "d": "2026-10-26",
+     "st": "cours",
+     "c": "Mail envoyé, pas encore de réponse",
+     "maj": "2026-10-26T18:00:00.000Z"
+    }
+   ],
    "maj": "2026-10-13T18:00:00.000Z"
   },
   {
@@ -5495,7 +5529,20 @@
    "pid": 9,
    "eid": 245,
    "le": "2026-10-26",
-   "st": "ouvert",
+   "st": "nondem",
+   "j": [],
+   "maj": "2026-10-26T18:00:00.000Z"
+  },
+  {
+   "id": "demo-e4",
+   "k": "eng",
+   "t": "Lui envoyer la fiche « Demander un entretien »",
+   "pid": 9,
+   "eid": 245,
+   "le": "2026-10-26",
+   "st": "nondem",
+   "moi": true,
+   "j": [],
    "maj": "2026-10-26T18:00:00.000Z"
   },
   {
@@ -5603,7 +5650,8 @@
    "pid": 1,
    "eid": 176,
    "le": "2026-06-09",
-   "st": "ouvert",
+   "st": "nondem",
+   "j": [],
    "maj": "2026-06-09T18:00:00.000Z"
   }
  ],
@@ -5706,6 +5754,24 @@
    "lib": "S. B.",
    "th": "Prise de poste",
    "com": "Un directeur d'usine"
+  }
+ ],
+ "globales": [
+  {
+   "id": "demo-g1",
+   "pid": 9,
+   "eid": 243,
+   "d": "2026-10-13",
+   "t": "# Fil rouge\nÊtre entendue sans devoir tout porter.\n\n## Croyances\n- « Si je ne le fais pas, personne ne le fera »",
+   "maj": "2026-10-13T18:00:00.000Z"
+  },
+  {
+   "id": "demo-g2",
+   "pid": 9,
+   "eid": 245,
+   "d": "2026-10-26",
+   "t": "# Fil rouge\nÊtre entendue sans devoir tout porter.\n\n## Croyances\n- « Si je ne le fais pas, personne ne le fera »\n- « Je dois tout porter »\n\n▸ ## Ses mots\n  - « ça me serre » : quand elle se tait\n  - « je respire » : quand elle a posé une limite\n---\n**Ressource** : ses mercredis protégés",
+   "maj": "2026-10-26T18:00:00.000Z"
   }
  ]
 }

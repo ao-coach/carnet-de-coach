@@ -62,7 +62,7 @@ const SECTAB={infos:'p1',k:'p1',notes:'p2',se:'p2',xp:'p3'};
 function openPdEdit(id,sec){const e=E().find(x=>String(x.id)===String(id));if(!e)return;sfOpen('edit',{e,tab:SECTAB[sec||'notes']||'p2',dr:brLast(b=>b.k=='edit'&&String(b.eid)===String(id))})}
 function openPrep(pid){const p=pById(pid);if(!p)return;qFlag('prep');const L=suEntries(p.id),l=L[L.length-1];sfOpen('prep',{dr:prepOfP(p.id),pid:p.id,type:l?l.type:'session'})}
 function sfAfter(){if(PFID!=null&&$('pfM').classList.contains('show'))renderFiche();if(!$('today').classList.contains('hide'))renderToday()}
-function sfHide(){pkClose();clearTimeout(SFT);$('ov').classList.remove('show');$('verM').classList.remove('show');SF=null;sfSet(sfBlank());/* rien ne reste à l'écran après la fermeture */
+function sfHide(){pkClose();sfStop();$('ov').classList.remove('show');$('verM').classList.remove('show');SF=null;sfSet(sfBlank());/* rien ne reste à l'écran après la fermeture */
  Object.values(ED).forEach(x=>x.edLoad(''));['mCom','sfTh2'].forEach(i=>$(i).value='');['debB','lEngC','lEngN','lPis','verB','mRet','mPDin','mPropB'].forEach(i=>$(i).innerHTML='');document.querySelectorAll('#ov .ref').forEach(r=>r.innerHTML='')}
 function closeM(quiet){if(!SF){$('ov').classList.remove('show');return}
  if(READONLY&&sfDirty()&&quiet!==true){askBox({t:'Quitter sans enregistrer ?',h:'Le carnet est en lecture seule : ce que tu as écrit ici sera perdu.',ok:'Quitter sans enregistrer',no:'Revenir à la fiche'},sfHide);return}
@@ -73,9 +73,11 @@ function closeM(quiet){if(!SF){$('ov').classList.remove('show');return}
 function sfDirty(){if(!SF)return false;if(SF.mode=='edit')return JSON.stringify(sfData())!==SF.init;
  if(Object.entries(S.pers).some(([k,P])=>JSON.stringify(P)!==SF.base[k]))return true;if(SF.mode=='prep')return !!SF.dr;
  const z=sfData();['type','date','dur','pid','psup','pers'].forEach(k=>delete z[k]);return JSON.stringify(z)!==SF.blank}
-function sfTouch(){if(!SF)return;clearTimeout(SFT);SFT=setTimeout(()=>{sfFlush();sfFoot()},1200)}
+const sfStop=()=>{clearTimeout(SFT);SFT=null};
+/* au plus une écriture toutes les 8 s pendant la frappe : le fichier du carnet n'est pas réécrit (ni resynchronisé) à chaque pause */
+function sfTouch(){if(!SF||SFT)return;SFT=setTimeout(()=>{SFT=null;if(!SF)return;sfFlush();SF.lf=Date.now();sfFoot()},Math.max(1200,(SF.lf||0)+8000-Date.now()))}
 /* écrit le brouillon dans le carnet (enregistrement normal, chiffré avec lui) ; rend vrai si quelque chose a été écrit */
-function sfFlush(){clearTimeout(SFT);if(!SF||!DB||READONLY)return false;
+function sfFlush(){sfStop();if(!SF||!DB||READONLY)return false;
  if(!sfDirty()){if(!SF.dr)return false;brDel(SF.dr);SF.dr=null;touch();return true}
  const d=sfData(),b=brGet(SF.dr),now=new Date().toISOString();if(b&&JSON.stringify(b.d)===JSON.stringify(d))return false;
  const v={k:SF.mode,pid:S.pid,eid:SF.e?SF.e.id:null,type:S.type,maj:now,d,...(SF.e?{em:SF.e.maj||''}:{})};
@@ -217,8 +219,8 @@ function engAddB(b,k,add){const i=b.querySelector('[data-add]');b.querySelectorA
  i.oninput=()=>{if(k!='engP'){S.pend[k]=i.value;sfTouch()}};i.onkeydown=ev=>{if(ev.key!='Enter'||ev.isComposing)return;ev.preventDefault();const t=i.value.trim();if(!t)return;if(k!='engP')S.pend[k]='';add(t);b.querySelector('[data-add]').focus();sfTouch()};
  if(k=='engP')i.onblur=()=>{const t=i.value.trim();if(t&&SF){i.value='';setTimeout(()=>{if(SF)add(t)},150)}}}
 /* engagements et pistes nés dans cette saisie : texte modifiable, « Retirer » */
-const newRow=(x,i,k)=>`<div class="it"><input class="itx" data-ni="${i}" value="${esc(x.t)}" aria-label="${k=='eng'?'Engagement':'Piste'}">${x.moi?'<span class="moi">Moi</span>':''}<button type="button" class="lk" data-nx="${i}">Retirer</button></div>`;
-function newBind(b,A,re){b.querySelectorAll('[data-ni]').forEach(i=>i.oninput=()=>{A[+i.dataset.ni].t=i.value;sfTouch()});b.querySelectorAll('[data-nx]').forEach(z=>z.onclick=()=>{const x=A.splice(+z.dataset.nx,1)[0];if(x&&x.id!=null)S.del.push(x.id);re();sfTouch()})}
+const newRow=(x,i,k)=>`<div class="it"><textarea class="itx" rows="1" data-ni="${i}" aria-label="${k=='eng'?'Engagement':'Piste'}">${esc(x.t)}</textarea>${x.moi?'<span class="moi">Moi</span>':''}<button type="button" class="lk" data-nx="${i}">Retirer</button></div>`;
+function newBind(b,A,re){b.querySelectorAll('[data-ni]').forEach(i=>{i.oninput=()=>{A[+i.dataset.ni].t=i.value;sfTouch()};i.onkeydown=ev=>{if(ev.key=='Enter'&&!ev.isComposing){ev.preventDefault();i.blur()}}});b.querySelectorAll('[data-nx]').forEach(z=>z.onclick=()=>{const x=A.splice(+z.dataset.nx,1)[0];if(x&&x.id!=null)S.del.push(x.id);re();sfTouch()})}
 function sfEngN(){const b=$('lEngN');b.innerHTML=S.neng.map((x,i)=>newRow(x,i,'eng')).join('')+engAddH('eng','+ Un engagement, puis Entrée');newBind(b,S.neng,sfEngN);engAddB(b,'eng',t=>{S.neng.push({t,moi:S.quiMoi});sfEngN()})}
 const sfPisL=()=>{const eid=SF.e?String(SF.e.id):null;return SU().filter(x=>x.k=='piste'&&samePid(x.pid,S.pid)&&String(x.eid)!==eid&&(x.le||'')<=S.date&&(x.st=='ouvert'||(eid!=null&&String(x.cid)===eid))).sort((a,b)=>(a.le||'').localeCompare(b.le||''))};
 const pisSt=x=>{const v=sfP().pj[x.id];return v!=null?v:x.st=='ouvert'?'':x.st},pisSeg=x=>SUST.piste.map(([v,l])=>`<button type="button" data-ps="${esc(x.id)}" data-v="${v}" class="${pisSt(x)==v?'on':''}" aria-pressed="${pisSt(x)==v}">${l}</button>`).join('');
@@ -321,7 +323,7 @@ function sfCommit(){const now=new Date().toISOString(),t=TM[S.type]||{},P=sfP(),
  brDel(SF.dr);if(isNew&&P.prep!=null)brDel(P.prep);return{e,isNew}}
 $('mSave').onclick=()=>{if(!SF)return;if(SF.mode=='prep'){closeM();return}if(READONLY){toast('Lecture seule : cette version de l\'application est périmée. Recharge-la (Ctrl+F5).');return}
  const k=sfCheck();if(k){toast(k.m);sfNeed(k.p,k.sel);return}
- clearTimeout(SFT);const join=S.join,{e,isNew}=sfCommit();let n=0;if(isNew&&e.type=='supervision'&&MOD('competences')&&join&&supPool().length)n=attachSup(e);
+ sfStop();const join=S.join,{e,isNew}=sfCommit();let n=0;if(isNew&&e.type=='supervision'&&MOD('competences')&&join&&supPool().length)n=attachSup(e);
  if(isNew)SFLAST=e.type;sfHide();touch();renderAll();sfAfter();if($('xpqM').classList.contains('show'))renderXpQ();
  toast(isNew?`${TM[e.type].l}${e.dur?' · '+fmtD(e.dur):''} enregistrée${n?` · ${n} remarque${n>1?'s':''} jointe${n>1?'s':''}`:''}`:'Saisie mise à jour')};
 $('sfGo').onclick=()=>{const p=S.pid,t=S.type;closeM(true);if($('pfM').classList.contains('show'))closeFiche();openM(t,p);SF.tab='p2';sfRender();toast(sfP().prep!=null?'Ta préparation est reprise dans la saisie':'Saisie commencée')};

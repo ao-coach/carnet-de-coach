@@ -4343,7 +4343,8 @@
     "m3": 12,
     "m1": 3,
     "m2": 3
-   }
+   },
+   "chg": "“I said no to a Wednesday meeting, and nothing fell apart.”"
   },
   {
    "id": 252,
@@ -4554,7 +4555,22 @@
     "m5": 4,
     "m4": 5
    },
-   "accords": "Session length and end time\nConfidentiality\nGoal of the session: what do you want to leave with?\nRoles: you choose the topic, I ask the questions\nAt the end: one concrete commitment\n8-session contract: one left, let's prepare what comes next"
+   "accords": "Session length and end time\nConfidentiality\nGoal of the session: what do you want to leave with?\nRoles: you choose the topic, I ask the questions\nAt the end: one concrete commitment\n8-session contract: one left, let's prepare what comes next",
+   "chg": "She now speaks first in one meeting out of two.",
+   "focus": "- Reframe less, ask more\n- Stay at her pace",
+   "plan": "Go back over the meeting log\nPrepare the conversation with her manager",
+   "foc": [
+    {
+     "t": "Reframe less, ask more",
+     "r": 2,
+     "c": "Three questions in a row without reframing"
+    },
+    {
+     "t": "Stay at her pace",
+     "r": 1,
+     "c": "I sped up at the end"
+    }
+   ]
   },
   {
    "id": 246,
@@ -5474,7 +5490,16 @@
    "pid": 9,
    "eid": 241,
    "le": "2026-09-26",
-   "st": "fait",
+   "st": "termine",
+   "j": [
+    {
+     "eid": 243,
+     "d": "2026-10-13",
+     "st": "termine",
+     "c": "Kept for ten days: she mostly goes silent when her manager is there",
+     "maj": "2026-10-13T18:00:00.000Z"
+    }
+   ],
    "clos": "2026-10-13",
    "cid": 243,
    "maj": "2026-09-26T18:00:00.000Z"
@@ -5486,7 +5511,16 @@
    "pid": 9,
    "eid": 243,
    "le": "2026-10-13",
-   "st": "ouvert",
+   "st": "cours",
+   "j": [
+    {
+     "eid": 245,
+     "d": "2026-10-26",
+     "st": "cours",
+     "c": "Email sent, no answer yet",
+     "maj": "2026-10-26T18:00:00.000Z"
+    }
+   ],
    "maj": "2026-10-13T18:00:00.000Z"
   },
   {
@@ -5496,7 +5530,20 @@
    "pid": 9,
    "eid": 245,
    "le": "2026-10-26",
-   "st": "ouvert",
+   "st": "nondem",
+   "j": [],
+   "maj": "2026-10-26T18:00:00.000Z"
+  },
+  {
+   "id": "demo-e4",
+   "k": "eng",
+   "t": "Send her the “Asking for a one-to-one” sheet",
+   "pid": 9,
+   "eid": 245,
+   "le": "2026-10-26",
+   "st": "nondem",
+   "moi": true,
+   "j": [],
    "maj": "2026-10-26T18:00:00.000Z"
   },
   {
@@ -5604,7 +5651,8 @@
    "pid": 1,
    "eid": 176,
    "le": "2026-06-09",
-   "st": "ouvert",
+   "st": "nondem",
+   "j": [],
    "maj": "2026-06-09T18:00:00.000Z"
   }
  ],
@@ -5707,6 +5755,24 @@
    "lib": "S. B.",
    "th": "New role",
    "com": "A plant director"
+  }
+ ],
+ "globales": [
+  {
+   "id": "demo-g1",
+   "pid": 9,
+   "eid": 243,
+   "d": "2026-10-13",
+   "t": "# Common thread\nBeing heard without having to carry everything.\n\n## Beliefs\n- “If I don't do it, nobody will”",
+   "maj": "2026-10-13T18:00:00.000Z"
+  },
+  {
+   "id": "demo-g2",
+   "pid": 9,
+   "eid": 245,
+   "d": "2026-10-26",
+   "t": "# Common thread\nBeing heard without having to carry everything.\n\n## Beliefs\n- “If I don't do it, nobody will”\n- “I have to carry everything”\n\n▸ ## Her words\n  - “it tightens”: when she stays silent\n  - “I can breathe”: when she has set a boundary\n---\n**Resource**: her protected Wednesdays",
+   "maj": "2026-10-26T18:00:00.000Z"
   }
  ]
 }
