@@ -45,7 +45,7 @@ QUALITE = 80
 #       scale : échelle de l'image (2 = deux fois plus de pixels, pour un élément petit affiché en grand)
 CAPTURES = {
     "dash":     dict(shot="dash", vw=1392, vh=758, sel="main", w=1300, h=758),
-    "log":      dict(shot="log", vw=1300, vh=1000, sel="#ov .modal", w=None, h=610),
+    "log":      dict(shot="log", vw=920, vh=720, sel="#ov .modal", w=None, h=700),
     "coach":    dict(shot="coach", vw=1300, vh=1100, sel="#coFiche", w=1200, h=1012),
     "practice": dict(shot="practice", vw=1300, vh=900, sel="#pd > .card", w=1100, h=None, hmax=700),
     "pipeline": dict(shot="pipeline", vw=1392, vh=900, sel="#ppPipe", w=900, h=491, fit=False),

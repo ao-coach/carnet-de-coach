@@ -3,6 +3,11 @@
    À chaque publication : APP_VERSION +1, mettre à jour APP_SEMVER, et ajouter une entrée ici (v = APP_VERSION, s = APP_SEMVER).
    ========================================================= */
 const NEWS=[
+ {v:71,s:'4.4.0',d:'23 décembre 2026',items:[
+  {t:"Une saisie en onglets",p:"Saisie, Notes, Débrief : tout est dans une seule fenêtre, pour créer, corriger ou préparer. Dans Notes, trois temps : avant (accords, focus, plan, engagements en cours, ce qui a changé), pendant (la modélisation), après (engagements pris et pistes à explorer)."},
+  {t:"Des notes mises en forme pendant que tu écris",p:"« # » puis espace fait un titre, « > » un repliable, « --- » un séparateur, et le résultat s'affiche aussitôt : plus d'aperçu à ouvrir. Tes anciennes notes restent telles quelles. Un brouillon se garde tout seul dans ton carnet, chiffré avec lui."},
+  {t:"Une modélisation globale par personne",p:"À côté des notes de la séance, un texte qui suit la personne d'une séance à l'autre. Chaque séance garde sa version : « Versions » permet de la relire ou de la reprendre."},
+  {t:"Des engagements suivis et un retour sur tes focus",p:"Un engagement est non démarré, en cours, terminé ou abandonné, avec ce qui s'est passé à chaque séance. Il peut aussi être le tien. Dans Débrief, tu dis si tes focus ont été tenus ; « Ce qui a changé » se copie depuis la fiche pour préparer un bilan."}]},
  {v:69,s:'4.3.0',d:'16 décembre 2026',items:[
   {t:"Un annuaire des professionnels",p:"Dans la fiche d'une personne, l'onglet Pro : ses métiers, ses approches, ses thématiques et tes affinités. Relations › Personnes › Annuaire retrouve vers qui orienter, par thématique, approche ou métier ; depuis la fiche d'un client, « Vers qui orienter ? » coche ses problématiques."},
   {t:"Des orientations comptées",p:"Note chaque personne que tu orientes vers un professionnel, et celles qu'il t'envoie : datées, comptées dans les deux sens, visibles dans la frise des fiches et dans l'indicateur « Orientations »."},

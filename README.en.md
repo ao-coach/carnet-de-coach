@@ -167,7 +167,7 @@ In **Essentials** (the former simple mode):
 - **Tabs**: Activity (the main screen), My entries, People, Settings, About.
 - **Entry form**: types are shown one below the other, with their meaning (“I invited someone to experience coaching”…), then your other types. What remains: length, person, “What came up”, meeting notes and follow-up (notes sent, summary). A proposal keeps its amount and commitment length.
 - **Activity**: the time-spent-per-month chart and your 3 main indicators (excluding practice XP, goals and costs).
-- **Entry card**: without XP or supervision costs.
+- **Notes**: a single area. Editing an entry: without XP or supervision costs.
 - **People**: Pipeline view only, with “To follow up” above. The profile has no closeness, invested XP, audience or topic.
 - **Settings**: My notebook, your name, your logo and a suggested palette; security, storage, sharing and getting started.
 
@@ -209,16 +209,19 @@ This is the everyday gesture: after each meeting, click **“+ Log time”**, to
   - “+ Create”, at the bottom of the list, followed by the name you typed, creates a new person.
   - It is **required** for a meeting, an invitation, a conversation, a proposal, a session or a debrief; optional for a supervision and for the types you add. The setting can be changed type by type (see [Settings](#13-settings--menu), “Person” column).
 - **What came up.** One line: theme, insight, pattern spotted. For a networking entry, the area takes several lines (who, in what context, what was said, what's next) and grows with your text.
-- **Meeting notes.** A large optional area, for anything you want to remember. It shows up in the entry card (My entries, “Notes” button), in the CSV export and in the CSV import (“Notes” column).
-  - Simple text conventions structure them: `---` draws a separator; `#`, `##`, `###` make headings; `▸ Title` creates a toggle, whose content you indent with Tab (Shift+Tab moves it back out); `▾ Title`, a toggle shown open; `▸ ## Title` folds a whole section, up to the next heading of the same level or the separator; `- ` makes a list, `**bold**` bold text. Typing `> ` at the start of a line gives `▸`.
-  - The buttons above the area insert a separator, a heading (another click goes from `#` to `##`, then `###`) or a toggle; **Preview** shows the result, **Full screen** opens a large writing area with the preview alongside. Ctrl+Z undoes as usual, and the text stays exactly as you typed it.
-- **Session follow-up** (module ①, Session type by default, adjustable in Settings › Session follow-up), once the person is chosen:
-  - **Agreements**: those said or planned at the start of the session, pre-filled with the previous session's, or with the template from Settings.
-  - **Since the last session**: the commitments and leads still open. **Done** / **Dropped** and **Explored** / **Set aside** close them; with no answer, they stay open and come back at the next session (“carried over ×2”). The previous session's “To improve” counts as seen unless you click **Keep**.
-  - **Commitments made today** and **Leads to explore**: “+ Commitment”, “+ Lead”; Enter adds another one.
-  - **Self-modelling**: **Success, experiment, learning** (what went well, what you tried and learned), **What was difficult** (“Keep for the next supervision” box, ticked by default) and **To improve next time**, shown in the next “Prepare the session” with the same person.
-  - In My entries, the entry card (**Session** part) lets you correct the agreements and the text of what was noted, or delete it.
-- **Follow-up.** “Notes sent” and “Summary written” boxes, for face-to-face meetings.
+- **Three tabs.** **Entry** (type, date, length, person, a one-line summary), **Notes**, **Debrief**. You can save from any of them. An annex fits on a single page; a proposal has no Debrief. Parts that depend on a hidden module do not appear.
+- **Draft.** What you write is saved automatically, in your notebook (encrypted with it). Closing the window, locking or reloading the page loses nothing: open the entry again to carry on, or choose “Clear the draft”. A draft counts neither in your hours nor in your XP.
+- **Notes.** A large optional area. It shows up in My entries (“Notes” button), in the person's profile, in the CSV export and in the CSV import (“Notes” column).
+  - Formatting shows as you write: `#`, `##`, `###` then space make a heading; `>` then space, a toggle, whose content you indent with Tab (Shift+Tab moves it back out) and which Ctrl+Enter opens or closes; `-` then space, a list; `---`, a separator; Ctrl+B, bold. A heading can also be a toggle. The buttons above the area do the same; ⇅ collapses or expands everything, ⤢ enlarges the block.
+  - Ctrl+Z and Ctrl+Y undo and redo. Escape leaves the area; a second Escape closes the window.
+  - The notebook keeps plain text, with the same conventions as before (`▸ Title` for a toggle): your older notes are not converted.
+- **Session follow-up** (module ①, sessions and conversations by default, adjustable in Settings › Session follow-up), once the person is chosen. The Notes tab has three stages; a click on their title collapses them:
+  - **Before.** **Agreements** (the previous session's; “Default agreements” offers the template from Settings), **Planned focus** (for you; “To improve” from the last session arrives there by itself), **Session plan** (with the leads from recent sessions), **Open commitments**, **What has changed**. The collapsed lines at the top of the blocks recall what comes from earlier sessions; one click reuses it.
+  - **Open commitments**: **Not started**, **In progress**, **Done** or **Dropped**, with a line on what happened. Each session keeps its line (“Session by session”). An open commitment comes back at the next session (“carried over ×2”).
+  - **During.** **Session model** (the notes) and **Overall model**, a text that follows the person from session to session. Each session keeps its version; **Versions** reads them again or restores them. Reopening an old entry shows the version from that time, read-only: the current version never changes without you seeing it. “Latest notes” opens those of the last session.
+  - **After.** **Commitments made** (by the person or by you: “Me”) and **Leads to explore**; Enter adds another one.
+- **Debrief.** The look back at your **focus** (Not kept, Partly, Kept, a remark, “Keep it for the next session”), the deliberate practice described below, and your **self-modelling**: **Success, experiment, learning**, **What was difficult** (“Keep for the next supervision” box, ticked by default) and **To improve next time**, which comes back in “Planned focus” at the next session.
+- **Follow-up.** “Recap email sent” and “Summary” boxes, at the top of the Notes tab, for face-to-face meetings.
 - **Answer** (Invitation). “They said no” box if the person declines. You can tick it later, in the entry card (My entries). Your noes are counted in Activity.
 - **Deliberate practice actions.** For each of your actions in progress that concerns this meeting type: **Yes**, **Partly** or **No**. Clicking the answer again clears it. It is the quickest part: start there.
 - **Practice XP** (module ②). Every meeting earns XP based on its length and type: **10 minutes = 1 XP**, rounded to the nearest, multiplied by **2** for a session or a conversation, **3** for a supervision, **1** for a debrief or a training type you added (role “Deliberate practice”; an added type with the role “Coaching hours” counts ×2). A 1h30 session earns 18 XP, a 1-hour conversation 12 XP, a 1h30 supervision 27 XP, a 1h30 debrief 9 XP. The multipliers are fixed.
@@ -228,8 +231,7 @@ This is the everyday gesture: after each meeting, click **“+ Log time”**, to
   - You can save without assigning everything: the remaining XP wait for you in Deliberate practice, “XP to assign” box (see below). They count for no skill until they are assigned.
   - A networking meeting, an invitation, a proposal or an extra earns no practice XP.
 - **Sales skills** (module ③). After a networking meeting, an invitation or a proposal: **0 to 5 XP** depending on how at ease you were, and **what was easy, what was hard**. This comment is required, even at 0 XP; without module ③ the block does not appear and nothing is required.
-- **Focus.** For each of your focus skills, a large **“What I noticed”** area and a **“Keep for the next supervision”** box. Everything is optional.
-- **Notes · other skills.** “+ Note” opens a note area for one of your other skills.
+- **Remarks by skill.** Your skills appear as pills, your focus first: a click opens a “What I noticed” area and a **“Keep for the next supervision”** box. Everything is optional.
 - **Proposal.** Amount, number of planned sessions, commitment length. A proposal is saved as “Pending” (see [part 9](#9-proposals-and-contracts)).
 - **Supervision.** Cost of this session. Leave the field empty to count the average price set in Settings (shown greyed out), or enter the actual amount: it takes precedence over the average price. If you later change the average price, all sessions without a custom amount follow. Tick **“Unpaid supervision”** for a session offered or included elsewhere: it is then not counted in your costs.
   - If notes are kept for supervision, they show below with what you take from them (see [part 10](#10-grow-deliberate-practice)). Untick “Attach the notes…” for an unrelated supervision.
@@ -371,7 +373,7 @@ The detail of all your meetings, filterable and editable directly in the table.
   - **Person**: a click on the name opens a search field (recent people first) to change an entry's person, create one, or remove it (“— No person”) on a type where it is optional. An entry missing a required person is outlined in red; “Deleted person” marks an entry whose person was deleted. The small magnifier next to it filters the table on that person.
   - **Length**: “Other…”, at the bottom of the list, lets you type any length (`2,5`, `2h30`, `150min`), then Enter.
   - Every change is saved immediately.
-  - **Info**, **Notes** and **XP** open the **entry card**, a wide window in collapsible sections, shown according to your modules: **Info** (date, type, length, person, report and summary), **Notes** (“What came up” and meeting notes, with no cramped scrollbar), **Practice XP** (module ②: action answers, XP assignment, remarks, supervision feedback; with ③, Sales skills and their comment) and **Contract and cost** (status, amount, commitment length and sessions of a proposal; “They said no” for an invitation; a supervision's cost with ③). Each button expands only its own section (Contract and cost expands with a click); a click on a heading expands or collapses its section, with a summary when collapsed. Everything can be edited there, then **Save**. ✕ (or Esc) closes the card; if you changed it without saving, the notebook asks for confirmation (“Back to the card” or “Leave without saving”), and likewise if you close or reload the page.
+  - **Info**, **Notes** and **XP** open the entry in the same tabbed window as when creating it, on the tab you want: **Entry** (date, type, length, person, contract and cost, “They said no”), **Notes** or **Debrief** (XP, action answers, remarks, supervision feedback). Everything can be edited there, then **Save**. If you close without saving, your changes stay as a draft and the entry does not change; open it again to save or discard them.
   - **Notes** turns green with ✓ when the Notes field is filled in. **XP** (module ②, absent for an entry that earns no XP) turns green with ✓ when all its XP are assigned; otherwise it stays neutral. In the card, if you shorten the length or change the type of an entry already assigned, the budget is recalculated: there may be more XP assigned than the entry earns: the notebook immediately asks you to **correct the assignment** (in the table as in the card), and the card cannot be saved until you do. If you answer “Later”, a **red dot** on “XP” reminds you, and the entry waits in “Assign pending XP” (see Deliberate practice). Sales skills go from 0 to 5.
   - ✕ deletes an entry, after confirmation (the window shows its type and date). You can still undo for a few seconds.
 - **Export CSV** (bottom of the page). A spreadsheet of all your entries.
@@ -455,6 +457,7 @@ Then four tabs. The profile opens on **Overview**; “Prepare”, in “To follo
 
 - **Keep in mind**: context, stakes, what to know (the former “Description”).
 - **Next topic to raise**: shown in “To follow up” (“To pick up: …”).
+- **What has changed**: what the person said was different, session after session. “Copy for a review” turns it into text to paste.
 - **Notes from your exchanges**: one card per entry, with its “What we covered” and its “Notes”, newest first, with date and type.
   - **Filters by type**: only the types present for this person, with their count (“Session 8”, “Debrief 3”…); “All” shows them all again.
   - **Collapse a note**: click its dot. Collapsed, it keeps its date and type, and its dot becomes a ring; another click expands it. “Collapse all / Expand all” acts on the notes shown. Handy to prepare a summary by keeping only the useful notes open. This state is kept **by this browser**: it is not in your notebook, so it does not follow you to another computer.
@@ -475,15 +478,11 @@ Everything is saved as you type.
 
 ### Prepare the session
 
-“Prepare the session” opens from the card on Today (your current clients, the one you have not seen for the longest first), from the button at the top of a client's profile, or from a session entry. It gathers:
+“Prepare the session” opens from the card on Today (your current clients, the one you have not seen for the longest first) or from the button at the top of a client's profile. It is the **Before** part of the next session: agreements, planned focus, plan, open commitments, what has changed, with the overall model and the latest notes to read again.
 
-- the planned **agreements**, which you can edit (“Use the template” goes back to the one in Settings);
-- the open **commitments** and **leads**, to close on the spot, or to add;
-- **For me**: what you wanted to improve, and the success of the last session;
-- the **supervision feedback** that came from sessions with this person;
-- the **latest notes**, laid out (headings, toggles).
+“Keep my preparation” stores it: it does not count in your hours, and you find it as you left it in the session entry, then it is cleared. A commitment status changed here is recorded when you save the session.
 
-“Start the session entry” opens the entry with the type and the person. Deleting a person deletes their commitments and leads; your self-modelling notes stay, with no person.
+“Start the entry” opens the entry with the type, the person and your preparation. Deleting a person deletes their commitments, their leads and their overall model; your self-modelling notes stay, without a person.
 
 ### The Network tab (module ③)
 
@@ -517,7 +516,7 @@ To find who to refer a person to when their request is not for you: another appr
 2. It appears in **To follow up** as long as no action is planned for the person.
 3. Change its status:
    - in **To follow up**, with the Accepted or Refused buttons;
-   - or in **My entries**, entry card, Contract and cost section, Status: Pending, Accepted or Refused.
+   - or in **My entries**, the entry, Entry tab, Status: Pending, Accepted or Refused.
 4. A person's **contract** is their **last accepted proposal**:
    - start: by default the proposal's date, editable on the profile;
    - end: the start plus the commitment length;
@@ -769,7 +768,7 @@ Blocks come in pairs, in this order; **My notebook** (the modules and the Essent
 A few details:
 
 - **Counts in** decides which indicator a type's hours are added to: coaching hours, deliberate practice, business development or other. For a type you added, it also sets its XP: ×2 for coaching hours, ×1 for deliberate practice, none otherwise.
-- **Session follow-up** (module ①): the agreements template, what you go over at the start of a session, and the entry types with session follow-up (Session by default).
+- **Session follow-up** (module ①): the agreements template, what you go over at the start of a session, and the entry types with session follow-up (sessions and conversations by default).
 - **Long notes**: for the ticked types, “What came up” is written on several lines (the Enter key starts a new line), both when logging and in My entries. Ticked by default for networking only.
 - **Person**: required or optional when logging. By default, required for meetings, invitations, conversations, proposals, sessions and debriefs; optional for supervisions and the types you add.
 - **Type colours** automatically follow the palette and the order of importance, as long as you don't edit a colour by hand.
@@ -869,7 +868,8 @@ For commercial use (resale, inclusion in a paid offer, white label), contact All
 
 | Version | Date | Main changes |
 |---|---|---|
-| **4.3.0** | 16/12/2026 | Directory of professionals (module ③): **Pro** tab of the profile (professions, approaches, themes, affinities), dated **referrals** sent and received, **Directory** view and “Who to refer to?”, **Theme** and **Profession** views of the Network with the gaps in the directory, **Referrals** indicator. |
+| **4.4.0** | 23/12/2026 | Entry in tabs: **Entry**, **Notes**, **Debrief**, in a single window to create, edit and prepare. Notes in three stages (before, during, after), formatted as you type; an **overall model** for each person with its versions; commitments not started, in progress, done or dropped, with their history, made by the person or by you; “What has changed”, to copy for a review; a look back at your focus; draft saved automatically in the notebook. |
+| 4.3.0 | 16/12/2026 | Directory of professionals (module ③): **Pro** tab of the profile (professions, approaches, themes, affinities), dated **referrals** sent and received, **Directory** view and “Who to refer to?”, **Theme** and **Profession** views of the Network with the gaps in the directory, **Referrals** indicator. |
 | 4.2.0 | 16/12/2026 | Session notes and follow-up: agreements (template in Settings, adjusted at each session), commitments and leads to explore carried over until closed, “Prepare the session” screen (Today, a client's profile, the entry); notes structured with text conventions (headings, separators, toggles and toggle headings, preview, full screen); self-modelling (success, experiment, learning; difficult → supervision; to improve → next session); free supervision notes and a restorable archive. |
 | 4.1.0 | 16/12/2026 | Module ⑤ **Language of influence**: quotes, metaphors and stories in Grow › Influence, pasted list and starter quotes; a quote or a metaphor full screen when the notebook opens (least seen first); “Draw a story”, adjustable story elements, deliberate practice XP with the “Training” type. Coach level and rank top right (module ④). |
 | 4.0.2 | 16/12/2026 | Fix: the top bar no longer covers “Log time” or the other windows; more festive level-up (confetti over the whole screen) and “New rank” on one line. |

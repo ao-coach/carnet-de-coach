@@ -167,7 +167,7 @@ En **Essentiel** (l'ancien mode simplifié) :
 - **Onglets** : Suivi d'activité (l'écran principal), Mes saisies, Personnes, Paramètres, À propos.
 - **Saisie** : les types sont présentés l'un sous l'autre, avec leur sens (« J'ai proposé à une personne de découvrir le coaching »…), puis tes autres types. Il reste la durée, la personne, « Ce qu'on a vu », les notes sur l'entretien et le suivi (CR, synthèse). Une proposition garde son montant et sa durée d'engagement.
 - **Suivi d'activité** : le graphique du temps passé par mois et tes 3 indicateurs principaux (hors XP de pratique, objectifs et coûts).
-- **Fiche de la saisie** : sans les XP ni le coût des supervisions.
+- **Notes** : une seule zone. Modifier une saisie : sans les XP ni le coût des supervisions.
 - **Personnes** : vue Pipeline seulement, avec « À relancer » au-dessus. La fiche n'a ni proximité, ni XP investis, ni public, ni problématique.
 - **Paramètres** : Mon carnet, ton nom, ton logo et une palette proposée ; sécurité, stockage, partage et parcours.
 
@@ -209,16 +209,19 @@ C'est le geste quotidien : après chaque entretien, clique sur **« + Enregistre
   - « + Créer », en bas de la liste, suivi du nom tapé, crée une nouvelle personne.
   - Elle est **obligatoire** pour une rencontre, une invitation, une conversation, une proposition, une séance ou un débrief ; facultative pour une supervision et pour les types que tu ajoutes. Le réglage se change type par type (voir [Paramètres](#13-paramètres-menu-), colonne « Personne »).
 - **Ce qu'on a vu.** Une ligne : thème, déclic, pattern repéré. Pour une rencontre réseau, la zone accepte plusieurs lignes (qui, dans quel contexte, ce qui s'est dit, la suite) et s'agrandit avec ton texte.
-- **Notes sur l'entretien.** Une grande zone facultative, pour tout ce que tu veux garder en mémoire. Elle se retrouve dans la fiche de la saisie (Mes saisies, bouton « Notes »), dans l'export CSV et dans l'import CSV (colonne « Notes »).
-  - Des conventions de texte simples la structurent : `---` trace un séparateur ; `#`, `##`, `###` font des titres ; `▸ Titre` crée un repliable, dont le contenu se met en retrait avec Tab (Maj+Tab le ressort) ; `▾ Titre`, un repliable déplié ; `▸ ## Titre` replie toute une partie, jusqu'au titre suivant de même niveau ou au séparateur ; `- ` fait une liste, `**gras**` du gras. Taper `> ` en début de ligne donne `▸`.
-  - Les boutons au-dessus de la zone insèrent un séparateur, un titre (un nouveau clic passe de `#` à `##`, puis `###`) ou un repliable ; **Aperçu** montre le rendu, **Grand écran** ouvre l'écriture en grand avec l'aperçu à côté. Ctrl+Z annule comme d'habitude, et le texte reste tel que tu l'as tapé.
-- **Suivi de séance** (module ①, type Session par défaut, réglable dans Paramètres › Suivi des séances), une fois la personne choisie :
-  - **Accords** : ceux dits ou prévus en début de séance, pré-remplis par ceux de la séance précédente, ou par la trame des Paramètres.
-  - **Depuis la dernière séance** : les engagements et les pistes encore ouverts. **Fait** / **Abandonné** et **Explorée** / **Laissée** les clôturent ; sans réponse, ils restent ouverts et reviennent à la séance suivante (« reporté 2 fois »). « À améliorer » de la séance précédente est considéré comme vu, sauf si tu cliques sur **Garder**.
-  - **Engagements pris aujourd'hui** et **Pistes à explorer** : « + Engagement », « + Piste » ; Entrée en ajoute un autre.
-  - **Auto-modélisation** : **Réussite, essai, apprentissage** (ce qui s'est bien passé, ce que tu as testé et appris), **Ce qui a été difficile** (case « Retenir pour la prochaine supervision », cochée par défaut) et **À améliorer la prochaine fois**, repris dans « Préparer la séance » suivante avec la même personne.
-  - Dans Mes saisies, la fiche de la saisie (partie **Séance**) permet de corriger les accords et le texte de ce qui a été noté, ou de le supprimer.
-- **Suivi.** Cases « CR envoyé » et « Synthèse écrite », pour les entretiens en face à face.
+- **Trois onglets.** **Saisie** (type, date, durée, personne, une ligne de résumé), **Notes**, **Débrief**. Enregistrer est possible depuis chacun. Une annexe tient sur une seule page ; une proposition n'a pas de Débrief. Les parties qui dépendent d'un module masqué n'apparaissent pas.
+- **Brouillon.** Ce que tu écris est gardé automatiquement, dans ton carnet (chiffré avec lui). Fermer la fenêtre, verrouiller ou recharger la page ne perd rien : rouvre la saisie pour reprendre, ou choisis « Effacer le brouillon ». Un brouillon ne compte ni dans tes heures ni dans tes XP.
+- **Notes.** Une grande zone facultative. Elle se retrouve dans Mes saisies (bouton « Notes »), dans la fiche de la personne, dans l'export et dans l'import CSV (colonne « Notes »).
+  - La mise en forme apparaît pendant que tu écris : `#`, `##`, `###` puis espace font un titre ; `>` puis espace, un repliable, dont le contenu se met en retrait avec Tab (Maj+Tab le ressort) et que Ctrl+Entrée ouvre ou ferme ; `-` puis espace, une liste ; `---`, un séparateur ; Ctrl+B, du gras. Un titre peut aussi être repliable. Les boutons au-dessus de la zone font la même chose ; ⇅ replie ou déplie tout, ⤢ agrandit le bloc.
+  - Ctrl+Z et Ctrl+Y annulent et rétablissent. Échap sort de la zone ; un second Échap ferme la fenêtre.
+  - Le carnet garde un texte simple, avec les mêmes conventions qu'avant (`▸ Titre` pour un repliable) : tes anciennes notes ne sont pas converties.
+- **Suivi de séance** (module ①, séances et conversations par défaut, réglable dans Paramètres › Suivi des séances), une fois la personne choisie. L'onglet Notes a trois temps ; un clic sur leur titre les replie :
+  - **Avant.** **Accords** (ceux de la séance précédente ; « Accords par défaut » propose la trame des Paramètres), **Focus à prévoir** (pour toi ; « À améliorer » de la dernière séance y arrive tout seul), **Plan de session** (avec les pistes des dernières séances), **Engagements en cours**, **Ce qui a changé**. Les lignes repliées en tête des blocs rappellent ce qui vient des séances précédentes ; un clic le reprend.
+  - **Engagements en cours** : **Non démarré**, **En cours**, **Terminé** ou **Abandonné**, avec une ligne sur ce qui s'est passé. Chaque séance garde sa ligne (« Au fil des séances »). Un engagement ouvert revient à la séance suivante (« reporté 2 fois »).
+  - **Pendant.** **Modélisation de session** (les notes) et **Modélisation globale**, un texte qui suit la personne de séance en séance. Chaque séance garde sa version ; **Versions** les relit ou les reprend. Rouvrir une ancienne saisie montre la version de l'époque, en lecture : la version actuelle ne change jamais sans que tu le voies. « Dernières notes » rouvre celles de la dernière séance.
+  - **Après.** **Engagements pris** (par la personne ou par toi : « Moi ») et **Pistes à explorer** ; Entrée en ajoute un autre.
+- **Débrief.** Le retour sur tes **focus** (Pas tenu, En partie, Tenu, une remarque, « Le garder pour la prochaine séance »), la pratique délibérée décrite plus bas, et ton **auto-modélisation** : **Réussite, essai, apprentissage**, **Ce qui a été difficile** (case « Retenir pour la prochaine supervision », cochée par défaut) et **À améliorer la prochaine fois**, qui revient dans « Focus à prévoir » de la séance suivante.
+- **Suivi.** Cases « CR mail envoyé » et « Synthèse », en haut de l'onglet Notes, pour les entretiens en face à face.
 - **Réponse** (Invitation). Case « Elle a dit non » si la personne décline. Tu peux la cocher plus tard, dans la fiche de la saisie (Mes saisies). Tes non sont comptés dans Suivi d'activité.
 - **Actions de pratique délibérée.** Pour chacune de tes actions en cours qui concerne ce type d'entretien : **Oui**, **En partie** ou **Non**. Un nouveau clic sur la réponse l'efface. C'est le plus rapide : commence par là.
 - **XP de pratique** (module ②). Chaque entretien rapporte des XP selon sa durée et son type : **10 minutes = 1 XP**, arrondi au plus proche, multiplié par **2** pour une séance ou une conversation, **3** pour une supervision, **1** pour un débrief ou un type d'entraînement que tu as ajouté (rôle « Pratique délibérée » ; un type ajouté de rôle « Heures de coaching » compte ×2). Une séance de 1h30 rapporte 18 XP, une conversation d'1 h 12 XP, une supervision de 1h30 27 XP, un débrief de 1h30 9 XP. Les multiplicateurs sont fixes.
@@ -228,8 +231,7 @@ C'est le geste quotidien : après chaque entretien, clique sur **« + Enregistre
   - Tu peux enregistrer sans tout répartir : les XP restants t'attendent dans Pratique délibérée, case « XP à répartir » (voir plus bas). Ils ne comptent pour aucune compétence tant qu'ils ne sont pas répartis.
   - Une rencontre réseau, une invitation, une proposition ou une annexe ne rapporte pas d'XP de pratique.
 - **Facultés commerciales** (module ③). Après une rencontre réseau, une invitation ou une proposition : **de 0 à 5 XP** selon ton aisance, et **ce qui a été facile, ce qui a été difficile**. Ce commentaire est obligatoire, même à 0 XP ; sans le module ③, le bloc n'apparaît pas et rien n'est exigé.
-- **Focus.** Pour chacune de tes compétences en focus, une grande zone **« Ce que j'ai remarqué »** et une case **« Retenir pour la prochaine supervision »**. Tout est facultatif.
-- **Remarques · autres compétences.** « + Remarque » ouvre une zone de remarque pour l'une de tes autres compétences.
+- **Remarques par compétence.** Tes compétences s'affichent en pastilles, tes focus en premier : un clic ouvre une zone « Ce que j'ai remarqué » et une case **« Retenir pour la prochaine supervision »**. Tout est facultatif.
 - **Proposition.** Montant, nombre de séances prévues, durée d'engagement. Une proposition est enregistrée « En attente » (voir la [partie 9](#9-propositions-et-contrats)).
 - **Supervision.** Coût de cette séance. Laisse le champ vide pour compter le prix moyen indiqué dans les Paramètres (il s'affiche en grisé), ou saisis le montant réel : il prend le pas sur le prix moyen. Si tu changes ensuite le prix moyen, toutes les séances sans montant personnalisé suivent. Coche **« Supervision non payante »** pour une séance offerte ou incluse ailleurs : elle n'entre alors pas dans tes coûts.
   - Si des remarques sont retenues pour la supervision, elles s'affichent en dessous avec ce que tu en retiens (voir la [partie 10](#10-progresser--pratique-délibérée)). Décoche « Joindre les remarques… » pour une supervision qui n'a rien à voir.
@@ -371,7 +373,7 @@ Le détail de tous tes entretiens, filtrable et modifiable directement dans le t
   - **Personne** : un clic sur le nom ouvre un champ de recherche (personnes récentes d'abord) pour changer la personne d'une saisie, en créer une, ou la retirer (« — Aucune personne ») sur un type où elle est facultative. Une saisie à qui il manque une personne obligatoire est entourée en rouge ; « Personne supprimée » signale une saisie dont la personne a été effacée. La petite loupe à côté filtre le tableau sur cette personne.
   - **Durée** : « Autre… », en bas de la liste, permet d'écrire n'importe quelle durée (`2,5`, `2h30`, `150min`), puis Entrée.
   - Chaque modification est enregistrée aussitôt.
-  - **Infos**, **Notes** et **XP** ouvrent la **fiche de la saisie**, une fenêtre large en sections repliables, affichées selon tes modules : **Infos** (date, type, durée, personne, CR et synthèse), **Notes** (« Ce qu'on a vu » et notes sur l'entretien, sans ascenseur étriqué), **XP de pratique** (module ② : réponses aux actions, répartition des XP, remarques, retours d'une supervision ; avec ③, Facultés commerciales et leur commentaire) et **Contrat et coût** (statut, montant, durée d'engagement et séances d'une proposition ; « Elle a dit non » d'une invitation ; coût d'une supervision avec ③). Chaque bouton ne déplie que sa section (Contrat et coût se déplie d'un clic) ; un clic sur un titre déplie ou replie sa section, avec un résumé quand elle est repliée. Tout s'y modifie, puis **Enregistrer**. ✕ (ou Échap) ferme la fiche ; si tu l'as modifiée sans l'enregistrer, le carnet demande confirmation (« Revenir à la fiche » ou « Quitter sans enregistrer »), de même si tu fermes ou recharges la page.
+  - **Infos**, **Notes** et **XP** ouvrent la saisie dans la même fenêtre à onglets que pour la créer, sur l'onglet voulu : **Saisie** (date, type, durée, personne, contrat et coût, « Elle a dit non »), **Notes** ou **Débrief** (XP, réponses aux actions, remarques, retours d'une supervision). Tout s'y modifie, puis **Enregistrer**. Si tu fermes sans enregistrer, tes modifications restent en brouillon et la saisie ne change pas ; rouvre-la pour les enregistrer ou les annuler.
   - **Notes** passe en vert avec ✓ quand le champ Notes est rempli. **XP** (module ②, absent pour une saisie qui ne rapporte aucun XP) passe en vert avec ✓ quand tous ses XP sont répartis ; sinon, il reste neutre. Dans la fiche, si tu raccourcis la durée ou changes le type d'une saisie déjà répartie, le budget est recalculé : il peut y avoir plus d'XP répartis que la saisie n'en rapporte : le carnet te demande aussitôt de **corriger la répartition** (dans le tableau comme dans la fiche), et la fiche ne s'enregistre pas tant que ce n'est pas fait. Si tu réponds « Plus tard », un **point rouge** sur « XP » le rappelle, et la saisie attend dans « Répartir les XP en attente » (voir Pratique délibérée). Les Facultés commerciales vont de 0 à 5.
   - ✕ supprime une saisie, après confirmation (la fenêtre rappelle son type et sa date). L'annulation reste possible quelques secondes.
 - **Exporter CSV** (en bas de page). Un tableur de toutes tes saisies.
@@ -455,6 +457,7 @@ Puis quatre onglets. La fiche s'ouvre sur **Situation** ; « Préparer », dans 
 
 - **À garder en tête** : contexte, enjeux, ce qu'il faut savoir (l'ancienne « Description »).
 - **Prochain sujet à évoquer** : repris dans « À relancer » (« À reprendre : … »).
+- **Ce qui a changé** : ce que la personne a dit de différent, séance après séance. « Copier pour un bilan » en fait un texte à coller.
 - **Notes des échanges** : une carte par saisie, avec son « Ce qu'on a vu » et ses « Notes », de la plus récente à la plus ancienne, avec la date et le type.
   - **Filtres par type** : seulement les types présents pour cette personne, avec leur nombre (« Séance 8 », « Débrief 3 »…) ; « Tout » les réaffiche.
   - **Replier une note** : clic sur sa pastille. Repliée, elle garde sa date et son type, et sa pastille devient un anneau ; un nouveau clic la déplie. « Tout replier / Tout déplier » agit sur les notes affichées. Pratique pour préparer une synthèse en ne gardant ouvertes que les notes utiles. Cet état est retenu **par ce navigateur** : il n'est pas dans ton carnet, et ne se retrouve donc pas sur un autre ordinateur.
@@ -475,15 +478,11 @@ Tout est enregistré pendant la frappe.
 
 ### Préparer la séance
 
-« Préparer la séance » s'ouvre depuis la carte d'Aujourd'hui (tes clients en cours, celui vu il y a le plus longtemps d'abord), depuis le bouton en haut de la fiche d'un client, ou depuis la saisie d'une séance. Elle rassemble :
+« Préparer la séance » s'ouvre depuis la carte d'Aujourd'hui (tes clients en cours, celui vu il y a le plus longtemps d'abord) ou depuis le bouton en haut de la fiche d'un client. C'est la partie **Avant** de la prochaine séance : accords, focus à prévoir, plan, engagements en cours, ce qui a changé, avec la modélisation globale et les dernières notes à relire.
 
-- les **accords** prévus, modifiables (« Reprendre la trame » revient à celle des Paramètres) ;
-- les **engagements** et les **pistes** ouverts, à clore sur place, ou à ajouter ;
-- **Pour moi** : ce que tu voulais améliorer, et la réussite de la dernière séance ;
-- les **retours de supervision** nés de séances avec cette personne ;
-- les **dernières notes**, lisibles (titres, repliables).
+« Garder ma préparation » la range : elle ne compte pas dans tes heures, et tu la retrouves telle quelle dans la saisie de la séance, puis elle s'efface. L'état d'un engagement changé ici est inscrit à l'enregistrement de la séance.
 
-« Commencer la saisie de la séance » ouvre la saisie avec le type et la personne. Supprimer une personne supprime ses engagements et ses pistes ; tes notes d'auto-modélisation restent, sans personne.
+« Commencer la saisie » ouvre la saisie avec le type, la personne et ta préparation. Supprimer une personne supprime ses engagements, ses pistes et sa modélisation globale ; tes notes d'auto-modélisation restent, sans personne.
 
 ### L'onglet Réseau (module ③)
 
@@ -517,7 +516,7 @@ Pour retrouver vers qui orienter une personne quand sa demande n'est pas pour to
 2. Elle apparaît dans **À relancer** tant qu'aucune action n'est prévue pour la personne.
 3. Change son statut :
    - dans **À relancer**, avec les boutons Acceptée ou Refusée ;
-   - ou dans **Mes saisies**, fiche de la saisie, section Contrat et coût, Statut : En attente, Acceptée ou Refusée.
+   - ou dans **Mes saisies**, saisie, onglet Saisie, Statut : En attente, Acceptée ou Refusée.
 4. Le **contrat** d'une personne est sa **dernière proposition acceptée** :
    - début : par défaut la date de la proposition, modifiable sur la fiche ;
    - fin : le début plus la durée d'engagement ;
@@ -769,7 +768,7 @@ Les blocs vont par deux, dans cet ordre ; **Mon carnet** (les modules et les rac
 Quelques précisions :
 
 - **Compte dans** décide dans quel indicateur les heures d'un type sont additionnées : heures de coaching, pratique délibérée, développement ou autre. Pour un type que tu as ajouté, il fixe aussi ses XP : ×2 en heures de coaching, ×1 en pratique délibérée, aucun sinon.
-- **Suivi des séances** (module ①) : la trame des accords, ce que tu rappelles en début de séance, et les types de saisie qui ont un suivi de séance (Session par défaut).
+- **Suivi des séances** (module ①) : la trame des accords, ce que tu rappelles en début de séance, et les types de saisie qui ont un suivi de séance (séances et conversations par défaut).
 - **Notes longues** : pour les types cochés, « Ce qu'on a vu » s'écrit sur plusieurs lignes (la touche Entrée passe à la ligne), dans la saisie comme dans Mes saisies. Cochée par défaut pour la rencontre réseau seulement.
 - **Personne** : obligatoire ou facultative à la saisie. Par défaut, obligatoire pour la rencontre, l'invitation, la conversation, la proposition, la séance et le débrief ; facultative pour la supervision et les types que tu ajoutes.
 - **Les couleurs des types** suivent automatiquement la palette et l'ordre d'importance, tant que tu ne retouches pas une couleur à la main.
@@ -869,7 +868,8 @@ Pour un usage commercial (revente, intégration dans une offre payante, marque b
 
 | Version | Date | Principales évolutions |
 |---|---|---|
-| **4.3.0** | 16/12/2026 | Annuaire des professionnels (module ③) : onglet **Pro** de la fiche (métiers, approches, thématiques, affinités), **orientations** datées envoyées et reçues, vue **Annuaire** et « Vers qui orienter ? », vues **Thématique** et **Métier** du Réseau avec les trous de l'annuaire, indicateur **Orientations**. |
+| **4.4.0** | 23/12/2026 | Saisie en onglets : **Saisie**, **Notes**, **Débrief**, dans une seule fenêtre pour créer, modifier et préparer. Notes en trois temps (avant, pendant, après), mises en forme pendant la frappe ; **modélisation globale** par personne avec ses versions ; engagements non démarrés, en cours, terminés ou abandonnés, avec leur histoire, pris par la personne ou par toi ; « Ce qui a changé », à copier pour un bilan ; retour sur les focus ; brouillon gardé automatiquement dans le carnet. |
+| 4.3.0 | 16/12/2026 | Annuaire des professionnels (module ③) : onglet **Pro** de la fiche (métiers, approches, thématiques, affinités), **orientations** datées envoyées et reçues, vue **Annuaire** et « Vers qui orienter ? », vues **Thématique** et **Métier** du Réseau avec les trous de l'annuaire, indicateur **Orientations**. |
 | 4.2.0 | 16/12/2026 | Notes d'entretien et suivi des séances : accords (trame dans les Paramètres, ajustés à chaque séance), engagements et pistes à explorer reportés jusqu'à leur clôture, écran « Préparer la séance » (Aujourd'hui, fiche d'un client, saisie) ; notes structurées par conventions de texte (titres, séparateurs, repliables et titres repliables, aperçu, grand écran) ; auto-modélisation (réussite, essai, apprentissage ; difficile → supervision ; à améliorer → séance suivante) ; notes de supervision libres et archives restaurables. |
 | 4.1.0 | 16/12/2026 | Module ⑤ **Langage d'influence** : citations, métaphores et histoires dans Progresser › Influence, liste collée et citations de départ ; une citation ou une métaphore en plein écran à l'ouverture du carnet (les moins vues d'abord) ; « Tirer une histoire », éléments d'histoire réglables, XP de pratique délibérée avec le type « Entraînement ». Niveau et rang du coach en haut à droite (module ④). |
 | 4.0.2 | 16/12/2026 | Correctif : le bandeau du haut ne recouvre plus « Enregistrer un temps » ni les autres fenêtres ; passage de niveau plus festif (confettis sur tout l'écran) et « Nouveau rang » sur une ligne. |
