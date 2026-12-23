@@ -438,7 +438,6 @@ function renderRows(L){
   tr.querySelector('.del').onclick=()=>askBox({t:'Supprimer cette saisie ?',h:`<b>${esc(TM[e.type]?.l||e.type)} · ${dShort(e.date)}</b>${e.pid!=null?' · '+esc(pname(e.pid)):''}<br>Tu pourras encore revenir en arrière juste après.`,ok:'Supprimer'},
    ()=>{const idx=E().indexOf(e);if(idx<0)return;E().splice(idx,1);DB.supprimes.e[e.id]=new Date().toISOString();touch();renderList();toast('Saisie supprimée','Annuler',()=>{E().splice(idx,0,e);delete DB.supprimes.e[e.id];touch();renderList()})});
   const p=tr.querySelector('.pflt');if(p)p.onclick=()=>{const v=DB.personnes.find(x=>String(x.id)===p.dataset.p)?.id;if(v==null)return;F.p.has(v)?F.p.delete(v):F.p.add(v);renderList();window.scrollTo({top:0,behavior:'smooth'})}})}
-$('mFree').onchange=e=>{$('mCout').disabled=e.target.checked};
 
 /* ---------- types ajoutés par l'utilisateur ---------- */
 function roleCell(k,C){

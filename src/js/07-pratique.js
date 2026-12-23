@@ -192,20 +192,6 @@ function xpBlock(st,type,dur){const mu=xpMult(type),B=Math.round((+dur||0)/10)*m
   <div class="xph"><b>${B} XP à répartir</b><small>${fmtD(+dur||0)} · ${esc(TM[type]?.l||type)} ×${mu}</small><span class="xpc ${left==0?'ok':left<0?'over':''}">${left>0?`reste ${left}`:left==0?'tout est réparti ✓':`${-left} de trop`}</span></div>
   ${xpRows(st,L,B)}
   <div class="xpsh">${FL.length?'<button type="button" class="btn2" data-xpall>Tout sur le focus</button>':''}<button type="button" class="btn2" data-xpeq>Répartir également</button>${xpSum(st.xp)?'<button type="button" class="lnk0" data-xp0>Remettre à zéro</button>':''}</div>`}
-function pdForm(st,type,dur){const t=TM[type]||{},C2=MOD('competences'),AC=C2?actsCours().filter(a=>actTypes(a).includes(type)):[],M=C2?mActive().filter(m=>!m.fc):[],F=PD().focus.map(String);
- st.xp=st.xp||{};
- /* 3.2.0 : actions, XP et remarques = module ② ; Facultés commerciales = module ③ */
- const cm=isCom(type)&&!!fcMet();if(cm?!MOD('activite')&&!C2:!C2)return '';const FM=M.filter(m=>F.includes(String(m.id))),OM=M.filter(m=>!F.includes(String(m.id)));let h='';
- const remBox=(m,ph)=>{const r=st.rem[m.id]||{};return `<textarea class="fin pdta" data-remt="${esc(m.id)}" rows="3" placeholder="${ph}">${esc(r.t||'')}</textarea>
-   ${r.sid?`<div class="pdsid">Vue en supervision le ${dShort(E().find(x=>x.id==r.sid)?.date||'')}</div>`:`<label class="cb"><input type="checkbox" data-rems="${esc(m.id)}" ${r.sup?'checked':''}><span>Retenir pour la prochaine supervision</span></label>`}`};
- if(AC.length)h+=`<div class="lab">Actions de pratique délibérée</div>`+AC.map(a=>{const v=st.pa[a.id];return `<div class="pdq"><span>${esc(a.a)}</span><span class="pdseg">${[[2,'Oui'],[1,'En partie'],[0,'Non']].map(([n,l])=>`<b class="${v===n?'on':''}" data-pa="${a.id}" data-n="${n}">${l}</b>`).join('')}</span></div>`}).join('');
- if(cm?MOD('activite'):C2)h+=xpBlock(st,type,dur);
- if((t.ais||xpMult(type)>0)&&M.length){
-  if(FM.length)h+=`<div class="lab">Focus <span class="lab0">· ce que tu remarques, facultatif</span></div>`+FM.map(m=>`<div class="pdfq"><div class="pdfh"><b>${esc(m.l)}</b></div>${remBox(m,'Ce que j\'ai remarqué…')}</div>`).join('');
-  else h+=`<div class="lab">Focus</div><div class="hint" style="margin:0">Choisis jusqu'à 3 compétences à travailler dans l'onglet Pratique délibérée : tu pourras noter ici ce que tu remarques sur chacune.</div>`;
-  if(OM.length)h+=`<div class="lab">${FM.length?'Remarques · autres compétences':'Remarques'}</div><div class="pdoth">`+OM.map(m=>{const r=st.rem[m.id],op=r&&(r.open||r.t||r.sup);return `<div class="pdoc ${op?'op':''}"><div class="rate"><span>${esc(m.l)}</span></div>
-   ${op?`<div class="pdfq sm">${remBox(m,'Ce que j\'ai remarqué sur '+esc(m.l)+'…')}</div>`:`<button class="lnk0 addr" data-remo="${esc(m.id)}">+ Remarque</button>`}</div>`}).join('')+'</div>'}
- return h}
 function bindPdForm(box,st,rerender){
  box.querySelectorAll('[data-pa]').forEach(b=>b.onclick=()=>{const k=b.dataset.pa,n=+b.dataset.n;if(st.pa[k]===n)delete st.pa[k];else st.pa[k]=n;rerender()});
  /* 3.0.0 : répartition des XP (jamais au-delà du budget), Facultés commerciales et leur commentaire */
@@ -231,112 +217,6 @@ function cleanPd(st){const pa=Object.keys(st.pa).length?{...st.pa}:null,rem={};
  return{pa,rem:Object.keys(rem).length?rem:null}}
 const pdHas=e=>!!(e.notes&&e.notes.trim())||!!(e.pa&&Object.keys(e.pa).length)||!!(e.rem&&Object.keys(e.rem).length)||!!(e.retours&&e.retours.length);
 
-/* ---------- 3.2.2 : fiche de la saisie (remplace « Détails de l'entretien ») ----------
-   Sections repliables, affichées selon les modules actifs au moment de la consultation :
-   Infos, Notes, XP de pratique, Contrat et coût. Tout se modifie sur un brouillon (PDE.d, PDE.st),
-   écrit dans la saisie par « Enregistrer ». Les XP reprennent pdForm / bindPdForm, comme la saisie.
-   openPdEdit(id, sec) : sec = section dépliée à l'ouverture (notes par défaut). */
-let PDE=null;
-const fsK=ty=>ty=='proposition'||ty=='invitation'||(ty=='supervision'&&MOD('activite'));
-function openPdEdit(id,sec){const e=E().find(x=>String(x.id)===String(id));if(!e)return;pkClose();
- const d={date:e.date,type:e.type,dur:e.dur,pid:e.pid??null,psup:!!e.psup,cr:!!e.cr,syn:!!e.syn,com:e.com||'',notes:e.notes||'',
-  accords:e.accords||'',statut:e.statut||'attente',eur:e.eur??'',engagement_mois:e.engagement_mois||3,seances:e.seances??'',non:!!e.non,gratuit:!!e.gratuit,cout:+e.cout>0?e.cout:''};
- PDE={e,d,st:{pa:{...(e.pa||{})},xp:{...(e.xp||{})},fcom:e.fcom||'',rem:JSON.parse(JSON.stringify(e.rem||{}))},ret:JSON.parse(JSON.stringify(e.retours||[])),su:JSON.parse(JSON.stringify((DB.suivi||[]).filter(x=>String(x.eid)===String(e.id)))),sudel:[],open:new Set([sec||'notes']),durx:false};
- renderPdEdit();PDE.snap=fsSnap();$('pdeM').classList.add('show');const m=$('pdeM').querySelector('.modal');m.scrollTop=0;
- const s=m.querySelector('.fss.op');if(s&&sec&&sec!=='notes')setTimeout(()=>s.scrollIntoView({block:'start',behavior:'smooth'}),60)}
-function fsSum(k,xpH){const d=PDE.d;
- if(k==='notes'){const s=(d.com||d.notes||'').replace(/\s+/g,' ').trim();return s?esc(s.length>90?s.slice(0,89)+'…':s):'—'}
- if(k==='xp'){const B=Math.round((+d.dur||0)/10)*xpMult(d.type),l=B-xpSum(PDE.st.xp),f=fcMet(),fv=f?+PDE.st.xp[f.id]||0:0;
-  const h=[B?`${B} XP`:'',fv&&isCom(d.type)?`${esc(f.l)} ${fv} XP`:''].filter(Boolean).join(' · ');
-  return h+(B?(l>0?` · <small class="na">${l} à répartir</small>`:l<0?` · <small class="xov">${-l} de trop</small>`:' · <small class="ok">tout est réparti ✓</small>'):'')}
- if(k==='k'){if(d.type=='proposition')return `${STAT[d.statut]||'En attente'}${d.eur!==''?' · '+eur(+d.eur):''}${d.engagement_mois?' · '+d.engagement_mois+' mois':''}`;
-  if(d.type=='invitation')return d.non?'A dit non':'—';
-  if(d.type=='supervision')return d.gratuit?'non payante':`coût ${eur(+d.cout>0?+d.cout:(+CFG().finances.supDefaut||0))}${+d.cout>0?'':' (prix moyen)'}`}
- if(k==='se'){const n=PDE.su.length;return n?pl(n,'élément'):(d.accords||'').trim()?'accords':'—'}/* i18n-ok : « {0} élément(s) » dans I18N_EN */
- return ''}
-function fsSec(k,title,body){const op=PDE.open.has(k),sum=op?'':fsSum(k);
- return `<section class="fss ${op?'op':''}" data-fss="${k}"><button type="button" class="fsh" data-fs="${k}" aria-expanded="${op}"><span class="fsc">${op?'▾':'▸'}</span><b>${title}</b>${sum?`<span class="fsum">${sum}</span>`:''}</button>${op?`<div class="fsb">${body}</div>`:''}</section>`}
-function renderPdEdit(){const b=$('pdeB'),d=PDE.d,R=PDE.ret,t=TM[d.type]||{l:d.type},C2=MOD('competences');
- $('pdeT').textContent=`${t.l||d.type} · ${dShort(d.date)}${d.pid!=null?' · '+pname(d.pid):''}`;
- const xpH=pdForm(PDE.st,d.type,d.dur)+(R.length&&C2?`<div class="lab">Retours de supervision</div>`+R.map((x,i)=>{const it=x.si!=null?(DB.suivi||[]).find(y=>String(y.id)===String(x.si)):null,src=E().find(y=>y.id==(it?it.eid:x.eid)),m=mById(x.mid);return `<div class="pdfq"><div class="cmh"><b>${x.si!=null?esc(SULAB[it?.k]||'Élément supprimé'):esc(m?.l||DB.supprimes?.m?.[x.mid]?.l||'Compétence supprimée')}</b>${src?` · ${dShort(src.date)} · ${esc(TM[src.type]?.l||src.type)}${src.pid!=null?' · '+esc(pname(src.pid)):''}`:''}</div>${it?`<div class="spx" style="margin-left:0">${esc(it.t)}</div>`:src?.rem?.[x.mid]?.t?`<div class="spx" style="margin-left:0">${esc(src.rem[x.mid].t)}</div>`:''}<textarea class="fin pdta" data-ret="${i}" rows="2" placeholder="Ce que je retiens de la supervision…">${esc(x.t||'')}</textarea></div>`}).join(''):'');
- const has={infos:1,notes:1,xp:!!xpH,k:fsK(d.type),se:1};if(![...PDE.open].some(k=>has[k]))PDE.open.add('notes');
- const pname2=d.pid!=null?esc(pname(d.pid))||'—':d.psup?'Personne supprimée':'—',miss=d.pid==null&&!d.psup&&pReq(d.type);
- const infos=`<div class="fsg">
-   <label class="fsl">Date<input type="date" class="fin" data-f="date" value="${esc(d.date)}"></label>
-   <label class="fsl">Type<select class="fin" data-f="type">${T.map(x=>`<option value="${x.k}" ${x.k==d.type?'selected':''}>${esc(x.l)}</option>`).join('')}${TM[d.type]?'':`<option value="${esc(d.type)}" selected>${esc(d.type)}</option>`}</select></label>
-   <label class="fsl">Durée${PDE.durx?`<input class="fin" data-fdx placeholder="2h30" title="2,5 · 2h30 · 150min">`:`<select class="fin" data-f="dur">${(DURS.includes(+d.dur)?DURS:[+d.dur,...DURS]).map(x=>`<option value="${x}" ${x==d.dur?'selected':''}>${fmtD(x)}</option>`).join('')}<option value="x">Autre…</option></select>`}</label>
-   ${t.p||d.pid!=null||d.psup?`<div class="fsl">Personne<button type="button" class="fin fspb${miss?' miss':''}" data-fp title="${miss?'Personne à renseigner':'Changer la personne'}">${pname2}</button></div>`:''}</div>
-  ${t.cr?`<div class="two fstg"><div class="tog ${d.cr?'on':''}" data-ft="cr"><b>✓</b>CR envoyé</div><div class="tog ${d.syn?'on':''}" data-ft="syn"><b>✓</b>Synthèse écrite</div></div>`:''}`;
- const notes=`<div class="lab">Ce qu'on a vu</div><textarea class="fin fsta" data-f="com" rows="1" placeholder="${LONGCOM(d.type)?"Qui, dans quel contexte, ce qui s'est dit, la suite…":'1 ligne : thème, déclic, pattern repéré…'}">${esc(d.com)}</textarea>
-  <div class="lab">Notes sur l'entretien</div>${ntBarH()}<textarea class="fin pdta fsta fsn ntx" data-f="notes" rows="8" placeholder="Ce que tu veux garder en mémoire sur cet entretien…">${esc(d.notes)}</textarea><div class="ntpv hide" data-ntpv></div>`;
- /* 4.2.0 : suivi de la séance : accords dits, éléments nés dans cette saisie (texte modifiable, suppression) */
- const hasSe=(SUIVI(d.type)&&d.pid!=null)||PDE.su.length||!!(d.accords||'').trim();
- const se=`<div class="lab">Accords <span class="lab0">· dits ou prévus en début de séance</span></div><textarea class="fin pdta fsta" data-f="accords" rows="2">${esc(d.accords)}</textarea>
-  ${PDE.su.length?`<div class="lab">Notés dans cette séance</div>`+PDE.su.map((x,i)=>`<div class="fsse"><span class="sek${x.k=='rea'?' ok':''}">${esc(SULAB[x.k]||x.k)}</span>${x.st!='ouvert'&&x.st!='archive'?`<small class="sele">${esc(SUSTL[x.st]||x.st)}${x.clos?' le '+dShort(x.clos):''}</small>`:''}<div class="fsser"><textarea class="fin pdta fsta" data-su="${i}" rows="1">${esc(x.t)}</textarea><button type="button" class="lnk0 fssed" data-sud="${i}" title="Supprimer" aria-label="Supprimer">✕</button></div></div>`).join(''):'<div class="hint" style="margin:6px 0 0">Les engagements, pistes et notes d\'auto-modélisation se prennent dans la saisie de la séance.</div>'}`;
- let k='';
- if(d.type=='proposition')k=`<div class="fsg"><label class="fsl">Statut<select class="fin" data-f="statut">${Object.keys(STAT).map(s=>`<option value="${s}" ${s==d.statut?'selected':''}>${STAT[s]}</option>`).join('')}</select></label>
-   <label class="fsl">Montant<input type="number" class="fin" data-f="eur" value="${esc(d.eur)}" placeholder="€"></label>
-   <label class="fsl">Durée d'engagement<select class="fin" data-f="engagement_mois">${[...new Set([1,2,3,4,5,6,9,12,+d.engagement_mois])].sort((a,b)=>a-b).map(m=>`<option value="${m}" ${m==d.engagement_mois?'selected':''}>${m} mois</option>`).join('')}</select></label>
-   <label class="fsl">Séances prévues<input type="number" min="1" class="fin" data-f="seances" value="${esc(d.seances)}" placeholder="—"></label></div>`;
- else if(d.type=='invitation')k=`<div class="two fstg"><div class="tog ${d.non?'on':''}" data-ft="non"><b>✓</b>Elle a dit non</div></div>`;
- else if(d.type=='supervision'){const df=+CFG().finances.supDefaut||0;k=`<div class="fsg"><label class="fsl">Coût de cette supervision<input type="number" min="0" class="fin" data-f="cout" value="${esc(d.cout)}" placeholder="${d.gratuit?'—':df?`Prix moyen : ${df} €`:'Montant €'}" ${d.gratuit?'disabled':''}></label>
-   <label class="cb fscb"><input type="checkbox" data-fg ${d.gratuit?'checked':''}><span>Supervision non payante</span></label></div>`}
- b.innerHTML=fsSec('infos','Infos',infos)+fsSec('notes','Notes',notes)+(hasSe?fsSec('se','Séance',se):'')+(has.xp?fsSec('xp','XP de pratique',xpH):'')+(has.k?fsSec('k','Contrat et coût',k):'');
- b.querySelectorAll('[data-fs]').forEach(h=>h.onclick=()=>{const s=h.dataset.fs;PDE.open.has(s)?PDE.open.delete(s):PDE.open.add(s);renderPdEdit()});
- const xb=b.querySelector('[data-fss="xp"] .fsb');if(xb)bindPdForm(xb,PDE.st,renderPdEdit);
- b.querySelectorAll('[data-ret]').forEach(x=>x.oninput=()=>{R[+x.dataset.ret].t=x.value});
- b.querySelectorAll('textarea.fsta').forEach(x=>{fitTA(x);x.addEventListener('input',()=>fitTA(x))});
- {const nt=b.querySelector('[data-f="notes"]');if(nt)ntWire(nt.previousElementSibling,nt,b.querySelector('[data-ntpv]'))}
- b.querySelectorAll('[data-su]').forEach(x=>x.oninput=()=>{PDE.su[+x.dataset.su].t=x.value});
- b.querySelectorAll('[data-sud]').forEach(x=>x.onclick=()=>{const it=PDE.su.splice(+x.dataset.sud,1)[0];if(it)PDE.sudel.push(it.id);renderPdEdit()});
- const com=b.querySelector('[data-f="com"]');if(com)com.onkeydown=ev=>{if(ev.key=='Enter'&&!LONGCOM(d.type))ev.preventDefault()};
- b.querySelectorAll('[data-f]').forEach(i=>{const f=i.dataset.f,re=['type','dur','statut','date'].includes(f);
-  i[i.tagName=='SELECT'||i.type=='date'?'onchange':'oninput']=()=>{
-   if(f=='dur'&&i.value==='x'){PDE.durx=true;renderPdEdit();const x=b.querySelector('[data-fdx]');if(x)x.focus();return}
-   let v=i.value;if(f=='com'&&!LONGCOM(d.type)&&/\n/.test(v)){v=v.replace(/\s*\n+\s*/g,' ');i.value=v}
-   d[f]=f=='dur'||f=='engagement_mois'?+v:v;if(re)renderPdEdit();if(f=='dur'||f=='type')fsOverMsg()}});
- const dx=b.querySelector('[data-fdx]');if(dx){let ok=false;const done=()=>{if(ok)return;ok=true;const v=parseDur(dx.value);if(v>0)d.dur=v;else if(dx.value.trim())toast('Durée non reconnue : 2,5 · 2h30 · 150min');PDE.durx=false;renderPdEdit();if(v>0)fsOverMsg()};
-  dx.onkeydown=ev=>{if(ev.key==='Enter')dx.blur();if(ev.key==='Escape'){ev.stopPropagation();dx.value='';dx.blur()}};dx.onblur=done}
- b.querySelectorAll('[data-ft]').forEach(x=>x.onclick=()=>{const f=x.dataset.ft;d[f]=!d[f];x.classList.toggle('on',d[f])});
- const g=b.querySelector('[data-fg]');if(g)g.onchange=()=>{d.gratuit=g.checked;renderPdEdit()};
- const pb=b.querySelector('[data-fp]');if(pb)pb.onclick=()=>pkOpen(pb,{cur:d.pid,none:!pReq(d.type),onPick:id=>{d.pid=id;if(id!=null)d.psup=false;renderPdEdit()}})}
-/* 3.2.3 : XP de trop après un changement de durée ou de type (module ②) : la répartition est à corriger.
-   fsOver : dans la fiche (brouillon) ; xpOverAsk : dans Mes saisies, après un changement fait dans le tableau. */
-function fsOver(){if(!PDE||!MOD('competences'))return null;const d=PDE.d,B=Math.round((+d.dur||0)/10)*xpMult(d.type),n=xpSum(PDE.st.xp)-B;return n>0?{n,B}:null}
-function fsOverMsg(){const o=fsOver();if(!o)return;if(!PDE.open.has('xp')){PDE.open.add('xp');renderPdEdit()}toast(`La saisie rapporte maintenant ${o.B} XP : retire ${o.n} XP de la répartition`)}
-function xpOverAsk(e){if(!MOD('competences')||xpLeft(e)>=0)return;const B=xpBudget(e),n=-xpLeft(e);
- askBox({t:'Corriger la répartition des XP ?',h:`Avec sa nouvelle durée ou son nouveau type, cette saisie rapporte <b>${B} XP</b>, mais <b>${xpPut(e)} XP</b> sont répartis. Retire ${n} XP : sinon tes compétences gardent des XP que cette saisie ne rapporte plus.`,ok:'Corriger maintenant',no:'Plus tard'},()=>openPdEdit(e.id,'xp'))}
-/* 3.2.3 : quitter une fiche modifiée sans l'enregistrer demande confirmation (✕, Échap, fermeture de la page) */
-function fsSnap(){if(!PDE)return '';const d=PDE.d,st=PDE.st;return JSON.stringify([d,xpClean(st,d.type,d.dur,true),(st.fcom||'').trim(),cleanPd(st),PDE.ret.map(x=>(x.t||'').trim()),PDE.su.map(x=>x.t),PDE.sudel])}
-const fsDirty=()=>!!PDE&&$('pdeM').classList.contains('show')&&fsSnap()!==PDE.snap;
-const fsClose=()=>{pkClose();$('pdeM').classList.remove('show');PDE=null};
-$('pdeX').onclick=()=>{if(!fsDirty()){fsClose();return}
- askBox({t:'Quitter sans enregistrer ?',h:'Tu as modifié cette fiche. Si tu quittes maintenant, tes modifications seront perdues.',ok:'Quitter sans enregistrer',no:'Revenir à la fiche'},fsClose)};
-addEventListener('beforeunload',ev=>{if(fsDirty()){ev.preventDefault();ev.returnValue=''}});
-$('pdeS').onclick=()=>{if(!PDE)return;const e=PDE.e,d=PDE.d,c=cleanPd(PDE.st),need=s=>{PDE.open.add(s);renderPdEdit()};
- if(!d.date){toast('Indique la date de la saisie');need('infos');return}
- if(!(+d.dur>0)){toast('Indique la durée de la saisie');need('infos');return}
- if(pReq(d.type)&&d.pid==null&&!d.psup){toast('Choisis la personne : elle est obligatoire pour ce type de saisie');need('infos');return}
- /* 3.2.3 : pas d'enregistrement avec plus d'XP répartis que la saisie n'en rapporte */
- {const o=fsOver();if(o){toast(`Retire ${o.n} XP de la répartition : la saisie n'en rapporte plus que ${o.B}`);need('xp');return}}
- /* commentaire des Facultés commerciales : exigé si l'on change leurs XP ou si l'on efface un commentaire existant (l'historique converti n'en demande pas) */
- if(MOD('activite')&&isCom(d.type)){const f=fcMet(),nv=f?+PDE.st.xp[f.id]||0:0,ov=xpFcOf(e),t=(PDE.st.fcom||'').trim();
-  if(!t&&(nv!==ov||(e.fcom||'').trim())){toast(`${f?f.l:'Facultés commerciales'} : écris ce qui a été facile ou difficile`);need('xp');const ta=$('pdeB').querySelector('[data-fcom]');if(ta)ta.focus();return}}
- /* champs de la saisie : seulement ce qui a changé, pour ne rien ajouter aux anciennes saisies */
- const put=(k,v)=>{if((e[k]??null)!==(v??null))e[k]=v},flag=(k,v)=>{if(v)e[k]=true;else delete e[k]};
- put('date',d.date);put('type',d.type);put('dur',+d.dur);
- if(d.pid!==(e.pid??null)){e.pid=d.pid;if(d.pid!=null)delete e.psup}
- if(TM[d.type]?.cr){if(!!e.cr!==d.cr)e.cr=d.cr;if(!!e.syn!==d.syn)e.syn=d.syn}
- if((e.com||'')!==d.com)e.com=d.com;
- if(d.type=='proposition'){put('statut',d.statut);put('eur',d.eur===''?null:+d.eur);put('engagement_mois',+d.engagement_mois||3);put('seances',d.seances===''?null:+d.seances)}
- if(d.type=='invitation')flag('non',d.non);
- {const a=(d.accords||'').replace(/\s+$/,'');if(a.trim())e.accords=a;else delete e.accords;const now=new Date().toISOString();
-  PDE.su.forEach(x=>{const o=SU().find(y=>String(y.id)===String(x.id)),t=String(x.t||'').trim();if(o&&t&&o.t!==t){o.t=t;o.maj=now}});
-  PDE.sudel.forEach(id=>{const i=SU().findIndex(y=>String(y.id)===String(id));if(i>=0){SU().splice(i,1);DB.supprimes.s=DB.supprimes.s||{};DB.supprimes.s[String(id)]=now;delete PD().prep['s:'+id]}})}
- if(d.type=='supervision'&&MOD('activite')){flag('gratuit',d.gratuit);put('cout',d.cout===''?null:+d.cout)}
- if(c.pa)e.pa=c.pa;else delete e.pa;if(c.rem)e.rem=c.rem;else delete e.rem;if(d.notes.trim())e.notes=d.notes.trim();else delete e.notes;
- if(MOD('competences')||MOD('activite')){const x=xpClean(PDE.st,d.type,d.dur,true);if(x)e.xp=x;else delete e.xp}if(MOD('activite')){const t=(PDE.st.fcom||'').trim();if(t)e.fcom=t;else delete e.fcom}if(PDE.ret.length)e.retours=PDE.ret.map(x=>({...x,t:(x.t||'').trim()}));
- e.maj=new Date().toISOString();touch();pkClose();$('pdeM').classList.remove('show');PDE=null;renderAll();if($('xpqM').classList.contains('show'))renderXpQ();if(PFID!=null&&$('pfM').classList.contains('show'))renderFiche();toast('Saisie mise à jour')};
 
 /* ---------- historique d'une compétence ---------- */
 let CMP=null;

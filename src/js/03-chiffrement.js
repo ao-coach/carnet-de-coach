@@ -74,7 +74,7 @@ async function newRecovery(){
 async function disableEncryption(){
   const ok=await askSecret({title:'Désactiver le chiffrement',text:'Ton fichier redeviendra lisible en clair. Les sauvegardes déjà chiffrées le restent. Confirme ton mot de passe.',allowRec:false,cancelable:true,verify:s=>unwrap(s,ENV.cles.mdp)});if(!ok)return;
   await setDEK(null);ENV=null;touch();renderSettings();updLockBtn();toast('Chiffrement désactivé')}
-async function lock(){if(!DEKK||!DB)return;clearTimeout(saveT);await persist();closeM();closeWizard();DB=null;await setDEK(null);ENV=null;$('main').style.visibility='hidden';boot()}
+async function lock(){if(!DEKK||!DB)return;closeM(true);/* le brouillon rejoint le carnet, puis la fenêtre est vidée */clearTimeout(saveT);await persist();closeWizard();DB=null;await setDEK(null);ENV=null;$('main').style.visibility='hidden';boot()}
 function updLockBtn(){$('lockBtn').classList.toggle('hide',!DEKK)}
 $('lockBtn').onclick=lock;
 let lastAct=Date.now();['mousemove','keydown','click','scroll','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{lastAct=Date.now()},{passive:true}));

@@ -627,7 +627,7 @@ td.nw2{white-space:nowrap}
 .cf.pro .hm td{border-radius:6px;text-align:center;padding:11px 6px;font-weight:800;font-variant-numeric:tabular-nums}.cf.pro .hm td.tot{background:none;color:#6B7275;font-weight:700}
 
 /* ===== 1.8.0 ===== */
-#ov .modal{width:min(780px,100%)}
+
 .tyseq{align-items:center;row-gap:8px}.tysep{color:#B9BCC2;font-weight:800;font-size:15px;margin:0 -2px}.tybar{flex-basis:100%;height:0}
 .tylist{display:grid;gap:6px}.tyrow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center}.tyrow .chip{justify-content:center}.tyrow span{font-size:13px;color:var(--grey)}.tyrest{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;padding-top:8px;border-top:1px solid var(--line)}
 .pdoth{display:grid;grid-template-columns:1fr 1fr;gap:2px 26px}.pdoc.op{grid-column:1/-1}.pdoc .rate{padding:6px 0}.pdoc .addr{margin:0 0 4px}
@@ -1157,7 +1157,6 @@ body.no-activite .pfct2{grid-template-columns:minmax(0,1fr)}
 .nfi .t .k{margin-right:6px}
 .nfi .t+.t{margin-top:6px}
 /* 3.3.0 : onglet Contrat, propositions (un clic ouvre la saisie, au-dessus de la fiche) */
-#pdeM{z-index:33}
 .pfkp{display:flex;flex-direction:column;max-width:760px}
 .pfkr{display:grid;grid-template-columns:110px minmax(0,1fr) 110px 100px;gap:10px;align-items:center;text-align:left;border:0;border-bottom:1px solid var(--soft);background:none;padding:8px 6px;font:inherit;font-size:14px;color:var(--jet);cursor:pointer;border-radius:8px}
 .pfkr:hover,.pfkr:focus-visible{background:var(--soft)}
@@ -1352,10 +1351,6 @@ html[lang=en] .inffs q{quotes:"“" "”"}
 .avlvl b{font-size:13px;font-weight:800;color:#F1DCA4;white-space:nowrap}.avlvl small{font-size:11.5px;color:#C9D8DA;white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
 .avlvl.hide{display:none}@media(max-width:640px){.avlvl{display:none}}
 /* ===== 4.2.0 : suivi des séances, notes d'entretien ===== */
-.ntbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 6px}
-.ntbar button{font:inherit;font-size:12px;font-weight:700;border:1px solid var(--line);background:#fff;border-radius:7px;padding:3px 9px;cursor:pointer;color:var(--grey)}
-.ntbar button:hover,.ntbar button.on{border-color:var(--afb);color:var(--afb)}
-.ntbar .ntsp{flex:1}.ntbar .ntq{width:26px;padding:3px 0}
 .ntpv{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#FCFBFE;min-height:72px}
 .nrd{font-size:13.5px;line-height:1.45;overflow-wrap:anywhere}
 .nrd .nl{white-space:pre-wrap}.nrd .nbk{height:7px}
@@ -1390,7 +1385,7 @@ textarea.ntx{tab-size:2}
 #tdSea .tdse:hover{outline:2px solid var(--afb)}
 .sparch{margin-top:14px}.sparch>summary{cursor:pointer;font-weight:700;font-size:13px}
 .spi.arch{opacity:.7}
-#prsM{z-index:34}#ntM{z-index:36}
+
 .toast.show{z-index:40}
 .spadd{display:flex;gap:8px;align-items:flex-start;margin:0 0 10px}.spadd textarea{flex:1}
 .fsse{margin:8px 0 0}.fsser{display:flex;gap:6px;align-items:flex-start;margin-top:3px}.fsser textarea{flex:1}.fssed{color:var(--grey);font-size:14px;padding:6px 4px}

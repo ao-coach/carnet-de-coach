@@ -15,32 +15,50 @@
 <div class="ov" id="xprM"><div class="modal" style="width:min(640px,100%)"><div class="mh"><h2>Répartir les XP</h2><button class="x" id="xprX" aria-label="Fermer">✕</button></div><div class="xprt" id="xprT"></div><div id="xprB"></div><div class="trfoot xprf"><button type="button" class="lnk0" id="xprF">Ouvrir la fiche complète</button><button class="save" id="xprS">Enregistrer</button></div></div></div>
 <!-- ===== 3.5.0 : RÉPARTIR LES XP D'AVANT L'OUTIL ===== -->
 <div class="ov" id="avrM"><div class="modal" style="width:min(600px,100%)"><div class="mh"><h2>Répartir tes XP d'avant l'outil</h2><button class="x" id="avrX" aria-label="Fermer">✕</button></div><div id="avrB"></div><div class="trfoot xprf"><button type="button" class="lnk0" id="avrE">Modifier mes volumes</button><button class="save" id="avrS">Enregistrer</button></div></div></div>
-<!-- ===== 3.2.2 : FICHE DE LA SAISIE (sections repliables, voir renderPdEdit) ===== -->
-<div class="ov" id="pdeM"><div class="modal fsm"><div class="mh"><h2>Fiche de la saisie</h2><button class="x" id="pdeX">✕</button></div><div class="hint" id="pdeT" style="margin:4px 0 0;font-weight:700"></div><div id="pdeB"></div><button class="save" id="pdeS">Enregistrer</button></div></div>
 <!-- ===== POPUP BIBLIOTHÈQUE D'ACTIONS ===== -->
 <div class="ov" id="libM"><div class="modal" style="width:min(640px,100%)"><div class="mh"><h2 id="libT">Bibliothèque d'actions</h2><button class="x" id="libX">✕</button></div><div id="libB" style="margin-top:12px"></div></div></div>
-<!-- ===== POPUP SAISIE ===== -->
-<div class="ov" id="ov"><div class="modal">
-  <div class="mh"><h2>Enregistrer un temps</h2><button class="x" id="closeLog">✕</button></div>
-  <input type="date" class="fin" id="fDate" style="margin-top:10px">
-  <div class="lab">Type</div><div class="chips" id="mTypes"></div>
-  <div class="lab">Durée</div><div class="chips" id="mDurs"></div>
-  <div class="durx"><input class="fin" id="mDurX" placeholder="Autre durée : 2,5 · 2h30 · 150min"><span id="mDurOk"></span></div>
-  <div id="mPB"><div class="lab">Personne</div><div class="chips" id="mPeople"></div>
-    <input class="fin" id="mPQ" placeholder="Rechercher ou créer une personne…" autocomplete="off" spellcheck="false" style="margin-top:8px"></div>
-  <div class="lab">Ce qu'on a vu</div><textarea class="fin mcom" id="mCom" rows="1" placeholder="1 ligne : thème, déclic, pattern repéré…"></textarea>
-  <div class="lab">Notes sur l'entretien <span class="lab0">· facultatif</span></div><div id="mNotesBar"></div><textarea class="fin pdta ntx" id="mNotes" rows="3" placeholder="Ce que tu veux garder en mémoire sur cet entretien…"></textarea><div id="mNotesPv" class="ntpv hide"></div>
-  <div id="mSea" class="hide"></div>
-  <div id="mSup" class="hide"><div class="m-act"><div class="lab">Coût de cette supervision <span style="text-transform:none;letter-spacing:0;font-weight:600">· vide = prix moyen</span></div><div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><input type="number" min="0" class="fin" id="mCout" placeholder="€" style="width:160px"><label class="small" style="display:flex;align-items:center;gap:7px;font-weight:700;cursor:pointer"><input type="checkbox" id="mFree"> Supervision non payante</label></div></div>
-   <div id="mSupP" class="m-cmp hide"><div class="lab">Remarques retenues pour cette supervision</div><label class="cb" style="margin:0 0 6px"><input type="checkbox" id="mSupJ" checked><span>Joindre les remarques cochées et ce que j'en retiens</span></label><div id="mSupL"></div></div></div>
-  <div id="mInv" class="hide"><div class="lab">Réponse <span class="lab0">· tu pourras la changer dans Mes saisies</span></div><div class="two"><div class="tog" id="tNON"><b>✓</b>Elle a dit non</div></div></div>
-  <div id="mProp" class="hide"><div class="lab">Proposition · montant et durée d'engagement</div>
-    <div class="two"><input type="number" class="fin" id="mEur" placeholder="Montant €" style="width:140px;flex:none"><input type="number" min="1" class="fin" id="mSea" placeholder="Séances" title="Nombre de séances prévues" style="width:110px;flex:none"><div class="chips" id="mCdur"></div></div></div>
-  <div id="mCR"><div class="lab">Suivi</div>
-    <div class="two"><div class="tog" id="tCR"><b>✓</b>CR envoyé</div><div class="tog" id="tSY"><b>✓</b>Synthèse écrite</div></div></div>
-  <div id="mAis"><div id="mPD"></div></div>
-  <button class="save" id="mSave">Enregistrer</button>
+<!-- ===== 4.4.0 : SAISIE EN ONGLETS (création, modification et préparation ; voir 07d-saisie.js) ===== -->
+<div class="ov" id="ov"><div class="modal sf" role="dialog" aria-modal="true" aria-labelledby="sfT">
+  <div class="mh"><h2 id="sfT"></h2><span class="sfs" id="sfS"></span><button class="x" id="closeLog" aria-label="Fermer">✕</button></div>
+  <div class="sftabs" role="tablist" id="sfTabs"></div>
+  <div class="sfmsg hide" id="sfMsg"></div>
+  <section class="sfp" id="sfP1" role="tabpanel" data-p="p1"><div class="sfcol">
+    <div class="lab">Type</div><div class="chips" id="mTypes"></div>
+    <div class="sfduo"><div><div class="lab">Quand</div><input type="date" class="fin" id="fDate"></div>
+     <div><div class="lab">Combien de temps</div><div class="chips" id="mDurs"></div>
+      <div class="durx"><input class="fin" id="mDurX" placeholder="Autre durée : 2,5 · 2h30 · 150min"><span id="mDurOk"></span></div></div></div>
+    <div id="mPB"><div class="lab">Qui</div><div class="chips" id="mPeople"></div>
+      <input class="fin" id="mPQ" placeholder="Rechercher ou créer une personne…" autocomplete="off" spellcheck="false" style="margin-top:8px"></div>
+    <div class="lab" id="sfThL"></div><textarea class="fin mcom sfth" id="mCom" rows="1"></textarea>
+    <div id="mInv" class="hide"><div class="lab">Réponse</div><div class="two"><div class="tog" id="tNON"><b>✓</b>Elle a dit non</div></div></div>
+    <div id="mProp" class="hide"><div class="lab">Proposition</div><div class="fsg" id="mPropB"></div></div>
+    <div id="mSup" class="hide"><div class="m-act"><div class="lab">Coût de cette supervision <span class="lab0">· vide = prix moyen</span></div><div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><input type="number" min="0" class="fin" id="mCout" placeholder="€" style="width:160px"><label class="small" style="display:flex;align-items:center;gap:7px;font-weight:700;cursor:pointer"><input type="checkbox" id="mFree"> Supervision non payante</label></div></div>
+     <div id="mSupP" class="m-cmp hide"><div class="lab">Remarques retenues pour cette supervision</div><label class="cb" style="margin:0 0 6px"><input type="checkbox" id="mSupJ" checked><span>Joindre les remarques cochées et ce que j'en retiens</span></label><div id="mSupL"></div></div></div>
+    <div id="mRet"></div>
+    <div id="mPDin"></div>
+    <div id="sfAnx"></div>
+  </div></section>
+  <section class="sfp" id="sfP2" role="tabpanel" data-p="p2">
+    <div class="sftheme"><textarea class="sfth sfbig" id="sfTh2" rows="1" aria-label="Thème de la session" placeholder="Thème de la session"></textarea>
+     <label class="sfck" data-sfck="syn"><input type="checkbox" id="sfSyn"> <span>Synthèse</span></label><label class="sfck" data-sfck="cr"><input type="checkbox" id="sfCr"> <span>CR mail envoyé</span></label></div>
+    <div class="sec" id="sAvant"><div class="sh"><button type="button" data-pli="cAvant" aria-expanded="true">Avant</button><span>ce que tu prépares, et le retour sur les actions</span></div><div id="cAvant">
+     <div class="r1"><div class="bloc" style="--b:#3F7896"><div class="bt"><b>Accords</b></div><div class="ref" data-ref="acc"></div><div id="eAcc"></div></div>
+      <div class="bloc" style="--b:#822239"><div class="bt"><b>Focus à prévoir</b><small>· pour toi, coach</small></div><div class="ref" data-ref="sup"></div><div class="ref" data-ref="rea"></div><div id="eFoc"></div></div></div>
+     <div class="r2"><div class="bloc" style="--b:#4B5B8C"><div class="bt"><b>Plan de session</b></div><div class="ref" data-ref="pis"></div><div id="ePlan"></div></div>
+      <div class="bloc" style="--b:#2F7A4C"><div class="bt"><b>Engagements en cours</b><small id="nEng"></small></div><div class="lst" id="lEngC"></div></div>
+      <div class="bloc" style="--b:#A06A12"><div class="bt"><b>Ce qui a changé</b><small>· la différence faite par le coaching</small></div><div class="ref" data-ref="chg"></div><div id="eChg"></div></div></div></div></div>
+    <div class="sec" id="sPendant"><div class="sh"><button type="button" data-pli="gros" aria-expanded="true">Pendant</button><span>la modélisation</span></div><div class="gros" id="gros">
+     <div class="bloc" id="bS"><div class="bt"><b id="tNot"></b><small id="sNot"></small><span class="r"><button type="button" id="bDern" title="Relire les notes de la dernière séance">Dernières notes</button><span class="outils" id="oNot"></span><button type="button" data-g="g1" title="Agrandir ce bloc">⤢</button></span></div><div id="eNot"></div></div>
+     <div class="bloc" id="bG" style="--b:#6A5490"><div class="bt"><b>Modélisation globale</b><small id="sGlob"></small><span class="r"><span class="outils" id="oGlob"></span><button type="button" id="bVer" title="Relire ou reprendre une version passée">Versions</button><button type="button" data-g="g2" title="Agrandir ce bloc">⤢</button></span></div><div class="sfnote hide" id="nGlob"></div><div id="eGlob"></div></div></div></div>
+    <div class="sec" id="sApres"><div class="sh"><button type="button" data-pli="cApres" aria-expanded="true">Après</button><span>ce qui engage la suite</span></div><div class="r1" id="cApres">
+     <div class="bloc" style="--b:#2F7A4C"><div class="bt"><b>Engagements pris</b><small>· rejoignent « Engagements en cours » à la prochaine séance</small></div><div class="lst" id="lEngN"></div></div>
+     <div class="bloc" style="--b:#4B5B8C"><div class="bt"><b>Pistes à explorer</b></div><div class="lst" id="lPis"></div></div></div></div>
+  </section>
+  <section class="sfp" id="sfP3" role="tabpanel" data-p="p3"><div class="deb" id="debB"></div></section>
+  <div class="sfft"><span class="sfd" id="sfD"></span><button type="button" class="lnk0 hide" id="sfDx"></button><span style="flex:1"></span><button type="button" class="btn2 hide" id="sfGo">Commencer la saisie ›</button><button class="save" id="mSave">Enregistrer</button></div>
 </div></div>
+<!-- 4.4.0 : relire des notes (dernière séance) ou les versions de la modélisation globale -->
+<div class="ov" id="verM"><div class="modal verm"><div class="mh"><h2 id="verT"></h2><button class="x" id="verX" aria-label="Fermer">✕</button></div><div id="verB"></div></div></div>
 <div class="toast" id="toast"></div>
 
 <!-- fiche personne -->
@@ -113,7 +131,7 @@
     <label class="pflab">Prochain sujet à évoquer<input class="fin" id="pfSujet" placeholder="Ce dont tu veux lui parler la prochaine fois"></label>
    </div></div>
    <div class="pfsep"></div>
-   <div class="pfR"><div class="pflab2" style="margin-top:4px">Notes des échanges</div><div id="pfNF"></div></div>
+   <div class="pfR"><div class="pflab2" style="margin-top:4px">Notes des échanges</div><div id="pfChg"></div><div id="pfNF"></div></div>
   </div></div>
   <!-- 3.3.0 : onglet Contrat -->
   <div class="pftab" data-pt="kon"><div class="pfR">
@@ -231,7 +249,3 @@
 <!-- ===== 3.2.2 : PETITE FENÊTRE DE CONFIRMATION (askBox, à la place de confirm()) ===== -->
 <div class="ov" id="infM"><div class="modal infm"><div class="mh"><h2 id="infT">Influence</h2><button class="x" id="infX" aria-label="Fermer">✕</button></div><div id="infB"></div></div></div>
 <div class="ov" id="askM"><div class="modal askm" role="alertdialog" aria-modal="true" aria-labelledby="askT"><div class="mh"><h2 id="askT"></h2><button class="x" id="askX" aria-label="Fermer">✕</button></div><div id="askB" class="trsub"></div><div class="trfoot"><button type="button" class="btn2" id="askNo">Annuler</button><button type="button" class="save" id="askOk">OK</button></div></div></div>
-<!-- 4.2.0 : préparer la séance -->
-<div class="ov" id="prsM"><div class="modal" style="width:min(700px,100%)"><div class="mh"><h2>Préparer la séance <span class="prsn" id="prsN" data-noi18n></span></h2><button class="x" id="prsX">✕</button></div><div class="prss" id="prsS"></div><div id="prsB"></div></div></div>
-<!-- 4.2.0 : notes en grand écran -->
-<div class="ov" id="ntM"><div class="modal ntm"><div class="mh"><h2>Notes sur l'entretien</h2><button class="x" id="ntX">✕</button></div><div id="ntBar"></div><div class="ntcols"><textarea class="fin ntx" id="ntTa" spellcheck="true"></textarea><div class="ntpv" id="ntPv"></div></div><button class="save" id="ntOk">Terminé</button></div></div>

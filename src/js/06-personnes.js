@@ -126,7 +126,7 @@ function renderTrt(){const x=TRT.x;if(!x)return;const p=x.p,t=today(),act=x.k=='
  $('trDel').classList.toggle('hide',!['act','ryt','cold'].includes(x.k));$('trDel').className=act?'btn2 danger':'lnk';$('trDel').classList.toggle('hide',!['act','ryt','cold'].includes(x.k));
  $('trM').querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{const c=b.dataset.ch;if(TRT.ch==c){TRT.ch=null;TRT.d=null}else if(c.startsWith('d:')){TRT.ch=c;TRT.d=c.slice(2)}else{TRT.ch=c;TRT.d=null}renderTrt()});
  $('trDate').onchange=e=>{if(e.target.value){TRT.ch='date';TRT.d=e.target.value}else if(TRT.ch=='date'){TRT.ch=null;TRT.d=null}renderTrt()};
- const f=$('trM').querySelector('[data-fait]');if(f)f.onclick=()=>{closeTrt();S.pid=p.id;openM(x.k=='ryt'?'reseau':'conversation')}}
+ const f=$('trM').querySelector('[data-fait]');if(f)f.onclick=()=>{closeTrt();openM(x.k=='ryt'?'reseau':'conversation',p.id)}}
 function saveTrt(){const x=TRT.x;if(!x)return;const p=x.p,now=new Date().toISOString(),t=today(),com=$('trCom').value.trim(),ch=TRT.ch;
  if(!ch&&!com){toast('Choisis une issue, ou écris un commentaire');return}
  const d=ch=='later'?addDays(t,REP()):TRT.d;let msg='';
@@ -342,7 +342,7 @@ const NFK=()=>'cdc-nf:'+(DB?.id||'');
 function nfFold(){try{return new Set(JSON.parse(localStorage.getItem(NFK())||'[]').map(String))}catch(e){return new Set()}}
 function nfSave(S){try{localStorage.setItem(NFK(),JSON.stringify([...S]))}catch(e){}}
 const hasTxt=v=>!!(v&&String(v).trim());
-function renderNF(p,all){const NF=[...all].reverse().filter(e=>hasTxt(e.com)||hasTxt(e.notes)),n=NF.length;
+function renderNF(p,all){renderChg(p);const NF=[...all].reverse().filter(e=>hasTxt(e.com)||hasTxt(e.notes)),n=NF.length;
  $('pfNN').textContent=n||'';$('pfNT').title=n?(n>1?`${n} saisies avec au moins une note`:'1 saisie avec au moins une note'):'Aucune saisie avec une note';
  if(!n){$('pfNF').innerHTML='<div class="hint" style="margin:0">Pas encore de notes : elles viennent de tes saisies (« Ce qu\'on a vu » et « Notes »).</div>';return}
  const C={};NF.forEach(e=>C[e.type]=(C[e.type]||0)+1);const T=Object.keys(C).sort((a,b)=>C[b]-C[a]||(TM[a]?.l||a).localeCompare(TM[b]?.l||b));
@@ -480,7 +480,6 @@ function pkOpen(anchor,cfg){if(PK.el&&PK.anchor===anchor){if(!cfg.input){pkClose
  if(!cfg.input){PK.inp.oninput=()=>{PK.i=0;pkRender()};PK.inp.onkeydown=pkKey;pkRender();PK.inp.focus()}else pkRender()}
 document.addEventListener('pointerdown',e=>{if(PK.el&&!PK.el.contains(e.target)&&e.target!==PK.inp&&e.target!==PK.anchor)pkClose()},true);
 addEventListener('resize',()=>pkPos());addEventListener('scroll',e=>{if(PK.el&&!PK.el.contains(e.target))pkPos()},true);
-$('mPQ').addEventListener('keydown',e=>{if(PK.el&&PK.inp===$('mPQ'))pkKey(e);else if(e.key=='Enter'&&$('mPQ').value.trim()){e.preventDefault();pkOpen($('mPQ'),mPQcfg())}});
 
 /* ---------- popup ---------- */
 /* durée libre, sans plafond : 2,5 / 2.5 → 2h30 · 2h30 / 2h / 2 h 30 → 2h30 · 150min / 150 mn / 150m → 2h30 · 1:30 → 1h30 · 14h → 14h · nombre seul : ≤ 10 = heures, sinon minutes */
@@ -490,51 +489,6 @@ function parseDur(x){x=String(x||'').trim().toLowerCase().replace(/\s+/g,'');if(
  if(m=x.match(/^(\d+)(?:min|mn|m)$/))return +m[1];
  if(m=x.match(/^(\d+(?:[.,]\d+)?)$/)){const v=parseFloat(m[1].replace(',','.'));return v<=10?Math.round(v*60):Math.round(v)}
  return null}
-$('mDurX').oninput=()=>{const v=parseDur($('mDurX').value),o=$('mDurOk');if(!$('mDurX').value.trim()){o.textContent='';o.className='';return}
- if(v&&v>0){S.dur=v;o.textContent='= '+fmtD(v);o.className='';$('mDurs').querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));renderModalPd()}else{o.textContent='format non reconnu';o.className='bad'}};
-const S={type:'session',dur:90,pid:null,cdur:3,xp:{},fcom:'',pa:{},rem:{}};let NEWP=[],MREC=[];
-function mChips(el,items,cur,cls,cb){$(el).innerHTML=items.map(it=>`<button class="chip ${cls||''} ${it.v===cur?'on':''} ${it.add?'add':''}" style="${it.c?`--c:${it.c};--t:${tc(it.c)}`:''}">${esc(it.l)}</button>`).join('');[...$(el).children].forEach((b,i)=>b.onclick=()=>cb(items[i].v))}
-function renderModal(){const t=TM[S.type];
- renderTypeChips();
- mChips('mDurs',DURS.filter(d=>d<150).map(d=>({v:d,l:fmtD(d)})),S.dur,'',v=>{S.dur=v;$('mDurX').value='';$('mDurOk').textContent='';renderModal()});
- const recent=[...new Set([...NEWP,...[...E()].sort((a,b)=>b.date.localeCompare(a.date)).filter(e=>e.pid!=null&&(S.type=='supervision'?e.type=='supervision':e.type!='supervision')).map(e=>e.pid)])].slice(0,10);
- const isArch=id=>DB.personnes.find(x=>x.id==id)?.archive;
- for(let i=recent.length-1;i>=0;i--)if(isArch(recent[i])&&recent[i]!==S.pid)recent.splice(i,1);
- if(S.pid!=null&&!recent.includes(S.pid))recent.unshift(S.pid);
- MREC=recent;
- mChips('mPeople',recent.map(id=>({v:id,l:pname(id)})),S.pid,'',v=>{S.pid=S.pid===v?null:v;renderModal()});
- {const c=$('mCom'),lg=LONGCOM(S.type);if(!lg&&/\n/.test(c.value))c.value=c.value.replace(/\s*\n+\s*/g,' · ');
-  c.rows=lg?3:1;c.placeholder=lg?"Qui, dans quel contexte, ce qui s'est dit, la suite…":'1 ligne : thème, déclic, pattern repéré…';fitTA(c)}
- mChips('mCdur',[1,2,3,6,9,12].map(n=>({v:n,l:n+' mois'})),S.cdur,'',v=>{S.cdur=v;renderModal()});
- $('mPB').classList.toggle('hide',!t.p);$('mCR').classList.toggle('hide',!t.cr);$('mProp').classList.toggle('hide',!t.prop);$('mInv').classList.toggle('hide',S.type!='invitation');$('mSup').classList.toggle('hide',S.type!='supervision');
- if(S.type=='supervision'){const d=+CFG().finances.supDefaut||0;$('mCout').placeholder=d?`Prix moyen : ${d} €`:'Montant €'}
- renderModalPd();
- const pool=S.type=='supervision'?supPool().length:0;$('mSupP').classList.toggle('hide',!pool);if(pool){$('mSupJ').onchange=()=>$('mSupL').classList.toggle('hide',!$('mSupJ').checked);renderSupPrep('mSupL',true)}
- seRender()}
-/* bloc « pratique délibérée » de la saisie : actions, XP de pratique ou Facultés commerciales, remarques (chaque partie suit son module, voir pdForm) */
-function renderModalPd(){const pdh=pdForm(S,S.type,S.dur);$('mAis').classList.toggle('hide',!pdh);$('mPD').innerHTML=pdh;bindPdForm($('mPD'),S,renderModalPd)}
-/* 2.3.0 : recherche de personne dans la saisie (les boutons gardent les personnes récentes) */
-const mPQcfg=()=>({input:1,boost:[...NEWP,...MREC],cur:S.pid,onPick:(id,created)=>{if(created)NEWP.unshift(id);S.pid=id;$('mPQ').value='';pkClose();renderModal()}});
-$('mPQ').oninput=()=>{PK.i=0;if($('mPQ').value.trim())pkOpen($('mPQ'),mPQcfg());else pkClose()};
-$('mPQ').onfocus=()=>{if($('mPQ').value.trim())pkOpen($('mPQ'),mPQcfg())};
-/* « Ce qu'on a vu » : une ligne, ou plusieurs pour les types à notes longues (rencontre réseau) */
-$('mCom').onkeydown=e=>{if(e.key=='Enter'&&!LONGCOM(S.type)){e.preventDefault()}};
-$('mCom').oninput=()=>{const c=$('mCom');if(!LONGCOM(S.type)&&/\n/.test(c.value))c.value=c.value.replace(/\s*\n+\s*/g,' ');fitTA(c)};
-['tCR','tSY','tNON'].forEach(i=>$(i).onclick=()=>$(i).classList.toggle('on'));
-const openM=(ty,pid)=>{if(typeof ty=='string'&&TM[ty]){S.type=ty;S.dur=TM[ty].d}if(pid!=null&&pById(pid))S.pid=pById(pid).id;seReset();ntReset($('mNotesBar'),$('mNotes'),$('mNotesPv'));$('fDate').value=today();$('mPQ').value='';$('mDurX').value='';$('mDurOk').textContent='';S.xp={};S.fcom='';S.pa={};S.rem={};$('mSupJ').checked=true;$('mSupL').classList.remove('hide');renderModal();$('ov').classList.add('show')},closeM=()=>{pkClose();$('ov').classList.remove('show')};
-$('openLog').onclick=()=>openM();$('closeLog').onclick=closeM;$('ov').onclick=e=>{if(e.target==$('ov'))closeM()};document.addEventListener('keydown',e=>{if(e.key=='Escape'){if($('askM').classList.contains('show'))askClose();else if($('cropM').classList.contains('show')){$('crClose').click()}else if($('vicDM').classList.contains('show'))$('vicDX').click();else if($('vicM').classList.contains('show'))$('vicX').click();else if($('pipeM').classList.contains('show'))$('pipeX').click();else if($('cel3').classList.contains('show'))$('c3ok')?.click();else if($('cel2').classList.contains('show'))$('c2ok')?.click();else if($('metM').classList.contains('show'))$('metX').click();else if($('coM').classList.contains('show'))$('coX').click();else if($('libM').classList.contains('show'))$('libX').click();else if($('pdeM').classList.contains('show'))$('pdeX').click();else if($('xprM').classList.contains('show'))$('xprX').click();else if($('xpqM').classList.contains('show'))$('xpqX').click();else if($('cmpM').classList.contains('show'))$('cmpX').click();else if($('cropM').classList.contains('show'))$('cropM').classList.remove('show');else if($('pfAvM').classList.contains('show'))pfAvMenu(false);else if($('pfM').classList.contains('show'))closeFiche();else closeM()}});
-$('mSave').onclick=()=>{const t=TM[S.type];
- if(pReq(S.type)&&S.pid==null){toast('Choisis la personne : elle est obligatoire pour ce type de saisie');return}
- if(MOD('activite')&&isCom(S.type)&&fcMet()&&!(S.fcom||'').trim()){const f=fcMet();toast(`${f.l} : écris ce qui a été facile ou difficile`);const ta=$('mPD').querySelector('[data-fcom]');if(ta)ta.focus();return}
- if(MOD('competences')&&xpSum(S.xp)>Math.round((+S.dur||0)/10)*xpMult(S.type)&&!isCom(S.type)){toast('Plus d\'XP répartis que la saisie n\'en rapporte : retires-en');return}
- const e={id:nextId(E()),maj:new Date().toISOString(),date:$('fDate').value||today(),type:S.type,dur:S.dur,pid:t.p?S.pid:null,com:$('mCom').value.trim(),...($('mNotes').value.trim()?{notes:$('mNotes').value.trim()}:{}),
-  cr:!!t.cr&&$('tCR').classList.contains('on'),syn:!!t.cr&&$('tSY').classList.contains('on')};
- if(isCom(S.type)?MOD('activite'):MOD('competences')){const x=xpClean(S,S.type,S.dur,false);if(x)e.xp=x;if(isCom(S.type)&&(S.fcom||'').trim())e.fcom=S.fcom.trim()}
- if(S.type=='supervision'){if($('mFree').checked){e.gratuit=true;e.cout=0}else if($('mCout').value!==''&&+$('mCout').value>0)e.cout=+$('mCout').value;$('mCout').value='';$('mFree').checked=false;$('mCout').disabled=false}
- if(S.type=='invitation'&&$('tNON').classList.contains('on'))e.non=true;$('tNON').classList.remove('on');
- if(t.prop){if(+$('mSea').value)e.seances=+$('mSea').value;$('mSea').value='';e.eur=+$('mEur').value||0;e.engagement_mois=S.cdur;e.statut='attente';$('mEur').value=''}
- {const c=cleanPd(S);if(c.pa)e.pa=c.pa;if(c.rem)e.rem=c.rem}
- let nsup=0;if(MOD('competences')&&S.type=='supervision'&&supPool().length&&$('mSupJ').checked)nsup=attachSup(e);
- E().push(e);seSave(e);$('mCom').value='';$('mNotes').value='';['tCR','tSY'].forEach(i=>$(i).classList.remove('on'));
- closeM();touch();renderAll();toast(`${t.l}${S.dur?' · '+fmtD(S.dur):''} enregistrée${nsup?` · ${nsup} remarque${nsup>1?'s':''} jointe${nsup>1?'s':''}`:''}`)};
-
+/* Échap ferme la fenêtre du dessus (la saisie : voir 07d-saisie.js) */
+document.addEventListener('keydown',e=>{if(e.key=='Escape'){const M=[['askM',()=>askClose()],['cropM',()=>$('crClose').click()],['vicDM',()=>$('vicDX').click()],['vicM',()=>$('vicX').click()],['pipeM',()=>$('pipeX').click()],['cel3',()=>$('c3ok')?.click()],['cel2',()=>$('c2ok')?.click()],['metM',()=>$('metX').click()],['coM',()=>$('coX').click()],['libM',()=>$('libX').click()],['xprM',()=>$('xprX').click()],['xpqM',()=>$('xpqX').click()],['cmpM',()=>$('cmpX').click()],['pfAvM',()=>pfAvMenu(false)],['pfM',()=>closeFiche()]];
+ const m=M.find(([i])=>$(i).classList.contains('show'));if(m)m[1]()}});

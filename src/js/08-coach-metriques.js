@@ -400,5 +400,6 @@ function renderTypeChips(){const main=TORD.filter(k=>TM[k]),rest=STACK.filter(k=
  const btn=k=>`<button class="chip type ${k===S.type?'on':''}" data-ty="${k}" style="--c:${TM[k].c};--t:${tc(TM[k].c)}">${esc(TM[k].l)}</button>`;
  if(ESS()){box.className='tylist';box.innerHTML=main.map(k=>`<div class="tyrow">${btn(k)}<span>${TDESC[k]}</span></div>`).join('')+(rest.length?`<div class="tyrest">${rest.map(btn).join('')}</div>`:'')}
  else{box.className='chips tyseq';box.innerHTML=main.map(btn).join('<span class="tysep">›</span>')+(rest.length?'<span class="tybar"></span>'+rest.map(btn).join(''):'')}
- box.querySelectorAll('[data-ty]').forEach(b=>b.onclick=()=>{S.type=b.dataset.ty;S.dur=TM[S.type].d;renderModal()})}
+ if(!TM[S.type])box.insertAdjacentHTML('beforeend',`<span class="chip on">${esc(S.type)}</span>`);
+ box.querySelectorAll('[data-ty]').forEach(b=>b.onclick=()=>sfType(b.dataset.ty))}
 
