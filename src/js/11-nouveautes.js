@@ -3,6 +3,10 @@
    À chaque publication : APP_VERSION +1, mettre à jour APP_SEMVER, et ajouter une entrée ici (v = APP_VERSION, s = APP_SEMVER).
    ========================================================= */
 const NEWS=[
+ {v:72,s:'4.5.0',d:'23 décembre 2026',items:[
+  {t:"Le résumé et le transcript dans la saisie",p:"Deux onglets de plus pour les séances et les conversations. Colle le texte, enregistre : il passe en lecture seule. La recherche ignore accents et majuscules, et le curseur du transcript mène à un moment de la séance."},
+  {t:"Anonymiser avant de partager",p:"« Anonymiser » masque le prénom, le nom, les e-mails, les téléphones, les liens et les termes que tu ajoutes, retenus pour les séances suivantes. L'original ne change pas. Des noms peut-être oubliés te sont signalés : relis quand même avant d'envoyer."},
+  {t:"Un fichier à part, chiffré comme ton carnet",p:"Chaque séance a son fichier dans le sous-dossier « seances », à côté du carnet, avec un nom tiré au hasard. Rien ne reste dans le navigateur. « Exporter JSON » ne le contient pas : si tu changes d'ordinateur, recopie aussi ce sous-dossier."}]},
  {v:71,s:'4.4.0',d:'23 décembre 2026',items:[
   {t:"Une saisie en onglets",p:"Saisie, Notes, Débrief : tout est dans une seule fenêtre, pour créer, corriger ou préparer. Dans Notes, trois temps : avant (accords, focus, plan, engagements en cours, ce qui a changé), pendant (la modélisation), après (engagements pris et pistes à explorer)."},
   {t:"Des notes mises en forme pendant que tu écris",p:"« # » puis espace fait un titre, « > » un repliable, « --- » un séparateur, et le résultat s'affiche aussitôt : plus d'aperçu à ouvrir. Tes anciennes notes restent telles quelles. Un brouillon se garde tout seul dans ton carnet, chiffré avec lui."},

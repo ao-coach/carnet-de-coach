@@ -236,7 +236,7 @@ fr:{side:['Bienvenue','La démarche','Le tour'],brand:'Carnet de Camille',brandS
  c1:['Faire le tour','19 étapes, deux minutes'],c2:['Explorer librement','Tu découvres seul, à ton rythme'],
  t:[
   ["Trois espaces","Le carnet s'ouvre sur Aujourd'hui. Piloter : tes chiffres et ton plan d'action. Relations : tes personnes. Progresser : tes compétences. Juste sous les espaces, les onglets de l'espace ouvert."],
-  ['Enregistrer un temps',"Chaque moment de ta pratique, en quelques secondes : une rencontre, une invitation, une conversation, une séance, une supervision. Trois onglets : Saisie pour l'essentiel, Notes et Débrief si tu veux aller plus loin."],
+  ['Enregistrer un temps',"Chaque moment de ta pratique, en quelques secondes : une rencontre, une invitation, une conversation, une séance, une supervision. Saisie pour l'essentiel ; Notes et Débrief si tu veux aller plus loin ; Résumé et Transcript pour garder les textes d'une séance, à part et chiffrés comme ton carnet."],
   ['Tes trois repères',"Heures de coaching, pratique délibérée et conversations : l'année en cours et les 31 derniers jours. La petite courbe montre la tendance."],
   ["À relancer","Chaque jour, les premières personnes à relancer t'attendent ici : sans nouvelles depuis un moment, accompagnement qui se termine, action prévue. « Traiter » : c'est fait, une autre date, plus tard, ou un commentaire. La liste complète est dans Relations."],
   ['Préparer une séance',"Les clients en cours, celui que tu n'as pas vu depuis le plus longtemps d'abord. Un clic ouvre « Préparer la séance » : accords, focus, plan, engagements en cours et ce qui a changé. Ce que tu écris t'attend dans la saisie de la séance, onglet Notes ; l'onglet Débrief garde ton auto-modélisation."],
@@ -269,7 +269,7 @@ en:{side:['Welcome','The approach','The tour'],brand:"Camille's notebook",brandS
  c1:['Take the tour','19 steps, two minutes'],c2:['Explore freely','Discover on your own, at your pace'],
  t:[
   ["Three spaces","The notebook opens on Today. Manage: your figures and your action plan. Relationships: your people. Grow: your skills. Right under the spaces, the tabs of the open space."],
-  ['Log time','Every moment of your practice, in a few seconds: a meeting, an invitation, a conversation, a session, a supervision. Three tabs: Entry for the essentials, Notes and Debrief if you want to go further.'],
+  ['Log time','Every moment of your practice, in a few seconds: a meeting, an invitation, a conversation, a session, a supervision. Entry for the essentials; Notes and Debrief if you want to go further; Summary and Transcript to keep a session\'s texts, apart and encrypted like your notebook.'],
   ['Your three markers','Coaching hours, deliberate practice and conversations: the current year and the last 31 days. The small curve shows the trend.'],
   ["To follow up","Every day, the first people to follow up wait for you here: no news for a while, an engagement coming to an end, a planned action. “Handle”: done, another date, later, or a comment. The full list is in Relationships."],
   ['Prepare a session',"Your current clients, the one you have not seen for the longest first. One click opens “Prepare the session”: agreements, focus, plan, open commitments and what has changed. What you write waits for you in the session entry, Notes tab; the Debrief tab keeps your self-modelling."],

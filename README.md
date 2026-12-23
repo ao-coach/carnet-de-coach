@@ -16,7 +16,7 @@
 
 Un carnet de bord pour piloter ta pratique de coach. Tu y enregistres tes entretiens, tes propositions et les personnes que tu accompagnes, et tu y suis tes indicateurs, tes XP de pratique, ta pratique délibérée, tes objectifs et tes relances.
 
-L'application s'ouvre depuis son adresse web et s'installe sur ton ordinateur comme une application. Il n'y a ni compte à créer ni abonnement. **Tes données ne sont jamais en ligne** : elles restent sur ton ordinateur, dans **un seul fichier** `coaching-data.json`, rangé dans le dossier de ton choix.
+L'application s'ouvre depuis son adresse web et s'installe sur ton ordinateur comme une application. Il n'y a ni compte à créer ni abonnement. **Tes données ne sont jamais en ligne** : elles restent sur ton ordinateur, dans **un seul fichier** `coaching-data.json`, rangé dans le dossier de ton choix (les résumés et transcripts de séance, si tu en gardes, sont à côté, dans `seances/`).
 
 - Ce fichier contient tes saisies, tes réglages, ton logo et ton bandeau.
 - Il peut être chiffré par un mot de passe.
@@ -209,7 +209,7 @@ C'est le geste quotidien : après chaque entretien, clique sur **« + Enregistre
   - « + Créer », en bas de la liste, suivi du nom tapé, crée une nouvelle personne.
   - Elle est **obligatoire** pour une rencontre, une invitation, une conversation, une proposition, une séance ou un débrief ; facultative pour une supervision et pour les types que tu ajoutes. Le réglage se change type par type (voir [Paramètres](#13-paramètres-menu-), colonne « Personne »).
 - **Ce qu'on a vu.** Une ligne : thème, déclic, pattern repéré. Pour une rencontre réseau, la zone accepte plusieurs lignes (qui, dans quel contexte, ce qui s'est dit, la suite) et s'agrandit avec ton texte.
-- **Trois onglets.** **Saisie** (type, date, durée, personne, une ligne de résumé), **Notes**, **Débrief**. Enregistrer est possible depuis chacun. Une annexe tient sur une seule page ; une proposition n'a pas de Débrief. Les parties qui dépendent d'un module masqué n'apparaissent pas.
+- **Les onglets.** **Saisie** (type, date, durée, personne, une ligne de résumé), **Notes**, **Débrief** et, pour les séances et les conversations (module ①), **Résumé** et **Transcript**. Enregistrer est possible depuis chacun. Une annexe tient sur une seule page ; une proposition n'a pas de Débrief. Les parties qui dépendent d'un module masqué n'apparaissent pas.
 - **Brouillon.** Ce que tu écris est gardé automatiquement, dans ton carnet (chiffré avec lui). Fermer la fenêtre, verrouiller ou recharger la page ne perd rien : rouvre la saisie pour reprendre, ou choisis « Effacer le brouillon ». Un brouillon ne compte ni dans tes heures ni dans tes XP.
 - **Notes.** Une grande zone facultative. Elle se retrouve dans Mes saisies (bouton « Notes »), dans la fiche de la personne, dans l'export et dans l'import CSV (colonne « Notes »).
   - La mise en forme apparaît pendant que tu écris : `#`, `##`, `###` puis espace font un titre ; `>` puis espace, un repliable, dont le contenu se met en retrait avec Tab (Maj+Tab le ressort) et que Ctrl+Entrée ouvre ou ferme ; `-` puis espace, une liste ; `---`, un séparateur ; Ctrl+B, du gras. Un titre peut aussi être repliable. Les boutons au-dessus de la zone font la même chose ; ⇅ replie ou déplie tout, ⤢ agrandit le bloc.
@@ -221,6 +221,11 @@ C'est le geste quotidien : après chaque entretien, clique sur **« + Enregistre
   - **Pendant.** **Modélisation de session** (les notes) et **Modélisation globale**, un texte qui suit la personne de séance en séance. Chaque séance garde sa version ; **Versions** les relit ou les reprend. Rouvrir une ancienne saisie montre la version de l'époque, en lecture : la version actuelle ne change jamais sans que tu le voies. « Dernières notes » rouvre celles de la dernière séance.
   - **Après.** **Engagements pris** (par la personne ou par toi : « Moi ») et **Pistes à explorer** ; Entrée en ajoute un autre.
 - **Débrief.** Le retour sur tes **focus** (Pas tenu, En partie, Tenu, une remarque, « Le garder pour la prochaine séance »), la pratique délibérée décrite plus bas, et ton **auto-modélisation** : **Réussite, essai, apprentissage**, **Ce qui a été difficile** (case « Retenir pour la prochaine supervision », cochée par défaut) et **À améliorer la prochaine fois**, qui revient dans « Focus à prévoir » de la séance suivante.
+- **Résumé** et **Transcript.** Pour garder à côté de la saisie le résumé et le transcript d'une séance, par exemple ceux de Transcrire. Colle le texte, puis **Enregistrer le résumé** ou **Enregistrer le transcript** : il est écrit tout de suite et passe en lecture seule. **Modifier** le rouvre, **Annuler** revient à la version enregistrée.
+  - **Rechercher**, sans tenir compte des accents ni des majuscules : Entrée ou ↓ passe à l'occurrence suivante, ↑ à la précédente ; un repliable s'ouvre si le mot est dedans.
+  - Dans le transcript, le **curseur** suit les heures du texte : glisse-le pour aller à un moment de la séance.
+  - **Anonymiser** affiche une version masquée, sans toucher à l'original : prénom, nom et les termes que tu ajoutes, plus les e-mails, téléphones et liens. Les termes sont gardés dans la fiche de la personne et resservent aux séances suivantes. « À vérifier » liste des noms propres peut-être oubliés ; il ne les trouve pas tous : relis avant de partager. **Copier** ou **Enregistrer sous…** donne la version anonymisée.
+  - Ces textes ne sont ni dans le carnet ni dans le navigateur, mais dans un fichier par séance (voir la [partie 15](#15-tes-données--enregistrement-sauvegardes-récupération)). Il faut donc Chrome ou Edge sur ordinateur, et un dossier relié ; sinon l'onglet l'explique et ne propose pas de coller.
 - **Suivi.** Cases « CR mail envoyé » et « Synthèse », en haut de l'onglet Notes, pour les entretiens en face à face.
 - **Réponse** (Invitation). Case « Elle a dit non » si la personne décline. Tu peux la cocher plus tard, dans la fiche de la saisie (Mes saisies). Tes non sont comptés dans Suivi d'activité.
 - **Actions de pratique délibérée.** Pour chacune de tes actions en cours qui concerne ce type d'entretien : **Oui**, **En partie** ou **Non**. Un nouveau clic sur la réponse l'efface. C'est le plus rapide : commence par là.
@@ -777,7 +782,7 @@ Quelques précisions :
 En bas de chaque page :
 
 - **Changer de dossier** ;
-- **Exporter JSON**, qui produit une copie complète ;
+- **Exporter JSON**, qui produit une copie complète du carnet (sans les résumés ni les transcripts) ;
 - **Exporter CSV** (tes saisies) et **Exporter les personnes (CSV)** : nom, fonction, étape, cercles (séparés par « ; »), proximité, rythme, recommandé·e ou présenté·e par, provenance, public, problématique, coordonnées, dernier contact, prochain sujet ;
 - **Importer un JSON** ;
 - le numéro de version et le lien **Nouveautés**.
@@ -786,7 +791,7 @@ En bas de chaque page :
 
 ## 14. Sécurité et chiffrement
 
-- **Activer le chiffrement** : Paramètres > Sécurité. Noms, notes, objectifs et photos deviennent illisibles sans ton mot de passe. Les sauvegardes existantes sont chiffrées elles aussi.
+- **Activer le chiffrement** : Paramètres > Sécurité. Noms, notes, objectifs et photos deviennent illisibles sans ton mot de passe. Les sauvegardes existantes sont chiffrées elles aussi, comme les résumés et les transcripts, avec la même clé.
 - **Clé de secours** : elle t'est remise à l'activation, à copier ou à télécharger en fichier texte (dans la langue de l'interface). Garde-la **hors de l'ordinateur**, dans un gestionnaire de mots de passe ou sur papier. Sans le mot de passe ni la clé de secours, personne ne peut plus rouvrir les données, pas même l'auteur de l'outil.
 - **Verrouillage automatique** : jamais, ou après 5, 15, 30 ou 60 minutes d'inactivité.
 - **Écran de verrouillage** : il propose de déverrouiller avec ton mot de passe ou avec ta clé de secours. Avec la clé de secours, tu choisis ensuite un nouveau mot de passe. Un lien permet aussi d'ouvrir un autre carnet.
@@ -806,6 +811,10 @@ En bas de chaque page :
   - une par heure, gardée 48 h ;
   - puis une par jour, gardée 30 jours ;
   - plus une copie juste avant chaque fusion.
+- **Résumés et transcripts.** Un fichier par séance dans le sous-dossier `seances/`, à côté du carnet, chiffré avec lui. Son nom est tiré au hasard : il ne dit ni qui, ni quand.
+  - Leurs versions précédentes sont dans `sauvegardes/seances/`, une par heure au plus, gardées 30 jours. Pour en reprendre une : **Importer un JSON**, puis choisis-la.
+  - Une saisie ou une personne supprimée emporte ses textes ; les fichiers sont effacés 30 jours plus tard.
+  - **Exporter JSON**, **Exporter CSV** et le modèle pour un pair ne les contiennent pas. En changeant d'ordinateur ou de dossier sans synchronisation, recopie aussi `seances/`.
 - **Version périmée = lecture seule.** Une version de l'application plus ancienne que celle qui a enregistré ton carnet ne peut plus l'écrire. Un bandeau te le signale.
 - **Importer des saisies depuis un tableur** : en bas de page, **Importer un CSV** (voir la [partie 11](#11-mon-profil--ta-fiche-de-coach), « Reprendre ton historique »).
 - **Récupérer des saisies perdues.**
@@ -844,6 +853,7 @@ Pour lui transmettre aussi ta configuration (types, couleurs, axes, indicateurs)
 - **La nouvelle version n'apparaît pas.** Ferme complètement l'application et rouvre-la, ou recharge avec Ctrl+F5. Le numéro en bas de page fait foi.
 - **Bandeau « lecture seule ».** Tu utilises une version plus ancienne que celle qui a enregistré ton carnet, par exemple une ancienne copie de l'application. Recharge (Ctrl+F5), ou ouvre l'application installée.
 - **Des saisies ont disparu.** Voir « Récupérer des saisies perdues » dans la [partie 15](#15-tes-données--enregistrement-sauvegardes-récupération).
+- **Un résumé ou un transcript ne s'ouvre pas.** L'onglet dit pourquoi (dossier à reconnecter, fichier absent, illisible ou chiffré autrement) et propose quoi faire. Un fichier illisible n'est jamais modifié ni effacé.
 - **Mot de passe oublié.** Utilise la clé de secours sur l'écran de verrouillage.
 - **Ouvrir un autre carnet ou en créer un nouveau.**
   - Si l'application est ouverte : Paramètres > Stockage des données.
@@ -868,6 +878,7 @@ Pour un usage commercial (revente, intégration dans une offre payante, marque b
 
 | Version | Date | Principales évolutions |
 |---|---|---|
+| **4.5.0** | 23/12/2026 | Deux onglets de plus dans la saisie des séances et des conversations : **Résumé** et **Transcript**. Coller, relire, rechercher, aller à un moment de la séance avec le curseur, **anonymiser** avant de partager. Un fichier par séance, à côté du carnet, chiffré avec la même clé, avec ses propres sauvegardes. Activation du chiffrement plus sûre. |
 | **4.4.0** | 23/12/2026 | Saisie en onglets : **Saisie**, **Notes**, **Débrief**, dans une seule fenêtre pour créer, modifier et préparer. Notes en trois temps (avant, pendant, après), mises en forme pendant la frappe ; **modélisation globale** par personne avec ses versions ; engagements non démarrés, en cours, terminés ou abandonnés, avec leur histoire, pris par la personne ou par toi ; « Ce qui a changé », à copier pour un bilan ; retour sur les focus ; brouillon gardé automatiquement dans le carnet. |
 | 4.3.0 | 16/12/2026 | Annuaire des professionnels (module ③) : onglet **Pro** de la fiche (métiers, approches, thématiques, affinités), **orientations** datées envoyées et reçues, vue **Annuaire** et « Vers qui orienter ? », vues **Thématique** et **Métier** du Réseau avec les trous de l'annuaire, indicateur **Orientations**. |
 | 4.2.0 | 16/12/2026 | Notes d'entretien et suivi des séances : accords (trame dans les Paramètres, ajustés à chaque séance), engagements et pistes à explorer reportés jusqu'à leur clôture, écran « Préparer la séance » (Aujourd'hui, fiche d'un client, saisie) ; notes structurées par conventions de texte (titres, séparateurs, repliables et titres repliables, aperçu, grand écran) ; auto-modélisation (réussite, essai, apprentissage ; difficile → supervision ; à améliorer → séance suivante) ; notes de supervision libres et archives restaurables. |
@@ -949,6 +960,6 @@ Les onglets Paramètres et À propos ont leur propre couleur, pour les distingue
 Pour les curieux, et pour qui voudrait l'auditer : la page **[Comment l'outil est construit](app/arch.html)**, livrée avec l'application, le montre en quatre schémas, en français ou en anglais (bouton FR / EN).
 
 - **Vue d'ensemble.** Un seul fichier `index.html`, sans serveur ni compte : l'application tourne dans ton navigateur et ne fait aucun appel réseau avec tes données. Un petit script (`sw.js`) la garde disponible hors ligne et installe les mises à jour.
-- **Tes données.** Un seul fichier `coaching-data.json` dans le dossier que tu choisis : saisies, personnes, réglages, profil de coach, pratique délibérée. Une copie est gardée dans le navigateur, au cas où le dossier serait momentanément inaccessible.
+- **Tes données.** Un seul fichier `coaching-data.json` dans le dossier que tu choisis : saisies, personnes, réglages, profil de coach, pratique délibérée. Les résumés et transcripts ont chacun leur fichier dans `seances/`. Une copie du carnet est gardée dans le navigateur, au cas où le dossier serait momentanément inaccessible.
 - **Une saisie, du clic au fichier.** Chaque modification met à jour l'écran, puis est enregistrée au bout d'une fraction de seconde, après relecture et fusion du fichier si besoin.
 - **Sécurité.** Chiffrement AES-GCM par ton mot de passe, clé de secours, copies de sécurité horaires puis quotidiennes.

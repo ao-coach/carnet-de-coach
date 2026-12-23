@@ -16,7 +16,7 @@
 
 A logbook to run your coaching practice. You log your meetings, your proposals and the people you work with, and you track your indicators, your practice XP, your deliberate practice, your goals and your follow-ups.
 
-The app opens from its web address and installs on your computer like an app. There is no account to create and no subscription. **Your data is never online**: it stays on your computer, in **a single file** `coaching-data.json`, kept in the folder of your choice.
+The app opens from its web address and installs on your computer like an app. There is no account to create and no subscription. **Your data is never online**: it stays on your computer, in **a single file** `coaching-data.json`, kept in the folder of your choice (session summaries and transcripts, if you keep any, sit next to it in `seances/`).
 
 - This file holds your entries, your settings, your logo and your banner.
 - It can be encrypted with a password.
@@ -209,7 +209,7 @@ This is the everyday gesture: after each meeting, click **“+ Log time”**, to
   - “+ Create”, at the bottom of the list, followed by the name you typed, creates a new person.
   - It is **required** for a meeting, an invitation, a conversation, a proposal, a session or a debrief; optional for a supervision and for the types you add. The setting can be changed type by type (see [Settings](#13-settings--menu), “Person” column).
 - **What came up.** One line: theme, insight, pattern spotted. For a networking entry, the area takes several lines (who, in what context, what was said, what's next) and grows with your text.
-- **Three tabs.** **Entry** (type, date, length, person, a one-line summary), **Notes**, **Debrief**. You can save from any of them. An annex fits on a single page; a proposal has no Debrief. Parts that depend on a hidden module do not appear.
+- **The tabs.** **Entry** (type, date, length, person, a one-line summary), **Notes**, **Debrief** and, for sessions and conversations (module ①), **Summary** and **Transcript**. You can save from any of them. An annex fits on a single page; a proposal has no Debrief. Parts that depend on a hidden module do not appear.
 - **Draft.** What you write is saved automatically, in your notebook (encrypted with it). Closing the window, locking or reloading the page loses nothing: open the entry again to carry on, or choose “Clear the draft”. A draft counts neither in your hours nor in your XP.
 - **Notes.** A large optional area. It shows up in My entries (“Notes” button), in the person's profile, in the CSV export and in the CSV import (“Notes” column).
   - Formatting shows as you write: `#`, `##`, `###` then space make a heading; `>` then space, a toggle, whose content you indent with Tab (Shift+Tab moves it back out) and which Ctrl+Enter opens or closes; `-` then space, a list; `---`, a separator; Ctrl+B, bold. A heading can also be a toggle. The buttons above the area do the same; ⇅ collapses or expands everything, ⤢ enlarges the block.
@@ -221,6 +221,11 @@ This is the everyday gesture: after each meeting, click **“+ Log time”**, to
   - **During.** **Session model** (the notes) and **Overall model**, a text that follows the person from session to session. Each session keeps its version; **Versions** reads them again or restores them. Reopening an old entry shows the version from that time, read-only: the current version never changes without you seeing it. “Latest notes” opens those of the last session.
   - **After.** **Commitments made** (by the person or by you: “Me”) and **Leads to explore**; Enter adds another one.
 - **Debrief.** The look back at your **focus** (Not kept, Partly, Kept, a remark, “Keep it for the next session”), the deliberate practice described below, and your **self-modelling**: **Success, experiment, learning**, **What was difficult** (“Keep for the next supervision” box, ticked by default) and **To improve next time**, which comes back in “Planned focus” at the next session.
+- **Summary** and **Transcript.** To keep a session's summary and transcript next to its entry, for example those from Transcrire. Paste the text, then **Save summary** or **Save transcript**: it is written straight away and becomes read-only. **Edit** reopens it, **Cancel** goes back to the saved version.
+  - **Search**, ignoring accents and capitals: Enter or ↓ goes to the next match, ↑ to the previous one; a toggle opens if the word is inside.
+  - In the transcript, the **slider** follows the times in the text: drag it to go to a moment of the session.
+  - **Anonymise** shows a masked version without touching the original: first name, last name and the terms you add, plus emails, phone numbers and links. Terms are kept in the person's record and used again for later sessions. “To check” lists names possibly missed; it does not find them all: read it through before sharing. **Copy** or **Save as…** gives the anonymised version.
+  - These texts are neither in the notebook nor in the browser, but in one file per session (see [part 15](#15-your-data-saving-backups-recovery)). So you need Chrome or Edge on a computer, and a linked folder; otherwise the tab says so and does not offer to paste.
 - **Follow-up.** “Recap email sent” and “Summary” boxes, at the top of the Notes tab, for face-to-face meetings.
 - **Answer** (Invitation). “They said no” box if the person declines. You can tick it later, in the entry card (My entries). Your noes are counted in Activity.
 - **Deliberate practice actions.** For each of your actions in progress that concerns this meeting type: **Yes**, **Partly** or **No**. Clicking the answer again clears it. It is the quickest part: start there.
@@ -777,7 +782,7 @@ A few details:
 At the bottom of every page:
 
 - **Change folder**;
-- **Export JSON**, which produces a complete copy;
+- **Export JSON**, which produces a complete copy (without summaries or transcripts);
 - **Export CSV** (your entries) and **Export people (CSV)**: name, role, stage, circles (separated by “;”), closeness, frequency, referred or introduced by, source, audience, topic, contact details, last contact, next topic;
 - **Import a JSON**;
 - the version number and the **What's new** link.
@@ -786,7 +791,7 @@ At the bottom of every page:
 
 ## 14. Security and encryption
 
-- **Turn on encryption**: Settings > Security. Names, notes, goals and photos become unreadable without your password. Existing backups are encrypted too.
+- **Turn on encryption**: Settings > Security. Names, notes, goals and photos become unreadable without your password. Existing backups are encrypted too, and so are summaries and transcripts, with the same key.
 - **Recovery key**: given to you when you turn encryption on, to copy or download as a text file (in the language of the interface). Keep it **off the computer**, in a password manager or on paper. Without the password or the recovery key, nobody can reopen the data, not even the tool's author.
 - **Automatic lock**: never, or after 5, 15, 30 or 60 minutes of inactivity.
 - **Lock screen**: it offers to unlock with your password or your recovery key. With the recovery key, you then choose a new password. A link also lets you open another notebook.
@@ -806,6 +811,10 @@ At the bottom of every page:
   - one per hour, kept 48 h;
   - then one per day, kept 30 days;
   - plus a copy just before each merge.
+- **Summaries and transcripts.** One file per session in the `seances/` subfolder, next to the notebook, encrypted with it. Its name is random: it tells neither who nor when.
+  - Their previous versions are in `sauvegardes/seances/`, at most one per hour, kept 30 days. To restore one: **Import a JSON**, then choose it.
+  - Deleting an entry or a person takes its texts with it; the files are erased 30 days later.
+  - **Export JSON**, **Export CSV** and the template for a peer do not contain them. When you change computer or folder without syncing, copy `seances/` too.
 - **Outdated version = read-only.** A version of the app older than the one that saved your notebook can no longer write it. A banner tells you so.
 - **Import entries from a spreadsheet**: at the bottom of the page, **Import a CSV** (see [part 11](#11-my-profile-your-coach-profile), “Bring in your history”).
 - **Recover lost entries.**
@@ -844,6 +853,7 @@ To also pass on your setup (types, colours, skills, indicators) without your dat
 - **The new version does not appear.** Fully close the app and reopen it, or reload with Ctrl+F5. The number at the bottom of the page is the reference.
 - **“Read-only” banner.** You are using a version older than the one that saved your notebook, for example an old copy of the app. Reload (Ctrl+F5), or open the installed app.
 - **Entries have disappeared.** See “Recover lost entries” in [part 15](#15-your-data-saving-backups-recovery).
+- **A summary or transcript does not open.** The tab says why (folder to reconnect, file missing, unreadable or encrypted differently) and offers what to do. An unreadable file is never changed or erased.
 - **Forgotten password.** Use the recovery key on the lock screen.
 - **Open another notebook or create a new one.**
   - If the app is open: Settings > Data storage.
@@ -868,6 +878,7 @@ For commercial use (resale, inclusion in a paid offer, white label), contact All
 
 | Version | Date | Main changes |
 |---|---|---|
+| **4.5.0** | 23/12/2026 | Two more tabs in session and conversation entries: **Summary** and **Transcript**. Paste, read again, search, jump to a moment of the session with the slider, **anonymise** before sharing. One file per session, next to the notebook, encrypted with the same key, with its own backups. Turning encryption on is safer. |
 | **4.4.0** | 23/12/2026 | Entry in tabs: **Entry**, **Notes**, **Debrief**, in a single window to create, edit and prepare. Notes in three stages (before, during, after), formatted as you type; an **overall model** for each person with its versions; commitments not started, in progress, done or dropped, with their history, made by the person or by you; “What has changed”, to copy for a review; a look back at your focus; draft saved automatically in the notebook. |
 | 4.3.0 | 16/12/2026 | Directory of professionals (module ③): **Pro** tab of the profile (professions, approaches, themes, affinities), dated **referrals** sent and received, **Directory** view and “Who to refer to?”, **Theme** and **Profession** views of the Network with the gaps in the directory, **Referrals** indicator. |
 | 4.2.0 | 16/12/2026 | Session notes and follow-up: agreements (template in Settings, adjusted at each session), commitments and leads to explore carried over until closed, “Prepare the session” screen (Today, a client's profile, the entry); notes structured with text conventions (headings, separators, toggles and toggle headings, preview, full screen); self-modelling (success, experiment, learning; difficult → supervision; to improve → next session); free supervision notes and a restorable archive. |
@@ -949,6 +960,6 @@ The Settings and About tabs have their own colour, to set them apart from the wo
 For the curious, and for anyone who wants to audit it: the **[How the tool is built](app/arch.html?lang=en)** page, shipped with the app, shows it in four diagrams, in English or French (FR / EN button).
 
 - **Overview.** A single `index.html` file, with no server and no account: the app runs in your browser and makes no network call with your data. A small script (`sw.js`) keeps it available offline and installs updates.
-- **Your data.** A single `coaching-data.json` file in the folder you choose: entries, people, settings, coach profile, deliberate practice. A copy is kept in the browser, in case the folder is temporarily unavailable.
+- **Your data.** A single `coaching-data.json` file in the folder you choose: entries, people, settings, coach profile, deliberate practice. Summaries and transcripts each have their own file in `seances/`. A copy of the notebook is kept in the browser, in case the folder is temporarily unavailable.
 - **An entry, from click to file.** Every change updates the screen, then is saved within a fraction of a second, after rereading and merging the file if needed.
 - **Security.** AES-GCM encryption with your password, recovery key, hourly then daily backup copies.

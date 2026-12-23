@@ -2088,7 +2088,21 @@ Object.assign(I18N_EN,{
 "Enregistrer le transcript": "Save transcript",
 "Colle le transcript de Transcrire, puis enregistre-le : il passe en lecture seule.": "Paste the transcript from Transcrire, then save it: it becomes read-only.",
 "Termes gardés dans la fiche de": "Terms kept in the record of",
-"[Lien]": "[Link]"
+"[Lien]": "[Link]",
+"Le résumé et le transcript dans la saisie": "The summary and the transcript in the entry",
+"Deux onglets de plus pour les séances et les conversations. Colle le texte, enregistre : il passe en lecture seule. La recherche ignore accents et majuscules, et le curseur du transcript mène à un moment de la séance.": "Two more tabs for sessions and conversations. Paste the text, save: it becomes read-only. Search ignores accents and capitals, and the transcript's slider takes you to a moment of the session.",
+"Anonymiser avant de partager": "Anonymise before sharing",
+"« Anonymiser » masque le prénom, le nom, les e-mails, les téléphones, les liens et les termes que tu ajoutes, retenus pour les séances suivantes. L'original ne change pas. Des noms peut-être oubliés te sont signalés : relis quand même avant d'envoyer.": "“Anonymise” masks the first name, last name, emails, phone numbers, links and the terms you add, remembered for later sessions. The original does not change. Names possibly missed are pointed out: read it through anyway before sending.",
+"Un fichier à part, chiffré comme ton carnet": "A separate file, encrypted like your notebook",
+"Chaque séance a son fichier dans le sous-dossier « seances », à côté du carnet, avec un nom tiré au hasard. Rien ne reste dans le navigateur. « Exporter JSON » ne le contient pas : si tu changes d'ordinateur, recopie aussi ce sous-dossier.": "Each session has its file in the “seances” subfolder, next to the notebook, with a random name. Nothing stays in the browser. “Export JSON” does not include it: if you change computer, copy that subfolder too.",
+", rangé dans le dossier que tu as choisi sur ton ordinateur. Les résumés et transcripts de séance ont leur propre fichier, à côté, dans le sous-dossier": ", kept in the folder you chose on your computer. Session summaries and transcripts have their own file, next to it, in the subfolder",
+". Rien n'est envoyé sur internet : l'adresse web sert seulement à télécharger l'application.": ". Nothing is sent over the internet: the web address is only used to download the app.",
+"Si ton dossier est synchronisé (OneDrive, Google Drive…), ouvre l'application sur le nouvel ordinateur et choisis « J'ai déjà un carnet ». Sinon, « Exporter JSON » sur l'ancien, « Importer » sur le nouveau, et recopie le sous-dossier": "If your folder is synced (OneDrive, Google Drive…), open the app on the new computer and choose “I already have a notebook”. Otherwise, “Export JSON” on the old one, “Import” on the new one, and copy the subfolder",
+"à côté du carnet si tu gardes des résumés ou des transcripts.": "next to the notebook if you keep summaries or transcripts.",
+"Pas encore : il faut Chrome ou Edge sur ordinateur pour écrire dans un dossier. Ailleurs, les saisies restent dans le navigateur : exporte-les régulièrement. Les résumés et les transcripts, eux, ne peuvent pas y être gardés.": "Not yet: Chrome or Edge on a computer is needed to write to a folder. Elsewhere, entries stay in the browser: export them regularly. Summaries and transcripts cannot be kept there.",
+"Où garder le résumé et le transcript d'une séance ?": "Where do I keep a session's summary and transcript?",
+"Dans les onglets Résumé et Transcript de la saisie (séances et conversations, module ①). Colle le texte et enregistre-le : il est rangé dans un fichier à part, chiffré comme ton carnet. « Anonymiser » prépare une version à partager sans toucher à l'original ; relis-la avant de l'envoyer. Pour revenir à une version d'avant (30 jours), choisis-la dans": "In the entry's Summary and Transcript tabs (sessions and conversations, module ①). Paste the text and save it: it is stored in a separate file, encrypted like your notebook. “Anonymise” prepares a version to share without touching the original; read it through before sending it. To go back to an earlier version (30 days), choose it in",
+"avec « Importer un JSON ».": "with “Import a JSON”."
 });
 /* ---------- langue : couche de traduction FR → EN ----------
    Le code et le HTML sont écrits en français. En anglais, chaque texte affiché est traduit à la volée :
@@ -2169,7 +2183,7 @@ const VERSION=4, FILE='coaching-data.json', BKDIR='sauvegardes', KEEP=30;
 /* Version affichée : x.y.z (x = version majeure, y = nouvelle fonctionnalité, z = correctif).
    APP_VERSION = numéro de publication interne, +1 à chaque publication quelle qu'elle soit :
    il est enregistré dans le carnet (app_version) et met en lecture seule les versions plus anciennes. */
-const APP_SEMVER='4.4.0', APP_VERSION=71, APP_DATE='23 décembre 2026';
+const APP_SEMVER='4.5.0', APP_VERSION=72, APP_DATE='23 décembre 2026';
 let READONLY=false, LASTSEEN=null;
 
 /* ---------- structure fixe (rôle des types dans les calculs) ---------- */
@@ -2759,7 +2773,7 @@ fr:{side:['Bienvenue','La démarche','Le tour'],brand:'Carnet de Camille',brandS
  c1:['Faire le tour','19 étapes, deux minutes'],c2:['Explorer librement','Tu découvres seul, à ton rythme'],
  t:[
   ["Trois espaces","Le carnet s'ouvre sur Aujourd'hui. Piloter : tes chiffres et ton plan d'action. Relations : tes personnes. Progresser : tes compétences. Juste sous les espaces, les onglets de l'espace ouvert."],
-  ['Enregistrer un temps',"Chaque moment de ta pratique, en quelques secondes : une rencontre, une invitation, une conversation, une séance, une supervision. Trois onglets : Saisie pour l'essentiel, Notes et Débrief si tu veux aller plus loin."],
+  ['Enregistrer un temps',"Chaque moment de ta pratique, en quelques secondes : une rencontre, une invitation, une conversation, une séance, une supervision. Saisie pour l'essentiel ; Notes et Débrief si tu veux aller plus loin ; Résumé et Transcript pour garder les textes d'une séance, à part et chiffrés comme ton carnet."],
   ['Tes trois repères',"Heures de coaching, pratique délibérée et conversations : l'année en cours et les 31 derniers jours. La petite courbe montre la tendance."],
   ["À relancer","Chaque jour, les premières personnes à relancer t'attendent ici : sans nouvelles depuis un moment, accompagnement qui se termine, action prévue. « Traiter » : c'est fait, une autre date, plus tard, ou un commentaire. La liste complète est dans Relations."],
   ['Préparer une séance',"Les clients en cours, celui que tu n'as pas vu depuis le plus longtemps d'abord. Un clic ouvre « Préparer la séance » : accords, focus, plan, engagements en cours et ce qui a changé. Ce que tu écris t'attend dans la saisie de la séance, onglet Notes ; l'onglet Débrief garde ton auto-modélisation."],
@@ -2792,7 +2806,7 @@ en:{side:['Welcome','The approach','The tour'],brand:"Camille's notebook",brandS
  c1:['Take the tour','19 steps, two minutes'],c2:['Explore freely','Discover on your own, at your pace'],
  t:[
   ["Three spaces","The notebook opens on Today. Manage: your figures and your action plan. Relationships: your people. Grow: your skills. Right under the spaces, the tabs of the open space."],
-  ['Log time','Every moment of your practice, in a few seconds: a meeting, an invitation, a conversation, a session, a supervision. Three tabs: Entry for the essentials, Notes and Debrief if you want to go further.'],
+  ['Log time','Every moment of your practice, in a few seconds: a meeting, an invitation, a conversation, a session, a supervision. Entry for the essentials; Notes and Debrief if you want to go further; Summary and Transcript to keep a session\'s texts, apart and encrypted like your notebook.'],
   ['Your three markers','Coaching hours, deliberate practice and conversations: the current year and the last 31 days. The small curve shows the trend.'],
   ["To follow up","Every day, the first people to follow up wait for you here: no news for a while, an engagement coming to an end, a planned action. “Handle”: done, another date, later, or a comment. The full list is in Relationships."],
   ['Prepare a session',"Your current clients, the one you have not seen for the longest first. One click opens “Prepare the session”: agreements, focus, plan, open commitments and what has changed. What you write waits for you in the session entry, Notes tab; the Debrief tab keeps your self-modelling."],
@@ -6802,12 +6816,12 @@ function letterHtml(){return `<div class="wzletter">
   <p class="sig">Allan Oudomphong</p></div>`}
 const FAQ=()=>[
  ['Tes données',[
-  ['Où sont mes données ?',"Dans un seul fichier, <code>coaching-data.json</code>, rangé dans le dossier que tu as choisi sur ton ordinateur. Rien n'est envoyé sur internet : l'adresse web sert seulement à télécharger l'application."],
+  ['Où sont mes données ?',"Dans un seul fichier, <code>coaching-data.json</code>, rangé dans le dossier que tu as choisi sur ton ordinateur. Les résumés et transcripts de séance ont leur propre fichier, à côté, dans le sous-dossier <code>seances/</code>. Rien n'est envoyé sur internet : l'adresse web sert seulement à télécharger l'application."],
   ["Quelqu'un d'autre peut-il les lire ?","Non, sauf si tu lui donnes ton fichier. Avec le chiffrement (Paramètres > Sécurité), même un fichier copié reste illisible sans ton mot de passe ou ta clé de secours."],
   ["J'ai oublié mon mot de passe.","Déverrouille avec ta clé de secours, puis choisis un nouveau mot de passe. Sans l'un ni l'autre, personne ne peut rouvrir le carnet, pas même l'auteur de l'outil : garde ta clé hors de l'ordinateur."],
   ["J'ai fait une erreur, ou perdu des saisies : comment revenir en arrière ?","Le sous-dossier <code>sauvegardes/</code> garde une copie par heure (48 h), puis une par jour (30 jours). Choisis la bonne dans « Importer un JSON », en bas de page, puis « Fusionner » : rien de ce qui existe n'est effacé."],
-  ["Je change d'ordinateur.","Si ton dossier est synchronisé (OneDrive, Google Drive…), ouvre l'application sur le nouvel ordinateur et choisis « J'ai déjà un carnet ». Sinon, « Exporter JSON » sur l'ancien, « Importer » sur le nouveau."],
-  ['Ça marche sur téléphone, Safari ou Firefox ?',"Pas encore : il faut Chrome ou Edge sur ordinateur pour écrire dans un dossier. Ailleurs, les saisies restent dans le navigateur : exporte-les régulièrement."]]],
+  ["Je change d'ordinateur.","Si ton dossier est synchronisé (OneDrive, Google Drive…), ouvre l'application sur le nouvel ordinateur et choisis « J'ai déjà un carnet ». Sinon, « Exporter JSON » sur l'ancien, « Importer » sur le nouveau, et recopie le sous-dossier <code>seances/</code> à côté du carnet si tu gardes des résumés ou des transcripts."],
+  ['Ça marche sur téléphone, Safari ou Firefox ?',"Pas encore : il faut Chrome ou Edge sur ordinateur pour écrire dans un dossier. Ailleurs, les saisies restent dans le navigateur : exporte-les régulièrement. Les résumés et les transcripts, eux, ne peuvent pas y être gardés."]]],
  ['Utiliser le carnet',[
   ['Où trouver chaque page ?',"Le carnet s'ouvre sur Aujourd'hui : tes repères, les personnes à relancer, ta prochaine action. Piloter : Tableau de bord, Suivi d'activité, Mes saisies. Relations : Personnes, À relancer, Réseau. Progresser : Compétences (boussole, focus, actions), XP de pratique, Supervision. Mon profil (l'ancien onglet Coach) : ton avatar en haut à droite, ou ton logo. Paramètres, À propos et exports : le menu ⚙. Thème de la fiche et langue : « Mon carnet »."],
   ['Que faut-il saisir, au minimum ?',"Chaque entretien : le type, la durée et la personne. Trente secondes. Les notes, les XP de pratique et le suivi sont facultatifs et enrichissent ta fiche."],
@@ -6817,6 +6831,7 @@ const FAQ=()=>[
   ["Comment structurer mes notes d'entretien ?","La mise en forme apparaît pendant que tu écris : « # », « ## » ou « ### » puis espace font un titre ; « > » puis espace, un repliable, dont le contenu se met en retrait avec Tab ; « - » puis espace, une liste ; « --- », un séparateur ; Ctrl+B, du gras. Les boutons au-dessus de la zone font la même chose, et ⤢ l'agrandit. Ctrl+Z annule. Le texte gardé dans ton carnet reste un texte simple, lisible partout."],
   ["À quoi sert la modélisation globale ?","C'est un texte par personne, à côté des notes de la séance : fil rouge, croyances, vocabulaire, ressources. Tu le complètes de séance en séance, et chaque séance garde sa version. « Versions » les relit ou les reprend. Rouvrir une ancienne saisie montre la version de l'époque, en lecture : la version actuelle ne bouge pas."],
   ["Que devient une saisie que je ferme sans l'enregistrer ?","Elle est gardée en brouillon dans ton carnet, chiffrée avec lui si tu as mis un mot de passe. Rouvre la saisie : tout est là. « Effacer le brouillon » la vide. Un brouillon ne compte ni dans tes heures ni dans tes XP."],
+  ["Où garder le résumé et le transcript d'une séance ?","Dans les onglets Résumé et Transcript de la saisie (séances et conversations, module ①). Colle le texte et enregistre-le : il est rangé dans un fichier à part, chiffré comme ton carnet. « Anonymiser » prépare une version à partager sans toucher à l'original ; relis-la avant de l'envoyer. Pour revenir à une version d'avant (30 jours), choisis-la dans <code>sauvegardes/seances/</code> avec « Importer un JSON »."],
   ["Où vont mon auto-modélisation et mes notes de supervision ?","Dans l'onglet Débrief de la saisie : « Réussite, essai, apprentissage » et « Ce qui a été difficile » peuvent être retenus pour la supervision ; « À améliorer » revient dans « Focus à prévoir » de la séance suivante avec la même personne. Dans Progresser › Supervision, tu ajoutes aussi des notes libres ; après la supervision, ce que tu n'as pas gardé va dans les archives, d'où tu peux le restaurer."],
   ['Comment choisir mes indicateurs ?',"« Changer mes indicateurs », dans Suivi d'activité, ouvre un catalogue classé en trois piliers : coacher, pratiquer, développer ton activité. Jusqu'à 6 indicateurs ; les 3 premiers deviennent tes bandeaux principaux, avec ton niveau. Peu d'indicateurs, regardés souvent."],
   ['Que trouve-t-on dans Paramètres ?',"Ton identité et l'apparence (nom, logo, couleurs), la sécurité (chiffrement, verrouillage), le dossier où ranger ton carnet, ton expérience avant l'outil (volumes par année, import CSV), tes types d'activité et tes compétences, le suivi des personnes (« Plus tard »), les indicateurs en bandeaux, tes coûts pour le taux horaire réel, le partage à un pair et le parcours de démarrage. En bas de page : exports et imports (JSON, CSV)."],
@@ -6905,6 +6920,10 @@ $('reTour').onclick=()=>openWizard(WZ.indexOf('ident'),false);
    À chaque publication : APP_VERSION +1, mettre à jour APP_SEMVER, et ajouter une entrée ici (v = APP_VERSION, s = APP_SEMVER).
    ========================================================= */
 const NEWS=[
+ {v:72,s:'4.5.0',d:'23 décembre 2026',items:[
+  {t:"Le résumé et le transcript dans la saisie",p:"Deux onglets de plus pour les séances et les conversations. Colle le texte, enregistre : il passe en lecture seule. La recherche ignore accents et majuscules, et le curseur du transcript mène à un moment de la séance."},
+  {t:"Anonymiser avant de partager",p:"« Anonymiser » masque le prénom, le nom, les e-mails, les téléphones, les liens et les termes que tu ajoutes, retenus pour les séances suivantes. L'original ne change pas. Des noms peut-être oubliés te sont signalés : relis quand même avant d'envoyer."},
+  {t:"Un fichier à part, chiffré comme ton carnet",p:"Chaque séance a son fichier dans le sous-dossier « seances », à côté du carnet, avec un nom tiré au hasard. Rien ne reste dans le navigateur. « Exporter JSON » ne le contient pas : si tu changes d'ordinateur, recopie aussi ce sous-dossier."}]},
  {v:71,s:'4.4.0',d:'23 décembre 2026',items:[
   {t:"Une saisie en onglets",p:"Saisie, Notes, Débrief : tout est dans une seule fenêtre, pour créer, corriger ou préparer. Dans Notes, trois temps : avant (accords, focus, plan, engagements en cours, ce qui a changé), pendant (la modélisation), après (engagements pris et pistes à explorer)."},
   {t:"Des notes mises en forme pendant que tu écris",p:"« # » puis espace fait un titre, « > » un repliable, « --- » un séparateur, et le résultat s'affiche aussitôt : plus d'aperçu à ouvrir. Tes anciennes notes restent telles quelles. Un brouillon se garde tout seul dans ton carnet, chiffré avec lui."},
