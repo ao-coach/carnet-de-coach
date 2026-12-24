@@ -224,7 +224,31 @@
    "provenance": "Discovery workshop",
    "public": "Front-line managers",
    "probl": "Work-life balance",
-   "accords": "Session length and end time\nConfidentiality\nGoal of the session: what do you want to leave with?\nRoles: you choose the topic, I ask the questions\nAt the end: one concrete commitment\n8-session contract: one left, let's prepare what comes next"
+   "accords": "Session length and end time\nConfidentiality\nGoal of the session: what do you want to leave with?\nRoles: you choose the topic, I ask the questions\nAt the end: one concrete commitment\n8-session contract: one left, let's prepare what comes next",
+   "anon": {
+    "v": 2,
+    "e": [
+     {
+      "m": "[Client]",
+      "f": [
+       "Leah",
+       "Garnier",
+       "Leah Garnier"
+      ],
+      "c": 1,
+      "d": "2026-11-02T18:00:00.000Z"
+     },
+     {
+      "m": "[Manager]",
+      "f": [
+       "Bertrand"
+      ],
+      "d": "2026-11-02T18:00:00.000Z"
+     }
+    ],
+    "i": [],
+    "x": {}
+   }
   },
   {
    "id": 10,

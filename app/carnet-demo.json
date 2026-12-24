@@ -224,7 +224,31 @@
    "provenance": "Atelier découverte",
    "public": "Managers de proximité",
    "probl": "Équilibre pro / perso",
-   "accords": "Durée de la séance et heure de fin\nConfidentialité\nObjectif de la séance : qu'est-ce que tu veux en repartir ?\nRôles : tu choisis le sujet, je pose les questions\nEn fin de séance : un engagement concret\nContrat de 8 séances : il en reste une, on prépare la suite"
+   "accords": "Durée de la séance et heure de fin\nConfidentialité\nObjectif de la séance : qu'est-ce que tu veux en repartir ?\nRôles : tu choisis le sujet, je pose les questions\nEn fin de séance : un engagement concret\nContrat de 8 séances : il en reste une, on prépare la suite",
+   "anon": {
+    "v": 2,
+    "e": [
+     {
+      "m": "[Client]",
+      "f": [
+       "Léa",
+       "Garnier",
+       "Léa Garnier"
+      ],
+      "c": 1,
+      "d": "2026-11-02T18:00:00.000Z"
+     },
+     {
+      "m": "[Manager]",
+      "f": [
+       "Bertrand"
+      ],
+      "d": "2026-11-02T18:00:00.000Z"
+     }
+    ],
+    "i": [],
+    "x": {}
+   }
   },
   {
    "id": 10,
