@@ -3700,10 +3700,10 @@ function prOpen(anchor,p,done){pkClose();const el=document.createElement('div');
 function delPerson(p){const n=E().filter(e=>e.pid==p.id).length,en=LANG==='en';
  /* 4.3.1 : ce qui part avec elle (suPerDel et orientations) : engagements et pistes, ouverts ou clos, orientations comme professionnel */
  const cn=k=>(DB.suivi||[]).filter(x=>x.k==k&&String(x.pid)===String(p.id)).length,ne=cn('eng'),np=cn('piste'),no=(DB.orient||[]).filter(o=>String(o.pro)===String(p.id)).length;
- const W=[[ne,'engagement','commitment'],[np,'piste','lead'],[no,'orientation','referral']].filter(x=>x[0]).map(([k,f,g])=>`${k} ${en?g:f}${k>1?'s':''}${f=='orientation'?en?' to this professional':' vers ce professionnel':''}`).join(', ');
+ const W=[[ne,'engagement','commitment'],[np,'piste','lead'],[no,'orientation','referral']].filter(x=>x[0]).map(([k,f,g])=>`${k} ${en?g:f}${k>1?'s':''}${f=='orientation'?en?' to this professional':' vers ce professionnel':''}`).join(', ');/* i18n-ok : message construit dans la langue */
  const del=W?(en?`Will be erased: ${W}.\n`:`Seront effacés : ${W}.\n`):'';/* i18n-ok : message construit dans la langue */
  const msg=en?`Delete ${p.nom}?\n\n${n?`${n} entr${n>1?'ies are':'y is'} kept (your hours and statistics do not change), with no person attached.`:'No entry is linked to this person.'}\n${del}This cannot be undone.`
-  :`Supprimer ${p.nom} ?\n\n${n?`${n>1?`Ses ${n} saisies sont conservées`:'Sa saisie est conservée'} (tes heures et statistiques ne changent pas), sans personne associée.`:'Aucune saisie ne lui est liée.'}\n${del}Cette action est définitive.`;
+  :`Supprimer ${p.nom} ?\n\n${n?`${n>1?`Ses ${n} saisies sont conservées`:'Sa saisie est conservée'} (tes heures et statistiques ne changent pas), sans personne associée.`:'Aucune saisie ne lui est liée.'}\n${del}Cette action est définitive.`;/* i18n-ok : lignes traduites par confirm */
  if(!confirm(msg))return;const now=new Date().toISOString();
  E().forEach(e=>{if(e.pid==p.id){e.pid=null;e.psup=true;e.maj=now}});(DB.actions||[]).forEach(a=>{if(a.pid==p.id){delete a.pid;a.maj=now}});suPerDel(DB,p.id,now);
  /* 4.3.0 : ses orientations comme professionnel disparaissent ; orientée, elle devient anonyme */
