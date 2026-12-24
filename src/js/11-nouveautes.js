@@ -5,6 +5,8 @@
 const NEWS=[
  {v:72,s:'4.5.0',d:'23 décembre 2026',items:[
   {t:"Le résumé et le transcript dans la saisie",p:"Deux onglets de plus pour les séances et les conversations. Colle le texte, enregistre : il passe en lecture seule. La recherche ignore accents et majuscules, et le curseur du transcript mène à un moment de la séance."},
+  {t:"Des repères pour retrouver les grands temps",p:"Passe sur une réplique du transcript et clique sur +, ou colle une liste préparée par ton LLM. Les repères s'affichent en bande au-dessus du curseur : un clic mène au passage."},
+  {t:"Tous les textes d'une personne au même endroit",p:"L'onglet Textes de sa fiche réunit ses résumés ou ses transcripts, à la suite. Cherche un mot dans toutes ses séances, passe de l'une à l'autre avec la liste, copie tout d'un coup, daté et titré."},
   {t:"Anonymiser avant de partager",p:"« Anonymiser » masque le prénom, le nom, les e-mails, les téléphones, les liens et les termes que tu ajoutes, retenus pour les séances suivantes. L'original ne change pas. Des noms peut-être oubliés te sont signalés : relis quand même avant d'envoyer."},
   {t:"Un fichier à part, chiffré comme ton carnet",p:"Chaque séance a son fichier dans le sous-dossier « seances », à côté du carnet, avec un nom tiré au hasard. Rien ne reste dans le navigateur. « Exporter JSON » ne le contient pas : si tu changes d'ordinateur, recopie aussi ce sous-dossier."}]},
  {v:71,s:'4.4.0',d:'23 décembre 2026',items:[

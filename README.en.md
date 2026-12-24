@@ -224,6 +224,7 @@ This is the everyday gesture: after each meeting, click **“+ Log time”**, to
 - **Summary** and **Transcript.** To keep a session's summary and transcript next to its entry, for example those from Transcrire. Paste the text, then **Save summary** or **Save transcript**: it is written straight away and becomes read-only. **Edit** reopens it, **Cancel** goes back to the saved version.
   - **Search**, ignoring accents and capitals: Enter or ↓ goes to the next match, ↑ to the previous one; a toggle opens if the word is inside.
   - In the transcript, the **slider** follows the times in the text: drag it to go to a moment of the session.
+  - **Markers** name the main parts of the session. Move over a line and click **+**, or open **Markers** then **Paste a list**: one line per marker, `00:12:34 Title`. “Copy the prompt for the LLM” gives you the text to send it with the transcript. They form a band above the slider, where a click takes you to the passage, and headings in the text, where a click lets you rename or remove. The transcript itself is not changed.
   - **Anonymise** shows a masked version without touching the original: first name, last name and the terms you add, plus emails, phone numbers and links. Terms are kept in the person's record and used again for later sessions. “To check” lists names possibly missed; it does not find them all: read it through before sharing. **Copy** or **Save as…** gives the anonymised version.
   - These texts are neither in the notebook nor in the browser, but in one file per session (see [part 15](#15-your-data-saving-backups-recovery)). So you need Chrome or Edge on a computer, and a linked folder; otherwise the tab says so and does not offer to paste.
 - **Follow-up.** “Recap email sent” and “Summary” boxes, at the top of the Notes tab, for face-to-face meetings.
@@ -436,7 +437,7 @@ To open a profile, click a card, a name in “To follow up”, a dot on the Netw
 - **Phone, email, website**, to the right of the name, in wide fields. The icon in front of each field becomes active once it is filled in: the envelope opens your email app, the globe opens the website, the handset starts the call (only on a phone or tablet). Phone numbers are spaced automatically (French format): `0123456789` becomes `01 23 45 67 89`, and `+33123456789` becomes `+33 1 23 45 67 89`.
 - **Exchanges.** A timeline with one dot per exchange, in its type's colour, **without debriefs** (they are not exchanges with the person). Above, the number of exchanges; below, the legend of the types present with their count. When dots overlap, those of the types ranked highest in Settings > Activity types come on top. The date (dd/mm) is above each dot and the year in the middle of its period. Hover a dot to see the detail.
 
-Then four tabs. The profile opens on **Overview**; “Prepare”, in “To follow up”, opens it on **Notes**.
+Then four tabs, plus **Texts** and **Pro** depending on the person. The profile opens on **Overview**; “Prepare”, in “To follow up”, opens it on **Notes**.
 
 **Overview**
 
@@ -466,6 +467,12 @@ Then four tabs. The profile opens on **Overview**; “Prepare”, in “To follo
 - **Notes from your exchanges**: one card per entry, with its “What we covered” and its “Notes”, newest first, with date and type.
   - **Filters by type**: only the types present for this person, with their count (“Session 8”, “Debrief 3”…); “All” shows them all again.
   - **Collapse a note**: click its dot. Collapsed, it keeps its date and type, and its dot becomes a ring; another click expands it. “Collapse all / Expand all” acts on the notes shown. Handy to prepare a summary by keeping only the useful notes open. This state is kept **by this browser**: it is not in your notebook, so it does not follow you to another computer.
+
+**Texts** (only if one of their entries has a summary or a transcript)
+
+- All their **summaries** or all their **transcripts**, one after the other, read-only. The list on the left takes you to a session; the one you are reading is highlighted, with its markers. **Open** goes to the entry, to edit.
+- **Search** covers all their sessions: the number of matches is shown per session, and for both summaries and transcripts.
+- **Copy the summaries** (or the transcripts) takes the ticked sessions, in the order shown; each text starts with its date, type and title. After **Anonymise**, the copy is masked with the terms from their record: read it through before sharing.
 
 **Contract** (only for a person with at least one proposal)
 
@@ -878,7 +885,7 @@ For commercial use (resale, inclusion in a paid offer, white label), contact All
 
 | Version | Date | Main changes |
 |---|---|---|
-| **4.5.0** | 23/12/2026 | Two more tabs in session and conversation entries: **Summary** and **Transcript**. Paste, read again, search, jump to a moment of the session with the slider, **anonymise** before sharing. One file per session, next to the notebook, encrypted with the same key, with its own backups. Turning encryption on is safer. A notebook being replaced (another window, sync) is no longer mistaken for a missing one and overwritten. |
+| **4.5.0** | 23/12/2026 | Two more tabs in session and conversation entries: **Summary** and **Transcript**. Paste, read again, search, jump to a moment of the session with the slider, **anonymise** before sharing. One file per session, next to the notebook, encrypted with the same key, with its own backups. Turning encryption on is safer. A notebook being replaced (another window, sync) is no longer mistaken for a missing one and overwritten. **Markers** in the transcript, added by hand or pasted as a list, shown above the slider. **Texts** tab in the person's record: all their summaries or transcripts one after the other, search across all their sessions, copy in one go. |
 | **4.4.0** | 23/12/2026 | Entry in tabs: **Entry**, **Notes**, **Debrief**, in a single window to create, edit and prepare. Notes in three stages (before, during, after), formatted as you type; an **overall model** for each person with its versions; commitments not started, in progress, done or dropped, with their history, made by the person or by you; “What has changed”, to copy for a review; a look back at your focus; draft saved automatically in the notebook. |
 | 4.3.0 | 16/12/2026 | Directory of professionals (module ③): **Pro** tab of the profile (professions, approaches, themes, affinities), dated **referrals** sent and received, **Directory** view and “Who to refer to?”, **Theme** and **Profession** views of the Network with the gaps in the directory, **Referrals** indicator. |
 | 4.2.0 | 16/12/2026 | Session notes and follow-up: agreements (template in Settings, adjusted at each session), commitments and leads to explore carried over until closed, “Prepare the session” screen (Today, a client's profile, the entry); notes structured with text conventions (headings, separators, toggles and toggle headings, preview, full screen); self-modelling (success, experiment, learning; difficult → supervision; to improve → next session); free supervision notes and a restorable archive. |
