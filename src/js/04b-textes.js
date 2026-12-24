@@ -2,7 +2,7 @@
    TEXTES DE SÉANCE (4.5.0) : résumé et transcript, un fichier par séance dans /seances, à côté du carnet.
    Jamais dans coaching-data.json, ni dans un brouillon, ni dans le stockage du navigateur ; le nom du fichier est un identifiant au hasard.
    Saisie (ou brouillon) : tx = {id, r, t, b?, a?} : fichier, résumé présent, transcript présent, b = textes pas encore enregistrés ('r', 't', 'rt'), autres fichiers à réunir (fusion de deux copies).
-   Fichier en clair : {format:TXF, v:1, id, carnet, maj, c:{r,rm,t,tm,br,bt}} ; br / bt = modification pas encore enregistrée {x,b,le}
+   Fichier en clair : {format:TXF, v:1, id, carnet, maj, c:{r,rm,t,tm,br,bt,p}} ; p = repères du transcript [[secondes, nom]] ; br / bt = modification pas encore enregistrée {x,b,le}
    (b = date du texte dont elle part). Fichier chiffré : même en-tête, `cles` et `donnees` à la place de c. `cles` est celui du carnet :
    un fichier retrouvé seul s'ouvre avec le mot de passe ou la clé de secours.
    Écriture : createWritable écrit à côté puis remplace d'un coup ; l'ancien contenu survit à une écriture interrompue. On relit après écriture.
@@ -10,7 +10,7 @@
    plus tard, jamais tant qu'une saisie ou un brouillon le cite. Un fichier que rien ne cite et qui n'est pas au registre n'est jamais effacé.
    ========================================================= */
 const TXF='suivi-coaching-seance',TXFC='suivi-coaching-seance-chiffre',TXDIR='seances',TXN=/^(x[a-z0-9]{8,40})\.json$/,TXB=/^(x[a-z0-9]{8,40})_(\d{4}-\d{2}-\d{2})_.*\.json$/;
-const txEmpty=()=>({r:'',rm:'',t:'',tm:'',br:null,bt:null});
+const txEmpty=()=>({r:'',rm:'',t:'',tm:'',br:null,bt:null,p:[]});
 const txId=()=>'x'+[...crypto.getRandomValues(new Uint8Array(12))].map(b=>b.toString(16).padStart(2,'0')).join('');
 const isTx=o=>!!o&&(o.format===TXF||o.format===TXFC);
 class TxErr extends Error{constructor(k){super(k);this.k=k}}   /* k = dossier | acces | perdu | absent | illisible | cle | ailleurs | lecture | ecriture */
@@ -23,7 +23,9 @@ const txState=()=>DB?.demo?'demo':!FS_OK?'navigateur':!DIR?'dossier':NEEDPERM?(D
 const txDir=async(mk,bk)=>{const d=bk?await DIR.getDirectoryHandle(BKDIR,{create:mk}):DIR;return d.getDirectoryHandle(TXDIR,{create:mk})};
 async function txSeal(id,c,maj){const h={format:TXFC,v:1,id,carnet:DB?.id||'',maj};
  return JSON.stringify(DEKK&&!TXPLAIN?{...h,algo:ALGO,cles:ENV.cles,donnees:await aesEnc(DEKK,enc.encode(JSON.stringify(c)))}:{...h,format:TXF,c})}
-const txNorm=c=>({...txEmpty(),...(isObj(c)?c:{})});
+const txNorm=c=>{const o={...txEmpty(),...(isObj(c)?c:{})};o.p=repClean(o.p);return o};
+/* repères : une heure, un nom, dans l'ordre ; un seul par heure */
+const repClean=L=>[...new Map((Array.isArray(L)?L:[]).filter(x=>Array.isArray(x)&&Number.isFinite(x[0])&&x[0]>=0&&typeof x[1]=='string'&&x[1].trim()).map(x=>[x[0],x[1].trim().slice(0,80)]))].sort((a,b)=>a[0]-b[0]);
 async function txDec(k,o){try{return txNorm(JSON.parse(dec.decode(await aesDec(k,o.donnees))))}catch(e){return null}}
 /* texte du fichier → {o: enveloppe, c: contenu} ; TxErr 'cle' : chiffré avec une autre clé */
 async function txOpen(raw){let o;try{o=JSON.parse(raw)}catch(e){throw new TxErr('illisible')}if(!isTx(o))throw new TxErr('illisible');
@@ -58,16 +60,17 @@ function txLoad(tx){const st=txState();if(st==='demo')return Promise.resolve({c:
  return txLock(async()=>{let c,miss=null;try{c=await txLoad1(tx.id)}catch(e){if(e.k!=='absent')throw e;miss=e;c=txEmpty()}
   const left=[],got=[];for(const id of tx.a||[]){try{const x=await txLoad1(id);got.push(id);miss=null;
     ['r','t'].forEach(k=>{const m=k+'m',b='b'+k;if(x[k].trim()&&x[k]!==c[k]){if(!c[k].trim()){c[k]=x[k];c[m]=x[m]}else if(!c[k].includes(x[k])){c[k]=c[k].replace(/\s+$/,'')+`\n\n# ${TR('Autre version')}${x[m]?' ('+isoDay(x[m])+')':''}\n\n`+x[k];c[m]=new Date().toISOString()}}
-     if(x[b]&&!c[b])c[b]={...x[b],b:c[m]}})}catch(e){left.push(id)}}
+     if(x[b]&&!c[b])c[b]={...x[b],b:c[m]}});c.p=repClean([...x.p,...c.p])}catch(e){left.push(id)}}
   /* absent alors que la saisie annonce un texte : le dire ; absent et rien d'annoncé : une feuille vide */
   if(miss&&(tx.r||tx.t))throw miss;return{c,left,got}})}
-/* modifie des champs d'un fichier : relit, compare, garde la version précédente, écrit, relit.
+/* p : champs à changer, ou fonction (contenu actuel) → champs, pour partir de ce qui est vraiment dans le fichier.
+   modifie des champs d'un fichier : relit, compare, garde la version précédente, écrit, relit.
    o.base = {rm|tm: date connue} : si le texte a changé ailleurs entre-temps, TxErr 'conflit' (sauf o.force : l'autre version est gardée) */
-function txWrite(id,p,o={}){const st=txState();if(st==='demo'){TXMEM.set(id,{...txMemGet(id),...p});return Promise.resolve()}
+function txWrite(id,p,o={}){const st=txState();if(st==='demo'){const c=txMemGet(id);TXMEM.set(id,{...c,...(typeof p=='function'?p(c):p)});return Promise.resolve()}
  if(READONLY)return Promise.reject(new TxErr('lecture'));if(st!=='ok')return Promise.reject(new TxErr(st));
  return txLock(async()=>{await txCheck();let raw=null,c=txEmpty();try{raw=await txRaw(id+'.json');c=(await txOpen(raw)).c}catch(e){if(e.k!=='absent')throw e}
   let cf=false;for(const m in o.base||{}){const k=m[0];if((c[m]||'')!==(o.base[m]||'')&&k in p&&c[k]!==p[k])cf=true}if(cf&&!o.force){const e=new TxErr('conflit');throw e}
-  const w=TXW.get(id),n={...c,...(w?await txUnstash(w):{}),...p};if(raw&&['r','t'].some(k=>c[k].trim()&&c[k]!==n[k]))await txKeep(id,raw,cf);
+  const w=TXW.get(id),z={...c,...(w?await txUnstash(w):{})},n={...z,...(typeof p=='function'?p(z):p)};if(raw&&(['r','t'].some(k=>c[k].trim()&&c[k]!==n[k])||c.p.length&&JSON.stringify(c.p)!==JSON.stringify(n.p)))await txKeep(id,raw,cf);
   await txPut(await txDir(true),id+'.json',await txSeal(id,n,new Date().toISOString()));TXW.delete(id)})}
 /* fichier chiffré avec une autre clé : s'ouvre avec son propre mot de passe, puis rejoint la clé du carnet */
 async function txUnlock(id,o){const r=await askSecret({title:'Texte chiffré autrement',text:"Ce fichier a été chiffré avec un autre mot de passe. Saisis celui qui était en vigueur à l'époque, ou la clé de secours.",cancelable:true,verify:(s,w)=>txUnwrap(o,s,w)});

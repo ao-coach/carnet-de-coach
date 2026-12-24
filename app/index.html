@@ -1518,19 +1518,29 @@ button.crp{cursor:pointer;font-family:inherit}
 .trw{flex:1;min-height:0;display:flex;gap:16px}
 .tr{position:relative;flex:1;min-width:0;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:18px 26px;font-size:15.5px;line-height:1.65;background:#fff;color:var(--jet)}
 textarea.tr{resize:none;width:100%;font:inherit;font-size:15px;line-height:1.6}
-.trt{max-width:92ch;margin:0 0 11px;padding-left:80px;position:relative}.trt .u{white-space:pre-wrap;overflow-wrap:anywhere}.ts{position:absolute;left:0;color:#8A5A00;font-variant-numeric:tabular-nums;font-size:14px}
+.trt{max-width:96ch;margin:0 0 11px;padding-left:112px;position:relative}.trt .u{white-space:pre-wrap;overflow-wrap:anywhere}.ts{position:absolute;left:32px;color:#8A5A00;font-variant-numeric:tabular-nums;font-size:14px}
 /* place sous le texte : le dernier passage peut monter en haut, la frise mène donc partout ; le passage atteint s'éclaire un instant */
 .tr.vue:has(.trt[data-s])::after{content:'';display:block;height:calc(100% - 14px)}.trt.ici{animation:trici 1.6s ease-out}@keyframes trici{0%,40%{background:#FFF1CF;box-shadow:0 0 0 6px #FFF1CF}}
 .qui{font-weight:800}.qui.co{color:#2F6785}.qui.cl{color:#822239}.qui.v0{color:#2F7A4C}.qui.v1{color:#6A5490}.qui.v2{color:#4B5B8C}.qui.v3{color:#5d6368}.tr h2{font:600 18px 'Noto Serif',Georgia,serif;margin:0 0 14px}.tr h2:not(:first-child){margin-top:22px}
 .docp mark{background:#FFE9A8;border-radius:3px;color:inherit}.docp mark.c{background:#F2B84B}.docp .an{background:#DDEBDF;border-radius:4px;padding:0 3px;font-weight:700}
-.tps{flex:1 1 420px;min-width:240px;display:flex;align-items:center;gap:12px}.tps.vide{visibility:hidden}.tps output{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;color:#4A5960}
-.rail{position:relative;flex:1;min-width:0;height:38px}.rail input{position:absolute;left:0;top:0;width:100%;margin:0;height:20px;accent-color:var(--am);cursor:pointer}
+.tps{flex:none;display:flex;align-items:flex-end;gap:12px}.tps.hide,.tps.vide{display:none}.frs{flex:1;min-width:0}.tps output{padding-bottom:18px;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;color:#4A5960}
+.rail{position:relative;height:38px}.rail input{position:absolute;left:0;top:0;width:100%;margin:0;height:20px;accent-color:var(--am);cursor:pointer}
 .reps button{position:absolute;top:19px;transform:translateX(-50%);border:0;background:none;padding:0 3px;min-width:12px;min-height:18px;font:600 11px/1.1 Nunito,sans-serif;color:#4A5960;cursor:pointer;white-space:nowrap}.reps button:before{content:'';display:block;width:1px;height:5px;background:#8FA3AC;margin:0 auto 1px}.reps button:hover{color:var(--jet)}.reps button:hover:before{background:var(--jet)}
 .docp .bloc{flex:1;min-width:0}.docp .bloc .ed{padding:16px 24px;font-size:15px}.docp .bloc .ed.ro{background:#fff;border-radius:12px}.docp .bloc .l{max-width:92ch}
 .ano{width:370px;flex:none;border:1px solid var(--line);border-radius:12px;padding:12px 15px;overflow:auto;background:#fff}.ano .anh{margin:2px 0 9px}.anb{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.anb .btn2{margin:0}
 .an2{display:grid;grid-template-columns:1fr 14px 1fr 24px;gap:5px;align-items:center;margin-bottom:5px}.an2 .fin{padding:5px 8px;font-size:13px;min-width:0}.an2 button{border:0;background:none;color:#5d6368;cursor:pointer}
 .sus{border:1px dashed #C98B3C;background:#FFF8EC;border-radius:12px;padding:2px 9px;font:inherit;font-weight:700;font-size:12.5px;margin:0 4px 5px 0;cursor:pointer;color:var(--jet)}
-@media(max-width:900px){.trt{padding-left:0}.ts{position:static;margin-right:8px}.docp .trw{flex-direction:column}.docp.on{overflow:auto}.ano{width:auto;overflow:visible}.docp .tr,.docp .bloc{min-height:46vh}.docp .trw:has(.ano:not(.hide)) .tr,.docp .trw:has(.ano:not(.hide)) .bloc{flex:none;height:52vh}.tr{padding:12px 14px}.docp .bloc .ed{padding:12px 14px}.tps{flex-basis:100%}.tb .q{flex:1 1 150px;width:auto}.tb .n{min-width:0}}
+/* repères : bande au-dessus du curseur, titres dans le texte, liste à gauche */
+.bnd{position:relative;height:32px;margin-bottom:5px}.bnd>button{position:absolute;top:0;bottom:0;border:0;border-radius:6px;padding:2px 6px;text-align:left;overflow:hidden;font:400 11.5px/1.2 Nunito,sans-serif;color:var(--jet);cursor:pointer}.bnd>button>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bnd .rc0{background:#E4EFF5}.bnd .rc1{background:#F3E7DA}.bnd .rc2{background:#E4EFE5}.bnd .rc3{background:#ECE6F5}.bnd .vd{background:var(--soft);color:#5d6368}.bnd>button:hover{box-shadow:inset 0 0 0 1px #8FA3AC}.bnd>button.on{background:var(--jet);color:#fff}.bnd>.pt{padding:2px 0;text-align:center}
+.bul{position:absolute;bottom:calc(100% + 5px);transform:translateX(-50%);z-index:5;background:var(--jet);color:#fff;border-radius:9px;padding:6px 11px;font-size:13px;pointer-events:none;width:max-content;max-width:min(300px,90%)}.bul small{display:block;opacity:.85}
+.rep0[aria-pressed=true]{border-color:var(--jet)}
+.rpl{position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--am);font:800 15px/1 Nunito,sans-serif;padding:0;cursor:pointer}.rpl:hover,.rpl:focus-visible{background:var(--jet);border-color:var(--jet);color:#fff}
+.rep{display:flex;align-items:center;gap:9px;max-width:96ch;margin:18px 0 9px}.rep:after{content:'';flex:1;height:1px;background:var(--line)}.rno{width:24px;height:24px;flex:none;border-radius:50%;background:var(--jet);color:#fff;font-weight:700;font-size:12px;display:grid;place-items:center}.rti{border:0;background:none;padding:2px 5px;border-radius:6px;font:600 16.5px/1.3 'Noto Serif',Georgia,serif;color:var(--jet);text-align:left;cursor:pointer;overflow-wrap:anywhere}.rti:hover{background:var(--soft)}
+.red{display:flex;gap:7px;align-items:center;flex-wrap:wrap;max-width:96ch;margin:12px 0}.red .fin{flex:1;min-width:150px;width:auto;padding:7px 10px;font-size:14px}.red .save,.rpp .save{width:auto;margin:0;padding:8px 15px;font-size:13px}.rh{color:#8A5A00;font-variant-numeric:tabular-nums;font-size:13px}
+.ano.rpp{width:310px}.rls{margin:9px 0}.rpr{display:grid;grid-template-columns:58px 1fr 22px;gap:5px;align-items:center;margin-bottom:5px;font-size:13.5px}.rpr .fin{padding:5px 8px;font-size:13px;min-width:0}.rpr .rh{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 0;cursor:pointer}.rpr .rh:hover{border-color:var(--afb)}.rx{border:0;background:none;color:#5d6368;cursor:pointer;padding:0}
+.rpp .rta{height:170px;margin:9px 0 0;font-size:13px;line-height:1.5;resize:vertical}.rpp .btn2{margin:0}.rap:not(:empty){margin:8px 0;display:grid;gap:6px}.rok{font-size:13px;font-weight:700;color:#2F6B45}.rrd{display:flex;gap:7px;align-items:center;font-size:13px;margin-top:6px}.rpp .hint{margin:6px 0 9px}.rpp .save:disabled{opacity:.5;cursor:default}
+@media(max-width:900px){.ano.rpp{width:auto;max-height:44vh;overflow:auto;flex:none}.tps output{display:none}.trt{padding-left:30px}.ts{position:static;margin-right:8px}.docp .trw{flex-direction:column}.docp.on{overflow:auto}.ano{width:auto;overflow:visible}.docp .tr,.docp .bloc{min-height:46vh}.docp .trw:has(.ano:not(.hide)) .tr,.docp .trw:has(.ano:not(.hide)) .bloc{flex:none;height:52vh}.tr{padding:12px 14px}.docp .bloc .ed{padding:12px 14px}.tb .q{flex:1 1 150px;width:auto}.tb .n{min-width:0}}
 </style></head><body>
 <div class="side" id="side"></div>
 <main id="main">
@@ -2104,7 +2114,39 @@ Object.assign(I18N_EN,{
 "Pas encore : il faut Chrome ou Edge sur ordinateur pour écrire dans un dossier. Ailleurs, les saisies restent dans le navigateur : exporte-les régulièrement. Les résumés et les transcripts, eux, ne peuvent pas y être gardés.": "Not yet: Chrome or Edge on a computer is needed to write to a folder. Elsewhere, entries stay in the browser: export them regularly. Summaries and transcripts cannot be kept there.",
 "Où garder le résumé et le transcript d'une séance ?": "Where do I keep a session's summary and transcript?",
 "Dans les onglets Résumé et Transcript de la saisie (séances et conversations, module ①). Colle le texte et enregistre-le : il est rangé dans un fichier à part, chiffré comme ton carnet. « Anonymiser » prépare une version à partager sans toucher à l'original ; relis-la avant de l'envoyer. Pour revenir à une version d'avant (30 jours), choisis-la dans": "In the entry's Summary and Transcript tabs (sessions and conversations, module ①). Paste the text and save it: it is stored in a separate file, encrypted like your notebook. “Anonymise” prepares a version to share without touching the original; read it through before sending it. To go back to an earlier version (30 days), choose it in",
-"avec « Importer un JSON ».": "with “Import a JSON”."
+"avec « Importer un JSON ».": "with “Import a JSON”.",
+"Voici la transcription d'une séance de coaching. Découpe-la en 5 à 10 grands temps.": "Here is the transcript of a coaching session. Split it into 5 to 10 main parts.",
+"Réponds uniquement par une liste, une ligne par temps, sans introduction ni conclusion, sous cette forme exacte :": "Reply only with a list, one line per part, with no introduction or conclusion, in this exact form:",
+"Titre court": "Short title",
+"L'heure est celle de la première réplique du temps, recopiée telle quelle depuis la transcription. Le titre fait 6 mots au plus.": "The time is that of the first line of the part, copied exactly from the transcript. The title is 6 words at most.",
+"Avant le premier repère": "Before the first marker",
+"Repères": "Markers",
+"Ajouter un repère ici": "Add a marker here",
+"Renommer": "Rename",
+"Nom du repère": "Marker name",
+"Repère retiré": "Marker removed",
+"Remplacer les repères actuels": "Replace the current markers",
+"Les compléter": "Add to them",
+"Liste de repères": "List of markers",
+"00:12:34 Le déclic": "00:12:34 The turning point",
+"Coller une liste de repères": "Paste a list of markers",
+"Une ligne par repère : l'heure, puis le nom. Ton LLM peut la préparer à partir du transcript.": "One line per marker: the time, then the name. Your LLM can prepare it from the transcript.",
+"Copier la consigne pour le LLM": "Copy the prompt for the LLM",
+"Consigne copiée : donne-la à ton LLM avec le transcript": "Prompt copied: give it to your LLM with the transcript",
+"Poser les repères": "Set the markers",
+"{0} repères reconnus": "{0} markers recognised",
+"1 repère reconnu": "1 marker recognised",
+"{0} lignes laissées de côté, sans heure valable :": "{0} lines left out, without a valid time:",
+"1 ligne laissée de côté, sans heure valable :": "1 line left out, without a valid time:",
+"{0} repères posés": "{0} markers set",
+"1 repère posé": "1 marker set",
+"Aucun repère pour l'instant.": "No markers yet.",
+"Y aller": "Go there",
+"Copier la liste": "Copy the list",
+"Coller une liste": "Paste a list",
+"Pour en ajouter un à la main : passe sur une réplique et clique sur +.": "To add one by hand: move over a line and click +.",
+"+ Repère à la position actuelle": "+ Marker at the current position",
+"Liste copiée": "List copied"
 });
 /* ---------- langue : couche de traduction FR → EN ----------
    Le code et le HTML sont écrits en français. En anglais, chaque texte affiché est traduit à la volée :
@@ -2923,7 +2965,7 @@ $('expModel').onclick=()=>{const c=JSON.parse(JSON.stringify(CFG()));c.nom='Mon 
    TEXTES DE SÉANCE (4.5.0) : résumé et transcript, un fichier par séance dans /seances, à côté du carnet.
    Jamais dans coaching-data.json, ni dans un brouillon, ni dans le stockage du navigateur ; le nom du fichier est un identifiant au hasard.
    Saisie (ou brouillon) : tx = {id, r, t, b?, a?} : fichier, résumé présent, transcript présent, b = textes pas encore enregistrés ('r', 't', 'rt'), autres fichiers à réunir (fusion de deux copies).
-   Fichier en clair : {format:TXF, v:1, id, carnet, maj, c:{r,rm,t,tm,br,bt}} ; br / bt = modification pas encore enregistrée {x,b,le}
+   Fichier en clair : {format:TXF, v:1, id, carnet, maj, c:{r,rm,t,tm,br,bt,p}} ; p = repères du transcript [[secondes, nom]] ; br / bt = modification pas encore enregistrée {x,b,le}
    (b = date du texte dont elle part). Fichier chiffré : même en-tête, `cles` et `donnees` à la place de c. `cles` est celui du carnet :
    un fichier retrouvé seul s'ouvre avec le mot de passe ou la clé de secours.
    Écriture : createWritable écrit à côté puis remplace d'un coup ; l'ancien contenu survit à une écriture interrompue. On relit après écriture.
@@ -2931,7 +2973,7 @@ $('expModel').onclick=()=>{const c=JSON.parse(JSON.stringify(CFG()));c.nom='Mon 
    plus tard, jamais tant qu'une saisie ou un brouillon le cite. Un fichier que rien ne cite et qui n'est pas au registre n'est jamais effacé.
    ========================================================= */
 const TXF='suivi-coaching-seance',TXFC='suivi-coaching-seance-chiffre',TXDIR='seances',TXN=/^(x[a-z0-9]{8,40})\.json$/,TXB=/^(x[a-z0-9]{8,40})_(\d{4}-\d{2}-\d{2})_.*\.json$/;
-const txEmpty=()=>({r:'',rm:'',t:'',tm:'',br:null,bt:null});
+const txEmpty=()=>({r:'',rm:'',t:'',tm:'',br:null,bt:null,p:[]});
 const txId=()=>'x'+[...crypto.getRandomValues(new Uint8Array(12))].map(b=>b.toString(16).padStart(2,'0')).join('');
 const isTx=o=>!!o&&(o.format===TXF||o.format===TXFC);
 class TxErr extends Error{constructor(k){super(k);this.k=k}}   /* k = dossier | acces | perdu | absent | illisible | cle | ailleurs | lecture | ecriture */
@@ -2944,7 +2986,9 @@ const txState=()=>DB?.demo?'demo':!FS_OK?'navigateur':!DIR?'dossier':NEEDPERM?(D
 const txDir=async(mk,bk)=>{const d=bk?await DIR.getDirectoryHandle(BKDIR,{create:mk}):DIR;return d.getDirectoryHandle(TXDIR,{create:mk})};
 async function txSeal(id,c,maj){const h={format:TXFC,v:1,id,carnet:DB?.id||'',maj};
  return JSON.stringify(DEKK&&!TXPLAIN?{...h,algo:ALGO,cles:ENV.cles,donnees:await aesEnc(DEKK,enc.encode(JSON.stringify(c)))}:{...h,format:TXF,c})}
-const txNorm=c=>({...txEmpty(),...(isObj(c)?c:{})});
+const txNorm=c=>{const o={...txEmpty(),...(isObj(c)?c:{})};o.p=repClean(o.p);return o};
+/* repères : une heure, un nom, dans l'ordre ; un seul par heure */
+const repClean=L=>[...new Map((Array.isArray(L)?L:[]).filter(x=>Array.isArray(x)&&Number.isFinite(x[0])&&x[0]>=0&&typeof x[1]=='string'&&x[1].trim()).map(x=>[x[0],x[1].trim().slice(0,80)]))].sort((a,b)=>a[0]-b[0]);
 async function txDec(k,o){try{return txNorm(JSON.parse(dec.decode(await aesDec(k,o.donnees))))}catch(e){return null}}
 /* texte du fichier → {o: enveloppe, c: contenu} ; TxErr 'cle' : chiffré avec une autre clé */
 async function txOpen(raw){let o;try{o=JSON.parse(raw)}catch(e){throw new TxErr('illisible')}if(!isTx(o))throw new TxErr('illisible');
@@ -2979,16 +3023,17 @@ function txLoad(tx){const st=txState();if(st==='demo')return Promise.resolve({c:
  return txLock(async()=>{let c,miss=null;try{c=await txLoad1(tx.id)}catch(e){if(e.k!=='absent')throw e;miss=e;c=txEmpty()}
   const left=[],got=[];for(const id of tx.a||[]){try{const x=await txLoad1(id);got.push(id);miss=null;
     ['r','t'].forEach(k=>{const m=k+'m',b='b'+k;if(x[k].trim()&&x[k]!==c[k]){if(!c[k].trim()){c[k]=x[k];c[m]=x[m]}else if(!c[k].includes(x[k])){c[k]=c[k].replace(/\s+$/,'')+`\n\n# ${TR('Autre version')}${x[m]?' ('+isoDay(x[m])+')':''}\n\n`+x[k];c[m]=new Date().toISOString()}}
-     if(x[b]&&!c[b])c[b]={...x[b],b:c[m]}})}catch(e){left.push(id)}}
+     if(x[b]&&!c[b])c[b]={...x[b],b:c[m]}});c.p=repClean([...x.p,...c.p])}catch(e){left.push(id)}}
   /* absent alors que la saisie annonce un texte : le dire ; absent et rien d'annoncé : une feuille vide */
   if(miss&&(tx.r||tx.t))throw miss;return{c,left,got}})}
-/* modifie des champs d'un fichier : relit, compare, garde la version précédente, écrit, relit.
+/* p : champs à changer, ou fonction (contenu actuel) → champs, pour partir de ce qui est vraiment dans le fichier.
+   modifie des champs d'un fichier : relit, compare, garde la version précédente, écrit, relit.
    o.base = {rm|tm: date connue} : si le texte a changé ailleurs entre-temps, TxErr 'conflit' (sauf o.force : l'autre version est gardée) */
-function txWrite(id,p,o={}){const st=txState();if(st==='demo'){TXMEM.set(id,{...txMemGet(id),...p});return Promise.resolve()}
+function txWrite(id,p,o={}){const st=txState();if(st==='demo'){const c=txMemGet(id);TXMEM.set(id,{...c,...(typeof p=='function'?p(c):p)});return Promise.resolve()}
  if(READONLY)return Promise.reject(new TxErr('lecture'));if(st!=='ok')return Promise.reject(new TxErr(st));
  return txLock(async()=>{await txCheck();let raw=null,c=txEmpty();try{raw=await txRaw(id+'.json');c=(await txOpen(raw)).c}catch(e){if(e.k!=='absent')throw e}
   let cf=false;for(const m in o.base||{}){const k=m[0];if((c[m]||'')!==(o.base[m]||'')&&k in p&&c[k]!==p[k])cf=true}if(cf&&!o.force){const e=new TxErr('conflit');throw e}
-  const w=TXW.get(id),n={...c,...(w?await txUnstash(w):{}),...p};if(raw&&['r','t'].some(k=>c[k].trim()&&c[k]!==n[k]))await txKeep(id,raw,cf);
+  const w=TXW.get(id),z={...c,...(w?await txUnstash(w):{})},n={...z,...(typeof p=='function'?p(z):p)};if(raw&&(['r','t'].some(k=>c[k].trim()&&c[k]!==n[k])||c.p.length&&JSON.stringify(c.p)!==JSON.stringify(n.p)))await txKeep(id,raw,cf);
   await txPut(await txDir(true),id+'.json',await txSeal(id,n,new Date().toISOString()));TXW.delete(id)})}
 /* fichier chiffré avec une autre clé : s'ouvre avec son propre mot de passe, puis rejoint la clé du carnet */
 async function txUnlock(id,o){const r=await askSecret({title:'Texte chiffré autrement',text:"Ce fichier a été chiffré avec un autre mot de passe. Saisis celui qui était en vigueur à l'époque, ou la clé de secours.",cancelable:true,verify:(s,w)=>txUnwrap(o,s,w)});
@@ -5922,6 +5967,37 @@ document.addEventListener('keydown',e=>{if(e.key!='Escape'||$('askM').classList.
 /* ---------- fiche personne : « Ce qui a changé » ---------- */
 function renderChg(p){const b=$('pfChg');if(!b)return;const L=p?chgOf(p.id).reverse():[];b.innerHTML=L.length?`<div class="nfflt" style="margin:0 0 4px"><b>Ce qui a changé</b><button type="button" class="lnk nfall" data-cop>Copier pour un bilan</button></div><ul class="chgl">${L.map(e=>`<li><b>${dShort(e.date)}</b> · <span data-noi18n>${esc(e.chg)}</span></li>`).join('')}</ul>`:'';const c=b.querySelector('[data-cop]');if(c)c.onclick=()=>chgCopy(p.id)}
 /* =========================================================
+   REPÈRES DU TRANSCRIPT (4.5.0) : les grands temps d'une séance, nommés à la main (+) ou collés en liste (LLM).
+   Rangés dans le fichier de la séance, à part du transcript : c.p = [[secondes, nom], …] (04b-textes.js).
+   ========================================================= */
+/* une ligne = une heure et un nom ; tolère [ ], gras, puces, numéros, plages « de – à », tableaux.
+   Rend {ok: [[s, nom]], ko: [lignes sans heure valable]} ; max = fin de la séance, en secondes */
+const RPH='(?:(\\d{1,2}):)?(\\d{1,3}):(\\d{2})(?:[.,]\\d{1,3})?',RPL=new RegExp(`[\\[(|*_\`\\s]*(?<![\\d:])${RPH}(?![\\d:])(?:[\\])*_\`\\s]*(?:-|–|—|→|à|to)[\\[(*_\`\\s]*${RPH.replace(/\((?!\?)/g,'(?:')}(?![\\d:]))?[\\])|*_\`\\s]*`);/* i18n-ok : expression régulière */
+function repParse(txt,max){const ok=[],ko=[];String(txt||'').split(/\r?\n/).forEach(l=>{if(!l.trim()||/^[\s|:*_-]+$/.test(l))return;const m=l.match(RPL),s=m?(+m[1]||0)*3600+ +m[2]*60+ +m[3]:0;
+  if(!m||s>max+60){ko.push(l.trim());return}
+  const a=l.slice(0,m.index).replace(/^[\s|#>*•·–—-]+/,'').replace(/^\d+\s*[.)|]?\s*$|^\d+\s*[.)|]\s*/,''),z=l.slice(m.index+m[0].length),
+   n=[a,z].map(x=>x.replace(/\*\*|__|`/g,'').replace(/^[\s|:.•→>–—-]+|[\s|:–—-]+$/g,'')).filter(Boolean).join(' ').replace(/\s*\|\s*/g,' · ').trim();
+  if(n)ok.push([s,n.slice(0,80)]);else ko.push(l.trim())});return{ok,ko}}
+/* le repère se pose sur la réplique la plus proche ; H = heures du texte, croissantes ou non */
+const repSnap=(s,H)=>H.reduce((b,h)=>Math.abs(h-s)<Math.abs(b-s)?h:b,H[0]);
+/* liste posée sur le texte ; deux noms tombés sur la même réplique sont réunis */
+function repFit(L,H){const M=new Map();if(H.length)L.forEach(([s,n])=>{const h=repSnap(s,H),o=M.get(h);M.set(h,!o||o===n?n:(o+' · '+n).slice(0,80))});return repClean([...M])}
+const repText=L=>L.map(([s,n])=>`${pad(s/3600|0)}${hms(s).slice(-6)} ${n}`).join('\n');
+const repAsk=()=>TR("Voici la transcription d'une séance de coaching. Découpe-la en 5 à 10 grands temps.")+'\n'+TR('Réponds uniquement par une liste, une ligne par temps, sans introduction ni conclusion, sous cette forme exacte :')+'\n00:12:34 '+TR('Titre court')+'\n'+TR("L'heure est celle de la première réplique du temps, recopiée telle quelle depuis la transcription. Le titre fait 6 mots au plus.");
+/* titres des repères dans un transcript affiché (trRows) */
+function repHeads(vue,L,f){vue.querySelectorAll('.rep').forEach(x=>x.remove());if(!L.length)return;const T=[...vue.querySelectorAll('.trt[data-s]')],M=new Map();T.forEach(e=>{if(!M.has(+e.dataset.s))M.set(+e.dataset.s,e)});if(!T.length)return;const H=[...M.keys()];
+ L.forEach(([s,n],i)=>{const e=M.get(repSnap(s,H)),d=document.createElement('div');d.className='rep';d.dataset.r=s;d.innerHTML=`<span class="rno">${i+1}</span><button type="button" class="rti">${esc(f?f(n):n)}</button>`;e.before(d)})}
+/* bande des grands temps : un bloc par repère, large comme sa durée ; o = {dur, name(n), go(s)} */
+function repBand(el,L,o){el.innerHTML='';if(!L.length||!o.dur)return;const W=el.clientWidth||600,B=(L[0][0]>30?[[0,null]]:[]).concat(L),x=s=>`calc(8px + (100% - 16px) * ${Math.min(1,s/o.dur)})`;
+ B.forEach(([s,n],i)=>{const a=i?s:0,z=Math.max(a,Math.min(o.dur,i+1<B.length?B[i+1][0]:o.dur)),k=L.findIndex(r=>r[0]===s&&n!=null),w=(z-a)/o.dur*(W-16),b=document.createElement('button');b.type='button';b.dataset.k=k;b.className=n==null?'vd':'rc'+k%4;b.style.left=x(a);b.style.width=`max(12px,calc((100% - 16px) * ${(z-a)/o.dur} - 2px))`;
+  const t=n==null?TR('Avant le premier repère'):o.name(n);if(w<54){b.classList.add('pt');b.textContent=n==null?'':k+1}else{const c=document.createElement('span');c.textContent=(n==null?'':k+1+'. ')+t;b.append(c)}
+  b.setAttribute('aria-label',`${t}, ${hms(a)}`);const off=()=>el.querySelector('.bul')?.remove(),on=()=>{off();const u=document.createElement('div');u.className='bul';u.innerHTML=`${esc(t)}<small>${hms(s)} · ${Math.max(1,Math.round((z-a)/60))} min</small>`;el.append(u);const h=u.offsetWidth/2,c=8+(a+z)/2/o.dur*(W-16);u.style.left=Math.max(h,Math.min(W-h,c))+'px'};
+  b.onmouseenter=b.onfocus=on;b.onmouseleave=b.onblur=off;b.onclick=()=>{off();o.go(s)};el.append(b)})}
+function repLit(el,L,v){let k=-1;L.forEach((r,i)=>{if(r[0]<=v)k=i});if(el.dataset.on===String(k)&&el.querySelector('.on'))return;el.dataset.on=k;el.querySelectorAll('button').forEach(b=>{const on=+b.dataset.k===k;b.classList.toggle('on',on);on?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')})}
+/* répliques d'un transcript : HTML à partir de trParse */
+function trRows(TO){const V=[];return TO.map(x=>{if(x.h!=null)return`<h2 class="u">${esc(x.h)}</h2>`;let c='';if(x.w!=null){const f=pli(x.w).t;c=f=='coach'?'co':/^(\[|client|coache)/.test(f)?'cl':'v'+((V.includes(f)?V.indexOf(f):V.push(f)-1)%4)}
+  return`<div class="trt"${x.s!=null?' data-s="'+x.s+'"':''}>${x.s!=null?`<span class="ts">${pad(x.s/3600|0)}${hms(x.s).slice(-6)}</span>`:''}${x.w!=null?`<span class="qui ${c}">${esc(x.w)}</span> `:''}<span class="u">${esc(x.x)}</span></div>`}).join('')}
+/* =========================================================
    ONGLETS RÉSUMÉ ET TRANSCRIPT (4.5.0) : coller, enregistrer, relire, chercher, parcourir, anonymiser.
    Les textes vivent dans un fichier par séance (04b-textes.js). DX = textes de la fenêtre ouverte {st: load | ok | err, c, base, …} ;
    DOCS.r (onglet 4) et DOCS.t (onglet 5). « Enregistrer le transcript » écrit le fichier tout de suite ; un texte en cours de frappe
@@ -5973,14 +6049,14 @@ function anSus(s,L){const kn=new Set((L||[]).flatMap(x=>[anKey(x.t),...anKey(x.t
  /* les plus longs d'abord : « Conseil » ne compte pas une deuxième fois ce que « Nova Conseil » a déjà pris */
  return[...C.values()].sort((x,y)=>y.length-x.length).map(w=>{let n=0;b=b.replace(new RegExp(`(?<![${AW}])${w}(?![${AW}])`,'gu'),m=>{n++;return'\u0001'.repeat(m.length)});return{w,n}}).filter(x=>x.n).sort((x,y)=>y.n-x.n||byName(x.w,y.w))}
 /* termes de la personne ; tant qu'elle n'en a pas, son prénom et son nom sont proposés */
-function anTerms(){const p=S.pid!=null?pById(S.pid):null;if(!p)return J1(SF.anon||[]);if(Array.isArray(p.anon))return J1(p.anon);
+function anTerms(p=S.pid!=null?pById(S.pid):null){if(!p)return J1(SF.anon||[]);if(Array.isArray(p.anon))return J1(p.anon);
  const [a,...z]=p.nom.trim().split(/\s+/),en=LANG==='en';return[...(a?[{t:a,m:en?'[First name]':'[Prénom]'}]:[]),...(z.length?[{t:z.join(' '),m:en?'[Last name]':'[Nom]'}]:[])]}/* i18n-ok : masques, dans la langue du carnet */
 let ANT=null;
 function anSave(now){clearTimeout(ANT);ANT=null;if(!DX||!DX.terCh||!DB)return;const go=()=>{ANT=null;if(!DX||!DX.terCh||!DB)return;DX.terCh=false;const L=J1(DX.ter.filter(x=>x.t.trim())),p=DX.pid!=null?pById(DX.pid):null;
   if(!p){if(SF)SF.anon=L;return}if(READONLY||JSON.stringify(p.anon)===JSON.stringify(L))return;p.anon=L;p.maj=new Date().toISOString();touch()};now?go():ANT=setTimeout(go,1500)}
 
 /* ---------- textes de la fenêtre ouverte ---------- */
-let DX=null,DXT=null;
+let DX=null,DXT=null,repo=false;/* repo : liste des repères ouverte, d'une séance à l'autre */
 const dxTx=()=>SF.mode=='edit'?SF.e.tx:S.tx;
 const dxOn=()=>SF.mode!='prep'&&(SUIVI(S.type)||!!dxTx());
 /* la référence part dans le carnet avant le premier texte : un fichier écrit n'est jamais orphelin */
@@ -6031,24 +6107,24 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='
 function wrapR(el,R,mk){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),N=[];let n,p=0;while(n=w.nextNode()){N.push([n,p]);p+=n.data.length}
  for(const[n,o]of N){const s=n.data,z=o+s.length,F=document.createDocumentFragment();let q=0,hit=false;R.forEach(([a,b],i)=>{if(b<=o||a>=z)return;hit=true;const x=Math.max(a-o,0),y=Math.min(b-o,s.length);if(x>q)F.append(s.slice(q,x));const e=mk(i);e.textContent=s.slice(x,y);F.append(e);q=y});if(!hit)continue;if(q<s.length)F.append(s.slice(q));n.replaceWith(F)}}
 const DOCS={};
-function docMake(k,p,o){const root=document.querySelector(`#ov .sfp[data-p="${p}"]`),q=x=>root.querySelector(x),D={k,p,edit:false,anon:false,fl:'',busy:false,drawn:false};let U=[],H=[],qi=0,TO=[],TP=[],dur=0,auto=0,qT=null,rT=null;
+function docMake(k,p,o){const root=document.querySelector(`#ov .sfp[data-p="${p}"]`),q=x=>root.querySelector(x),D={k,p,edit:false,anon:false,fl:'',busy:false,drawn:false};let U=[],H=[],qi=0,TO=[],TP=[],dur=0,auto=0,qT=null,rT=null,col=false,RB='',RM=true;
  root.innerHTML=`<div class="docst hide"></div><div class="docn hide"></div>
- <div class="tb tv"><input class="fin q" type="search" placeholder="Rechercher…" title="Sans tenir compte des accents ni des majuscules" autocomplete="off"><span class="n" aria-live="polite"></span><button type="button" class="btn2 up" aria-label="Occurrence précédente">↑</button><button type="button" class="btn2 dn" aria-label="Occurrence suivante">↓</button>${o.tr?'<div class="tps"><div class="rail"><input type="range" min="0" step="1" aria-label="Position dans la séance"><div class="reps" data-noi18n></div></div><output data-noi18n></output></div>':'<span style="flex:1"></span>'}<button type="button" class="btn2 mod">Modifier</button><button type="button" class="btn2 ano0">Anonymiser</button></div>
+ <div class="tb tv"><input class="fin q" type="search" placeholder="Rechercher…" title="Sans tenir compte des accents ni des majuscules" autocomplete="off"><span class="n" aria-live="polite"></span><button type="button" class="btn2 up" aria-label="Occurrence précédente">↑</button><button type="button" class="btn2 dn" aria-label="Occurrence suivante">↓</button><span style="flex:1"></span>${o.tr?'<button type="button" class="btn2 rep0" aria-pressed="false">Repères</button>':''}<button type="button" class="btn2 mod">Modifier</button><button type="button" class="btn2 ano0">Anonymiser</button></div>
+ ${o.tr?'<div class="tps tv"><div class="frs"><div class="bnd" data-noi18n></div><div class="rail"><input type="range" min="0" step="1" aria-label="Position dans la séance"><div class="reps" data-noi18n></div></div></div><output data-noi18n></output></div>':''}
  <div class="tb te hide"><span class="hint">${o.aide}</span><span style="flex:1"></span><button type="button" class="btn2 no">Annuler</button><button type="button" class="save ok">${o.ok}</button></div>
- <div class="trw">${o.tr?'<div class="tr vue" tabindex="0" data-noi18n></div><textarea class="tr sai hide" aria-label="Transcript" placeholder="Colle ici le transcript…" spellcheck="false"></textarea>':'<div class="bloc"><div class="bt hide"><b>Résumé</b><span class="r"><span class="outils"></span></span></div><div class="vue" data-noi18n></div></div>'}
- <div class="ano hide"><b>Anonymiser</b><div class="hint anh"></div><div class="ter"></div><button type="button" class="lk plus">+ Ajouter un terme</button><div class="lab" style="margin:14px 0 5px">À vérifier <span class="lab0">· noms propres peut-être oubliés, clique pour les masquer</span></div><div class="susp"></div><div class="anb"><button type="button" class="btn2 cop">Copier</button><button type="button" class="btn2 sav">Enregistrer sous…</button></div></div></div>`;
- const vue=q('.vue'),sai=q('.sai');if(!o.tr)vue.setAttribute('aria-label',TR('Résumé'));
+ <div class="trw">${o.tr?'<div class="ano rpp hide"></div><div class="tr vue" tabindex="0" data-noi18n></div><textarea class="tr sai hide" aria-label="Transcript" placeholder="Colle ici le transcript…" spellcheck="false"></textarea><button type="button" class="rpl hide" title="Ajouter un repère ici" aria-label="Ajouter un repère ici">+</button>':'<div class="bloc"><div class="bt hide"><b>Résumé</b><span class="r"><span class="outils"></span></span></div><div class="vue" data-noi18n></div></div>'}
+ <div class="ano anp hide"><b>Anonymiser</b><div class="hint anh"></div><div class="ter"></div><button type="button" class="lk plus">+ Ajouter un terme</button><div class="lab" style="margin:14px 0 5px">À vérifier <span class="lab0">· noms propres peut-être oubliés, clique pour les masquer</span></div><div class="susp"></div><div class="anb"><button type="button" class="btn2 cop">Copier</button><button type="button" class="btn2 sav">Enregistrer sous…</button></div></div></div>`;
+ const vue=q('.vue'),sai=q('.sai'),PL=q('.rpl');if(!o.tr)vue.setAttribute('aria-label',TR('Résumé'));
  if(o.tr)sai.oninput=docTouch;else{edSetup(vue,{ph:'Colle ou écris le résumé ici…',onChange:()=>{if(D.edit)docTouch()}});edBar(q('.outils'),vue)}
  D.val=()=>o.tr?sai.value:vue.edValue();
  const src=()=>DX?.c?.[k]||'',txt=()=>D.anon?anoT(src(),DX.ter):src();
  /* affiche le texte (original ou anonymisé) */
  function rend(keep){if(!DX||DX.st!='ok')return;const top=vue.scrollTop,t=txt();H=[];
-  if(o.tr){TO=trParse(t);const V=[];vue.innerHTML=TO.map(x=>{if(x.h!=null)return`<h2 class="u">${esc(x.h)}</h2>`;let c='';if(x.w!=null){const f=pli(x.w).t;c=f=='coach'?'co':/^(\[|client|coache)/.test(f)?'cl':'v'+((V.includes(f)?V.indexOf(f):V.push(f)-1)%4)}
-    return`<div class="trt"${x.s!=null?' data-s="'+x.s+'"':''}>${x.s!=null?`<span class="ts">${pad(x.s/3600|0)}${hms(x.s).slice(-6)}</span>`:''}${x.w!=null?`<span class="qui ${c}">${esc(x.w)}</span> `:''}<span class="u">${esc(x.x)}</span></div>`}).join('');
+  if(o.tr){TO=trParse(t);PL.remove();PL.classList.add('hide');vue.innerHTML=trRows(TO);repHeads(vue,reps(),rnom);
    U=[...vue.querySelectorAll('.u')].map(el=>({el}))}
   else{vue.edLoad(t);vue.edRO(true);U=edKids(vue).filter(l=>l.dataset.k!='hr').map(el=>({el}))}
   if(D.anon)U.forEach(u=>{const R=[...u.el.textContent.matchAll(/\[[^\[\]\n]{1,60}\]/g)].map(m=>[m.index,m.index+m[0].length]);if(R.length)wrapR(u.el,R,()=>{const e=document.createElement('span');e.className='an';return e})});
-  if(o.tr)rail();cherche(true);if(keep)vue.scrollTop=top;else vue.scrollTop=0;if(o.tr)suit()}
+  if(o.tr){rail();if(repo)rpan()}cherche(true);if(keep)vue.scrollTop=top;else vue.scrollTop=0;if(o.tr)suit()}
  /* recherche : à partir de deux caractères */
  function cherche(stay){H.forEach(h=>{if(!h.u.mk)return;h.u.mk=false;h.u.el.querySelectorAll('mark').forEach(m=>m.replaceWith(...m.childNodes));h.u.el.normalize()});H=[];
   const v=pli(q('.q').value.trim()).t;if(v.length>1)U.forEach(u=>{if(!u.f)u.f=pli(u.el.textContent);const R=pliFind(u.f,v);if(!R.length)return;const b=H.length;R.forEach(()=>H.push({u}));u.mk=true;wrapR(u.el,R,i=>{const e=document.createElement('mark');e.dataset.m=b+i;(H[b+i].els=H[b+i].els||[]).push(e);return e})});
@@ -6058,21 +6134,52 @@ function docMake(k,p,o){const root=document.querySelector(`#ov .sfp[data-p="${p}
   const l=h.els[0].closest('.l.cache');if(l){let x=l;while(l.classList.contains('cache')&&(x=x.previousElementSibling))if(x.dataset.t=='1'&&x.dataset.f=='1'){edSet(x,{f:0});edFold(vue)}}
   const r=h.els[0].getBoundingClientRect(),z=vue.getBoundingClientRect();if(r.top<z.top+20||r.bottom>z.bottom-20)vue.scrollTop+=r.top-z.top-z.height/3}
  /* curseur : repères toutes les 10 minutes, étiquettes espacées selon la place */
- function rail(){const T=TO.filter(x=>x.s!=null);dur=T.reduce((m,x)=>Math.max(m,x.s),0);q('.tps').classList.toggle('vide',!dur);TP=[];if(!dur)return;const R=q('.rail'),i=R.querySelector('input'),n=Math.floor(dur/600);i.max=dur;
+ function rail(){const T=TO.filter(x=>x.s!=null);dur=T.reduce((m,x)=>Math.max(m,x.s),0);q('.tps').classList.toggle('vide',!dur);q('.rep0').classList.toggle('hide',!dur);if(!dur)q('.rpp').classList.add('hide');TP=[];if(!dur)return;const R=q('.rail'),i=R.querySelector('input'),n=Math.floor(dur/600);i.max=dur;
   const st=[1,2,3,6,12].find(z=>(R.clientWidth||400)/(dur/600)*z>=46)||12;
   q('.reps').innerHTML=Array.from({length:n+1},(_,m)=>{const t=m*10,l=t<60?(t?t+' min':'0'):`${t/60|0} h${t%60?' '+t%60:''}`;return`<button type="button" tabindex="-1" data-v="${m*600}" title="${l}" style="left:calc(8px + (100% - 16px) * ${m*600/dur})">${m%st?'':l}</button>`}).join('');
-  q('.reps').querySelectorAll('button').forEach(b=>b.onclick=()=>{i.value=b.dataset.v;va(+b.dataset.v)})}
- const tops=()=>TP.length?TP:TP=[...vue.querySelectorAll('.trt[data-s]')].map(e=>({y:e.offsetTop,s:+e.dataset.s,e}));
- const lit=v=>{const t=`${hms(v)} / ${hms(dur)}`;q('output').textContent=t;q('.rail input').setAttribute('aria-valuetext',t)};
+  q('.reps').querySelectorAll('button').forEach(b=>b.onclick=()=>{i.value=b.dataset.v;va(+b.dataset.v)});
+  const B=q('.bnd'),L=reps();B.dataset.on='';if(L.length)repBand(B,L,{dur,name:rnom,go:va});else B.innerHTML='';B.classList.toggle('hide',!L.length);repLit(B,L,+i.value)}
+ const tops=()=>TP.length?TP:TP=[...vue.querySelectorAll('.trt[data-s]')].map(e=>{let y=e.offsetTop,p=e;while((p=p.previousElementSibling)&&(p.classList.contains('rep')||p.classList.contains('red')))if(p.offsetHeight)y=p.offsetTop;return{y,s:+e.dataset.s,e}});
+ const lit=v=>{const t=`${hms(v)} / ${hms(dur)}`;q('output').textContent=t;q('.rail input').setAttribute('aria-valuetext',t);repLit(q('.bnd'),reps(),v)};
  /* va au dernier passage commencé avant v */
- function va(v){let c=null;tops().forEach(t=>{if(t.s<=v&&(!c||t.s>c.s))c=t});auto=Date.now();lit(v);vue.scrollTop=c?c.y-14:0;const p=vue.querySelector('.trt.ici');if(c&&p!==c.e){p?.classList.remove('ici');c.e.classList.add('ici')}}
+ function va(v){q('.rail input').value=v;let c=null;tops().forEach(t=>{if(t.s<=v&&(!c||t.s>c.s))c=t});auto=Date.now();lit(v);vue.scrollTop=c?c.y-14:0;const p=vue.querySelector('.trt.ici');if(c&&p!==c.e){p?.classList.remove('ici');c.e.classList.add('ici')}}
  function suit(){if(!dur||Date.now()-auto<250)return;const T=tops();if(!T.length)return;const y=vue.scrollTop+20;let a=0,b=T.length-1;while(a<b){const m=(a+b+1)>>1;if(T[m].y<=y)a=m;else b=m-1}if(vue.scrollTop>0&&vue.scrollTop+vue.clientHeight>=vue.scrollHeight-2)a=T.length-1;D.cur=a;q('.rail input').value=T[a].s;lit(T[a].s)}
  if(o.tr){vue.addEventListener('scroll',suit,{passive:true});const i=q('.rail input');i.oninput=()=>va(+i.value);i.onkeydown=e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(!d)return;e.preventDefault();const T=tops();let a=0;T.forEach((t,n)=>{if(t.s<=+i.value)a=n});const t=T[Math.max(0,Math.min(T.length-1,a+d))];if(t){i.value=t.s;va(t.s)}};
+  /* + : un seul bouton, posé sur la réplique survolée ou touchée */
+  vue.addEventListener('mouseover',e=>{const t=e.target.closest('.trt[data-s]');if(!t||READONLY||D.anon||PL.parentNode===t)return;PL.classList.remove('hide');t.prepend(PL)});
+  PL.onclick=()=>red(PL.closest('.trt'));vue.addEventListener('click',e=>{const t=e.target.closest('.rti');if(t&&!READONLY&&!D.anon)red(t.parentNode)});
+  q('.rep0').onclick=()=>{repo=!repo;col=false;rpan()};
   new ResizeObserver(()=>{if(!D.edit&&D.drawn&&vue.clientWidth){rail();suit()}}).observe(vue)}
+ /* ---------- repères (transcript) ---------- */
+ const reps=()=>DX?.c?.p||[],rnom=n=>D.anon?anoT(n,DX.ter):n;
+ /* change les repères à partir de ce qui est dans le fichier, puis redessine sans bouger le texte */
+ async function repSet(f,msg,undo){const w=DX,t=dxTx();if(!w||w.st!='ok'||!t)return false;if(READONLY){toast(TXMSG.lecture[0]);return false}let L=null;
+  try{await txWrite(t.id,c=>({p:L=repClean(f(c.p))}))}catch(e){toast(txSay(e));return false}
+  const av=w.c.p;w.c.p=L;if(DX!==w)return true;rdraw();if(msg)toast(msg,undo?'Annuler':undefined,()=>{if(DX===w)repSet(()=>av)});return true}
+ function rdraw(){const A=[...vue.querySelectorAll('.trt')].find(e=>e.offsetTop+e.offsetHeight>vue.scrollTop+4),d=A?A.offsetTop-vue.scrollTop:0;vue.querySelector('.red')?.remove();repHeads(vue,reps(),rnom);TP=[];rail();if(A)vue.scrollTop=A.offsetTop-d;suit();rpan()}
+ /* nommer un repère sur place : e = réplique (nouveau) ou titre (existant) */
+ function red(e){if(!e)return;vue.querySelector('.red')?._end();let h=e;if(!e.classList.contains('rep')){const s=+e.dataset.s;h=[...vue.querySelectorAll('.rep')].find(x=>+x.dataset.r===s)||e}
+  const old=h.classList.contains('rep')?reps().find(r=>r[0]===+h.dataset.r):null,s=old?old[0]:+e.dataset.s,b=document.createElement('div');b.className='red';b._end=()=>{b.remove();if(old)h.classList.remove('hide');TP=[]};
+  b.innerHTML=`<span class="rh" data-noi18n>${hms(s)}</span><input class="fin" maxlength="80" placeholder="Nom du repère" aria-label="Nom du repère" value="${esc(old?old[1]:'')}"><button type="button" class="save">${old?'Renommer':'Ajouter'}</button>${old?'<button type="button" class="btn2 rrt">Retirer</button>':''}<button type="button" class="btn2 rno0">Annuler</button>`;
+  h.before(b);if(old)h.classList.add('hide');TP=[];const i=b.querySelector('input');i.focus({preventScroll:true});i.select();
+  const ok=()=>{const n=i.value.trim();if(!n){i.focus();return}if(old&&n===old[1]){b._end();return}repSet(L=>[...L.filter(r=>r[0]!==s),[s,n]])};b.querySelector('.save').onclick=ok;b.querySelector('.rno0').onclick=b._end;if(old)b.querySelector('.rrt').onclick=()=>rdel(s);
+  i.onkeydown=ev=>{if(ev.key=='Enter'){ev.preventDefault();ok()}if(ev.key=='Escape'){ev.preventDefault();ev.stopPropagation();b._end()}}}
+ const rdel=s=>repSet(L=>L.filter(r=>r[0]!==s),'Repère retiré',true);
+ /* liste, à gauche du texte */
+ function rpan(){const P=q('.rpp'),on=repo&&!D.edit&&dur>0;P.classList.toggle('hide',!on);q('.rep0').setAttribute('aria-pressed',repo);if(!on)return;const L=reps(),ro=READONLY||D.anon;
+  if(col&&!ro){P.innerHTML=`<b>Coller une liste de repères</b><div class="hint">Une ligne par repère : l'heure, puis le nom. Ton LLM peut la préparer à partir du transcript.</div><button type="button" class="btn2 rcs">Copier la consigne pour le LLM</button><textarea class="fin rta" spellcheck="false" aria-label="Liste de repères" placeholder="00:12:34 Le déclic"></textarea><div class="rap"></div>${L.length?`<label class="rrd"><input type="radio" name="rpm" ${RM?'checked':''}> <span>Remplacer les repères actuels</span></label><label class="rrd"><input type="radio" name="rpm" ${RM?'':'checked'}> <span>Les compléter</span></label>`:''}<div class="anb"><button type="button" class="save rpo">Poser les repères</button><button type="button" class="btn2 rre">Retour</button></div>`;
+   const A=P.querySelector('.rta'),go=P.querySelector('.rpo'),see=()=>{RB=A.value;const R=repParse(RB,dur);P.querySelector('.rap').innerHTML=(R.ok.length?`<div class="rok">${R.ok.length>1?R.ok.length+' repères reconnus':'1 repère reconnu'}</div>`:'')+(R.ko.length?`<div class="docn"><span>${R.ko.length>1?R.ko.length+' lignes laissées de côté, sans heure valable :':'1 ligne laissée de côté, sans heure valable :'}</span><span data-noi18n>${esc(R.ko.slice(0,3).join(' / ').slice(0,160))}</span></div>`:'');go.disabled=!R.ok.length};A.value=RB;see();A.oninput=see;
+   P.querySelectorAll('[name=rpm]').forEach((r,i)=>r.onchange=()=>RM=!i);P.querySelector('.rcs').onclick=()=>sfCopy(repAsk(),'Consigne copiée : donne-la à ton LLM avec le transcript');P.querySelector('.rre').onclick=()=>{col=false;rpan()};
+   go.onclick=()=>{const N=repFit(repParse(RB,dur).ok,[...new Set(TO.filter(x=>x.s!=null).map(x=>x.s))]);if(!N.length)return;go.disabled=true;const was=RB;col=false;RB='';repSet(L=>RM?N:[...L,...N],N.length>1?`${N.length} repères posés`:'1 repère posé',true).then(ok=>{if(!ok&&DX){col=true;RB=was;rpan()}})};return}
+  P.innerHTML=`<b>Repères</b>${L.length?'':'<div class="hint">Aucun repère pour l\'instant.</div>'}<div class="rls">${L.map(([s,n],i)=>`<div class="rpr"><button type="button" class="rh" data-g="${i}" title="Y aller"><span data-noi18n>${hms(s)}</span></button>${ro?`<span data-noi18n>${esc(rnom(n))}</span>`:`<input class="fin" data-i="${i}" maxlength="80" value="${esc(n)}" aria-label="Nom du repère"><button type="button" class="rx" data-x="${i}" aria-label="Retirer">✕</button>`}</div>`).join('')}</div><div class="anb">${ro?'':'<button type="button" class="btn2 rcl">Coller une liste</button>'}${L.length?'<button type="button" class="btn2 rcp">Copier la liste</button>':''}</div>${ro?'':'<div class="hint">Pour en ajouter un à la main : passe sur une réplique et clique sur +.</div><button type="button" class="lk rit">+ Repère à la position actuelle</button>'}`;
+  P.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>va(L[+b.dataset.g][0]));P.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>rdel(L[+b.dataset.x][0]));
+  P.querySelectorAll('[data-i]').forEach(b=>{b.onchange=()=>{const[s,n]=L[+b.dataset.i],v=b.value.trim();if(!v||v===n){b.value=n;return}repSet(R=>[...R.filter(r=>r[0]!==s),[s,v]])};b.onkeydown=e=>{if(e.key=='Enter')b.blur()}});
+  if(!ro){P.querySelector('.rcl').onclick=()=>{col=true;rpan();q('.rta').focus()};P.querySelector('.rit').onclick=()=>red(tops()[D.cur||0]?.e)}
+  if(L.length)P.querySelector('.rcp').onclick=()=>sfCopy(repText(L.map(([s,n])=>[s,rnom(n)])),'Liste copiée')}
  /* lecture ⇄ modification */
- D.mode=(on,text)=>{D.edit=on;q('.tv').classList.toggle('hide',on);q('.te').classList.toggle('hide',!on);if(on){anon(false);const v=text!=null?text:src();if(o.tr)sai.value=v;else{vue.edLoad(v);vue.edRO(false)}D.fl=D.val();q('.no').classList.toggle('hide',!src().trim())}
+ D.mode=(on,text)=>{D.edit=on;root.querySelectorAll('.tv').forEach(x=>x.classList.toggle('hide',on));if(o.tr&&on)q('.rpp').classList.add('hide');q('.te').classList.toggle('hide',!on);if(on){anon(false);const v=text!=null?text:src();if(o.tr)sai.value=v;else{vue.edLoad(v);vue.edRO(false)}D.fl=D.val();q('.no').classList.toggle('hide',!src().trim())}
   if(o.tr){vue.classList.toggle('hide',on);sai.classList.toggle('hide',!on);if(!on)sai.value=''}else q('.bt').classList.toggle('hide',!on);if(!on)rend()};
- function anon(on){if(D.anon===on)return;D.anon=on;q('.ano').classList.toggle('hide',!on);q('.ano0').textContent=on?"Revoir l'original":'Anonymiser';q('.ano0').setAttribute('aria-pressed',on);if(on)ter()}
+ function anon(on){if(D.anon===on)return;D.anon=on;q('.anp').classList.toggle('hide',!on);q('.ano0').textContent=on?"Revoir l'original":'Anonymiser';q('.ano0').setAttribute('aria-pressed',on);if(on)ter()}
  q('.q').oninput=()=>{clearTimeout(qT);qT=setTimeout(()=>cherche(),120)};q('.q').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();if(qT&&!H.length)cherche();else vise(e.shiftKey?-1:1)}};q('.up').onclick=()=>vise(-1);q('.dn').onclick=()=>vise(1);
  q('.mod').onclick=()=>{D.mode(true);docsNote();(o.tr?sai:vue).focus();if(o.tr){sai.setSelectionRange(0,0);sai.scrollTop=0}};q('.ok').onclick=()=>docSave(D).then(ok=>{if(ok&&src().trim())toast('Enregistré, en lecture seule')});
  q('.no').onclick=()=>{const go=()=>{const b='b'+k,t=dxTx();clearTimeout(DXT);DXT=null;DX.base[k]=DX.c[k+'m']||'';if(DX.c[b]){DX.c[b]=null;dxMark(t,{b:dxPend(DX.c)});txWrite(t.id,{[b]:null}).catch(e=>{DX&&(DX.werr=e);docsNote()})}D.bk=false;D.mode(false);docsNote()};if(D.val()===src())go();else askBox({t:'Annuler tes modifications ?',h:'Le texte revient à sa version enregistrée.',ok:'Annuler mes modifications',no:'Revenir'},go)};
@@ -6096,7 +6203,7 @@ function docMake(k,p,o){const root=document.querySelector(`#ov .sfp[data-p="${p}
   if(D.anon&&DX.pid!==(S.pid??null)){ter();rend(true)}
   if(!D.drawn){D.drawn=true;const r=DX.c['b'+k];q('.mod').classList.toggle('hide',READONLY);if(r&&!READONLY){D.mode(true,r.x);D.bk=true;if((r.b||'')!==(DX.base[k]||''))D.bk='x';DX.base[k]=r.b||''}else{D.bk=false;D.mode(!src().trim()&&!READONLY)}docsNote()}
   if(o.tr&&!D.edit){if(!TP.length||TP.every(t=>!t.y)){TP=[];rail()}suit()}};
- D.wipe=()=>{clearTimeout(qT);clearTimeout(rT);D.edit=D.anon=D.drawn=D.busy=false;D.bk=false;D.fl='';U=[];H=[];TO=[];TP=[];dur=0;qi=0;if(o.tr){vue.innerHTML='';sai.value=''}else vue.edLoad('');q('.q').value='';q('.n').textContent='';q('.ter').innerHTML=q('.susp').innerHTML=q('.docst').innerHTML='';q('.ano').classList.add('hide');q('.ano0').textContent='Anonymiser';vue.scrollTop=0};
+ D.wipe=()=>{clearTimeout(qT);clearTimeout(rT);D.edit=D.anon=D.drawn=D.busy=false;D.bk=false;D.fl='';U=[];H=[];TO=[];TP=[];dur=0;qi=0;if(o.tr){vue.innerHTML='';sai.value=''}else vue.edLoad('');q('.q').value='';q('.n').textContent='';q('.ter').innerHTML=q('.susp').innerHTML=q('.docst').innerHTML='';q('.anp').classList.add('hide');if(o.tr){PL.remove();q('.rpp').innerHTML='';q('.rpp').classList.add('hide');q('.bnd').innerHTML='';col=false;RB=''}q('.ano0').textContent='Anonymiser';vue.scrollTop=0};
  D.note=()=>{const m=[],n=q('.docn');if(DX&&DX.st=='ok'){if(D.edit&&D.bk)m.push(D.bk=='x'?'Modifications non enregistrées reprises. Ce texte a aussi changé ailleurs depuis : compare avant d\'enregistrer.':'Texte non enregistré repris.');
    if(DX.werr&&D.edit)m.push(TR(txSay(DX.werr))+'. '+TR('Ton texte est encore à l\'écran : copie-le avant de fermer.'));if(DX.note)m.push(DX.note);if(D.edit&&txState()=='demo')m.push('Carnet de démonstration : ce que tu écris ici n\'est pas gardé.')}
   n.classList.toggle('hide',!m.length);n.innerHTML=m.map(x=>`<span>${x}</span>`).join('')};
