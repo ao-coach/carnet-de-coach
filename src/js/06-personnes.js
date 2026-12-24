@@ -229,7 +229,10 @@ function openFiche(id,tab,focusSujet){PFID=pById(id)?.id;if(PFID==null)return;PF
  if(focusSujet)setTimeout(()=>{const s=$('pfSujet');s.focus();s.setSelectionRange(s.value.length,s.value.length)},60)}
 function pfTab(k){if(k=='kon'&&$('pfKT').classList.contains('hide')||k=='pro'&&!MOD('activite'))k='sit';PFTAB=k;if(k=='notes')qFlag('notes');$('pfTabs').querySelectorAll('[data-pt]').forEach(b=>b.classList.toggle('on',b.dataset.pt==k));$('pfM').querySelectorAll('.pftab').forEach(x=>x.classList.toggle('on',x.dataset.pt==k))}
 $('pfTabs').querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>pfTab(b.dataset.pt));
-function closeFiche(){pfAvMenu(false);$('pfM').classList.remove('show');PFID=null;renderAll()}
+/* 4.3.1 : la page derrière n'est refaite que si quelque chose a changé, une fois l'animation de fermeture finie ;
+   si une fiche est rouverte entre-temps, ce sera à sa fermeture */
+function closeFiche(){pfAvMenu(false);$('pfM').classList.remove('show');PFID=null;clearTimeout(closeFiche.t);
+ if(RSTALE)closeFiche.t=setTimeout(()=>{if(RSTALE&&!$('pfM').classList.contains('show'))renderAll()},230)}
 /* frise de l'en-tête : les échanges avec la personne, sans les débriefs (dessinée à la largeur réelle, une fois la fiche affichée) */
 const pfTLE=pid=>pEntries(pid).filter(e=>e.type!='debrief');
 function pfTL(){const p=pById(PFID);if(!p)return;const L=pfTLE(p.id),nd=pEntries(p.id).length-L.length,w=$('pfTL').clientWidth;
@@ -402,7 +405,7 @@ function delPerson(p){const n=E().filter(e=>e.pid==p.id).length,en=LANG==='en';
  E().forEach(e=>{if(e.pid==p.id){e.pid=null;e.psup=true;e.maj=now}});(DB.actions||[]).forEach(a=>{if(a.pid==p.id){delete a.pid;a.maj=now}});suPerDel(DB,p.id,now);
  /* 4.3.0 : ses orientations comme professionnel disparaissent ; orientée, elle devient anonyme */
  DB.supprimes.o=DB.supprimes.o||{};DB.orient=(DB.orient||[]).filter(o=>{if(String(o.pro)===String(p.id)){DB.supprimes.o[String(o.id)]=now;return false}if(o.qui!=null&&String(o.qui)===String(p.id)){o.qui=null;o.maj=now}return true});
- DB.personnes=DB.personnes.filter(x=>x.id!==p.id);DB.supprimes.p[String(p.id)]=now;F.p.delete(p.id);
+ DB.personnes=DB.personnes.filter(x=>x.id!==p.id);DB.supprimes.p[String(p.id)]=now;F.p.delete(p.id);touch();
  closeFiche();toast(en?`${p.nom} deleted`:`${p.nom} supprimé·e`)}
 $('pfClose').onclick=closeFiche;$('pfOk').onclick=closeFiche;$('pfM').onclick=e=>{if(e.target==$('pfM'))closeFiche()};
 

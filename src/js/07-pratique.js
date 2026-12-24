@@ -337,7 +337,8 @@ $('pdeS').onclick=()=>{if(!PDE)return;const e=PDE.e,d=PDE.d,c=cleanPd(PDE.st),ne
  if(c.pa)e.pa=c.pa;else delete e.pa;if(c.rem)e.rem=c.rem;else delete e.rem;if(d.notes.trim())e.notes=d.notes.trim();else delete e.notes;
  if(MOD('competences')||MOD('activite')){const x=xpClean(PDE.st,d.type,d.dur,true);if(x)e.xp=x;else delete e.xp}if(MOD('activite')){const t=(PDE.st.fcom||'').trim();if(t)e.fcom=t;else delete e.fcom}if(PDE.ret.length)e.retours=PDE.ret.map(x=>({...x,t:(x.t||'').trim()}));
  e.maj=new Date().toISOString();touch();const nfo=PDE.nfo;pkClose();$('pdeM').classList.remove('show');PDE=null;
- renderAll();if($('xpqM').classList.contains('show'))renderXpQ();
+ /* sous une fiche personne, la page sera refaite à la fermeture de cette fiche (RSTALE) */
+ if(!$('pfM').classList.contains('show')||$('cmpM').classList.contains('show'))renderAll();if($('xpqM').classList.contains('show'))renderXpQ();
  /* 4.3.1 : la fiche personne dessous est remise à jour à la même position, sans perdre une action en cours de frappe */
  if(PFID!=null&&$('pfM').classList.contains('show')){const m=$('pfM').querySelector('.modal'),y=m.scrollTop,a=$('pfANew').value,ad=$('pfADate').value;renderFiche();if(a){$('pfANew').value=a;$('pfADate').value=ad}m.scrollTop=y;nfBack(nfo)}toast('Saisie mise à jour')};
 

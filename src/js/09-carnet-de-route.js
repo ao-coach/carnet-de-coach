@@ -199,6 +199,7 @@ function renderAll(){
  if(TAB=='settings')renderSettings();
  foldSums();
  if(DB.prefs.q&&DB.prefs.q.init)qCheck(false);renderQuest();
+ RSTALE=false;
 }
 
 

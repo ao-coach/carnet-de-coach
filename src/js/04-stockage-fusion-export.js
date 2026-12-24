@@ -115,7 +115,9 @@ function mergeDB(A,B,base,prefA){
   if(isObj(R.influence))infMergeFix(R.influence,A.influence,B.influence,sup.i);
   return{db:R,added}}
 
-function touch(){if(!DB)return;if(READONLY){toast('Lecture seule : cette version de l\'application est périmée. Recharge-la (Ctrl+F5).');return}
+/* 4.3.1 : RSTALE = quelque chose a changé depuis le dernier renderAll (la page derrière une fenêtre est à refaire) */
+let RSTALE=false;
+function touch(){if(!DB)return;RSTALE=true;if(READONLY){toast('Lecture seule : cette version de l\'application est périmée. Recharge-la (Ctrl+F5).');return}
   try{planLink(DB)}catch(e){}
   DB.enregistre_le=new Date().toISOString();setStatus('busy');clearTimeout(saveT);saveT=setTimeout(persist,400);clearTimeout(CELT);CELT=setTimeout(celCheck,700)}
 /* les écritures passent une par une (file d'attente) pour ne jamais se chevaucher */

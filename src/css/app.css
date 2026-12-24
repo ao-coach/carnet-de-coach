@@ -197,10 +197,10 @@ table.pt{width:100%;border-collapse:collapse;font-size:13.5px}
 .sw.on{background:var(--afb)} .sw.on:after{left:19px}
 .hint{font-size:12.5px;color:var(--grey);margin-top:6px;line-height:1.45}
 /* modal */
-.ov{position:fixed;inset:0;background:rgba(38,38,40,.7);backdrop-filter:blur(2px);display:grid;place-items:center;opacity:0;pointer-events:none;transition:.22s;z-index:20;padding:16px}
-.ov.show{opacity:1;pointer-events:auto}
-.modal{background:#fff;border-radius:18px;width:min(560px,100%);max-height:92vh;overflow:auto;padding:24px 26px;transform:translateY(16px) scale(.98);transition:.22s;box-shadow:0 24px 60px rgba(0,0,0,.35)}
-.ov.show .modal{transform:none}
+.ov{position:fixed;inset:0;background:rgba(38,38,40,.76);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .2s ease-out;z-index:20;padding:16px}
+.ov.show{opacity:1;pointer-events:auto;transition-delay:.034s}/* 4.3.1 : l'animation part deux images après l'affichage, une fois le contenu mis en page */
+.modal{background:#fff;border-radius:18px;width:min(560px,100%);max-height:92vh;overflow:auto;padding:24px 26px;transform:translateY(16px) scale(.98);transition:transform .2s ease-out;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.ov.show .modal{transform:none;transition-delay:.034s}
 .mh{display:flex;align-items:center;margin-bottom:6px}
 .x{margin-left:auto;border:0;background:var(--soft);width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px}
 .lab{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--grey);margin:14px 0 7px}
@@ -223,7 +223,7 @@ table.pt{width:100%;border-collapse:collapse;font-size:13.5px}
 .empty{color:var(--grey);font-size:13.5px;padding:16px 8px}
 /* verrou / accueil / visite guidée */
 .lock{position:fixed;inset:0;background:var(--gw);z-index:40;display:grid;place-items:center;padding:16px}
-.lock.dim{background:rgba(38,38,40,.7);backdrop-filter:blur(2px)}
+.lock.dim{background:rgba(38,38,40,.76)}
 .lockbox{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px 32px;width:min(420px,100%);box-shadow:0 20px 60px rgba(0,0,0,.12);text-align:center}
 .lockbox.wide{width:min(640px,100%);text-align:left}
 .lockbox h2{justify-content:center;margin:10px 0 6px} .lockbox.wide h2{justify-content:flex-start}
