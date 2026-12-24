@@ -1,5 +1,7 @@
 /* ---------- calculs ---------- */
-const H=a=>a.reduce((s,e)=>s+(e.dur||0),0)/60;
+/* 4.3.1 : e.hh = « hors heures » (histoire écrite) : la durée donne ses XP, mais ne compte dans aucun total d'heures */
+const hDur=e=>e.hh&&e.type=='entrainement'?0:(+e.dur||0);
+const H=a=>a.reduce((s,e)=>s+hDur(e),0)/60;
 function stats(list){const c=t=>list.filter(e=>t.includes(e.type)),P=c(['proposition']),A=P.filter(e=>e.statut=='acceptee');return{
  h:H(c(COACH)),conv:c(['conversation']).length,convH:H(c(['conversation'])),
  coach:new Set(c(COACH).filter(e=>e.pid!=null).map(e=>e.pid)).size,

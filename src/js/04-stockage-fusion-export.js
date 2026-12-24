@@ -185,7 +185,7 @@ function exportCsv(){if(DEKK&&!confirm('L\'export CSV est lisible en clair (noms
   const q=v=>`"${String(v??'').replace(/"/g,'""')}"`,M=metrics();
   /* 3.0.0 : XP gagnés, XP non répartis, XP par compétence, commentaire des Facultés commerciales */
   const fc=fcMet(),head=['Date','Type','Personne','Durée (min)','Durée (h)','Commentaire','Notes','XP gagnés','XP non répartis',...M.map(m=>'XP '+m.l+(m.actif?'':' (archivée)')),(fc?fc.l:'Facultés commerciales')+' : commentaire','CR','Synthèse','Montant €','Engagement (mois)','Statut proposition','Coût €'];
-  const L=[...E()].sort((a,b)=>a.date.localeCompare(b.date)).map(e=>[e.date,TM[e.type]?.l,pname(e.pid),e.dur,String(e.dur/60).replace('.',','),e.com,e.notes||'',xpEarned(e),Math.max(0,xpLeft(e)),...M.map(m=>e.xp?.[m.id]??''),e.fcom||'',e.cr?'oui':'',e.syn?'oui':'',e.eur??'',e.engagement_mois??'',e.statut?STAT[e.statut]:'',e.cout??'']);
+  const L=[...E()].sort((a,b)=>a.date.localeCompare(b.date)).map(e=>[e.date,TM[e.type]?.l,pname(e.pid),e.dur,String(hDur(e)/60).replace('.',','),e.com,e.notes||'',xpEarned(e),Math.max(0,xpLeft(e)),...M.map(m=>e.xp?.[m.id]??''),e.fcom||'',e.cr?'oui':'',e.syn?'oui':'',e.eur??'',e.engagement_mois??'',e.statut?STAT[e.statut]:'',e.cout??'']);
   download(`coaching-saisies_${today()}.csv`,'﻿'+[head,...L].map(r=>r.map(q).join(';')).join('\r\n'),'text/csv')}
 /* 2.4.0 : export des personnes (cercles, proximité, rythme, recommandé·e par) */
 function exportCsvP(){if(DEKK&&!confirm('L\'export CSV est lisible en clair (noms, coordonnées). Continuer ?'))return;
