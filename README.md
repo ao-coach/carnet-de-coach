@@ -225,7 +225,7 @@ C'est le geste quotidien : après chaque entretien, clique sur **« + Enregistre
   - **Rechercher**, sans tenir compte des accents ni des majuscules : Entrée ou ↓ passe à l'occurrence suivante, ↑ à la précédente ; un repliable s'ouvre si le mot est dedans.
   - Dans le transcript, le **curseur** suit les heures du texte : glisse-le pour aller à un moment de la séance.
   - Les **repères** nomment les grands temps de la séance. Passe sur une réplique et clique sur **+**, ou ouvre **Repères** puis **Coller une liste** : une ligne par repère, `00:12:34 Titre`. « Copier la consigne pour le LLM » donne le texte à lui envoyer avec le transcript. Ils forment une bande au-dessus du curseur, où un clic mène au passage, et des titres dans le texte, où un clic permet de renommer ou de retirer. Le transcript lui-même n'est pas modifié.
-  - **Anonymiser** affiche une version masquée, sans toucher à l'original : prénom, nom et les termes que tu ajoutes, plus les e-mails, téléphones et liens. Les termes sont gardés dans la fiche de la personne et resservent aux séances suivantes. « À vérifier » liste des noms propres peut-être oubliés ; il ne les trouve pas tous : relis avant de partager. **Copier** ou **Enregistrer sous…** donne la version anonymisée.
+  - **Anonymiser** affiche une version masquée, sans toucher à l'original : son nom et les termes de sa fiche, plus les e-mails, téléphones et liens. Le panneau montre et modifie les mêmes termes que l'onglet **Termes** de la fiche (voir plus bas), et « À vérifier » liste les noms peut-être oubliés dans ce texte. Relis avant de partager. **Copier** ou **Enregistrer sous…** donne la version anonymisée.
   - Ces textes ne sont ni dans le carnet ni dans le navigateur, mais dans un fichier par séance (voir la [partie 15](#15-tes-données--enregistrement-sauvegardes-récupération)). Il faut donc Chrome ou Edge sur ordinateur, et un dossier relié ; sinon l'onglet l'explique et ne propose pas de coller.
 - **Suivi.** Cases « CR mail envoyé » et « Synthèse », en haut de l'onglet Notes, pour les entretiens en face à face.
 - **Réponse** (Invitation). Case « Elle a dit non » si la personne décline. Tu peux la cocher plus tard, dans la fiche de la saisie (Mes saisies). Tes non sont comptés dans Suivi d'activité.
@@ -437,7 +437,7 @@ Pour ouvrir une fiche, clique sur une carte, sur un nom dans « À relancer », 
 - **Téléphone, e-mail, site web**, à droite du nom, dans des champs larges. L'icône devant chaque champ devient active dès qu'il est rempli : l'enveloppe ouvre ta messagerie, le globe ouvre le site, le combiné lance l'appel (seulement sur un téléphone ou une tablette). Le téléphone s'espace automatiquement : `0123456789` devient `01 23 45 67 89`, et `+33123456789` devient `+33 1 23 45 67 89`.
 - **Échanges.** Une frise avec une pastille par échange, dans la couleur de son type, **sans les débriefs** (ce ne sont pas des échanges avec la personne). Au-dessus, le nombre d'échanges ; dessous, la légende des types présents avec leur nombre. Quand des pastilles se chevauchent, celles des types les mieux classés dans Paramètres > Types d'activité passent au-dessus. La date (jj/mm) est au-dessus de chaque pastille et l'année au milieu de sa période. Survole une pastille pour voir le détail.
 
-Puis quatre onglets, plus **Textes** et **Pro** selon la personne. La fiche s'ouvre sur **Situation** ; « Préparer », dans « À relancer », l'ouvre sur **Notes**.
+Puis quatre onglets, plus **Textes**, **Termes** et **Pro** selon la personne. La fiche s'ouvre sur **Situation** ; « Préparer », dans « À relancer », l'ouvre sur **Notes**.
 
 **Situation**
 
@@ -473,6 +473,16 @@ Puis quatre onglets, plus **Textes** et **Pro** selon la personne. La fiche s'ou
 - Tous ses **résumés** ou tous ses **transcripts**, à la suite, en lecture seule. La liste à gauche mène à une séance ; celle que tu lis est mise en évidence, avec ses repères. **Ouvrir** mène à la saisie, pour modifier.
 - **Rechercher** porte sur toutes ses séances : le nombre de résultats s'affiche par séance, et pour les résumés comme pour les transcripts.
 - **Copier les résumés** (ou les transcripts) prend les séances cochées, dans l'ordre affiché ; chaque texte est précédé de sa date, de son type et de son titre. Après **Anonymiser**, la copie est masquée avec les termes de sa fiche : relis-la avant de partager.
+
+**Termes** (dès que la personne a une séance, une conversation ou un texte)
+
+- Une ligne par personne ou par lieu à masquer : toutes ses **formes**, séparées par des virgules (« Bertrand, Bertrand Morel, Bébert »), et **un seul masque** (« [Manager] »). Accents, majuscules et traits d'union ne comptent pas. Un masque vide garde le mot tel quel. Le bouton à droite du masque propose des rôles, ou regroupe la ligne avec une autre.
+- **Aa** (majuscule seulement) : « Rose » est masqué, « rose » reste.
+- Une même forme ne peut pas être dans deux lignes : le carnet te le dit et propose de la déplacer. Le nom de la personne est toujours dans la liste ; seul son masque se change.
+- **À vérifier** cherche dans tous ses résumés et transcripts les noms propres peut-être oubliés, et ceux qui s'écrivent presque comme un nom connu. Clique sur un nom pour le masquer, choisis un masque ou quelqu'un de déjà connu, ou **Ignorer**. Les mots vus **seulement en début de phrase** sont rangés à part, à ouvrir : un nom peut s'y cacher. Il ne trouve pas tout : un nom de moins de trois lettres ou écrit en minuscules lui échappe.
+- **Coller une liste** : une ligne par personne, « Bertrand, Bébert = [Manager] ». **Importer des termes** reprend un fichier de termes de Transcrire ; rien de ce que tu as déjà n'est retiré.
+- **Exporter la table** écrit un fichier **en clair**, même si ton carnet est chiffré. Il donne la clé pour retrouver les vrais noms : garde-le à part des textes anonymisés, et efface-le ensuite.
+- Les termes sont dans ton carnet, chiffrés avec lui. Supprimer la personne les supprime aussi.
 
 **Contrat** (seulement pour une personne qui a au moins une proposition)
 
@@ -885,6 +895,7 @@ Pour un usage commercial (revente, intégration dans une offre payante, marque b
 
 | Version | Date | Principales évolutions |
 |---|---|---|
+| **4.6.0** | 24/12/2026 | **Termes à masquer par personne** : onglet Termes de la fiche, un masque pour plusieurs formes, « majuscule seulement », mots ignorés, regroupement, annulation. Même liste dans le panneau « Anonymiser ». Noms oubliés cherchés dans toutes ses séances, avec les noms presque pareils. Liste à coller, import et export au format de Transcrire. Deux copies du carnet réunissent leurs termes sans en perdre. |
 | **4.5.0** | 24/12/2026 | Deux onglets de plus dans la saisie des séances et des conversations : **Résumé** et **Transcript**. Coller, relire, rechercher, aller à un moment de la séance avec le curseur, **anonymiser** avant de partager. Un fichier par séance, à côté du carnet, chiffré avec la même clé, avec ses propres sauvegardes. Activation du chiffrement plus sûre. Un carnet en cours de remplacement (autre fenêtre, synchronisation) n'est plus pris pour absent ni écrasé. **Repères** dans le transcript, à la main ou collés en liste, affichés au-dessus du curseur. Onglet **Textes** sur la fiche personne : tous ses résumés ou transcripts à la suite, recherche dans toutes ses séances, copie d'un coup. |
 | **4.4.0** | 23/12/2026 | Saisie en onglets : **Saisie**, **Notes**, **Débrief**, dans une seule fenêtre pour créer, modifier et préparer. Notes en trois temps (avant, pendant, après), mises en forme pendant la frappe ; **modélisation globale** par personne avec ses versions ; engagements non démarrés, en cours, terminés ou abandonnés, avec leur histoire, pris par la personne ou par toi ; « Ce qui a changé », à copier pour un bilan ; retour sur les focus ; brouillon gardé automatiquement dans le carnet. |
 | **4.3.1** | 24/12/2026 | Finitions : dans les notes d'une personne, la date d'un échange ouvre la fiche de la saisie ; fenêtres sans saccade ; engagements et pistes ouverts dans l'onglet Situation ; anciens clients retirés de « Préparer une séance » ; message de suppression plus complet ; une histoire écrite garde ses XP mais ne compte plus dans les heures. |

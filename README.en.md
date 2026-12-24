@@ -225,7 +225,7 @@ This is the everyday gesture: after each meeting, click **“+ Log time”**, to
   - **Search**, ignoring accents and capitals: Enter or ↓ goes to the next match, ↑ to the previous one; a toggle opens if the word is inside.
   - In the transcript, the **slider** follows the times in the text: drag it to go to a moment of the session.
   - **Markers** name the main parts of the session. Move over a line and click **+**, or open **Markers** then **Paste a list**: one line per marker, `00:12:34 Title`. “Copy the prompt for the LLM” gives you the text to send it with the transcript. They form a band above the slider, where a click takes you to the passage, and headings in the text, where a click lets you rename or remove. The transcript itself is not changed.
-  - **Anonymise** shows a masked version without touching the original: first name, last name and the terms you add, plus emails, phone numbers and links. Terms are kept in the person's record and used again for later sessions. “To check” lists names possibly missed; it does not find them all: read it through before sharing. **Copy** or **Save as…** gives the anonymised version.
+  - **Anonymise** shows a masked version without touching the original: their name and the terms in their record, plus emails, phone numbers and links. The panel shows and edits the same terms as the **Terms** tab of the record (see below), and “To check” lists names possibly missed in this text. Read it through before sharing. **Copy** or **Save as…** gives the anonymised version.
   - These texts are neither in the notebook nor in the browser, but in one file per session (see [part 15](#15-your-data-saving-backups-recovery)). So you need Chrome or Edge on a computer, and a linked folder; otherwise the tab says so and does not offer to paste.
 - **Follow-up.** “Recap email sent” and “Summary” boxes, at the top of the Notes tab, for face-to-face meetings.
 - **Answer** (Invitation). “They said no” box if the person declines. You can tick it later, in the entry card (My entries). Your noes are counted in Activity.
@@ -437,7 +437,7 @@ To open a profile, click a card, a name in “To follow up”, a dot on the Netw
 - **Phone, email, website**, to the right of the name, in wide fields. The icon in front of each field becomes active once it is filled in: the envelope opens your email app, the globe opens the website, the handset starts the call (only on a phone or tablet). Phone numbers are spaced automatically (French format): `0123456789` becomes `01 23 45 67 89`, and `+33123456789` becomes `+33 1 23 45 67 89`.
 - **Exchanges.** A timeline with one dot per exchange, in its type's colour, **without debriefs** (they are not exchanges with the person). Above, the number of exchanges; below, the legend of the types present with their count. When dots overlap, those of the types ranked highest in Settings > Activity types come on top. The date (dd/mm) is above each dot and the year in the middle of its period. Hover a dot to see the detail.
 
-Then four tabs, plus **Texts** and **Pro** depending on the person. The profile opens on **Overview**; “Prepare”, in “To follow up”, opens it on **Notes**.
+Then four tabs, plus **Texts**, **Terms** and **Pro** depending on the person. The profile opens on **Overview**; “Prepare”, in “To follow up”, opens it on **Notes**.
 
 **Overview**
 
@@ -473,6 +473,16 @@ Then four tabs, plus **Texts** and **Pro** depending on the person. The profile 
 - All their **summaries** or all their **transcripts**, one after the other, read-only. The list on the left takes you to a session; the one you are reading is highlighted, with its markers. **Open** goes to the entry, to edit.
 - **Search** covers all their sessions: the number of matches is shown per session, and for both summaries and transcripts.
 - **Copy the summaries** (or the transcripts) takes the ticked sessions, in the order shown; each text starts with its date, type and title. After **Anonymise**, the copy is masked with the terms from their record: read it through before sharing.
+
+**Terms** (as soon as the person has a session, a conversation or a text)
+
+- One line per person or place to mask: all its **forms**, separated by commas (“Bertrand, Bertrand Morel, Bertie”), and **a single mask** (“[Manager]”). Accents, capitals and hyphens do not matter. An empty mask keeps the word as is. The button to the right of the mask suggests roles, or groups the line with another one.
+- **Aa** (capital letter only): “Rose” is masked, “rose” stays.
+- The same form cannot be in two lines: the notebook tells you and offers to move it. The person's own name is always in the list; only its mask can change.
+- **To check** searches all their summaries and transcripts for names possibly missed, and for those spelled almost like a known name. Click a name to mask it, choose a mask or someone already known, or **Ignore**. Words **only seen at the start of a sentence** are kept apart, to be opened: a name can hide there. It does not find everything: a name shorter than three letters or written in lower case escapes it.
+- **Paste a list**: one line per person, “Bertrand, Bertie = [Manager]”. **Import terms** takes a terms file from Transcrire; nothing you already have is removed.
+- **Export the table** writes an **unencrypted** file, even if your notebook is encrypted. It is the key to the real names: keep it apart from the anonymised texts, and delete it afterwards.
+- Terms are in your notebook, encrypted with it. Deleting the person deletes them too.
 
 **Contract** (only for a person with at least one proposal)
 
@@ -885,6 +895,7 @@ For commercial use (resale, inclusion in a paid offer, white label), contact All
 
 | Version | Date | Main changes |
 |---|---|---|
+| **4.6.0** | 24/12/2026 | **Terms to mask for each person**: Terms tab in the record, one mask for several forms, “capital letter only”, ignored words, grouping, undo. Same list in the “Anonymise” panel. Missed names searched in all their sessions, including near misspellings. Paste a list, import and export in Transcrire's format. Two copies of the notebook combine their terms without losing any. |
 | **4.5.0** | 24/12/2026 | Two more tabs in session and conversation entries: **Summary** and **Transcript**. Paste, read again, search, jump to a moment of the session with the slider, **anonymise** before sharing. One file per session, next to the notebook, encrypted with the same key, with its own backups. Turning encryption on is safer. A notebook being replaced (another window, sync) is no longer mistaken for a missing one and overwritten. **Markers** in the transcript, added by hand or pasted as a list, shown above the slider. **Texts** tab in the person's record: all their summaries or transcripts one after the other, search across all their sessions, copy in one go. |
 | **4.4.0** | 23/12/2026 | Entry in tabs: **Entry**, **Notes**, **Debrief**, in a single window to create, edit and prepare. Notes in three stages (before, during, after), formatted as you type; an **overall model** for each person with its versions; commitments not started, in progress, done or dropped, with their history, made by the person or by you; “What has changed”, to copy for a review; a look back at your focus; draft saved automatically in the notebook. |
 | **4.3.1** | 24/12/2026 | Finishing touches: in a person's notes, the date of an exchange opens the entry card; windows without stutter; open commitments and leads in the Overview tab; former clients removed from “Prepare a session”; fuller deletion message; a story written keeps its XP but no longer counts as hours. |

@@ -3,6 +3,10 @@
    À chaque publication : APP_VERSION +1, mettre à jour APP_SEMVER, et ajouter une entrée ici (v = APP_VERSION, s = APP_SEMVER).
    ========================================================= */
 const NEWS=[
+ {v:73,s:'4.6.0',d:'24 décembre 2026',items:[
+  {t:"Des termes à masquer pour chaque personne",p:"La fiche a un onglet Termes : un masque pour toutes les façons de nommer quelqu'un (« Bertrand », « Bébert » → [Manager]). Le panneau « Anonymiser » de ses séances utilise la même liste, et la modifie. « Aa » ne masque que les mots à majuscule : « Rose » part, « rose » reste."},
+  {t:"Les noms oubliés, cherchés dans toutes ses séances",p:"« À vérifier » lit tous ses résumés et transcripts : un clic masque un nom, l'ajoute à quelqu'un de déjà connu ou l'ignore pour de bon. Une faute de frappe sur un nom connu est signalée aussi. Relis quand même avant d'envoyer."},
+  {t:"Coller, importer, exporter une liste",p:"Colle une ligne par personne, ou importe un fichier de termes de Transcrire. L'export donne la clé pour retrouver les vrais noms, en clair : il n'est jamais fait sans te prévenir."}]},
  {v:72,s:'4.5.0',d:'24 décembre 2026',items:[
   {t:"Le résumé et le transcript dans la saisie",p:"Deux onglets de plus pour les séances et les conversations. Colle le texte, enregistre : il passe en lecture seule. La recherche ignore accents et majuscules, et le curseur du transcript mène à un moment de la séance."},
   {t:"Des repères pour retrouver les grands temps",p:"Passe sur une réplique du transcript et clique sur +, ou colle une liste préparée par ton LLM. Les repères s'affichent en bande au-dessus du curseur : un clic mène au passage."},
