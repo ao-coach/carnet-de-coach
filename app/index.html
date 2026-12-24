@@ -6277,7 +6277,7 @@ function initFolds(){document.querySelectorAll('.card.fold').forEach(c=>{if(c.da
 function foldSums(){if(!DB)return;const C=CFG(),set=(id,t)=>{const el=document.querySelector('#'+id+' .fsum');if(el)el.textContent=t||''};
  const A=DB.actions.filter(a=>a.s=='encours'),late=A.filter(a=>a.d&&a.d<today()).length;
  set('actCard',`${A.length} en cours${late?` · ${late} en retard`:''}`);
- try{const D=kctx(),v=KPIDEF.target.v(D);set('objCard',`${$('qSel')?.selectedOptions[0]?.text||''} · cibles du trimestre : ${v[0]} ${String(v[1]).replace(/<[^>]+>/g,'')}`)}catch(e){}
+ try{const D=kctx(),v=KPIDEF.target.v(D);set('objCard',[$('qSel')?.selectedOptions[0]?.text,`cibles du trimestre : ${v[0]} ${String(v[1]).replace(/<[^>]+>/g,'')}`].filter(Boolean).join(' · '))}catch(e){}
  set('setIdent',[C.nom,C.outil].filter(Boolean).join(' · '));
  set('setLook',`${C.logo?'logo':'sans logo'} · ${C.bandeau?'bandeau':'sans bandeau'} · ${C.couleursAuto?'palette':'couleurs personnalisées'}`);
  set('setSec',DEKK?`chiffré · verrouillage ${DB.prefs.autolock?'après '+DB.prefs.autolock+' min':'manuel'}`:'non chiffré');
