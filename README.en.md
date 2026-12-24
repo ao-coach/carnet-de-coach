@@ -455,7 +455,7 @@ Then four tabs. The profile opens on **Overview**; “Prepare”, in “To follo
 
 - **Keep in mind**: context, stakes, what to know (the former “Description”).
 - **Next topic to raise**: shown in “To follow up” (“To pick up: …”).
-- **Notes from your exchanges**: one card per entry, with its “What we covered” and its “Notes”, newest first, with date and type.
+- **Notes from your exchanges**: one card per entry, with its “What we covered” and its “Notes”, newest first, with date and type. Clicking the date and type opens the entry card on top; closing it brings you back to the same place.
   - **Filters by type**: only the types present for this person, with their count (“Session 8”, “Debrief 3”…); “All” shows them all again.
   - **Collapse a note**: click its dot. Collapsed, it keeps its date and type, and its dot becomes a ring; another click expands it. “Collapse all / Expand all” acts on the notes shown. Handy to prepare a summary by keeping only the useful notes open. This state is kept **by this browser**: it is not in your notebook, so it does not follow you to another computer.
 
@@ -467,7 +467,7 @@ Then four tabs. The profile opens on **Overview**; “Prepare”, in “To follo
 **Bottom:**
 
 - **Archive / Reactivate.** An archived person leaves the entry buttons and filters, but keeps their whole history.
-- **Delete.** Removes the person from your notebook, after confirmation. Their entries remain (your hours and statistics do not change), marked “Deleted person”. This is final.
+- **Delete.** Removes the person from your notebook, after confirmation; the message says how many commitments, leads and referrals to this professional go with them. Their entries remain (your hours and statistics do not change), marked “Deleted person”. This is final.
 - **See their entries.** Opens My entries, filtered on them.
 - **Done.** Closes the profile.
 
@@ -483,7 +483,7 @@ Everything is saved as you type.
 - the **supervision feedback** that came from sessions with this person;
 - the **latest notes**, laid out (headings, toggles).
 
-“Start the session entry” opens the entry with the type and the person. Deleting a person deletes their commitments and leads; your self-modelling notes stay, with no person.
+“Start the session entry” opens the entry with the type and the person. Commitments and leads still open also show in the Overview tab of the profile, even for an archived person; the “Prepare a session” card leaves out former clients (engagement ended, no follow-up). Deleting a person deletes their commitments and leads; your self-modelling notes stay, with no person.
 
 ### The Network tab (module ③)
 
@@ -604,7 +604,7 @@ In **Grow › Influence**, with module ⑤: your register of **quotes** (with th
 - **Draw**: the least seen items come first (“Seen” column), never one of the last 5 shown. An item you add starts at the lowest count of the others: it **joins the pack** instead of coming back at every opening.
 - **Stories**: a title and **adjustable elements** for the whole notebook (by default Context, Trigger, Takeaway, VAKOG as boxes, Use). “Story elements…” renames, reorders, adds or hides them; a hidden element keeps its text.
 - **Draw a story**: the title in large type, each element folded away. Tell it out loud, unfold to check, then “**I told it**”.
-- **XP**: a story told creates a “**Training**” entry (deliberate practice, 5 minutes by default, i.e. 1 XP). A story written earns **1 XP per element filled in for the first time** (an entry of 10 minutes per element); editing an element already counted earns no more. The XP go to the chosen skill (“Training XP to”, or “Create “Language of influence””), otherwise they wait in “XP to allocate”.
+- **XP**: a story told creates a “**Training**” entry (deliberate practice, 5 minutes by default, i.e. 1 XP). A story written earns **1 XP per element filled in for the first time** (an entry of 10 minutes per element, which does not count towards your practice hours); editing an element already counted earns no more. The XP go to the chosen skill (“Training XP to”, or “Create “Language of influence””), otherwise they wait in “XP to allocate”.
 
 ---
 
@@ -869,7 +869,8 @@ For commercial use (resale, inclusion in a paid offer, white label), contact All
 
 | Version | Date | Main changes |
 |---|---|---|
-| **4.3.0** | 16/12/2026 | Directory of professionals (module ③): **Pro** tab of the profile (professions, approaches, themes, affinities), dated **referrals** sent and received, **Directory** view and “Who to refer to?”, **Theme** and **Profession** views of the Network with the gaps in the directory, **Referrals** indicator. |
+| **4.3.1** | 24/12/2026 | Finishing touches: in a person's notes, the date of an exchange opens the entry card; windows without stutter; open commitments and leads in the Overview tab; former clients removed from “Prepare a session”; fuller deletion message; a story written keeps its XP but no longer counts as hours. |
+| 4.3.0 | 16/12/2026 | Directory of professionals (module ③): **Pro** tab of the profile (professions, approaches, themes, affinities), dated **referrals** sent and received, **Directory** view and “Who to refer to?”, **Theme** and **Profession** views of the Network with the gaps in the directory, **Referrals** indicator. |
 | 4.2.0 | 16/12/2026 | Session notes and follow-up: agreements (template in Settings, adjusted at each session), commitments and leads to explore carried over until closed, “Prepare the session” screen (Today, a client's profile, the entry); notes structured with text conventions (headings, separators, toggles and toggle headings, preview, full screen); self-modelling (success, experiment, learning; difficult → supervision; to improve → next session); free supervision notes and a restorable archive. |
 | 4.1.0 | 16/12/2026 | Module ⑤ **Language of influence**: quotes, metaphors and stories in Grow › Influence, pasted list and starter quotes; a quote or a metaphor full screen when the notebook opens (least seen first); “Draw a story”, adjustable story elements, deliberate practice XP with the “Training” type. Coach level and rank top right (module ④). |
 | 4.0.2 | 16/12/2026 | Fix: the top bar no longer covers “Log time” or the other windows; more festive level-up (confetti over the whole screen) and “New rank” on one line. |

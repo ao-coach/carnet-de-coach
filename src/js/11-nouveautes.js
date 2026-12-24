@@ -3,6 +3,11 @@
    À chaque publication : APP_VERSION +1, mettre à jour APP_SEMVER, et ajouter une entrée ici (v = APP_VERSION, s = APP_SEMVER).
    ========================================================= */
 const NEWS=[
+ {v:70,s:'4.3.1',d:'24 décembre 2026',items:[
+  {t:"Une note mène à sa saisie",p:"Dans la fiche d'une personne, onglet Notes, clique sur la date d'un échange : la fiche de la saisie s'ouvre par-dessus. En la fermant, tu retrouves la fiche de la personne, à jour et au même endroit."},
+  {t:"Des fenêtres plus fluides",p:"Les fenêtres s'ouvrent et se ferment sans saccade, surtout avec un gros carnet : plus de flou derrière elles, et la page n'est refaite que si quelque chose a changé."},
+  {t:"Engagements et pistes ouverts sur la fiche",p:"L'onglet Situation montre ce qui reste ouvert avec la personne, même archivée. Les anciens clients ne sont plus proposés dans « Préparer une séance », et supprimer une personne annonce ce qui sera effacé."},
+  {t:"Les histoires écrites hors des heures",p:"Une histoire écrite dans Langage d'influence garde ses XP, mais ses minutes ne comptent plus dans tes heures de pratique, y compris pour celles déjà enregistrées. Ton total peut donc baisser un peu. Une histoire racontée compte toujours."}]},
  {v:69,s:'4.3.0',d:'16 décembre 2026',items:[
   {t:"Un annuaire des professionnels",p:"Dans la fiche d'une personne, l'onglet Pro : ses métiers, ses approches, ses thématiques et tes affinités. Relations › Personnes › Annuaire retrouve vers qui orienter, par thématique, approche ou métier ; depuis la fiche d'un client, « Vers qui orienter ? » coche ses problématiques."},
   {t:"Des orientations comptées",p:"Note chaque personne que tu orientes vers un professionnel, et celles qu'il t'envoie : datées, comptées dans les deux sens, visibles dans la frise des fiches et dans l'indicateur « Orientations »."},
