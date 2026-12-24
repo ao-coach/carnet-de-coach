@@ -7,6 +7,8 @@
 .tr{position:relative;flex:1;min-width:0;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:18px 26px;font-size:15.5px;line-height:1.65;background:#fff;color:var(--jet)}
 textarea.tr{resize:none;width:100%;font:inherit;font-size:15px;line-height:1.6}
 .trt{max-width:92ch;margin:0 0 11px;padding-left:80px;position:relative}.trt .u{white-space:pre-wrap;overflow-wrap:anywhere}.ts{position:absolute;left:0;color:#8A5A00;font-variant-numeric:tabular-nums;font-size:14px}
+/* place sous le texte : le dernier passage peut monter en haut, la frise mène donc partout ; le passage atteint s'éclaire un instant */
+.tr.vue:has(.trt[data-s])::after{content:'';display:block;height:calc(100% - 14px)}.trt.ici{animation:trici 1.6s ease-out}@keyframes trici{0%,40%{background:#FFF1CF;box-shadow:0 0 0 6px #FFF1CF}}
 .qui{font-weight:800}.qui.co{color:#2F6785}.qui.cl{color:#822239}.qui.v0{color:#2F7A4C}.qui.v1{color:#6A5490}.qui.v2{color:#4B5B8C}.qui.v3{color:#5d6368}.tr h2{font:600 18px 'Noto Serif',Georgia,serif;margin:0 0 14px}.tr h2:not(:first-child){margin-top:22px}
 .docp mark{background:#FFE9A8;border-radius:3px;color:inherit}.docp mark.c{background:#F2B84B}.docp .an{background:#DDEBDF;border-radius:4px;padding:0 3px;font-weight:700}
 .tps{flex:1 1 420px;min-width:240px;display:flex;align-items:center;gap:12px}.tps.vide{visibility:hidden}.tps output{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;color:#4A5960}

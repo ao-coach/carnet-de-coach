@@ -139,10 +139,10 @@ function docMake(k,p,o){const root=document.querySelector(`#ov .sfp[data-p="${p}
   const st=[1,2,3,6,12].find(z=>(R.clientWidth||400)/(dur/600)*z>=46)||12;
   q('.reps').innerHTML=Array.from({length:n+1},(_,m)=>{const t=m*10,l=t<60?(t?t+' min':'0'):`${t/60|0} h${t%60?' '+t%60:''}`;return`<button type="button" tabindex="-1" data-v="${m*600}" title="${l}" style="left:calc(8px + (100% - 16px) * ${m*600/dur})">${m%st?'':l}</button>`}).join('');
   q('.reps').querySelectorAll('button').forEach(b=>b.onclick=()=>{i.value=b.dataset.v;va(+b.dataset.v)})}
- const tops=()=>TP.length?TP:TP=[...vue.querySelectorAll('.trt[data-s]')].map(e=>({y:e.offsetTop,s:+e.dataset.s}));
+ const tops=()=>TP.length?TP:TP=[...vue.querySelectorAll('.trt[data-s]')].map(e=>({y:e.offsetTop,s:+e.dataset.s,e}));
  const lit=v=>{const t=`${hms(v)} / ${hms(dur)}`;q('output').textContent=t;q('.rail input').setAttribute('aria-valuetext',t)};
  /* va au dernier passage commencé avant v */
- function va(v){let c=null;tops().forEach(t=>{if(t.s<=v&&(!c||t.s>c.s))c=t});auto=Date.now();lit(v);vue.scrollTop=c?c.y-14:0}
+ function va(v){let c=null;tops().forEach(t=>{if(t.s<=v&&(!c||t.s>c.s))c=t});auto=Date.now();lit(v);vue.scrollTop=c?c.y-14:0;const p=vue.querySelector('.trt.ici');if(c&&p!==c.e){p?.classList.remove('ici');c.e.classList.add('ici')}}
  function suit(){if(!dur||Date.now()-auto<250)return;const T=tops();if(!T.length)return;const y=vue.scrollTop+20;let a=0,b=T.length-1;while(a<b){const m=(a+b+1)>>1;if(T[m].y<=y)a=m;else b=m-1}if(vue.scrollTop>0&&vue.scrollTop+vue.clientHeight>=vue.scrollHeight-2)a=T.length-1;D.cur=a;q('.rail input').value=T[a].s;lit(T[a].s)}
  if(o.tr){vue.addEventListener('scroll',suit,{passive:true});const i=q('.rail input');i.oninput=()=>va(+i.value);i.onkeydown=e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(!d)return;e.preventDefault();const T=tops();let a=0;T.forEach((t,n)=>{if(t.s<=+i.value)a=n});const t=T[Math.max(0,Math.min(T.length-1,a+d))];if(t){i.value=t.s;va(t.s)}};
   new ResizeObserver(()=>{if(!D.edit&&D.drawn&&vue.clientWidth){rail();suit()}}).observe(vue)}
