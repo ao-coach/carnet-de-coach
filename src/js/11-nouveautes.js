@@ -274,7 +274,7 @@ async function boot(){setTimeout(()=>{try{if(/[?&]demo=1/.test(location.search)&
  if(FS_OK){DIR=DIR||await idb.get('dir')||null;
   if(DIR){let p='prompt';PERMSTUCK=false;DIRLOST=false;try{p=await raceTO(DIR.queryPermission({mode:'readwrite'}),3000,'stuck')}catch(e){}if(p==='stuck')PERMSTUCK=true;
    if(p==='granted'&&await dirLost(DIR)){DIRLOST=true;NEEDPERM=true}
-   else if(p==='granted'){const t=await readFile(DIR,FILE);fileTxt=t;if(t){try{fileRaw=JSON.parse(t)}catch(e){toast(`${FILE} est illisible : il n'a pas été modifié. Restaure une sauvegarde.`);setStatus('err','Fichier illisible');return}}}
+   else if(p==='granted'){let t=null;try{t=await readBook(DIR,!!cached)}catch(e){/* lecture refusée : on n'écrit rien dans le dossier avant de l'avoir relié et relu */NEEDPERM=true}fileTxt=t;if(t){try{fileRaw=JSON.parse(t)}catch(e){toast(`${FILE} est illisible : il n'a pas été modifié. Restaure une sauvegarde.`);setStatus('err','Fichier illisible');return}}}
    else NEEDPERM=true}}
  /* le fichier du dossier fait foi ; si la copie du navigateur est le même carnet, on FUSIONNE les deux (rien n'est perdu) */
  const other=fileRaw&&cached&&compatBook(fileRaw,cached)?cached:null,base=fileRaw||cached;

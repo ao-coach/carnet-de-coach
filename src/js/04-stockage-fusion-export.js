@@ -12,6 +12,15 @@ const FS_OK=!!window.showDirectoryPicker;
 const BKRE=/^coaching-data_.*\.json$/;
 async function writeFile(dir,name,text){const fh=await dir.getFileHandle(name,{create:true});const w=await fh.createWritable();await w.write(text);await w.close()}
 async function readFile(dir,name){try{const fh=await dir.getFileHandle(name);return await (await fh.getFile()).text()}catch(e){return null}}
+/* 4.5.0 : lecture du carnet avant de l'ouvrir ou de l'écrire. Pendant qu'une autre fenêtre ou la synchronisation remplace le fichier,
+   le navigateur en refuse la lecture un court instant : on relit. Rend null seulement si le fichier est vraiment absent ;
+   toute autre panne est levée, pour ne jamais prendre un carnet illisible pour un carnet absent et l'écraser.
+   connu : un carnet était là, on insiste avant de le dire absent ou vide. */
+async function readBook(dir,connu){for(let i=0;;i++){let t;
+  try{t=await(await(await dir.getFileHandle(FILE)).getFile()).text();if(t||!connu||i>=5)return t}
+  catch(e){if(e.name==='NotAllowedError'||e.name==='SecurityError')throw e;
+    if(e.name==='NotFoundError'){if(i>=(connu?5:1)){if(await dirLost(dir))throw e;return null}}else if(i>=5)throw e}
+  await new Promise(r=>setTimeout(r,40*(i+1)))}}
 /* Copies de sécurité : avant chaque écriture, l'état précédent du fichier est copié dans /sauvegardes
    (une copie par heure, gardée 48 h ; au-delà, une par jour pendant 30 jours ; + une copie avant chaque fusion). */
 async function snapshot(txt,tag){if(!DIR||!txt)return;const b=await DIR.getDirectoryHandle(BKDIR,{create:true}),d=new Date(),h=pad(d.getHours());
@@ -125,12 +134,15 @@ function touch(){if(!DB)return;if(READONLY){toast('Lecture seule : cette version
   DB.enregistre_le=new Date().toISOString();setStatus('busy');clearTimeout(saveT);saveT=setTimeout(persist,400);clearTimeout(CELT);CELT=setTimeout(celCheck,700)}
 /* les écritures passent une par une (file d'attente) pour ne jamais se chevaucher */
 let PQ=Promise.resolve();
-function persist(){PQ=PQ.then(_persist,_persist);return PQ}
+/* 4.5.0 : une seule fenêtre à la fois lit, fusionne et écrit le carnet ; sans verrou disponible, on enregistre comme avant */
+async function persistLock(){if(!(DIR&&!NEEDPERM&&navigator.locks))return _persist();let vu=false;
+  try{return await navigator.locks.request('cdc-carnet',()=>{vu=true;return _persist()})}catch(e){if(vu)throw e;return _persist()}}
+function persist(){PQ=PQ.then(persistLock,persistLock);return PQ}
 async function _persist(){if(!DB||READONLY)return;
   if((+DB.app_version||0)<=APP_VERSION){DB.app_version=APP_VERSION;DB.app_semver=APP_SEMVER}
   if(!(DIR&&!NEEDPERM)){await idb.set('data',await payload());setStatus('local');return}
   try{
-    const cur=await readFile(DIR,FILE);let curObj=null;if(cur){try{curObj=JSON.parse(cur)}catch(e){setStatus('err',`${FILE} illisible : non écrasé`);return}}
+    const cur=await readBook(DIR,LASTSEEN!=null);let curObj=null;if(cur){try{curObj=JSON.parse(cur)}catch(e){setStatus('err',`${FILE} illisible : non écrasé`);return}}
     if(curObj&&!compatBook(curObj,DB)){setStatus('err','Le dossier contient un autre carnet : non écrasé');banner('reconnect');return}
     if(curObj&&(curObj.enregistre_le||'')!==(LASTSEEN||'')){
       /* le fichier a été modifié ailleurs (autre fenêtre, autre version, autre ordinateur) : on fusionne au lieu d'écraser */
@@ -151,7 +163,7 @@ const sameBook=(a,b)=>(a?.id||null)===(b?.id||null);
 async function connectDir(useExisting){
   if(useExisting){try{const p=await raceTO(DIR.requestPermission({mode:'readwrite'}),20000,'stuck');if(p==='stuck'){PERMSTUCK=true;banner('stuck');return}if(p!=='granted')return}catch(e){return}if(await dirLost(DIR)){DIRLOST=true;banner('lost');return}NEEDPERM=false;if(DB){clearTimeout(saveT);await idb.set('data',await payload())}return boot()}
   const prevDir=await idb.get('dir');let nd;try{nd=await window.showDirectoryPicker({id:'aocoach',mode:'readwrite'})}catch(e){return}
-  const t=await readFile(nd,FILE);let f=null;if(t){try{f=JSON.parse(t)}catch(e){toast(`${FILE} est illisible dans ce dossier`);return}}
+  let t=null,f=null;try{t=await readBook(nd)}catch(e){toast(`${FILE} est illisible dans ce dossier`);return}if(t){try{f=JSON.parse(t)}catch(e){toast(`${FILE} est illisible dans ce dossier`);return}}
   if(!f&&!DB){toast(`Aucun carnet (${FILE}) dans ce dossier`);return}
   const cur=DB||await idb.get('data');let other=f&&cur&&!sameBook(f,cur);
   if(other&&!prevDir&&!confirm(`Ce dossier contient un autre carnet.\nTon carnet actuel n'est enregistré que dans ce navigateur : il sera remplacé. Exporte-le d'abord (Exporter JSON) si tu veux le garder.\n\nOuvrir le carnet de ce dossier ?`))return;
