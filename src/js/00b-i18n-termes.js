@@ -36,6 +36,7 @@ Object.assign(I18N_EN,{
 "Ignorer": "Ignore",
 "S'écrit presque comme": "Spelled almost like",
 "Afficher les {0} autres": "Show the {0} others",
+"Vus seulement en début de phrase": "Only seen at the start of a sentence",
 "Coller une liste": "Paste a list",
 "Importer des termes": "Import terms",
 "Exporter la table": "Export the table",
@@ -61,5 +62,13 @@ Object.assign(I18N_EN,{
 "{0} séances n'ont pas pu être lues : leurs noms manquent ici.": "{0} sessions could not be read: their names are missing here.",
 "Une séance n'a pas pu être lue : ses noms manquent ici.": "One session could not be read: its names are missing here.",
 "Noms et coordonnées masqués avec les termes de sa fiche. Relis avant de partager.": "Names and contact details masked with the terms from their record. Read it again before sharing.",
-"Compléter les termes": "Complete the terms"
+"Compléter les termes": "Complete the terms",
+"Comment gérer les noms à masquer d'une personne ?": "How do I manage the names to mask for a person?",
+"Dans l'onglet Termes de sa fiche, ou dans le panneau « Anonymiser » d'une séance : c'est la même liste. Une ligne par personne ou par lieu, avec toutes ses formes séparées par des virgules et un seul masque. Une forme n'est que dans une ligne ; un masque vide garde le mot tel quel. Son propre nom est toujours présent. « À vérifier » propose les noms repérés dans ses textes.": "In the Terms tab of their record, or in the “Anonymise” panel of a session: it is the same list. One line per person or place, with all its forms separated by commas and a single mask. A form is only in one line; an empty mask keeps the word as is. Their own name is always there. “To check” suggests the names found in their texts.",
+"Des termes à masquer pour chaque personne": "Terms to mask for each person",
+"La fiche a un onglet Termes : un masque pour toutes les façons de nommer quelqu'un (« Bertrand », « Bébert » → [Manager]). Le panneau « Anonymiser » de ses séances utilise la même liste, et la modifie. « Aa » ne masque que les mots à majuscule : « Rose » part, « rose » reste.": "The record has a Terms tab: one mask for every way of naming someone (“Bertrand”, “Bertie” → [Manager]). The “Anonymise” panel of their sessions uses the same list, and edits it. “Aa” only masks words with a capital letter: “Rose” goes, “rose” stays.",
+"Les noms oubliés, cherchés dans toutes ses séances": "Missed names, searched in all their sessions",
+"« À vérifier » lit tous ses résumés et transcripts : un clic masque un nom, l'ajoute à quelqu'un de déjà connu ou l'ignore pour de bon. Une faute de frappe sur un nom connu est signalée aussi. Relis quand même avant d'envoyer.": "“To check” reads all their summaries and transcripts: one click masks a name, adds it to someone already known or ignores it for good. A misspelling of a known name is flagged too. Read it through anyway before sending.",
+"Coller, importer, exporter une liste": "Paste, import, export a list",
+"Colle une ligne par personne, ou importe un fichier de termes de Transcrire. L'export donne la clé pour retrouver les vrais noms, en clair : il n'est jamais fait sans te prévenir.": "Paste one line per person, or import a terms file from Transcrire. The export is the key to the real names, unencrypted: it is never done without warning you."
 });
