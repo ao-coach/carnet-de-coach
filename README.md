@@ -224,6 +224,7 @@ C'est le geste quotidien : après chaque entretien, clique sur **« + Enregistre
 - **Résumé** et **Transcript.** Pour garder à côté de la saisie le résumé et le transcript d'une séance, par exemple ceux de Transcrire. Colle le texte, puis **Enregistrer le résumé** ou **Enregistrer le transcript** : il est écrit tout de suite et passe en lecture seule. **Modifier** le rouvre, **Annuler** revient à la version enregistrée.
   - **Rechercher**, sans tenir compte des accents ni des majuscules : Entrée ou ↓ passe à l'occurrence suivante, ↑ à la précédente ; un repliable s'ouvre si le mot est dedans.
   - Dans le transcript, le **curseur** suit les heures du texte : glisse-le pour aller à un moment de la séance.
+  - Les **repères** nomment les grands temps de la séance. Passe sur une réplique et clique sur **+**, ou ouvre **Repères** puis **Coller une liste** : une ligne par repère, `00:12:34 Titre`. « Copier la consigne pour le LLM » donne le texte à lui envoyer avec le transcript. Ils forment une bande au-dessus du curseur, où un clic mène au passage, et des titres dans le texte, où un clic permet de renommer ou de retirer. Le transcript lui-même n'est pas modifié.
   - **Anonymiser** affiche une version masquée, sans toucher à l'original : prénom, nom et les termes que tu ajoutes, plus les e-mails, téléphones et liens. Les termes sont gardés dans la fiche de la personne et resservent aux séances suivantes. « À vérifier » liste des noms propres peut-être oubliés ; il ne les trouve pas tous : relis avant de partager. **Copier** ou **Enregistrer sous…** donne la version anonymisée.
   - Ces textes ne sont ni dans le carnet ni dans le navigateur, mais dans un fichier par séance (voir la [partie 15](#15-tes-données--enregistrement-sauvegardes-récupération)). Il faut donc Chrome ou Edge sur ordinateur, et un dossier relié ; sinon l'onglet l'explique et ne propose pas de coller.
 - **Suivi.** Cases « CR mail envoyé » et « Synthèse », en haut de l'onglet Notes, pour les entretiens en face à face.
@@ -436,7 +437,7 @@ Pour ouvrir une fiche, clique sur une carte, sur un nom dans « À relancer », 
 - **Téléphone, e-mail, site web**, à droite du nom, dans des champs larges. L'icône devant chaque champ devient active dès qu'il est rempli : l'enveloppe ouvre ta messagerie, le globe ouvre le site, le combiné lance l'appel (seulement sur un téléphone ou une tablette). Le téléphone s'espace automatiquement : `0123456789` devient `01 23 45 67 89`, et `+33123456789` devient `+33 1 23 45 67 89`.
 - **Échanges.** Une frise avec une pastille par échange, dans la couleur de son type, **sans les débriefs** (ce ne sont pas des échanges avec la personne). Au-dessus, le nombre d'échanges ; dessous, la légende des types présents avec leur nombre. Quand des pastilles se chevauchent, celles des types les mieux classés dans Paramètres > Types d'activité passent au-dessus. La date (jj/mm) est au-dessus de chaque pastille et l'année au milieu de sa période. Survole une pastille pour voir le détail.
 
-Puis quatre onglets. La fiche s'ouvre sur **Situation** ; « Préparer », dans « À relancer », l'ouvre sur **Notes**.
+Puis quatre onglets, plus **Textes** et **Pro** selon la personne. La fiche s'ouvre sur **Situation** ; « Préparer », dans « À relancer », l'ouvre sur **Notes**.
 
 **Situation**
 
@@ -463,9 +464,15 @@ Puis quatre onglets. La fiche s'ouvre sur **Situation** ; « Préparer », dans 
 - **À garder en tête** : contexte, enjeux, ce qu'il faut savoir (l'ancienne « Description »).
 - **Prochain sujet à évoquer** : repris dans « À relancer » (« À reprendre : … »).
 - **Ce qui a changé** : ce que la personne a dit de différent, séance après séance. « Copier pour un bilan » en fait un texte à coller.
-- **Notes des échanges** : une carte par saisie, avec son « Ce qu'on a vu » et ses « Notes », de la plus récente à la plus ancienne, avec la date et le type.
+- **Notes des échanges** : une carte par saisie, avec son « Ce qu'on a vu » et ses « Notes », de la plus récente à la plus ancienne, avec la date et le type. Un clic sur la date et le type ouvre la fiche de la saisie par-dessus ; en la fermant, tu reviens au même endroit.
   - **Filtres par type** : seulement les types présents pour cette personne, avec leur nombre (« Séance 8 », « Débrief 3 »…) ; « Tout » les réaffiche.
   - **Replier une note** : clic sur sa pastille. Repliée, elle garde sa date et son type, et sa pastille devient un anneau ; un nouveau clic la déplie. « Tout replier / Tout déplier » agit sur les notes affichées. Pratique pour préparer une synthèse en ne gardant ouvertes que les notes utiles. Cet état est retenu **par ce navigateur** : il n'est pas dans ton carnet, et ne se retrouve donc pas sur un autre ordinateur.
+
+**Textes** (seulement si l'une de ses saisies a un résumé ou un transcript)
+
+- Tous ses **résumés** ou tous ses **transcripts**, à la suite, en lecture seule. La liste à gauche mène à une séance ; celle que tu lis est mise en évidence, avec ses repères. **Ouvrir** mène à la saisie, pour modifier.
+- **Rechercher** porte sur toutes ses séances : le nombre de résultats s'affiche par séance, et pour les résumés comme pour les transcripts.
+- **Copier les résumés** (ou les transcripts) prend les séances cochées, dans l'ordre affiché ; chaque texte est précédé de sa date, de son type et de son titre. Après **Anonymiser**, la copie est masquée avec les termes de sa fiche : relis-la avant de partager.
 
 **Contrat** (seulement pour une personne qui a au moins une proposition)
 
@@ -475,7 +482,7 @@ Puis quatre onglets. La fiche s'ouvre sur **Situation** ; « Préparer », dans 
 **En bas :**
 
 - **Archiver / Réactiver.** Une personne archivée sort des boutons de saisie et des filtres, mais garde tout son historique.
-- **Supprimer.** Efface la personne de ton carnet, après confirmation. Ses saisies restent (tes heures et statistiques ne bougent pas), marquées « Personne supprimée ». C'est définitif.
+- **Supprimer.** Efface la personne de ton carnet, après confirmation ; le message indique combien d'engagements, de pistes et d'orientations vers ce professionnel partent avec elle. Ses saisies restent (tes heures et statistiques ne bougent pas), marquées « Personne supprimée ». C'est définitif.
 - **Voir ses saisies.** Ouvre Mes saisies, filtré sur elle.
 - **Terminé.** Ferme la fiche.
 
@@ -487,7 +494,7 @@ Tout est enregistré pendant la frappe.
 
 « Garder ma préparation » la range : elle ne compte pas dans tes heures, et tu la retrouves telle quelle dans la saisie de la séance, puis elle s'efface. L'état d'un engagement changé ici est inscrit à l'enregistrement de la séance.
 
-« Commencer la saisie » ouvre la saisie avec le type, la personne et ta préparation. Supprimer une personne supprime ses engagements, ses pistes et sa modélisation globale ; tes notes d'auto-modélisation restent, sans personne.
+« Commencer la saisie » ouvre la saisie avec le type, la personne et ta préparation. Les engagements et les pistes encore ouverts se lisent aussi dans l'onglet Situation de la fiche, même pour une personne archivée ; la carte « Préparer une séance » ne propose pas les anciens clients (accompagnement terminé, sans suite). Supprimer une personne supprime ses engagements, ses pistes et sa modélisation globale ; tes notes d'auto-modélisation restent, sans personne.
 
 ### L'onglet Réseau (module ③)
 
@@ -608,7 +615,7 @@ Dans **Progresser › Influence**, avec le module ⑤ : ton registre de **citati
 - **Tirage** : les éléments les moins vus passent d'abord (colonne « Vu »), jamais un des 5 derniers affichés. Un élément que tu ajoutes démarre au plus petit compteur des autres : il **rejoint le peloton** au lieu de revenir à chaque ouverture.
 - **Histoires** : un titre et des **éléments réglables** pour tout le carnet (par défaut Contexte, Déclencheur, Takeaway, VAKOG en cases, Usage). « Éléments d'histoire… » les renomme, les réordonne, en ajoute ou en masque ; un élément masqué garde son texte.
 - **Tirer une histoire** : le titre en grand, chaque élément replié. Tu la racontes à voix haute, tu déplies pour vérifier, puis « **Je l'ai racontée** ».
-- **XP** : une histoire racontée crée une saisie « **Entraînement** » (pratique délibérée, 5 minutes par défaut, soit 1 XP). Une histoire écrite rapporte **1 XP par élément rempli pour la première fois** (une saisie de 10 minutes par élément) ; modifier un élément déjà compté n'en rapporte pas d'autre. Les XP vont à la compétence choisie (« XP d'entraînement vers », ou « Créer « Langage d'influence » »), sinon ils attendent dans « XP à répartir ».
+- **XP** : une histoire racontée crée une saisie « **Entraînement** » (pratique délibérée, 5 minutes par défaut, soit 1 XP). Une histoire écrite rapporte **1 XP par élément rempli pour la première fois** (une saisie de 10 minutes par élément, qui ne compte pas dans tes heures de pratique) ; modifier un élément déjà compté n'en rapporte pas d'autre. Les XP vont à la compétence choisie (« XP d'entraînement vers », ou « Créer « Langage d'influence » »), sinon ils attendent dans « XP à répartir ».
 
 ---
 
@@ -878,8 +885,9 @@ Pour un usage commercial (revente, intégration dans une offre payante, marque b
 
 | Version | Date | Principales évolutions |
 |---|---|---|
-| **4.5.0** | 23/12/2026 | Deux onglets de plus dans la saisie des séances et des conversations : **Résumé** et **Transcript**. Coller, relire, rechercher, aller à un moment de la séance avec le curseur, **anonymiser** avant de partager. Un fichier par séance, à côté du carnet, chiffré avec la même clé, avec ses propres sauvegardes. Activation du chiffrement plus sûre. Un carnet en cours de remplacement (autre fenêtre, synchronisation) n'est plus pris pour absent ni écrasé. |
+| **4.5.0** | 24/12/2026 | Deux onglets de plus dans la saisie des séances et des conversations : **Résumé** et **Transcript**. Coller, relire, rechercher, aller à un moment de la séance avec le curseur, **anonymiser** avant de partager. Un fichier par séance, à côté du carnet, chiffré avec la même clé, avec ses propres sauvegardes. Activation du chiffrement plus sûre. Un carnet en cours de remplacement (autre fenêtre, synchronisation) n'est plus pris pour absent ni écrasé. **Repères** dans le transcript, à la main ou collés en liste, affichés au-dessus du curseur. Onglet **Textes** sur la fiche personne : tous ses résumés ou transcripts à la suite, recherche dans toutes ses séances, copie d'un coup. |
 | **4.4.0** | 23/12/2026 | Saisie en onglets : **Saisie**, **Notes**, **Débrief**, dans une seule fenêtre pour créer, modifier et préparer. Notes en trois temps (avant, pendant, après), mises en forme pendant la frappe ; **modélisation globale** par personne avec ses versions ; engagements non démarrés, en cours, terminés ou abandonnés, avec leur histoire, pris par la personne ou par toi ; « Ce qui a changé », à copier pour un bilan ; retour sur les focus ; brouillon gardé automatiquement dans le carnet. |
+| **4.3.1** | 24/12/2026 | Finitions : dans les notes d'une personne, la date d'un échange ouvre la fiche de la saisie ; fenêtres sans saccade ; engagements et pistes ouverts dans l'onglet Situation ; anciens clients retirés de « Préparer une séance » ; message de suppression plus complet ; une histoire écrite garde ses XP mais ne compte plus dans les heures. |
 | 4.3.0 | 16/12/2026 | Annuaire des professionnels (module ③) : onglet **Pro** de la fiche (métiers, approches, thématiques, affinités), **orientations** datées envoyées et reçues, vue **Annuaire** et « Vers qui orienter ? », vues **Thématique** et **Métier** du Réseau avec les trous de l'annuaire, indicateur **Orientations**. |
 | 4.2.0 | 16/12/2026 | Notes d'entretien et suivi des séances : accords (trame dans les Paramètres, ajustés à chaque séance), engagements et pistes à explorer reportés jusqu'à leur clôture, écran « Préparer la séance » (Aujourd'hui, fiche d'un client, saisie) ; notes structurées par conventions de texte (titres, séparateurs, repliables et titres repliables, aperçu, grand écran) ; auto-modélisation (réussite, essai, apprentissage ; difficile → supervision ; à améliorer → séance suivante) ; notes de supervision libres et archives restaurables. |
 | 4.1.0 | 16/12/2026 | Module ⑤ **Langage d'influence** : citations, métaphores et histoires dans Progresser › Influence, liste collée et citations de départ ; une citation ou une métaphore en plein écran à l'ouverture du carnet (les moins vues d'abord) ; « Tirer une histoire », éléments d'histoire réglables, XP de pratique délibérée avec le type « Entraînement ». Niveau et rang du coach en haut à droite (module ④). |

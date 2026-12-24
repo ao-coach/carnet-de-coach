@@ -158,5 +158,11 @@ Object.assign(I18N_EN,{
 "Résumé copié": "Summary copied",
 "{0} transcripts copiés": "{0} transcripts copied",
 "Transcript copié": "Transcript copied",
-"Lecture des fichiers…": "Reading the files…"
+"Lecture des fichiers…": "Reading the files…",
+"Des repères pour retrouver les grands temps": "Markers to find the main parts again",
+"Passe sur une réplique du transcript et clique sur +, ou colle une liste préparée par ton LLM. Les repères s'affichent en bande au-dessus du curseur : un clic mène au passage.": "Move over a line of the transcript and click +, or paste a list prepared by your LLM. Markers appear as a band above the slider: one click takes you to the passage.",
+"Tous les textes d'une personne au même endroit": "All of a person's texts in one place",
+"L'onglet Textes de sa fiche réunit ses résumés ou ses transcripts, à la suite. Cherche un mot dans toutes ses séances, passe de l'une à l'autre avec la liste, copie tout d'un coup, daté et titré.": "The Texts tab in their record brings together their summaries or transcripts, one after the other. Search a word across all their sessions, move between them with the list, copy everything in one go, dated and titled.",
+"Comment repérer les grands temps d'un transcript, ou relire toutes les séances d'une personne ?": "How do I mark the main parts of a transcript, or read all of a person's sessions again?",
+"Dans l'onglet Transcript, « Repères » puis « Coller une liste » : une ligne par repère, l'heure puis le nom. « Copier la consigne pour le LLM » te donne le texte à lui envoyer. Pour tout relire, chercher ou copier d'un coup, ouvre l'onglet Textes de la fiche de la personne.": "In the Transcript tab, “Markers” then “Paste a list”: one line per marker, the time then the name. “Copy the prompt for the LLM” gives you the text to send it. To read, search or copy everything in one go, open the Texts tab in the person's record."
 });

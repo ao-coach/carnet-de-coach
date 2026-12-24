@@ -65,14 +65,17 @@ const openM=(ty,pid)=>{const t=typeof ty=='string'&&TM[ty]?ty:null,p=pid!=null&&
 const SECTAB={infos:'p1',k:'p1',notes:'p2',se:'p2',xp:'p3'};
 function openPdEdit(id,sec){const e=E().find(x=>String(x.id)===String(id));if(!e)return;sfOpen('edit',{e,tab:SECTAB[sec||'notes']||'p2',dr:brLast(b=>b.k=='edit'&&String(b.eid)===String(id))})}
 function openPrep(pid){const p=pById(pid);if(!p)return;qFlag('prep');const L=suEntries(p.id),l=L[L.length-1];sfOpen('prep',{dr:prepOfP(p.id),pid:p.id,type:l?l.type:'session'})}
-function sfAfter(){if(PFID!=null&&$('pfM').classList.contains('show'))renderFiche();if(!$('today').classList.contains('hide'))renderToday()}
+/* 4.3.1 : la fiche personne dessous est remise à jour à la même position, sans perdre une action en cours de frappe ; nfo : retour au titre cliqué.
+   Rien n'est refait si rien n'a changé ; l'onglet Textes, lui, relit ses fichiers (ils changent sans passer par le carnet) */
+function sfAfter(nfo){if(PFID!=null&&$('pfM').classList.contains('show')){if(RSTALE||PFTAB=='txt'){const m=$('pfM').querySelector('.modal'),y=m.scrollTop,a=$('pfANew').value,ad=$('pfADate').value;renderFiche();if(a){$('pfANew').value=a;$('pfADate').value=ad}m.scrollTop=y}nfBack(nfo)}
+ if(RSTALE&&!$('today').classList.contains('hide'))renderToday()}
 function sfHide(){pkClose();sfStop();docReset();$('ov').classList.remove('show');$('verM').classList.remove('show');SF=null;sfSet(sfBlank());/* rien ne reste à l'écran après la fermeture */
  Object.values(ED).forEach(x=>x.edLoad(''));['mCom','sfTh2'].forEach(i=>$(i).value='');['debB','lEngC','lEngN','lPis','verB','mRet','mPDin','mPropB'].forEach(i=>$(i).innerHTML='');document.querySelectorAll('#ov .ref').forEach(r=>r.innerHTML='')}
 function closeM(quiet){if(!SF){$('ov').classList.remove('show');return}
  /* 4.5.0 : un texte en cours de frappe rejoint son fichier avant de fermer */
  if(docDirty()){const s=SF;if(quiet===true)docFlush();else{docFlush().then(ok=>{if(SF!==s)return;if(ok){closeM();if(!SF)toast('Texte gardé : rouvre la saisie pour l\'enregistrer')}else askBox({t:'Fermer sans garder ce texte ?',h:`<span>${txSay(DX?.werr)}.</span> <span>Copie ton texte avant de fermer : il n'est écrit nulle part.</span>`,ok:'Fermer quand même',no:'Revenir au texte'},()=>{Object.values(DOCS).forEach(o=>o.fl=o.val());closeM()})});return}}
- if(READONLY&&sfDirty()&&quiet!==true){askBox({t:'Quitter sans enregistrer ?',h:'Le carnet est en lecture seule : ce que tu as écrit ici sera perdu.',ok:'Quitter sans enregistrer',no:'Revenir à la fiche'},sfHide);return}
- sfFlush();const kept=SF.dr,m=SF.mode;sfHide();if(quiet===true)return;if(DB)sfAfter();
+ if(READONLY&&sfDirty()&&quiet!==true){askBox({t:'Quitter sans enregistrer ?',h:'Le carnet est en lecture seule : ce que tu as écrit ici sera perdu.',ok:'Quitter sans enregistrer',no:'Revenir à la fiche'},()=>{const n=SF?.nfo;sfHide();nfBack(n)});return}
+ sfFlush();const kept=SF.dr,m=SF.mode,nfo=SF.nfo;sfHide();if(quiet===true)return;if(DB)sfAfter(nfo);
  if(kept)toast(m=='prep'?'Préparation gardée pour la prochaine séance':m=='edit'?'Modifications gardées en brouillon : rouvre la saisie pour les enregistrer':'Brouillon gardé : « Saisir » le reprend')}
 
 /* ---------- brouillon ---------- */
@@ -91,7 +94,7 @@ function sfFlush(){sfStop();if(!SF||!DB||READONLY)return false;
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden'&&SF&&sfFlush()){clearTimeout(saveT);persist()}});
 addEventListener('beforeunload',ev=>{if(!SF)return;if(sfFlush()){clearTimeout(saveT);persist();ev.preventDefault();ev.returnValue=''}else if(READONLY&&sfDirty()){ev.preventDefault();ev.returnValue=''}});
 function sfDrop(){const m=SF.mode;askBox({t:m=='edit'?'Annuler tes modifications ?':m=='prep'?'Effacer cette préparation ?':'Effacer ce brouillon ?',h:m=='edit'?'La saisie revient à sa version enregistrée.':'Ce que tu as écrit ici sera perdu.',ok:m=='edit'?'Annuler mes modifications':'Effacer',no:'Garder'},()=>{
-  const e=SF.e,t=S.type,p=S.pid,tab=SF.tab;if(m=='edit')docUndo();else txDrop(DB,S.tx);brDel(SF.dr);touch();sfHide();if(m=='edit'){if(E().includes(e))sfOpen('edit',{e,tab})}else if(m=='new')sfOpen('new',{type:t,pid:p});else sfAfter()})}
+  const e=SF.e,t=S.type,p=S.pid,tab=SF.tab,nfo=SF.nfo;if(m=='edit')docUndo();else txDrop(DB,S.tx);brDel(SF.dr);touch();sfHide();if(m=='edit'){if(E().includes(e)){sfOpen('edit',{e,tab});SF.nfo=nfo}else sfAfter()}else if(m=='new')sfOpen('new',{type:t,pid:p});else sfAfter()})}
 
 /* ---------- éditeurs ---------- */
 const ED={};
@@ -130,6 +133,7 @@ function sfMsg(){const M=[],b=brGet(SF.dr);
  if(SF.back&&b&&SF.mode=='edit')M.push(`<span>${SF.moved?'Modifications non enregistrées reprises. Cette saisie a aussi été modifiée ailleurs depuis : vérifie avant d\'enregistrer.':'Modifications non enregistrées reprises.'}</span>`);
  if(SF.mode=='new'&&sfP().prep!=null)M.push('<span>Ta préparation est reprise dans cette saisie.</span>');
  if(SF.mode=='new')BRS().filter(x=>x.k=='new'&&String(x.id)!==String(SF.dr)).forEach(x=>M.push(`<span><span>Autre brouillon :</span> <b data-noi18n>${esc([TR(TM[x.d.type]?.l||''),x.d.pid!=null?pname(x.d.pid):'',dShort(x.d.date)].filter(Boolean).join(' · '))}</b> <button type="button" data-brr="${esc(x.id)}">Reprendre</button> <button type="button" data-brx="${esc(x.id)}">Supprimer</button></span>`));
+ if(SF.mode=='edit'&&SF.e.hh&&S.type=='entrainement')M.push('<span>Histoire écrite : elle rapporte des XP, mais ne compte pas dans tes heures de pratique.</span>');
  /* 4.5.0 : un texte pas encore enregistré attend dans son onglet */
  if(SF.mode!='prep'&&dxTx()?.b&&(!DX||DX.st!='ok'))M.push(`<span>${dxTx().b=='r'?'Un résumé pas encore enregistré t\'attend dans l\'onglet Résumé.':dxTx().b=='t'?'Un transcript pas encore enregistré t\'attend dans l\'onglet Transcript.':'Un résumé et un transcript pas encore enregistrés t\'attendent dans leurs onglets.'}</span>`);
  const m=$('sfMsg');m.classList.toggle('hide',!M.length);m.innerHTML=M.join('');
@@ -294,6 +298,7 @@ function sfCommit(){const now=new Date().toISOString(),t=TM[S.type]||{},P=sfP(),
  if(!isNew){e=E().find(x=>String(x.id)===String(e.id));if(!e){isNew=true}}/* supprimée ailleurs entre-temps : elle est recréée plutôt que perdue */
  const pd=cleanPd(S);['eng','pis'].forEach(k=>{const v=(S.pend[k]||'').trim();if(v)(k=='eng'?S.neng:S.npis).push({t:v,...(k=='eng'?{moi:S.quiMoi}:{})});S.pend[k]=''});
  if(isNew){e={id:nextId(E()),maj:now,date:S.date,type:S.type,dur:+S.dur,pid:t.p?S.pid:null,com:S.com.trim(),cr:!!t.cr&&S.cr,syn:!!t.cr&&S.syn};if(hasTxt(S.notes))e.notes=noTail(S.notes);if(S.psup&&S.pid==null)e.psup=true;
+  if(SF.mode=='edit')['inf','hh'].forEach(k=>{if(SF.e[k]!=null)e[k]=SF.e[k]});/* saisie recréée : son lien avec l'histoire et « hors heures » restent */
   {const x=SF.mode=='edit'?SF.e.tx:S.tx;if(x){e.tx=J1(x);txBack(x)}}
   if(isCom(S.type)?AC:C2){const x=xpClean(S,S.type,S.dur,false);if(x)e.xp=x;if(isCom(S.type)&&(S.fcom||'').trim())e.fcom=S.fcom.trim()}
   if(S.type=='supervision'){if(S.gratuit){e.gratuit=true;e.cout=0}else if(+S.cout>0)e.cout=+S.cout}
@@ -335,7 +340,9 @@ $('mSave').onclick=()=>{if(!SF)return;if(SF.mode=='prep'){closeM();return}if(REA
  const k=sfCheck();if(k){toast(k.m);sfNeed(k.p,k.sel);return}
  if(docWait()){docCommit(sfSaveGo);return}sfSaveGo()};
 function sfSaveGo(){if(!SF)return;sfStop();const join=S.join,{e,isNew}=sfCommit();let n=0;if(isNew&&e.type=='supervision'&&MOD('competences')&&join&&supPool().length)n=attachSup(e);
- if(isNew)SFLAST=e.type;sfHide();touch();renderAll();sfAfter();if($('xpqM').classList.contains('show'))renderXpQ();
+ const nfo=SF.nfo;if(isNew)SFLAST=e.type;sfHide();touch();
+ /* 4.3.1 : sous une fiche personne, la page sera refaite à la fermeture de cette fiche (RSTALE) */
+ if(!$('pfM').classList.contains('show')||$('cmpM').classList.contains('show')){renderAll();RSTALE=$('pfM').classList.contains('show')}sfAfter(nfo);if($('xpqM').classList.contains('show'))renderXpQ();
  toast(isNew?`${TM[e.type].l}${e.dur?' · '+fmtD(e.dur):''} enregistrée${n?` · ${n} remarque${n>1?'s':''} jointe${n>1?'s':''}`:''}`:'Saisie mise à jour')}
 $('sfGo').onclick=()=>{const p=S.pid,t=S.type;closeM(true);if($('pfM').classList.contains('show'))closeFiche();openM(t,p);SF.tab='p2';sfRender();toast(sfP().prep!=null?'Ta préparation est reprise dans la saisie':'Saisie commencée')};
 $('sfDx').onclick=sfDrop;$('openLog').onclick=()=>openM();$('closeLog').onclick=()=>closeM();$('ov').onclick=e=>{if(e.target==$('ov'))closeM()};
