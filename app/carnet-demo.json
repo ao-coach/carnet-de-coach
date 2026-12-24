@@ -3332,6 +3332,11 @@
     "m3": 7,
     "m1": 2,
     "m5": 3
+   },
+   "tx": {
+    "id": "xde30000000000000000000a1",
+    "r": true,
+    "t": false
    }
   },
   {
@@ -4344,7 +4349,12 @@
     "m1": 3,
     "m2": 3
    },
-   "chg": "« J'ai dit non à une réunion du mercredi, et rien ne s'est écroulé. »"
+   "chg": "« J'ai dit non à une réunion du mercredi, et rien ne s'est écroulé. »",
+   "tx": {
+    "id": "xde30000000000000000000a6",
+    "r": true,
+    "t": true
+   }
   },
   {
    "id": 252,
@@ -5784,7 +5794,49 @@
    "r": "# Séance 7 : dire trois choses, pas vingt pages\n**Objectif** : préparer l'entretien de jeudi avec Bertrand, sans se faire couper.\n\n▾ ## Ce qui s'est joué\n- Le journal des réunions montre un progrès : elle parle en premier une fois sur deux.\n- Le dossier de vingt pages sert à prouver, pas à être lu.\n- « Je dois tout porter, et en plus montrer que je porte. »\n\n▾ ## Ses trois points\n- Une priorité pour l'équipe, pas cinq.\n- Un tête-à-tête par mois.\n- Elle ne reprend pas le projet Nova Conseil.\n\n▸ ## Pour moi, coach\n- Le silence après « prouver » a ouvert la suite.\n- J'ai proposé l'essai à voix haute un peu tôt.\n---\n## Mots à garder\n« L'impression d'avoir posé un sac. »",
    "rm": "2026-10-26T18:00:00.000Z",
    "t": "# Transcription brute - 2026-10-26 10h00\n\n**[00:00:06] Coach :** Bonjour Léa. On a jusqu'à 11 h 30. Avec quoi veux-tu repartir aujourd'hui ?\n\n**[00:00:41] [Client] :** Avec les trois choses que je veux dire à Bertrand jeudi. Et une façon de ne pas me faire couper.\n\n**[00:01:58] Coach :** Trois choses, et ne pas être coupée. Par quoi on commence ?\n\n**[00:02:26] [Client] :** Par le journal des réunions, je crois. J'ai noté chaque fois que je me suis tue.\n\n**[00:03:53] Coach :** Qu'est-ce que tu y vois ?\n\n**[00:04:22] [Client] :** Que je parle en premier une réunion sur deux. En septembre, c'était jamais.\n\n**[00:06:35] Coach :** Une sur deux. Qu'est-ce qui est différent, ces jours-là ?\n\n**[00:07:17] [Client] :** J'ai préparé une phrase avant d'entrer. Une seule. Et je la dis avant que quelqu'un d'autre s'installe.\n\n**[00:10:12] Coach :** Et avec Bertrand ?\n\n**[00:10:40] [Client] :** Avec lui, je n'ai jamais de phrase. J'arrive avec un dossier de vingt pages, et il me coupe à la deuxième minute.\n\n**[00:13:40] Coach :** Vingt pages. À quoi elles te servent ?\n\n**[00:14:31] [Client] :** À prouver que j'ai bien travaillé. C'est idiot : il ne les lit pas.\n\n**[00:18:25] Coach :** Prouver. Prends ton temps avec ce mot.\n\n**[00:19:50] [Client] :** Je dois tout porter, et en plus montrer que je porte. C'est épuisant, dit comme ça.\n\n**[00:23:42] Coach :** Qui t'a demandé de tout porter ?\n\n**[00:24:27] [Client] :** Personne. Quand j'ai repris l'équipe de Nantes, j'ai dit oui à tout, et c'est resté.\n\n**[00:30:10] Coach :** Et si tu ne portais que tes trois points, jeudi ?\n\n**[00:31:06] [Client] :** Alors ce serait : l'équipe a besoin d'une priorité, pas de cinq. Je veux un tête-à-tête par mois. Et je ne reprends pas le projet Nova Conseil.\n\n**[00:36:44] Coach :** Tu remarques quelque chose, en les disant ?\n\n**[00:37:31] [Client] :** Je n'ai rien justifié. Et je suis droite sur ma chaise.\n\n**[00:43:10] Coach :** Laquelle des trois est la plus difficile à dire ?\n\n**[00:43:53] [Client] :** Nova Conseil. Karim compte sur moi, et j'ai peur que Bertrand entende que je n'y arrive pas.\n\n**[00:50:15] Coach :** Qu'est-ce que tu voudrais qu'il entende ?\n\n**[00:51:02] [Client] :** Que je choisis. Que si je fais tout, je le fais mal.\n\n**[00:56:38] Coach :** Et s'il te coupe ?\n\n**[00:57:21] [Client] :** Je dis : « Laisse-moi finir, j'en ai pour une minute. » Je l'ai dit à voix haute dans ma voiture, ce matin.\n\n**[01:02:57] Coach :** Tu veux l'essayer ici ?\n\n**[01:03:49] [Client] :** Laisse-moi finir, j'en ai pour une minute. Oui. C'est plus simple que ce que je croyais.\n\n**[01:11:00] Coach :** Qu'est-ce que tu décides ?\n\n**[01:11:52] [Client] :** J'écris mes trois points avant mercredi soir, une ligne chacun. Pas de dossier. Et je t'envoie un mot après, à l'adresse habituelle.\n\n**[01:18:25] Coach :** Je t'envoie la fiche « Demander un tête-à-tête ». Avec quoi tu repars ?\n\n**[01:19:18] [Client] :** Avec trois phrases, et l'impression d'avoir posé un sac. Si tu veux me joindre avant jeudi : lea.garnier@exemple.fr, ou le 06 00 00 00 00.\n\n**[01:25:48] Coach :** Merci Léa. À la prochaine séance, on revient sur « je dois tout porter ».",
-   "tm": "2026-10-26T18:00:00.000Z"
+   "tm": "2026-10-26T18:00:00.000Z",
+   "p": [
+    [
+     6,
+     "Avec quoi repartir"
+    ],
+    [
+     233,
+     "Le journal des réunions"
+    ],
+    [
+     612,
+     "Bertrand et les vingt pages"
+    ],
+    [
+     1105,
+     "Prouver, tout porter"
+    ],
+    [
+     1810,
+     "Ses trois points"
+    ],
+    [
+     2590,
+     "Le plus difficile à dire"
+    ],
+    [
+     4260,
+     "Décision et suite"
+    ]
+   ]
+  },
+  "xde30000000000000000000a6": {
+   "r": "# Séance 6 : dire non une fois\n- Elle a refusé une réunion sans se justifier.\n- Bertrand n'a rien dit : elle s'attendait à une dispute.\n## Engagement\n- Noter chaque réunion où elle se tait.",
+   "rm": "2026-10-13T18:00:00.000Z",
+   "t": "# Transcription brute - 2026-10-13 10h00\n\n**[00:00:08] Coach :** Où en es-tu de ton non ?\n\n**[00:00:34] [Client] :** Je l'ai dit. À une réunion de deux heures, sans explication.\n\n**[00:15:05] Coach :** Et qu'est-ce qui s'est passé ?\n\n**[00:15:48] [Client] :** Rien. Bertrand a dit d'accord. J'avais préparé trois excuses pour rien.\n\n**[00:45:10] Coach :** Qu'est-ce que tu veux observer d'ici la prochaine fois ?\n\n**[00:45:55] [Client] :** Les réunions où je me tais. Je les note, sans me juger.",
+   "tm": "2026-10-13T18:00:00.000Z"
+  },
+  "xde30000000000000000000a1": {
+   "r": "# Première conversation\n- Elle a repris l'équipe de Nantes et dit oui à tout.\n- Elle veut retrouver sa place en réunion, surtout devant Bertrand.\n- Envie de commencer par une séance d'essai.",
+   "rm": "2026-07-01T18:00:00.000Z",
+   "t": "",
+   "tm": ""
   }
  }
 }

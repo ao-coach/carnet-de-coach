@@ -1,6 +1,6 @@
 """Résumé et transcript fictifs dans les carnets de démonstration (FR et EN), v4.5.0.
 
-Pour la séance 7 de Léa GARNIER. Dans un vrai carnet, ces textes vivent dans un fichier
+Pour la séance 7 de Léa GARNIER (avec ses repères), sa séance 6 et leur première conversation. Dans un vrai carnet, ces textes vivent dans un fichier
 à part (dossier « seances ») ; la démonstration n'a pas de dossier, ils sont donc portés
 par `demo_textes` et lus en mémoire (voir src/js/04b-textes.js). Tout est inventé.
 
@@ -61,6 +61,25 @@ RESUME = (
     "▸ ## For me, the coach\n- The silence after “prove” opened up what followed.\n- I suggested trying it out loud a little early.\n---\n## Words to keep\n“The feeling of having put a bag down.”",
 )
 
+# grands temps de la séance 7
+REPERES = [(6, "Avec quoi repartir", "What to leave with"), (233, "Le journal des réunions", "The meeting log"), (612, "Bertrand et les vingt pages", "Bertrand and the twenty pages"),
+           (1105, "Prouver, tout porter", "Proving, carrying everything"), (1810, "Ses trois points", "Her three points"), (2590, "Le plus difficile à dire", "The hardest one to say"), (4260, "Décision et suite", "Decision and next steps")]
+# autres séances, plus courtes : {saisie: (fichier, résumé fr, résumé en, transcript)}
+AUTRES = {
+    243: ("xde30000000000000000000a6",
+          "# Séance 6 : dire non une fois\n- Elle a refusé une réunion sans se justifier.\n- Bertrand n'a rien dit : elle s'attendait à une dispute.\n## Engagement\n- Noter chaque réunion où elle se tait.",
+          "# Session 6: saying no once\n- She turned down a meeting without justifying herself.\n- Bertrand said nothing: she expected an argument.\n## Commitment\n- Write down every meeting where she keeps quiet.",
+          [(8, "C", "Où en es-tu de ton non ?", "Where are you with your no?"),
+           (34, "L", "Je l'ai dit. À une réunion de deux heures, sans explication.", "I said it. To a two-hour meeting, with no explanation."),
+           (905, "C", "Et qu'est-ce qui s'est passé ?", "And what happened?"),
+           (948, "L", "Rien. Bertrand a dit d'accord. J'avais préparé trois excuses pour rien.", "Nothing. Bertrand said fine. I had prepared three excuses for nothing."),
+           (2710, "C", "Qu'est-ce que tu veux observer d'ici la prochaine fois ?", "What do you want to observe before next time?"),
+           (2755, "L", "Les réunions où je me tais. Je les note, sans me juger.", "The meetings where I keep quiet. I write them down, without judging myself.")]),
+    232: ("xde30000000000000000000a1",
+          "# Première conversation\n- Elle a repris l'équipe de Nantes et dit oui à tout.\n- Elle veut retrouver sa place en réunion, surtout devant Bertrand.\n- Envie de commencer par une séance d'essai.",
+          "# First conversation\n- She took over the Nantes team and said yes to everything.\n- She wants her place back in meetings, above all in front of Bertrand.\n- Keen to start with a trial session.", None),
+}
+
 
 def main():
     for i, path in enumerate(FILES):
@@ -68,12 +87,21 @@ def main():
         e = next(x for x in d["entrees"] if x["id"] == S7)
         assert e["dur"] * 60 > TOURS[-1][0]
         le = e["date"] + "T18:00:00.000Z"
-        t = [f"# Transcription brute - {e['date']} 10h00"] + [
-            f"**[{s // 3600:02d}:{s % 3600 // 60:02d}:{s % 60:02d}] {'Coach' if w == 'C' else '[Client]'} :** {x[i]}" for (s, w, *x) in TOURS]
+        t = lignes(e, TOURS, i)
         e["tx"] = {"id": DOC, "r": True, "t": True}
-        d["demo_textes"] = {DOC: {"r": RESUME[i], "rm": le, "t": "\n\n".join(t), "tm": le}}
+        d["demo_textes"] = {DOC: {"r": RESUME[i], "rm": le, "t": t, "tm": le, "p": [[s, x[i]] for (s, *x) in REPERES]}}
+        for n, (doc, *r, tr) in AUTRES.items():
+            a = next(x for x in d["entrees"] if x["id"] == n)
+            le = a["date"] + "T18:00:00.000Z"
+            a["tx"] = {"id": doc, "r": True, "t": bool(tr)}
+            d["demo_textes"][doc] = {"r": r[i], "rm": le, "t": lignes(a, tr, i) if tr else "", "tm": le if tr else ""}
         path.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
-        print(f"{path.relative_to(ROOT)} : résumé et transcript de la séance 7")
+        print(f"{path.relative_to(ROOT)} : textes de trois échanges")
+
+
+def lignes(e, tours, i):
+    return "\n\n".join([f"# Transcription brute - {e['date']} 10h00"] + [
+        f"**[{s // 3600:02d}:{s % 3600 // 60:02d}:{s % 60:02d}] {'Coach' if w == 'C' else '[Client]'} :** {x[i]}" for (s, w, *x) in tours])
 
 
 if __name__ == "__main__":

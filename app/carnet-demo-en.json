@@ -3332,6 +3332,11 @@
     "m3": 7,
     "m1": 2,
     "m5": 3
+   },
+   "tx": {
+    "id": "xde30000000000000000000a1",
+    "r": true,
+    "t": false
    }
   },
   {
@@ -4344,7 +4349,12 @@
     "m1": 3,
     "m2": 3
    },
-   "chg": "“I said no to a Wednesday meeting, and nothing fell apart.”"
+   "chg": "“I said no to a Wednesday meeting, and nothing fell apart.”",
+   "tx": {
+    "id": "xde30000000000000000000a6",
+    "r": true,
+    "t": true
+   }
   },
   {
    "id": 252,
@@ -5785,7 +5795,49 @@
    "r": "# Session 7: three things, not twenty pages\n**Goal**: prepare Thursday's conversation with Bertrand, without being cut off.\n\n▾ ## What happened\n- The meeting log shows progress: she speaks first one time out of two.\n- The twenty-page file is there to prove, not to be read.\n- “I have to carry everything, and on top of that show that I'm carrying it.”\n\n▾ ## Her three points\n- One priority for the team, not five.\n- A one-to-one every month.\n- She is not taking the Nova Conseil project back.\n\n▸ ## For me, the coach\n- The silence after “prove” opened up what followed.\n- I suggested trying it out loud a little early.\n---\n## Words to keep\n“The feeling of having put a bag down.”",
    "rm": "2026-10-26T18:00:00.000Z",
    "t": "# Transcription brute - 2026-10-26 10h00\n\n**[00:00:06] Coach :** Hello Leah. We have until 11:30. What do you want to leave with today?\n\n**[00:00:41] [Client] :** The three things I want to tell Bertrand on Thursday. And a way not to be cut off.\n\n**[00:01:58] Coach :** Three things, and not being cut off. Where do we start?\n\n**[00:02:26] [Client] :** With the meeting log, I think. I wrote down every time I kept quiet.\n\n**[00:03:53] Coach :** What do you see in it?\n\n**[00:04:22] [Client] :** That I speak first in one meeting out of two. In September it was never.\n\n**[00:06:35] Coach :** One out of two. What is different on those days?\n\n**[00:07:17] [Client] :** I prepared one sentence before going in. Just one. And I say it before anyone else settles in.\n\n**[00:10:12] Coach :** And with Bertrand?\n\n**[00:10:40] [Client] :** With him I never have a sentence. I come with a twenty-page file, and he cuts me off after two minutes.\n\n**[00:13:40] Coach :** Twenty pages. What are they for?\n\n**[00:14:31] [Client] :** To prove I worked hard. It's silly: he doesn't read them.\n\n**[00:18:25] Coach :** Prove. Take your time with that word.\n\n**[00:19:50] [Client] :** I have to carry everything, and on top of that show that I'm carrying it. It's exhausting, put like that.\n\n**[00:23:42] Coach :** Who asked you to carry everything?\n\n**[00:24:27] [Client] :** Nobody. When I took over the Nantes team I said yes to everything, and it stuck.\n\n**[00:30:10] Coach :** What if you only carried your three points on Thursday?\n\n**[00:31:06] [Client] :** Then it would be: the team needs one priority, not five. I want a one-to-one every month. And I'm not taking the Nova Conseil project back.\n\n**[00:36:44] Coach :** Do you notice anything as you say them?\n\n**[00:37:31] [Client] :** I didn't justify anything. And I'm sitting up straight.\n\n**[00:43:10] Coach :** Which of the three is hardest to say?\n\n**[00:43:53] [Client] :** Nova Conseil. Karim is counting on me, and I'm afraid Bertrand will hear that I can't cope.\n\n**[00:50:15] Coach :** What would you like him to hear?\n\n**[00:51:02] [Client] :** That I'm choosing. That if I do everything, I do it badly.\n\n**[00:56:38] Coach :** And if he cuts you off?\n\n**[00:57:21] [Client] :** I say: “Let me finish, I need one minute.” I said it out loud in my car this morning.\n\n**[01:02:57] Coach :** Do you want to try it here?\n\n**[01:03:49] [Client] :** Let me finish, I need one minute. Yes. It's simpler than I thought.\n\n**[01:11:00] Coach :** What do you decide?\n\n**[01:11:52] [Client] :** I'll write my three points by Wednesday evening, one line each. No file. And I'll send you a note afterwards, at the usual address.\n\n**[01:18:25] Coach :** I'll send you the “Asking for a one-to-one” sheet. What are you leaving with?\n\n**[01:19:18] [Client] :** With three sentences, and the feeling of having put a bag down. If you want to reach me before Thursday: leah.garnier@example.com.\n\n**[01:25:48] Coach :** Thank you Leah. Next session, we come back to “I have to carry everything”.",
-   "tm": "2026-10-26T18:00:00.000Z"
+   "tm": "2026-10-26T18:00:00.000Z",
+   "p": [
+    [
+     6,
+     "What to leave with"
+    ],
+    [
+     233,
+     "The meeting log"
+    ],
+    [
+     612,
+     "Bertrand and the twenty pages"
+    ],
+    [
+     1105,
+     "Proving, carrying everything"
+    ],
+    [
+     1810,
+     "Her three points"
+    ],
+    [
+     2590,
+     "The hardest one to say"
+    ],
+    [
+     4260,
+     "Decision and next steps"
+    ]
+   ]
+  },
+  "xde30000000000000000000a6": {
+   "r": "# Session 6: saying no once\n- She turned down a meeting without justifying herself.\n- Bertrand said nothing: she expected an argument.\n## Commitment\n- Write down every meeting where she keeps quiet.",
+   "rm": "2026-10-13T18:00:00.000Z",
+   "t": "# Transcription brute - 2026-10-13 10h00\n\n**[00:00:08] Coach :** Where are you with your no?\n\n**[00:00:34] [Client] :** I said it. To a two-hour meeting, with no explanation.\n\n**[00:15:05] Coach :** And what happened?\n\n**[00:15:48] [Client] :** Nothing. Bertrand said fine. I had prepared three excuses for nothing.\n\n**[00:45:10] Coach :** What do you want to observe before next time?\n\n**[00:45:55] [Client] :** The meetings where I keep quiet. I write them down, without judging myself.",
+   "tm": "2026-10-13T18:00:00.000Z"
+  },
+  "xde30000000000000000000a1": {
+   "r": "# First conversation\n- She took over the Nantes team and said yes to everything.\n- She wants her place back in meetings, above all in front of Bertrand.\n- Keen to start with a trial session.",
+   "rm": "2026-07-01T18:00:00.000Z",
+   "t": "",
+   "tm": ""
   }
  }
 }

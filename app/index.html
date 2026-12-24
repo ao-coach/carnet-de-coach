@@ -1541,6 +1541,15 @@ textarea.tr{resize:none;width:100%;font:inherit;font-size:15px;line-height:1.6}
 .ano.rpp{width:310px}.rls{margin:9px 0}.rpr{display:grid;grid-template-columns:58px 1fr 22px;gap:5px;align-items:center;margin-bottom:5px;font-size:13.5px}.rpr .fin{padding:5px 8px;font-size:13px;min-width:0}.rpr .rh{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 0;cursor:pointer}.rpr .rh:hover{border-color:var(--afb)}.rx{border:0;background:none;color:#5d6368;cursor:pointer;padding:0}
 .rpp .rta{height:170px;margin:9px 0 0;font-size:13px;line-height:1.5;resize:vertical}.rpp .btn2{margin:0}.rap:not(:empty){margin:8px 0;display:grid;gap:6px}.rok{font-size:13px;font-weight:700;color:#2F6B45}.rrd{display:flex;gap:7px;align-items:center;font-size:13px;margin-top:6px}.rpp .hint{margin:6px 0 9px}.rpp .save:disabled{opacity:.5;cursor:default}
 @media(max-width:900px){.ano.rpp{width:auto;max-height:44vh;overflow:auto;flex:none}.tps output{display:none}.trt{padding-left:30px}.ts{position:static;margin-right:8px}.docp .trw{flex-direction:column}.docp.on{overflow:auto}.ano{width:auto;overflow:visible}.docp .tr,.docp .bloc{min-height:46vh}.docp .trw:has(.ano:not(.hide)) .tr,.docp .trw:has(.ano:not(.hide)) .bloc{flex:none;height:52vh}.tr{padding:12px 14px}.docp .bloc .ed{padding:12px 14px}.tb .q{flex:1 1 150px;width:auto}.tb .n{min-width:0}}
+/* onglet Textes de la fiche personne : même cadre et même place pour la recherche que dans la saisie */
+#pfM:has(.pftx){padding:10px}.modal.pfm.pftx{width:min(1720px,100%);height:100%;max-height:none;padding:0;overflow:hidden;display:flex;flex-direction:column}.pftx .mh{padding:12px 22px 4px;margin:0;flex:none}.pftx .pfhd,.pftx .pffoot{display:none}.pftx .pftabs{margin:0;padding:0 16px;flex:none}.pftx .pftabs button{padding:9px 14px;font-size:13.5px}
+#pfTx.on{flex:1;min-height:0;padding:14px 22px 18px}#pfTx.off>.ptm{display:none}#pfTx .ptc{padding:8px 15px;font-size:13px}#pfTx .ptc:disabled{opacity:.5;cursor:default}
+.ptseg{display:flex;background:var(--soft);border-radius:10px;padding:3px}.ptseg button{border:0;background:none;border-radius:8px;padding:5px 13px;font:700 13.5px Nunito,sans-serif;color:#5d6368;cursor:pointer}.ptseg .on{background:#fff;color:var(--jet);box-shadow:0 1px 3px rgba(0,0,0,.15)}.ptseg i,.ptr i{font-style:normal;background:#FFE9A8;border-radius:9px;padding:0 7px;margin-left:6px;font-size:12px;font-weight:800;color:var(--jet)}.ptseg i:empty{display:none}
+.ptm{display:none;flex:none}.ptl{width:290px;flex:none;border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;overflow:hidden}.pth{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:13px;flex:none}.pth label{display:flex;gap:8px;align-items:center;cursor:pointer}.pth .lk{margin-left:auto;border:0;background:none;color:#2F6785;font:700 12.5px Nunito,sans-serif;cursor:pointer;padding:2px 0}.ptl input{accent-color:var(--am);width:16px;height:16px;margin:0}
+.pti{overflow:auto;flex:1;min-height:0;position:relative}.ptr{display:flex;align-items:flex-start;border-left:4px solid transparent;border-bottom:1px solid var(--soft)}.ptr input{margin:12px 0 0 8px;flex:none}.ptr button{flex:1;min-width:0;border:0;background:none;text-align:left;padding:9px 10px;cursor:pointer;font:inherit;color:inherit}.ptr b{display:block;font-size:14px;line-height:1.35;overflow-wrap:anywhere}.ptr button>span{font-size:12.5px;color:#5d6368}.ptr:hover{background:#faf9fc}.ptr.on{border-left-color:var(--am);background:var(--soft)}.ptr.non b{color:#5d6368;font-weight:600}
+.ptp{padding:3px 8px 8px 36px;background:var(--soft);border-bottom:1px solid var(--line)}.ptp button{display:block;width:100%;border:0;background:none;text-align:left;font:400 12.5px/1.35 Nunito,sans-serif;color:var(--jet);padding:3px 6px;border-radius:6px;cursor:pointer}.ptp button:hover{background:#fff}.ptp .rh{font-size:12px}
+.tr.ptv{padding:0;overflow-anchor:none}.pts>header{position:sticky;top:0;z-index:2;background:#F4F2F7;border-bottom:1px solid var(--line);padding:8px 20px;display:flex;gap:10px;align-items:center;line-height:1.35}.pts>header b{font:600 16px/1.3 'Noto Serif',Georgia,serif;min-width:0;overflow-wrap:anywhere}.ptd{font-size:13px;color:#5d6368;white-space:nowrap}.pts>header .btn2{margin:0 0 0 auto;padding:4px 11px;flex:none}.ptb{padding:16px 26px 26px}.pts:last-child{min-height:100%}.ptz{color:#5d6368;font-style:italic;margin:0}.ptb .nrd{font-size:15px;line-height:1.6;max-width:96ch}.ptb .rti{cursor:default}.ptb .rti:hover{background:none}
+@media(max-width:900px){#pfM:has(.pftx){padding:0}.modal.pfm.pftx{border-radius:0}#pfTx.on{padding:12px}.ptl{display:none}#pfTx:not(.off)>.ptm{display:block}.ptb{padding:12px 14px 20px}.pts>header{padding:7px 14px;flex-wrap:wrap;gap:2px 10px}#pfTx .tr{min-height:52vh}}
 </style></head><body>
 <div class="side" id="side"></div>
 <main id="main">
@@ -1839,7 +1848,7 @@ textarea.tr{resize:none;width:100%;font:inherit;font-size:15px;line-height:1.6}
     <!-- 3.3.0 : frise des contacts sous l'en-tête, sans les débriefs -->
     <div class="pftl"><div class="pftlh">Échanges <span id="pfTLn"></span></div><div id="pfTL"></div><div class="pftll" id="pfTLL"></div></div>
   </div>
-  <div class="pctabs pftabs" id="pfTabs"><button type="button" data-pt="sit">Situation</button><button type="button" data-pt="con">Contact</button><button type="button" data-pt="notes" id="pfNT">Notes <small id="pfNN"></small></button><button type="button" data-pt="kon" id="pfKT">Contrat</button><button type="button" data-pt="pro" id="pfPT" class="m-act">Pro</button></div>
+  <div class="pctabs pftabs" id="pfTabs"><button type="button" data-pt="sit">Situation</button><button type="button" data-pt="con">Contact</button><button type="button" data-pt="notes" id="pfNT">Notes <small id="pfNN"></small></button><button type="button" data-pt="txt" id="pfXT">Textes <small id="pfXN"></small></button><button type="button" data-pt="kon" id="pfKT">Contrat</button><button type="button" data-pt="pro" id="pfPT" class="m-act">Pro</button></div>
   <!-- 3.3.0 : onglet Situation (ex-Échanges) : indicateurs, XP investis, plan d'action -->
   <div class="pftab" data-pt="sit">
    <div class="pfcols pfsit">
@@ -1890,6 +1899,8 @@ textarea.tr{resize:none;width:100%;font:inherit;font-size:15px;line-height:1.6}
    <div class="pfR"><div class="pflab2" style="margin-top:4px">Notes des échanges</div><div id="pfChg"></div><div id="pfNF"></div></div>
   </div></div>
   <!-- 3.3.0 : onglet Contrat -->
+  <div class="pftab docp" data-pt="txt" id="pfTx"></div>
+
   <div class="pftab" data-pt="kon"><div class="pfR">
    <div id="pfKS"><div class="pflab2">Contrat en cours</div><div id="pfK"></div></div>
    <div class="pflab2">Propositions</div><div class="pfkp" id="pfKP"></div>
@@ -2146,7 +2157,32 @@ Object.assign(I18N_EN,{
 "Coller une liste": "Paste a list",
 "Pour en ajouter un à la main : passe sur une réplique et clique sur +.": "To add one by hand: move over a line and click +.",
 "+ Repère à la position actuelle": "+ Marker at the current position",
-"Liste copiée": "List copied"
+"Liste copiée": "List copied",
+"Textes": "Texts",
+"Rechercher dans toutes ses séances…": "Search all their sessions…",
+"Aller à une séance": "Go to a session",
+"Résumés": "Summaries",
+"Transcripts": "Transcripts",
+"Noms et coordonnées masqués avec les termes de sa fiche. Pour les compléter, ouvre une séance, puis Anonymiser. Relis avant de partager.": "Names and contact details masked with the terms from their record. To complete them, open a session, then Anonymise. Read it again before sharing.",
+"À copier": "To copy",
+"Pas de résumé pour cette séance.": "No summary for this session.",
+"Pas de transcript pour cette séance.": "No transcript for this session.",
+"Ouvrir": "Open",
+"pas de résumé": "no summary",
+"pas de transcript": "no transcript",
+"illisible": "unreadable",
+"Rien à copier": "Nothing to copy",
+"Copier les {0} résumés": "Copy the {0} summaries",
+"Copier le résumé": "Copy the summary",
+"Copier les {0} transcripts": "Copy the {0} transcripts",
+"Copier le transcript": "Copy the transcript",
+"Récentes d'abord": "Newest first",
+"Anciennes d'abord": "Oldest first",
+"{0} résumés copiés": "{0} summaries copied",
+"Résumé copié": "Summary copied",
+"{0} transcripts copiés": "{0} transcripts copied",
+"Transcript copié": "Transcript copied",
+"Lecture des fichiers…": "Reading the files…"
 });
 /* ---------- langue : couche de traduction FR → EN ----------
    Le code et le HTML sont écrits en français. En anglais, chaque texte affiché est traduit à la volée :
@@ -2573,7 +2609,7 @@ async function disableEncryption(){
   try{if(!await txClearAll()){toast("Chiffrement gardé : les textes de séance n'ont pas pu être déchiffrés. Reconnecte ton dossier et recommence.");return}
    await setDEK(null);ENV=null;delete DB.prefs.textes_reprise;touch();clearTimeout(saveT);await persist()}finally{TXPLAIN=false}
   renderSettings();updLockBtn();toast('Chiffrement désactivé')}
-async function lock(){if(!DEKK||!DB)return;await docFlush();if(!DEKK||!DB)return;closeM(true);/* le brouillon rejoint le carnet, puis la fenêtre est vidée */clearTimeout(saveT);await persist();closeWizard();DB=null;await setDEK(null);ENV=null;$('main').style.visibility='hidden';boot()}
+async function lock(){if(!DEKK||!DB)return;await docFlush();if(!DEKK||!DB)return;closeM(true);/* le brouillon rejoint le carnet, puis la fenêtre est vidée */if(PFID!=null)closeFiche();/* 4.5.0 : la fiche aussi, avec ses textes */clearTimeout(saveT);await persist();closeWizard();DB=null;await setDEK(null);ENV=null;$('main').style.visibility='hidden';boot()}
 function updLockBtn(){$('lockBtn').classList.toggle('hide',!DEKK)}
 $('lockBtn').onclick=lock;
 let lastAct=Date.now();['mousemove','keydown','click','scroll','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{lastAct=Date.now()},{passive:true}));
@@ -3953,9 +3989,11 @@ const siteLink=p=>p?.site?`<a class="site" href="${esc(webUrl(p.site))}" target=
 let PFTAB='sit';
 function openFiche(id,tab,focusSujet){PFID=pById(id)?.id;if(PFID==null)return;PFTAB=tab||'sit';NFF='';qFlag('fiche');if(PFTAB=='notes')qFlag('notes');pfAvMenu(false);renderFiche();$('pfM').classList.add('show');$('pfM').querySelector('.modal').scrollTop=0;pfTL();
  if(focusSujet)setTimeout(()=>{const s=$('pfSujet');s.focus();s.setSelectionRange(s.value.length,s.value.length)},60)}
-function pfTab(k){if(k=='kon'&&$('pfKT').classList.contains('hide')||k=='pro'&&!MOD('activite'))k='sit';PFTAB=k;if(k=='notes')qFlag('notes');$('pfTabs').querySelectorAll('[data-pt]').forEach(b=>b.classList.toggle('on',b.dataset.pt==k));$('pfM').querySelectorAll('.pftab').forEach(x=>x.classList.toggle('on',x.dataset.pt==k))}
+function pfTab(k){if(k=='kon'&&$('pfKT').classList.contains('hide')||k=='txt'&&$('pfXT').classList.contains('hide')||k=='pro'&&!MOD('activite'))k='sit';PFTAB=k;if(k=='notes')qFlag('notes');$('pfTabs').querySelectorAll('[data-pt]').forEach(b=>b.classList.toggle('on',b.dataset.pt==k));$('pfM').querySelectorAll('.pftab').forEach(x=>x.classList.toggle('on',x.dataset.pt==k));
+ /* 4.5.0 : onglet Textes, en pleine hauteur, l'en-tête réduit au nom */
+ const x=k=='txt',t=$('pfTitle');$('pfM').querySelector('.modal').classList.toggle('pftx',x);t.toggleAttribute('data-noi18n',x);t.textContent=x?pById(PFID)?.nom||'':TR('Fiche');if(x)ptOpen();else if($('pfM').classList.contains('show'))pfTL()}
 $('pfTabs').querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>pfTab(b.dataset.pt));
-function closeFiche(){pfAvMenu(false);$('pfM').classList.remove('show');PFID=null;renderAll()}
+function closeFiche(){pfAvMenu(false);ptClose();$('pfM').classList.remove('show');PFID=null;renderAll()}
 /* frise de l'en-tête : les échanges avec la personne, sans les débriefs (dessinée à la largeur réelle, une fois la fiche affichée) */
 const pfTLE=pid=>pEntries(pid).filter(e=>e.type!='debrief');
 function pfTL(){const p=pById(PFID);if(!p)return;const L=pfTLE(p.id),nd=pEntries(p.id).length-L.length,w=$('pfTL').clientWidth;
@@ -4004,6 +4042,7 @@ function renderFiche(){const p=pById(PFID);if(!p)return;const mk=()=>{p.maj=new 
  $('pfSum').innerHTML=[[l?dShort(l.date):'—','dernier contact'],[n1(st.h)+' h','de coaching'],[all.filter(e=>e.type=='conversation').length,'conversations'],[all.filter(e=>e.type=='session').length,'sessions'],[st.ca?eur(st.ca):'—','contrat'],[pfTLE(p.id)[0]?dShort(pfTLE(p.id)[0].date):'—','premier contact']].map(([v,k])=>`<div><b>${v}</b>${k}</div>`).join('');
  if($('pfM').classList.contains('show'))pfTL();$('pfAis').innerHTML=aisBlock(all);
  $('pfKT').classList.toggle('hide',!all.some(e=>e.type=='proposition'));
+ {const n=ptEn(p.id).length;$('pfXT').classList.toggle('hide',!n);$('pfXN').textContent=n||''}
  const K=contractOf(p.id);$('pfKS').classList.toggle('hide',!K);
  /* 3.3.0 : onglet Contrat, toutes les propositions (la plus récente d'abord) ; un clic ouvre la fiche de la saisie */
  const PR=all.filter(e=>e.type=='proposition').reverse(),SC={acceptee:'a',refusee:'r',attente:'w'};
@@ -6168,7 +6207,7 @@ function docMake(k,p,o){const root=document.querySelector(`#ov .sfp[data-p="${p}
  /* liste, à gauche du texte */
  function rpan(){const P=q('.rpp'),on=repo&&!D.edit&&dur>0;P.classList.toggle('hide',!on);q('.rep0').setAttribute('aria-pressed',repo);if(!on)return;const L=reps(),ro=READONLY||D.anon;
   if(col&&!ro){P.innerHTML=`<b>Coller une liste de repères</b><div class="hint">Une ligne par repère : l'heure, puis le nom. Ton LLM peut la préparer à partir du transcript.</div><button type="button" class="btn2 rcs">Copier la consigne pour le LLM</button><textarea class="fin rta" spellcheck="false" aria-label="Liste de repères" placeholder="00:12:34 Le déclic"></textarea><div class="rap"></div>${L.length?`<label class="rrd"><input type="radio" name="rpm" ${RM?'checked':''}> <span>Remplacer les repères actuels</span></label><label class="rrd"><input type="radio" name="rpm" ${RM?'':'checked'}> <span>Les compléter</span></label>`:''}<div class="anb"><button type="button" class="save rpo">Poser les repères</button><button type="button" class="btn2 rre">Retour</button></div>`;
-   const A=P.querySelector('.rta'),go=P.querySelector('.rpo'),see=()=>{RB=A.value;const R=repParse(RB,dur);P.querySelector('.rap').innerHTML=(R.ok.length?`<div class="rok">${R.ok.length>1?R.ok.length+' repères reconnus':'1 repère reconnu'}</div>`:'')+(R.ko.length?`<div class="docn"><span>${R.ko.length>1?R.ko.length+' lignes laissées de côté, sans heure valable :':'1 ligne laissée de côté, sans heure valable :'}</span><span data-noi18n>${esc(R.ko.slice(0,3).join(' / ').slice(0,160))}</span></div>`:'');go.disabled=!R.ok.length};A.value=RB;see();A.oninput=see;
+   const A=P.querySelector('.rta'),go=P.querySelector('.rpo'),see=()=>{RB=A.value;const R=repParse(RB,dur);P.querySelector('.rap').innerHTML=(R.ok.length?`<div class="rok">${R.ok.length>1?`${R.ok.length} repères reconnus`:'1 repère reconnu'}</div>`:'')+(R.ko.length?`<div class="docn"><span>${R.ko.length>1?`${R.ko.length} lignes laissées de côté, sans heure valable :`:'1 ligne laissée de côté, sans heure valable :'}</span><span data-noi18n>${esc(R.ko.slice(0,3).join(' / ').slice(0,160))}</span></div>`:'');go.disabled=!R.ok.length};A.value=RB;see();A.oninput=see;
    P.querySelectorAll('[name=rpm]').forEach((r,i)=>r.onchange=()=>RM=!i);P.querySelector('.rcs').onclick=()=>sfCopy(repAsk(),'Consigne copiée : donne-la à ton LLM avec le transcript');P.querySelector('.rre').onclick=()=>{col=false;rpan()};
    go.onclick=()=>{const N=repFit(repParse(RB,dur).ok,[...new Set(TO.filter(x=>x.s!=null).map(x=>x.s))]);if(!N.length)return;go.disabled=true;const was=RB;col=false;RB='';repSet(L=>RM?N:[...L,...N],N.length>1?`${N.length} repères posés`:'1 repère posé',true).then(ok=>{if(!ok&&DX){col=true;RB=was;rpan()}})};return}
   P.innerHTML=`<b>Repères</b>${L.length?'':'<div class="hint">Aucun repère pour l\'instant.</div>'}<div class="rls">${L.map(([s,n],i)=>`<div class="rpr"><button type="button" class="rh" data-g="${i}" title="Y aller"><span data-noi18n>${hms(s)}</span></button>${ro?`<span data-noi18n>${esc(rnom(n))}</span>`:`<input class="fin" data-i="${i}" maxlength="80" value="${esc(n)}" aria-label="Nom du repère"><button type="button" class="rx" data-x="${i}" aria-label="Retirer">✕</button>`}</div>`).join('')}</div><div class="anb">${ro?'':'<button type="button" class="btn2 rcl">Coller une liste</button>'}${L.length?'<button type="button" class="btn2 rcp">Copier la liste</button>':''}</div>${ro?'':'<div class="hint">Pour en ajouter un à la main : passe sur une réplique et clique sur +.</div><button type="button" class="lk rit">+ Repère à la position actuelle</button>'}`;
@@ -6222,6 +6261,81 @@ function docErr(b){const e=DX.err,k=TXMSG[e?.k]?e.k:'ecriture',M=TXMSG[k],B=[],t
  b.innerHTML=`<b>${M[0]}</b><p>${M[1]}</p><div>${B.map(([l,,p],i)=>`<button type="button" class="${p?'save':'btn2'}" data-i="${i}">${l}</button>`).join('')}</div>`;b.querySelectorAll('[data-i]').forEach(x=>x.onclick=B[+x.dataset.i][1])}
 docMake('r','p4',{ok:'Enregistrer le résumé',f:'resume-anonymise',aide:"Colle le résumé en Markdown, ou écris-le ici. Enregistré, il passe en lecture seule."});
 docMake('t','p5',{tr:1,ok:'Enregistrer le transcript',f:'transcript-anonymise',aide:"Colle le transcript de Transcrire, puis enregistre-le : il passe en lecture seule."});
+/* =========================================================
+   ONGLET TEXTES DE LA FICHE PERSONNE (4.5.0) : tous ses résumés ou tous ses transcripts, à la suite.
+   Liste des séances à gauche, recherche dans toutes, copie d'un coup. Lecture seule : « Ouvrir » mène à la saisie.
+   PT = {pid, L:[{e, c|err, U}], H: occurrences, …} ; les textes ne restent en mémoire que fiche ouverte. Les séances sont dessinées
+   à l'approche de l'écran : cinquante transcripts ne font pas cinquante mille lignes d'un coup.
+   ========================================================= */
+let PT=null,PTK='r',PTD=false;/* PTK : résumés (r) ou transcripts (t) ; PTD : récentes d'abord */
+const PTBL='.nl,li,summary,.nh1,.nh2,.nh3',ptEn=pid=>pEntries(pid).filter(e=>e.tx&&(e.tx.r||e.tx.t));
+(()=>{const root=$('pfTx'),q=s=>root.querySelector(s);let qT=null,auto=0,run=0,sig='';
+ root.innerHTML=`<div class="docst hide"></div><div class="tb tv"><input class="fin q" type="search" placeholder="Rechercher dans toutes ses séances…" title="Sans tenir compte des accents ni des majuscules" autocomplete="off"><span class="n" aria-live="polite"></span><button type="button" class="btn2 up" aria-label="Occurrence précédente">↑</button><button type="button" class="btn2 dn" aria-label="Occurrence suivante">↓</button>
+ <div class="ptseg"><button type="button" data-k="r"><span>Résumés</span><i></i></button><button type="button" data-k="t"><span>Transcripts</span><i></i></button></div><span style="flex:1"></span><button type="button" class="btn2 ano0" aria-pressed="false">Anonymiser</button><button type="button" class="save ptc"></button></div>
+ <div class="docn hide"><span>Noms et coordonnées masqués avec les termes de sa fiche. Pour les compléter, ouvre une séance, puis Anonymiser. Relis avant de partager.</span></div>
+ <select class="fin ptm" aria-label="Aller à une séance" data-noi18n></select>
+ <div class="trw"><nav class="ptl" aria-label="Séances"><div class="pth"><label><input type="checkbox" class="pta"> <span>À copier</span></label><button type="button" class="lk pto"></button></div><div class="pti"></div></nav><div class="tr ptv" tabindex="0"></div></div>`;
+ const vue=q('.ptv'),per=()=>pById(PT.pid),txt=(s,k=PTK)=>s.c?.[k]||'',has=(s,k=PTK)=>!!txt(s,k).trim(),ti=s=>{const t=(s.e.com||'').split('\n')[0].trim();return PT.ano?anoT(t,PT.ter):t},
+  dn=d=>d.split('-').reverse().join('/'),ty=s=>TR(TM[s.e.type]?.l||s.e.type),
+  /* texte prêt à lire et à chercher : u = morceaux, dans l'ordre de l'écran ; f = les mêmes, sans accents */
+  U=(s,k=PTK)=>{const z=k+(PT.ano?'a':'');if(s.U[z])return s.U[z];const t=PT.ano?anoT(txt(s,k),PT.ter):txt(s,k),o={t};
+   if(k=='t'){const T=trParse(t);o.html=trRows(T);o.u=T.map(x=>x.h!=null?x.h:x.x);o.h=o.u.reduce((a,x)=>a+Math.ceil((x.length+1)/95)*26+11,40)}
+   else{const d=document.createElement('div');o.html=d.innerHTML=notesHTML(t);o.u=[...d.querySelectorAll(PTBL)].map(x=>x.textContent);o.h=o.u.length*26+40}return s.U[z]=o},
+  F=o=>o.f||(o.f=o.u.map(pli)),secs=()=>vue.children;
+ const io=new IntersectionObserver(L=>{if(PT)L.forEach(x=>{if(x.isIntersecting)fill(+x.target.dataset.i)})},{root:vue,rootMargin:'700px 0px'});
+ /* dessine une séance ; au-dessus de l'écran, le texte affiché ne bouge pas */
+ function fill(i){const S=secs()[i],b=S?.querySelector('.ptb');if(!b||S.dataset.ok)return;S.dataset.ok=1;const s=PT.L[i],h=S.offsetHeight,up=S.offsetTop+h<=vue.scrollTop+2;b.style.minHeight='';
+  if(s.err){const M=TXMSG[s.err.k]||TXMSG.ecriture;b.innerHTML=`<div class="docn"><b>${M[0]}</b><span>${M[1]}</span></div>`}
+  else if(!has(s))b.innerHTML=`<p class="ptz">${PTK=='r'?'Pas de résumé pour cette séance.':'Pas de transcript pour cette séance.'}</p>`;
+  else{b.innerHTML=`<div data-noi18n>${U(s).html}</div>`;if(PTK=='t')repHeads(b,s.c.p,n=>PT.ano?anoT(n,PT.ter):n);if(PT.ano)b.querySelectorAll(PTK=='t'?'.u':PTBL).forEach(el=>{const R=[...el.textContent.matchAll(/\[[^\[\]\n]{1,60}\]/g)].map(m=>[m.index,m.index+m[0].length]);if(R.length)wrapR(el,R,()=>{const e=document.createElement('span');e.className='an';return e})});mark(i)}
+  if(up){auto=Date.now();vue.scrollTop+=S.offsetHeight-h}}
+ function draw(keep){const L=PT.L;io.disconnect();vue.innerHTML=L.map((s,i)=>`<section class="pts" data-i="${i}"><header><span class="ptd"><span data-noi18n>${dn(s.e.date)}</span> · <span>${esc(TM[s.e.type]?.l||s.e.type)}</span></span><b data-noi18n>${esc(ti(s))}</b><button type="button" class="btn2" data-o="${i}">Ouvrir</button></header><div class="ptb"></div></section>`).join('');
+  [...secs()].forEach((S,i)=>{const s=L[i];S.querySelector('.ptb').style.minHeight=(has(s)?(s.U[PTK]?.h||Math.ceil(txt(s).length/70)*26+40):70)+'px'});
+  vue.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const e=L[+b.dataset.o].e;openPdEdit(e.id);if(SF){SF.tab=PTK=='r'?'p4':'p5';sfRender()}});
+  if(L.length)go(Math.min(PT.cur,L.length-1),keep||0);[...secs()].forEach(S=>io.observe(S))}
+ /* va à la séance i ; d = décalage dans la séance */
+ function go(i,d=0){fill(i);auto=Date.now();vue.scrollTop=secs()[i].offsetTop+d;now(i);list()}
+ function now(i){PT.cur=i;PT.id=PT.L[i]?.e.id}
+ function list(){const L=PT.L,P=q('.pti'),y=P.scrollTop,rp=PTK=='t'&&L[PT.cur]?.c?.p||[];
+  P.innerHTML=L.map((s,i)=>`<div class="ptr${i==PT.cur?' on':''}${has(s)?'':' non'}"><input type="checkbox" data-c="${i}" aria-label="À copier" ${has(s)&&!PT.off.has(s.e.id)?'checked':''} ${has(s)?'':'disabled'}><button type="button" data-g="${i}"${i==PT.cur?' aria-current="true"':''}><b data-noi18n>${esc(ti(s)||ty(s))}</b><span><span data-noi18n>${dn(s.e.date)}</span> · <span>${s.err?'illisible':has(s)?esc(TM[s.e.type]?.l||s.e.type):PTK=='r'?'pas de résumé':'pas de transcript'}</span></span>${PT.N?.[PTK][i]?`<i>${PT.N[PTK][i]}</i>`:''}</button></div>${i==PT.cur&&rp.length?`<div class="ptp">${rp.map(([v,n])=>`<button type="button" data-v="${v}"><span class="rh" data-noi18n>${hms(v)}</span> <span data-noi18n>${esc(PT.ano?anoT(n,PT.ter):n)}</span></button>`).join('')}</div>`:''}`).join('');
+  P.scrollTop=y;const on=P.querySelector('.on');if(on&&(on.offsetTop<P.scrollTop||on.offsetTop+on.offsetHeight>P.scrollTop+P.clientHeight))P.scrollTop=on.offsetTop-40;
+  P.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>go(+b.dataset.g));P.querySelectorAll('[data-c]').forEach(b=>b.onchange=()=>{const id=L[+b.dataset.c].e.id;b.checked?PT.off.delete(id):PT.off.add(id);foot()});
+  P.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const S=secs()[PT.cur];fill(PT.cur);const H=[...S.querySelectorAll('.rep')].find(x=>x.dataset.r===b.dataset.v);if(H){auto=Date.now();vue.scrollTop=H.offsetTop-S.querySelector('header').offsetHeight-8}});
+  const M=q('.ptm');M.innerHTML=L.map((s,i)=>`<option value="${i}"${i==PT.cur?' selected':''}>${dn(s.e.date)} · ${esc(ti(s)||ty(s))}${PT.N?.[PTK][i]?` (${PT.N[PTK][i]})`:''}</option>`).join('');foot()}
+ const sel=()=>PT.L.filter(s=>has(s)&&!PT.off.has(s.e.id));
+ function foot(){const n=sel().length,m=PT.L.filter(s=>has(s)).length,a=q('.pta'),b=q('.ptc');a.checked=!!n&&n==m;a.indeterminate=n>0&&n<m;a.disabled=!m;b.disabled=!n;b.textContent=!n?'Rien à copier':PTK=='r'?(n>1?`Copier les ${n} résumés`:'Copier le résumé'):n>1?`Copier les ${n} transcripts`:'Copier le transcript';
+  q('.pto').textContent=PTD?'Récentes d\'abord':'Anciennes d\'abord';root.querySelectorAll('.ptseg button').forEach(x=>{const k=x.dataset.k,c=PT.N?PT.N[k].reduce((a,v)=>a+v,0):0;x.classList.toggle('on',k==PTK);x.setAttribute('aria-pressed',k==PTK);x.querySelector('i').textContent=c||''})}
+ /* recherche : dans tous les textes, sans attendre qu'ils soient dessinés */
+ const val=()=>pli(q('.q').value.trim()).t;
+ async function find(stay){const v=val(),t=++run,P=PT;if(v.length<2){P.N=null;P.H=[];P.v='';marks();list();cnt();return}
+  const N={r:[],t:[]},H=[];let t0=performance.now();for(const k of['r','t'])for(let i=0;i<P.L.length;i++){const s=P.L[i];let n=0;if(has(s,k))F(U(s,k)).forEach((f,u)=>{const R=pliFind(f,v);n+=R.length;if(k==PTK&&R.length)H.push({i,u,R})});N[k][i]=n;
+   if(performance.now()-t0>40){await new Promise(r=>setTimeout(r));if(t!==run||PT!==P)return;t0=performance.now()}}
+  P.N=N;P.v=v;P.H=H.flatMap(h=>h.R.map((r,j)=>({i:h.i,u:h.u,j})));P.G=H;let b=0;H.forEach(h=>{h.b=b;b+=h.R.length});marks();if(!stay||P.qi>=P.H.length)P.qi=0;list();if(P.H.length&&!stay)see(0);else cnt()}
+ function marks(){[...secs()].forEach((S,i)=>{if(!S.dataset.ok)return;const M=new Set();S.querySelectorAll('mark').forEach(m=>{M.add(m.parentNode);m.replaceWith(...m.childNodes)});M.forEach(p=>p.normalize());mark(i)})}
+ function mark(i){const G=PT.H?.length?PT.G.filter(h=>h.i==i):[];if(!G.length)return;const E=secs()[i].querySelectorAll(PTK=='t'?'.u':PTBL);G.forEach(h=>E[h.u]&&wrapR(E[h.u],h.R,j=>{const m=document.createElement('mark');m.dataset.m=h.b+j;return m}))}
+ function cnt(){q('.n').textContent=val().length>1?(PT.H?.length?`${PT.qi+1} sur ${PT.H.length}`:'Aucun résultat'):''}
+ function see(d){const H=PT.H;if(!H?.length){cnt();return}vue.querySelectorAll('mark.c').forEach(m=>m.classList.remove('c'));PT.qi=((PT.qi+d)%H.length+H.length)%H.length;const i=H[PT.qi].i;fill(i);const M=vue.querySelectorAll(`mark[data-m="${PT.qi}"]`);if(!M.length){cnt();return}M.forEach(m=>m.classList.add('c'));
+  for(let x=M[0].closest('details');x&&vue.contains(x);x=x.parentElement.closest('details'))x.open=true;
+  const r=M[0].getBoundingClientRect(),z=vue.getBoundingClientRect();auto=Date.now();if(r.top<z.top+54||r.bottom>z.bottom-20)vue.scrollTop+=(r.top-z.top-z.height/3)*(vue.offsetHeight/z.height||1);/* la fenêtre qui s'ouvre est encore à 98 % : sur un long texte, l'écart compterait */if(PT.cur!=i){now(i);list()}cnt()}
+ vue.addEventListener('scroll',()=>{if(!PT||Date.now()-auto<250)return;const y=vue.scrollTop+60,S=secs();let a=0;for(let i=0;i<S.length&&S[i].offsetTop<=y;i++)a=i;if(a!=PT.cur){now(a);list()}},{passive:true});
+ q('.q').oninput=()=>{clearTimeout(qT);qT=setTimeout(()=>{qT=null;if(PT?.L)find()},160)};q('.q').onkeydown=e=>{if(e.key!='Enter'||!PT?.L)return;e.preventDefault();if(val()!==PT.v){clearTimeout(qT);qT=null;find()}else see(e.shiftKey?-1:1)};q('.up').onclick=()=>see(-1);q('.dn').onclick=()=>see(1);
+ q('.ptm').onchange=e=>go(+e.target.value);q('.pta').onchange=e=>{PT.L.forEach(s=>e.target.checked?PT.off.delete(s.e.id):PT.off.add(s.e.id));list()};
+ q('.pto').onclick=()=>{PTD=!PTD;PT.L.reverse();PT.cur=PT.L.length-1-PT.cur;PT.N=null;draw();find(true)};
+ root.querySelectorAll('.ptseg button').forEach(b=>b.onclick=()=>{if(PTK==b.dataset.k)return;PTK=b.dataset.k;PT.H=[];PT.qi=0;draw();find(true)});
+ q('.ano0').onclick=()=>{PT.ano=!PT.ano;PT.ter=anTerms(per());ano();PT.H=[];draw(vue.scrollTop-secs()[PT.cur].offsetTop);find(true)};
+ function ano(){const b=q('.ano0');b.textContent=PT.ano?"Revoir l'original":'Anonymiser';b.setAttribute('aria-pressed',!!PT.ano);root.querySelectorAll(':scope>.docn').forEach(x=>x.classList.toggle('hide',!PT.ano))}
+ q('.ptc').onclick=()=>{const S=sel(),n=S.length;if(!n)return;sfCopy(S.map(s=>`# ${[dn(s.e.date),ty(s),ti(s)].filter(Boolean).join(' · ')}\n\n${(PT.ano?U(s).t:txt(s)).trim()}`).join('\n\n\n'),PTK=='r'?(n>1?`${n} résumés copiés`:'Résumé copié'):n>1?`${n} transcripts copiés`:'Transcript copié')};
+ /* ouvre ou rafraîchit l'onglet ; la place dans le texte est gardée */
+ ptOpen=async()=>{const pid=PFID;if(!PT||PT.pid!==pid){ptClose();PT={pid,L:null,H:[],off:new Set(),cur:0,qi:0,ano:false}}const P=PT,st=txState(),b=q('.docst'),bad=st!='ok'&&st!='demo',d=P.L&&secs()[P.cur]?vue.scrollTop-secs()[P.cur].offsetTop:0,tk=P.tk=(P.tk||0)+1;
+  const E1=ptEn(pid);if(PTD)E1.reverse();root.classList.toggle('off',bad||!P.L);b.classList.toggle('hide',!bad&&!!P.L);
+  if(bad){const M=TXMSG[st],B=st=='navigateur'?'':`<div><button type="button" class="save">${st=='acces'&&!PERMSTUCK?'Reconnecter le dossier':'Choisir le dossier'}</button></div>`;b.innerHTML=`<b>${M[0]}</b><p>${M[1]}</p>${B}`;if(B)b.querySelector('.save').onclick=async()=>{const u=st=='acces'&&!PERMSTUCK;closeFiche();await connectDir(u);if(DB&&pById(pid))openFiche(pid,'txt')};return}
+  if(!P.L)b.innerHTML='<div class="hint">Lecture des fichiers…</div>';
+  const L=[];for(const e of E1){try{L.push({e,c:(await txLoad(e.tx)).c,U:{}})}catch(x){L.push({e,err:x,U:{}})}if(PT!==P||P.tk!==tk)return}
+  /* rien n'a changé : ne rien redessiner */
+  const g=JSON.stringify(L.map(s=>[s.e.id,s.e.com,s.e.date,s.e.type,s.err?.k,s.c?.rm,s.c?.tm,s.c?.p,s.c?.r.length,s.c?.t.length]))+JSON.stringify(P.ano?anTerms(per()):0);if(P.L&&g===sig&&vue.children.length)return;sig=g;
+  const nw=!P.L,o=P.id!=null?L.findIndex(s=>s.e.id===P.id):-1;P.L=L;if(P.ano)P.ter=anTerms(per());P.cur=o>=0?o:0;if(nw&&!L.some(s=>has(s)))PTK=PTK=='r'?'t':'r';root.classList.remove('off');b.classList.add('hide');P.H=[];ano();draw(o>=0?d:0);find(true)};
+ ptClose=()=>{run++;clearTimeout(qT);qT=null;PT=null;sig='';io.disconnect();vue.innerHTML=q('.pti').innerHTML=q('.ptm').innerHTML=q('.docst').innerHTML='';q('.q').value='';q('.n').textContent=''}})();
+var ptOpen,ptClose;
 /* =========================================================
    FICHE COACH (1.6.0) : identité, rang, niveaux, boussole, statistiques
    ========================================================= */

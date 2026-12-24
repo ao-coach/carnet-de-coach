@@ -78,7 +78,7 @@ async function disableEncryption(){
   try{if(!await txClearAll()){toast("Chiffrement gardé : les textes de séance n'ont pas pu être déchiffrés. Reconnecte ton dossier et recommence.");return}
    await setDEK(null);ENV=null;delete DB.prefs.textes_reprise;touch();clearTimeout(saveT);await persist()}finally{TXPLAIN=false}
   renderSettings();updLockBtn();toast('Chiffrement désactivé')}
-async function lock(){if(!DEKK||!DB)return;await docFlush();if(!DEKK||!DB)return;closeM(true);/* le brouillon rejoint le carnet, puis la fenêtre est vidée */clearTimeout(saveT);await persist();closeWizard();DB=null;await setDEK(null);ENV=null;$('main').style.visibility='hidden';boot()}
+async function lock(){if(!DEKK||!DB)return;await docFlush();if(!DEKK||!DB)return;closeM(true);/* le brouillon rejoint le carnet, puis la fenêtre est vidée */if(PFID!=null)closeFiche();/* 4.5.0 : la fiche aussi, avec ses textes */clearTimeout(saveT);await persist();closeWizard();DB=null;await setDEK(null);ENV=null;$('main').style.visibility='hidden';boot()}
 function updLockBtn(){$('lockBtn').classList.toggle('hide',!DEKK)}
 $('lockBtn').onclick=lock;
 let lastAct=Date.now();['mousemove','keydown','click','scroll','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{lastAct=Date.now()},{passive:true}));
