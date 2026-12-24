@@ -309,7 +309,7 @@ function xpOverAsk(e){if(!MOD('competences')||xpLeft(e)>=0)return;const B=xpBudg
 /* 3.2.3 : quitter une fiche modifiée sans l'enregistrer demande confirmation (✕, Échap, fermeture de la page) */
 function fsSnap(){if(!PDE)return '';const d=PDE.d,st=PDE.st;return JSON.stringify([d,xpClean(st,d.type,d.dur,true),(st.fcom||'').trim(),cleanPd(st),PDE.ret.map(x=>(x.t||'').trim()),PDE.su.map(x=>x.t),PDE.sudel])}
 const fsDirty=()=>!!PDE&&$('pdeM').classList.contains('show')&&fsSnap()!==PDE.snap;
-const fsClose=()=>{pkClose();$('pdeM').classList.remove('show');PDE=null};
+const fsClose=()=>{const n=PDE?.nfo;pkClose();$('pdeM').classList.remove('show');PDE=null;nfBack(n)};
 $('pdeX').onclick=()=>{if(!fsDirty()){fsClose();return}
  askBox({t:'Quitter sans enregistrer ?',h:'Tu as modifié cette fiche. Si tu quittes maintenant, tes modifications seront perdues.',ok:'Quitter sans enregistrer',no:'Revenir à la fiche'},fsClose)};
 addEventListener('beforeunload',ev=>{if(fsDirty()){ev.preventDefault();ev.returnValue=''}});
@@ -336,7 +336,10 @@ $('pdeS').onclick=()=>{if(!PDE)return;const e=PDE.e,d=PDE.d,c=cleanPd(PDE.st),ne
  if(d.type=='supervision'&&MOD('activite')){flag('gratuit',d.gratuit);put('cout',d.cout===''?null:+d.cout)}
  if(c.pa)e.pa=c.pa;else delete e.pa;if(c.rem)e.rem=c.rem;else delete e.rem;if(d.notes.trim())e.notes=d.notes.trim();else delete e.notes;
  if(MOD('competences')||MOD('activite')){const x=xpClean(PDE.st,d.type,d.dur,true);if(x)e.xp=x;else delete e.xp}if(MOD('activite')){const t=(PDE.st.fcom||'').trim();if(t)e.fcom=t;else delete e.fcom}if(PDE.ret.length)e.retours=PDE.ret.map(x=>({...x,t:(x.t||'').trim()}));
- e.maj=new Date().toISOString();touch();pkClose();$('pdeM').classList.remove('show');PDE=null;renderAll();if($('xpqM').classList.contains('show'))renderXpQ();if(PFID!=null&&$('pfM').classList.contains('show'))renderFiche();toast('Saisie mise à jour')};
+ e.maj=new Date().toISOString();touch();const nfo=PDE.nfo;pkClose();$('pdeM').classList.remove('show');PDE=null;
+ renderAll();if($('xpqM').classList.contains('show'))renderXpQ();
+ /* 4.3.1 : la fiche personne dessous est remise à jour à la même position, sans perdre une action en cours de frappe */
+ if(PFID!=null&&$('pfM').classList.contains('show')){const m=$('pfM').querySelector('.modal'),y=m.scrollTop,a=$('pfANew').value,ad=$('pfADate').value;renderFiche();if(a){$('pfANew').value=a;$('pfADate').value=ad}m.scrollTop=y;nfBack(nfo)}toast('Saisie mise à jour')};
 
 /* ---------- historique d'une compétence ---------- */
 let CMP=null;

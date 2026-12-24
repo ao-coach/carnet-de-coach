@@ -341,6 +341,7 @@ let NFF='';
 const NFK=()=>'cdc-nf:'+(DB?.id||'');
 function nfFold(){try{return new Set(JSON.parse(localStorage.getItem(NFK())||'[]').map(String))}catch(e){return new Set()}}
 function nfSave(S){try{localStorage.setItem(NFK(),JSON.stringify([...S]))}catch(e){}}
+const nfBack=id=>{if(id!=null&&$('pfM').classList.contains('show'))$('pfNF').querySelector(`[data-nfo="${CSS.escape(String(id))}"]`)?.focus({preventScroll:true})};
 const hasTxt=v=>!!(v&&String(v).trim());
 function renderNF(p,all){const NF=[...all].reverse().filter(e=>hasTxt(e.com)||hasTxt(e.notes)),n=NF.length;
  $('pfNN').textContent=n||'';$('pfNT').title=n?(n>1?`${n} saisies avec au moins une note`:'1 saisie avec au moins une note'):'Aucune saisie avec une note';
@@ -352,10 +353,12 @@ function renderNF(p,all){const NF=[...all].reverse().filter(e=>hasTxt(e.com)||ha
   +`<button type="button" class="lnk nfall" id="pfNFall">${anyOpen?'Tout replier':'Tout déplier'}</button>`;
  const K=(l,x)=>hasTxt(x)?`<div class="t"><span class="k">${l}</span>${esc(x)}</div>`:'';
  $('pfNF').innerHTML=`<div class="nfflt">${flt}</div><div class="nfr">${V.map(e=>{const f=F.has(String(e.id));
-  return `<div class="nfi ${f?'fold':''}" style="--c:${TM[e.type]?.c||'#9A9DA1'}"><button type="button" class="nfd" data-nfd="${esc(e.id)}" title="${f?'Déplier cette note':'Replier cette note'}" aria-expanded="${!f}"></button><div class="h">${dLong(e.date)} · <span class="ty">${esc(TM[e.type]?.l||'')}</span>${f?' <span class="nfz">· repliée</span>':''}</div>${K("Ce qu'on a vu",e.com)}${hasTxt(e.notes)?`<div class="t"><span class="k">Notes</span>${notesHTML(e.notes)}</div>`:''}</div>`}).join('')}</div>`;
+  return `<div class="nfi ${f?'fold':''}" style="--c:${TM[e.type]?.c||'#9A9DA1'}"><button type="button" class="nfd" data-nfd="${esc(e.id)}" title="${f?'Déplier cette note':'Replier cette note'}" aria-expanded="${!f}"></button><div class="h"><button type="button" class="nfo" data-nfo="${esc(e.id)}" title="Ouvrir la saisie">${dLong(e.date)} · <span class="ty">${esc(TM[e.type]?.l||'')}</span></button>${f?' <span class="nfz">· repliée</span>':''}</div>${K("Ce qu'on a vu",e.com)}${hasTxt(e.notes)?`<div class="t"><span class="k">Notes</span>${notesHTML(e.notes)}</div>`:''}</div>`}).join('')}</div>`;
  const rf=()=>renderNF(p,all);
  $('pfNF').querySelectorAll('[data-nff]').forEach(b=>b.onclick=()=>{NFF=b.dataset.nff;rf()});
  $('pfNF').querySelectorAll('[data-nfd]').forEach(b=>b.onclick=()=>{const S=nfFold(),k=b.dataset.nfd;S.has(k)?S.delete(k):S.add(k);nfSave(S);rf();$('pfNF').querySelector(`[data-nfd="${CSS.escape(k)}"]`)?.focus()});
+ /* 4.3.1 : le titre ouvre la fiche de la saisie, par-dessus ; à la fermeture, retour à ce titre (nfBack) */
+ $('pfNF').querySelectorAll('[data-nfo]').forEach(b=>b.onclick=()=>{openPdEdit(b.dataset.nfo,'notes');if(PDE){PDE.nfo=b.dataset.nfo;$('pdeX').focus({preventScroll:true})}});
  $('pfNFall').onclick=()=>{const S=nfFold();V.forEach(e=>anyOpen?S.add(String(e.id)):S.delete(String(e.id)));nfSave(S);rf()}}
 /* choix d'un cercle : cercles existants (les plus fournis d'abord), ou création */
 function crOpen(anchor,p,done){pkClose();const el=document.createElement('div');el.className='ppk';
