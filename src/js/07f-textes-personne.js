@@ -9,7 +9,7 @@ const PTBL='.nl,li,summary,.nh1,.nh2,.nh3',ptEn=pid=>pEntries(pid).filter(e=>e.t
 (()=>{const root=$('pfTx'),q=s=>root.querySelector(s);let qT=null,auto=0,run=0,sig='';
  root.innerHTML=`<div class="docst hide"></div><div class="tb tv"><input class="fin q" type="search" placeholder="Rechercher dans toutes ses séances…" title="Sans tenir compte des accents ni des majuscules" autocomplete="off"><span class="n" aria-live="polite"></span><button type="button" class="btn2 up" aria-label="Occurrence précédente">↑</button><button type="button" class="btn2 dn" aria-label="Occurrence suivante">↓</button>
  <div class="ptseg"><button type="button" data-k="r"><span>Résumés</span><i></i></button><button type="button" data-k="t"><span>Transcripts</span><i></i></button></div><span style="flex:1"></span><button type="button" class="btn2 ano0" aria-pressed="false">Anonymiser</button><button type="button" class="save ptc"></button></div>
- <div class="docn hide"><span>Noms et coordonnées masqués avec les termes de sa fiche. Pour les compléter, ouvre une séance, puis Anonymiser. Relis avant de partager.</span></div>
+ <div class="docn hide"><span>Noms et coordonnées masqués avec les termes de sa fiche. Relis avant de partager.</span> <button type="button" class="lk ptt">Compléter les termes</button></div>
  <select class="fin ptm" aria-label="Aller à une séance" data-noi18n></select>
  <div class="trw"><nav class="ptl" aria-label="Séances"><div class="pth"><label><input type="checkbox" class="pta"> <span>À copier</span></label><button type="button" class="lk pto"></button></div><div class="pti"></div></nav><div class="tr ptv" tabindex="0"></div></div>`;
  const vue=q('.ptv'),per=()=>pById(PT.pid),txt=(s,k=PTK)=>s.c?.[k]||'',has=(s,k=PTK)=>!!txt(s,k).trim(),ti=s=>{const t=(s.e.com||'').split('\n')[0].trim();return PT.ano?anoT(t,PT.ter):t},
@@ -61,6 +61,7 @@ const PTBL='.nl,li,summary,.nh1,.nh2,.nh3',ptEn=pid=>pEntries(pid).filter(e=>e.t
  root.querySelectorAll('.ptseg button').forEach(b=>b.onclick=()=>{if(PTK==b.dataset.k)return;PTK=b.dataset.k;PT.H=[];PT.qi=0;draw();find(true)});
  q('.ano0').onclick=()=>{PT.ano=!PT.ano;PT.ter=anTerms(per());ano();PT.H=[];draw(vue.scrollTop-secs()[PT.cur].offsetTop);find(true)};
  function ano(){const b=q('.ano0');b.textContent=PT.ano?"Revoir l'original":'Anonymiser';b.setAttribute('aria-pressed',!!PT.ano);root.querySelectorAll(':scope>.docn').forEach(x=>x.classList.toggle('hide',!PT.ano))}
+ q('.ptt').onclick=()=>pfTab('ter');
  q('.ptc').onclick=()=>{const S=sel(),n=S.length;if(!n)return;sfCopy(S.map(s=>`# ${[dn(s.e.date),ty(s),ti(s)].filter(Boolean).join(' · ')}\n\n${(PT.ano?U(s).t:txt(s)).trim()}`).join('\n\n\n'),PTK=='r'?(n>1?`${n} résumés copiés`:'Résumé copié'):n>1?`${n} transcripts copiés`:'Transcript copié')};
  /* ouvre ou rafraîchit l'onglet ; la place dans le texte est gardée */
  ptOpen=async()=>{const pid=PFID;if(!PT||PT.pid!==pid){ptClose();PT={pid,L:null,H:[],off:new Set(),cur:0,qi:0,ano:false}}const P=PT,st=txState(),b=q('.docst'),bad=st!='ok'&&st!='demo',d=P.L&&secs()[P.cur]?vue.scrollTop-secs()[P.cur].offsetTop:0,tk=P.tk=(P.tk||0)+1;

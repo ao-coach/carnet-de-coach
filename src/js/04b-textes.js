@@ -90,7 +90,7 @@ const txPerN=pid=>E().filter(e=>samePid(e.pid,pid)&&e.tx&&(e.tx.r||e.tx.t)).leng
 function txMigrate(d){d.supprimes.x=isObj(d.supprimes.x)?d.supprimes.x:{};if(!d.demo)delete d.demo_textes;
  const fix=o=>{if(o.tx==null)return;const t=o.tx;if(!isObj(t)||!TXN.test(t.id+'.json')){delete o.tx;return}if(t.a&&!(Array.isArray(t.a)&&(t.a=t.a.filter(i=>TXN.test(i+'.json'))).length))delete t.a};
  d.entrees.forEach(fix);d.brouillons.forEach(b=>fix(b.d));
- d.personnes.forEach(p=>{if('anon' in p)p.anon=Array.isArray(p.anon)?p.anon.filter(x=>isObj(x)&&typeof x.t=='string').map(x=>({t:x.t,m:String(x.m??'')})):undefined;if(p.anon===undefined)delete p.anon})}
+ d.personnes.forEach(anMigrate)}   /* 4.6.0 : termes à anonymiser, par entités (07f-termes.js) */
 /* fusion : la référence suit la saisie quel que soit le côté le plus récent ; deux fichiers différents sont gardés tous les deux */
 function txJoin(a,b){if(!isObj(a)||!a.id)return isObj(b)&&b.id?J1(b):undefined;if(!isObj(b)||!b.id)return J1(a);
  const o=[...new Set([...txIds(a),...txIds(b)])].filter(i=>i!==a.id),t={id:a.id,r:!!(a.r||b.r),t:!!(a.t||b.t)};if(o.length)t.a=o;return t}

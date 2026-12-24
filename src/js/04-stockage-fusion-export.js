@@ -110,6 +110,7 @@ function mergeDB(A,B,base,prefA){
    R.globales=mergeList(Array.isArray(R.globales)?R.globales:[],(O.globales||[]).map(mp),'g',()=>true);
    R.brouillons=mergeList(Array.isArray(R.brouillons)?R.brouillons:[],(O.brouillons||[]).map(mp).map(y=>brRemap(y,remap)),'b',()=>true);Object.keys(sup.p).forEach(id=>suPerDel(R,id,''))}
   txMergeFix(R,sup.x);   /* 4.5.0 : textes de séance */
+  anMergeFix(R,N,O,remap);   /* 4.6.0 : termes à anonymiser, réunis terme par terme */
   annMerge(R,O,remap,sup,mergeList);   /* 4.3.0 : orientations */
   SECTIONS.forEach(k=>{if(A[k]===undefined&&B[k]===undefined)return;R[k]=base?m3(base[k],A[k],B[k]):prefA?m3(null,A[k],B[k]):m3(null,N[k],O[k])});
   /* 3.0.0 : transferts d'XP réunis par identifiant (fusion de la section pd), sans faire réapparaître un transfert annulé */

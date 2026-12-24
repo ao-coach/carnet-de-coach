@@ -1510,6 +1510,20 @@ button.crp{cursor:pointer;font-family:inherit}
  .sfduo,.gros,.deb{grid-template-columns:minmax(0,1fr)}.sftheme{flex-wrap:wrap;gap:8px 18px}.sf textarea.sfbig{flex-basis:100%;font-size:21px}.sec{padding:0 10px 10px}.sh{top:-12px}.sh span{display:none}
  .gros{height:auto}.gros .bloc{height:560px}.nu .gros .bloc{height:calc(100vh - 290px);min-height:320px}.eng .seg{flex-wrap:wrap}.bt{flex-wrap:wrap}.bt .r{white-space:normal;margin-left:0;flex:0 1 auto;flex-wrap:wrap}.outils{white-space:normal}}
 @media(max-width:560px){.sfft{flex-wrap:nowrap}.sfft .sfd{flex:1 1 60px;font-size:11.5px;line-height:1.25}.sfft>span[style]{display:none}.sfft .save{padding:10px 16px}.sfft .btn2{padding:9px 10px}.deb .xprs{grid-template-columns:1fr}}
+/* 4.6.0 : termes d'anonymisation. .ant = le composant ; .full = onglet Termes de la fiche, sinon panneau Anonymiser */
+.ant .hide{display:none!important}.anh0{display:none}.anr{display:grid;grid-template-columns:14px minmax(0,1fr) 28px 32px 38px 24px;gap:4px 5px;align-items:center;padding:7px 0;border-bottom:1px solid var(--soft)}
+.anr .fin{padding:5px 8px;font-size:13px;min-width:0}.anf{grid-column:1/6;grid-row:1}.anx{grid-column:6;grid-row:1}.anz{grid-row:2;color:#5d6368}.anm,.ang,.ans,.ann{grid-row:2}.anr .anm{font-weight:700}.anw{grid-column:1/-1;font-size:12.5px;color:#8A4B00}.anw:empty{display:none}
+.ang{width:28px;height:28px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:0 4px;color:transparent;cursor:pointer;font:inherit;font-size:13px}.ang option,.ang optgroup{color:var(--jet)}
+.ans{border:1px solid var(--line);background:#fff;border-radius:8px;height:28px;padding:0;font:700 12px Nunito,sans-serif;color:#5d6368;cursor:pointer}.ans[aria-pressed=true]{background:var(--jet);border-color:var(--jet);color:#fff}
+.ann{font-size:12.5px;color:#4A5960;text-align:right;font-variant-numeric:tabular-nums}.anx{border:0;background:none;color:#5d6368;cursor:pointer;height:28px;padding:0}.anx:hover{color:var(--jet)}
+.ant .lk,.tel .lk,.docn .lk{border:0;background:none;color:#2F6785;font:700 12.5px Nunito,sans-serif;padding:3px 0;cursor:pointer}.ant .lk:hover,.docn .lk:hover{text-decoration:underline}.ant .plus{margin-top:7px}.ant .anw .lk{margin-left:6px}
+.anv{margin:16px 0 6px}.anq{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:3px 0}.anq .sus{margin:0;max-width:100%;overflow-wrap:anywhere;text-align:left}.anq .anc{width:auto;max-width:150px;padding:3px 6px;font-size:12.5px;margin-left:auto}.anq small{flex-basis:100%;font-size:12px;color:#8A4B00;margin-top:-2px}
+.ign{margin-top:12px;font-size:13px}.ign summary{cursor:pointer;font-weight:700;color:#4A5960;padding:3px 0}.ign>div{padding-top:5px}.igb{border:1px solid var(--line);background:#fff;border-radius:12px;padding:2px 9px;margin:0 4px 5px 0;font:600 12.5px Nunito,sans-serif;color:#4A5960;cursor:pointer}
+.ant.full{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;margin-top:10px}.full .anh0,.full .anr{display:grid;grid-template-columns:minmax(0,1.35fr) 16px minmax(0,1fr) 28px 34px 42px 24px;gap:4px 7px}.full .anh0{font-size:12px;font-weight:700;color:#5d6368;padding-bottom:4px;border-bottom:1px solid var(--line)}.full .anh0 span:nth-child(5){text-align:center}.full .anh0 span:nth-child(6){text-align:right}
+.full .anr>*{grid-row:1;grid-column:auto}.full .anr>.anw{grid-row:2;grid-column:1/-1}.full .anr .fin{font-size:14px;padding:6px 10px}.full .anv{margin-top:0}
+.teh{line-height:1.5}.tef{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.tef .btn2{margin:0}.tel{margin-top:12px;max-width:640px}.tel textarea{resize:vertical}.teb{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}.teb .btn2{margin:0}.teb .save{width:auto;margin:0;padding:8px 18px;font-size:14px}
+@media(max-width:900px){.ant.full{grid-template-columns:minmax(0,1fr);gap:18px}}
+@media(max-width:620px){.full .anh0{display:none}.full .anr{grid-template-columns:14px minmax(0,1fr) 34px 38px 38px 34px}.full .anr>.anf{grid-column:1/6;grid-row:1}.full .anr>.anx{grid-column:6;grid-row:1}.full .anr>:is(.anz,.anm,.ang,.ans,.ann){grid-row:2}.full .anr>.anw{grid-row:3}.full .ang,.full .ans,.full .anx{height:34px}.full .ang{width:34px}.anq .sus{padding:5px 11px}.anq .anc{padding:6px}}
 /* 4.5.0 : onglets Résumé et Transcript */
 .docp.on{display:flex;flex-direction:column;gap:10px}.docp.off>.tb,.docp.off>.trw{display:none}
 .docst{margin:auto;max-width:560px;text-align:center;padding:24px}.docst b{font:600 20px/1.35 'Noto Serif',Georgia,serif;font-weight:600}.docst p{margin:8px 0 16px;line-height:1.55;color:#4A5960}.docst>div{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.docst .save{width:auto;margin:0;padding:9px 18px;font-size:14px}
@@ -1848,7 +1862,7 @@ textarea.tr{resize:none;width:100%;font:inherit;font-size:15px;line-height:1.6}
     <!-- 3.3.0 : frise des contacts sous l'en-tête, sans les débriefs -->
     <div class="pftl"><div class="pftlh">Échanges <span id="pfTLn"></span></div><div id="pfTL"></div><div class="pftll" id="pfTLL"></div></div>
   </div>
-  <div class="pctabs pftabs" id="pfTabs"><button type="button" data-pt="sit">Situation</button><button type="button" data-pt="con">Contact</button><button type="button" data-pt="notes" id="pfNT">Notes <small id="pfNN"></small></button><button type="button" data-pt="txt" id="pfXT">Textes <small id="pfXN"></small></button><button type="button" data-pt="kon" id="pfKT">Contrat</button><button type="button" data-pt="pro" id="pfPT" class="m-act">Pro</button></div>
+  <div class="pctabs pftabs" id="pfTabs"><button type="button" data-pt="sit">Situation</button><button type="button" data-pt="con">Contact</button><button type="button" data-pt="notes" id="pfNT">Notes <small id="pfNN"></small></button><button type="button" data-pt="txt" id="pfXT">Textes <small id="pfXN"></small></button><button type="button" data-pt="ter" id="pfAT">Termes</button><button type="button" data-pt="kon" id="pfKT">Contrat</button><button type="button" data-pt="pro" id="pfPT" class="m-act">Pro</button></div>
   <!-- 3.3.0 : onglet Situation (ex-Échanges) : indicateurs, XP investis, plan d'action -->
   <div class="pftab" data-pt="sit">
    <div class="pfcols pfsit">
@@ -1900,6 +1914,8 @@ textarea.tr{resize:none;width:100%;font:inherit;font-size:15px;line-height:1.6}
   </div></div>
   <!-- 3.3.0 : onglet Contrat -->
   <div class="pftab docp" data-pt="txt" id="pfTx"></div>
+  <!-- 4.6.0 : onglet Termes (anonymisation) -->
+  <div class="pftab" data-pt="ter" id="pfTe"></div>
 
   <div class="pftab" data-pt="kon"><div class="pfR">
    <div id="pfKS"><div class="pflab2">Contrat en cours</div><div id="pfK"></div></div>
@@ -2022,6 +2038,71 @@ const I18N_EN={"Les accords dits en début de séance, les engagements de la per
 Object.assign(I18N_EN,{"Annuaire":"Directory","Thématique":"Theme","Métier":"Profession","Dans mon annuaire des professionnels":"In my directory of professionals","Coche cette case pour les professionnels vers qui tu peux orienter quelqu'un, ou qui t'envoient des personnes.":"Tick this box for professionals you can refer someone to, or who send people to you.","Ce qu'il ou elle fait":"What they do","En une phrase : ce que cette personne propose, et à qui":"In one sentence: what this person offers, and to whom","Métiers":"Professions","Approches":"Approaches","Thématiques":"Themes","Pourquoi l'orienter":"Why refer to them","Ce que tu apprécies, ce qu'il faut savoir avant d'orienter quelqu'un":"What you value, what to know before referring someone","Orientations":"Referrals","Orientation":"Referral","→ J'ai orienté quelqu'un":"→ I referred someone","← On m'a envoyé quelqu'un":"← Someone was sent to me","Sans fiche : initiales, ou rien":"No record: initials, or nothing","Pour quel sujet ?":"For what topic?","Pourquoi, ce qui a été convenu…":"Why, what was agreed…","Les personnes que tu orientes vers les professionnels de ton annuaire, et celles qu'ils t'envoient.":"The people you refer to the professionals in your directory, and those they send you.","orientations envoyées ·":"referrals sent ·","orientations envoyées":"referrals sent","reçues":"received","reçue":"received","envoyées":"sent","envoyée":"sent","Orientation reçue":"Referral received","Orientation envoyée":"Referral sent","Sans thématique":"No theme","Sans métier":"No profession","Pas encore de professionnels dans ton annuaire.":"No professionals in your directory yet.","métier":"profession","approche":"approach","thématique":"theme","Approche de l'accompagnement":"Approach to coaching","Complémentarité avec moi":"Complementarity with me","Affinité personnelle":"Personal affinity","Chercher ou créer un métier…":"Search or create a profession…","Chercher ou créer une approche…":"Search or create an approach…","Chercher ou créer une thématique…":"Search or create a theme…","Tape un métier : psychologue, hypnothérapeute, coach…":"Type a profession: psychologist, hypnotherapist, coach…","Tape une approche : TCC, orienté solution, systémique…":"Type an approach: CBT, solution-focused, systemic…","Tape une thématique : confiance en soi, burn-out…":"Type a theme: self-confidence, burnout…","+ métier":"+ profession","+ approche":"+ approach","+ thématique":"+ theme","problématique":"issue","{0} pro":"{0} pro","{0} pros":"{0} pros","→ J'ai orienté quelqu'un vers {e0}":"→ I referred someone to {e0}","← {e0} m'a envoyé quelqu'un":"← {e0} sent someone to me","· recommandé·e par cette personne":"· referred by this person","recommandé·e par cette personne":"referred by this person","anonyme":"anonymous","Orienté·e vers {e0}":"Referred to {e0}","Envoyé·e par {e0}":"Sent by {e0}","Orienté·e vers":"Referred to","Envoyé·e par":"Sent by","Vers qui orienter ?":"Who to refer to?","+ Noter une orientation":"+ Record a referral","J'ai orienté quelqu'un":"I referred someone","On m'a envoyé quelqu'un":"Someone was sent to me","Vers quel professionnel":"To which professional","Quel professionnel":"Which professional","Professionnel":"Professional","Rechercher un professionnel…":"Search for a professional…","Choisis le professionnel":"Choose the professional","{e0} rejoint ton annuaire":"{e0} joins your directory","Orientation supprimée":"Referral deleted","Ton annuaire est vide. Pour y ajouter quelqu'un, ouvre sa fiche, onglet":"Your directory is empty. To add someone, open their record, tab",", et coche « Dans mon annuaire des professionnels ».":", and tick “In my directory of professionals”.","Vers qui orienter":"Who to refer","? Ses problématiques sont cochées.":"to? Their issues are ticked.","Effacer":"Clear","Tout décocher":"Untick all","Orientations envoyées / reçues":"Referrals sent / received","Voir tout l'annuaire":"See the whole directory","Aucun professionnel pour ces critères.":"No professional for these criteria.","→ Orienter":"→ Refer","{0} professionnel":"{0} professional","{0} professionnels":"{0} professionals","thématiques":"themes","métiers":"professions","Ce que montre ton annuaire":"What your directory shows","Qui, par thématique":"Who, by theme","Quoi, par métier":"What, by profession","Les métiers présents sur chaque thématique : vers qui orienter, selon la demande.":"The professions present on each theme: who to refer to, depending on the request.","Les thématiques couvertes par chaque métier de ton annuaire.":"The themes covered by each profession in your directory.","Aucune thématique pour l'instant : renseigne-les dans l'onglet Pro des fiches.":"No theme yet: fill them in on the Pro tab of the records.","Aucun métier pour l'instant : renseigne-les dans l'onglet Pro des fiches.":"No profession yet: fill them in on the Pro tab of the records.","Trous de l'annuaire":"Gaps in the directory","Des problématiques de tes clients et contacts que personne de ton annuaire ne couvre.":"Issues of your clients and contacts that nobody in your directory covers.","Aucun trou : chaque problématique notée a au moins un professionnel.":"No gap: every issue noted has at least one professional.","Orientations {0}":"Referrals {0}","Pro":"Pro","Qui":"Who","(facultatif)":"(optional)","Commentaire":"Comment","Orienter quelqu'un vers un professionnel":"Refer someone to a professional","Ton annuaire : vers qui orienter quand une demande n'est pas pour toi, et qui t'envoie des personnes.":"Your directory: who to refer to when a request is not for you, and who sends people to you.","Ajoute un professionnel depuis sa fiche, onglet Pro. Puis Relations › Personnes › Annuaire : « → Orienter ».":"Add a professional from their record, Pro tab. Then Relationships › People › Directory: “→ Refer”.","À quoi sert l'annuaire des professionnels ?":"What is the directory of professionals for?","Avec le module « Créer mon activité » : quand une demande n'est pas pour toi (thérapie, autre approche), retrouver vers qui orienter. Dans la fiche d'un professionnel, onglet Pro : coche « Dans mon annuaire », puis ses métiers, approches et thématiques (les mêmes mots que les problématiques de tes clients), et tes affinités de 1 à 5. Relations › Personnes › Annuaire les filtre ; depuis la fiche d'un client, « Vers qui orienter ? » coche ses problématiques. Chaque orientation se note, datée : envoyée ou reçue, avec la personne (sa fiche, des initiales, ou rien). Une personne « recommandée par » un professionnel compte comme reçue. Le Réseau a deux vues de plus, Thématique et Métier, avec les trous de ton annuaire.":"With the “Build my practice” module: when a request is not for you (therapy, another approach), find who to refer to. In a professional's record, Pro tab: tick “In my directory”, then their professions, approaches and themes (the same words as your clients' issues), and your affinities from 1 to 5. Relationships › People › Directory filters them; from a client's record, “Who to refer to?” ticks their issues. Each referral is recorded, dated: sent or received, with the person (their record, initials, or nothing). A person “referred by” a professional counts as received. The Network has two more views, Theme and Profession, with the gaps in your directory.","Un annuaire des professionnels":"A directory of professionals","Dans la fiche d'une personne, l'onglet Pro : ses métiers, ses approches, ses thématiques et tes affinités. Relations › Personnes › Annuaire retrouve vers qui orienter, par thématique, approche ou métier ; depuis la fiche d'un client, « Vers qui orienter ? » coche ses problématiques.":"In a person's record, the Pro tab: their professions, approaches, themes and your affinities. Relationships › People › Directory finds who to refer to, by theme, approach or profession; from a client's record, “Who to refer to?” ticks their issues.","Des orientations comptées":"Referrals that count","Note chaque personne que tu orientes vers un professionnel, et celles qu'il t'envoie : datées, comptées dans les deux sens, visibles dans la frise des fiches et dans l'indicateur « Orientations ».":"Record each person you refer to a professional, and those they send you: dated, counted both ways, visible in the records' timeline and in the “Referrals” indicator.","Le Réseau par thématique et par métier":"The Network by theme and by profession","Deux vues de plus dans le Réseau, avec les métiers présents sur chaque thématique et les trous de ton annuaire : les problématiques de tes clients que personne ne couvre.":"Two more views in the Network, with the professions present on each theme and the gaps in your directory: your clients' issues that nobody covers."});
 /* 4.4.0 : traductions de la saisie en onglets (complément de I18N_EN, lu aussi par tools/audit_i18n.py) */
 Object.assign(I18N_EN,{"Quand": "When", "Combien de temps": "How long", "Saisie": "Entry", "Thème de la session": "Session theme", "CR mail envoyé": "Recap email sent", "ce que tu prépares, et le retour sur les actions": "what you prepare, and a look back at the actions", "Focus à prévoir": "Planned focus", "· pour toi, coach": "· for you, the coach", "Plan de session": "Session plan", "Engagements en cours": "Open commitments", "Ce qui a changé": "What has changed", "· la différence faite par le coaching": "· the difference coaching makes", "Pendant": "During", "la modélisation": "modelling", "Relire les notes de la dernière séance": "Read the notes from the last session", "Agrandir ce bloc": "Enlarge this block", "Revenir à deux blocs": "Back to two blocks", "Modélisation globale": "Overall model", "Modélisation de session": "Session model", "· suit": "· follows", "suit": "follows", "Relire ou reprendre une version passée": "Read or restore a past version", "Versions": "Versions", "Après": "After", "ce qui engage la suite": "what shapes what comes next", "Engagements pris": "Commitments made", "· rejoignent « Engagements en cours » à la prochaine séance": "· move to “Open commitments” at the next session", "Commencer la saisie ›": "Start the entry ›", "Non démarré": "Not started", "Ce que tu rappelles en début de séance. Elle est proposée dans « Accords par défaut », ligne par ligne ou en entier. Ce que tu gardes revient ensuite à chaque séance avec cette personne.": "What you restate at the start of a session. It is offered under “Default agreements”, line by line or in full. What you keep then comes back at every session with that person.", "Onglet Notes en trois temps (avant, pendant, après) et auto-modélisation dans l'onglet Débrief.": "Notes tab in three stages (before, during, after) and self-modelling in the Debrief tab.", "Normal": "Normal", "Texte normal": "Normal text", "Séparateur : ---": "Separator: ---", "Tout replier ou déplier": "Collapse or expand all", "Grand titre : # puis espace": "Large heading: # then space", "Titre moyen : ## puis espace": "Medium heading: ## then space", "Petit titre : ### puis espace": "Small heading: ### then space", "Repliable : > puis espace ; son contenu se met en retrait avec Tab ; Ctrl+Entrée le replie": "Toggle: > then space; indent its content with Tab; Ctrl+Enter collapses it", "Liste : - puis espace": "List: - then space", "Gras : Ctrl+B": "Bold: Ctrl+B", "• Liste": "• List", "G": "B", "Le carnet est en lecture seule : ce que tu as écrit ici sera perdu.": "The notebook is read-only: what you wrote here will be lost.", "Préparation gardée pour la prochaine séance": "Preparation kept for the next session", "Modifications gardées en brouillon : rouvre la saisie pour les enregistrer": "Changes kept as a draft: reopen the entry to save them", "Brouillon gardé : « Saisir » le reprend": "Draft kept: the new entry button picks it up", "Annuler tes modifications ?": "Discard your changes?", "Effacer cette préparation ?": "Clear this preparation?", "Effacer ce brouillon ?": "Clear this draft?", "La saisie revient à sa version enregistrée.": "The entry goes back to its saved version.", "Ce que tu as écrit ici sera perdu.": "What you wrote here will be lost.", "Ce que tu y avais écrit sera perdu.": "What you wrote in it will be lost.", "Annuler mes modifications": "Discard my changes", "Le cadre de cette séance…": "The frame for this session…", "Ce à quoi tu veux faire attention…": "What you want to pay attention to…", "Ce que tu prévois d'aborder…": "What you plan to cover…", "Ce qui est différent depuis la dernière fois, avec ses mots…": "What is different since last time, in their words…", "Écris ici. Essaie : « # » puis espace, « > » puis espace, « --- »": "Write here. Try “#” then space, “>” then space, “---”", "Ce qui reste vrai d'une séance à l'autre : fil rouge, croyances, vocabulaire…": "What stays true from one session to the next: common thread, beliefs, vocabulary…", "En lecture : version du {0} La version actuelle se modifie dans la dernière séance ou dans une nouvelle.": "Read-only: version of {0}. Edit the current version in the latest session or in a new one.", "En lecture : version du {0}. La version actuelle se modifie dans la dernière séance ou dans une nouvelle.": "Read-only: version of {0}. Edit the current version in the latest session or in a new one.", "En lecture : pas encore de modélisation globale à cette date. Elle s'écrit dans la dernière séance ou dans une nouvelle.": "Read-only: no overall model yet at that date. Write it in the latest session or in a new one.", "Une version plus récente a été enregistrée depuis ce brouillon : compare avec « Versions » avant d'enregistrer.": "A newer version has been saved since this draft: compare with “Versions” before saving.", "Changer de personne ?": "Change person?", "Tu as modifié la modélisation globale de": "You edited the overall model of", "Elle ne suit pas : elle restera dans le brouillon et ne sera pas enregistrée avec cette saisie.": "It does not follow: it stays in the draft and will not be saved with this entry.", "Revenir": "Go back", "1re séance": "1st session", "{0}re séance": "session no. {0}", "{0}e séance": "session no. {0}", "{e0} avec {e1}": "{e0} with {e1}", "ne compte pas encore dans tes heures": "not counted in your hours yet", "Lecture seule : rien ne sera enregistré": "Read-only: nothing will be saved", "Brouillon gardé automatiquement": "Draft saved automatically", "Effacer la préparation": "Clear the preparation", "Effacer le brouillon": "Clear the draft", "Garder ma préparation": "Keep my preparation", "Brouillon du {0} repris.": "Draft from {0} restored.", "Modifications non enregistrées reprises.": "Unsaved changes restored.", "Modifications non enregistrées reprises. Cette saisie a aussi été modifiée ailleurs depuis : vérifie avant d'enregistrer.": "Unsaved changes restored. This entry has also been changed elsewhere since: check before saving.", "Ta préparation est reprise dans cette saisie.": "Your preparation is included in this entry.", "Ta préparation est reprise dans la saisie": "Your preparation is included in the entry", "Saisie commencée": "Entry started", "Autre brouillon :": "Other draft:", "Reprendre": "Use", "Repris": "Added", "· une ligne, c'est aussi le titre de tes notes": "· one line, also the title of your notes", "Ce qu'on a vu, en une ligne": "What we covered, in one line", "Notes de la dernière séance": "Notes from the last session", "· {0}, en lecture": "· {0}, read-only", "· pas encore de notes": "· no notes yet", "Accords par défaut": "Default agreements", "Tout reprendre": "Use all", "Notes des dernières supervisions": "Notes from recent supervisions", "Réussites de la dernière séance": "Successes from the last session", "Pistes des dernières séances": "Leads from recent sessions", "Recueilli les fois précédentes": "Collected previously", "Copier pour un bilan": "Copy for a review", "« Ce qui a changé » : copié": "“What has changed”: copied", "supervision du {0} ·": "supervision of {0} ·", "{0} ·": "{0} ·", "Au fil des séances ({0})": "Session by session ({0})", "Ce qui s'est passé depuis la dernière séance…": "What has happened since the last session…", "Aucun engagement en cours.": "No open commitment.", "· {0} ouverts": "· {0} open", "· {0} ouvert": "· {0} open", "+ Un engagement, puis Entrée": "+ A commitment, then Enter", "+ Un thème à reprendre, puis Entrée": "+ A theme to come back to, then Enter", "À qui est cet engagement": "Whose commitment this is", "Moi": "Me", "Versions de la modélisation globale": "Versions of the overall model", "Reprendre met ce texte dans la modélisation globale. Ctrl+Z revient en arrière.": "This puts the text into the overall model. Ctrl+Z undoes it.", "Reprendre cette version": "Use this version", "Version reprise": "Version restored", "actuelle": "current", "· clique pour noter une remarque": "· click to write a remark", "Ce que j'ai remarqué sur {e0}…": "What I noticed about {e0}…", "Choisis jusqu'à 3 compétences à travailler dans l'onglet Pratique délibérée : elles passent en premier ici.": "Choose up to 3 skills to work on in the Deliberate practice tab: they come first here.", "Pas tenu": "Not kept", "Tenu": "Kept", "· ce que tu avais prévu, et ce qui s'est passé": "· what you planned, and what happened", "N'est plus écrit dans « Focus à prévoir »": "No longer written in “Planned focus”", "Le garder pour la prochaine séance": "Keep it for the next session", "Rien de prévu : ce que tu écris dans « Focus à prévoir » (onglet Notes) apparaîtra ici.": "Nothing planned: what you write in “Planned focus” (Notes tab) will appear here.", "Revient dans « Focus à prévoir » de la prochaine séance avec cette personne.": "Comes back in “Planned focus” at the next session with this person.", "Une saisie en onglets": "Entry in tabs", "Saisie, Notes, Débrief : tout est dans une seule fenêtre, pour créer, corriger ou préparer. Dans Notes, trois temps : avant (accords, focus, plan, engagements en cours, ce qui a changé), pendant (la modélisation), après (engagements pris et pistes à explorer).": "Entry, Notes, Debrief: everything is in one window, whether you create, correct or prepare. In Notes, three stages: before (agreements, focus, plan, open commitments, what has changed), during (modelling), after (commitments made and leads to explore).", "Des notes mises en forme pendant que tu écris": "Notes formatted as you write", "« # » puis espace fait un titre, « > » un repliable, « --- » un séparateur, et le résultat s'affiche aussitôt : plus d'aperçu à ouvrir. Tes anciennes notes restent telles quelles. Un brouillon se garde tout seul dans ton carnet, chiffré avec lui.": "“#” then space makes a heading, “>” a toggle, “---” a separator, and the result shows at once: no more preview to open. Your older notes stay as they are. A draft is saved automatically in your notebook, encrypted with it.", "Une modélisation globale par personne": "An overall model for each person", "À côté des notes de la séance, un texte qui suit la personne d'une séance à l'autre. Chaque séance garde sa version : « Versions » permet de la relire ou de la reprendre.": "Next to the session notes, a text that follows the person from one session to the next. Each session keeps its version: “Versions” lets you read it again or restore it.", "Des engagements suivis et un retour sur tes focus": "Commitments you can follow, and a look back at your focus", "Un engagement est non démarré, en cours, terminé ou abandonné, avec ce qui s'est passé à chaque séance. Il peut aussi être le tien. Dans Débrief, tu dis si tes focus ont été tenus ; « Ce qui a changé » se copie depuis la fiche pour préparer un bilan.": "A commitment is not started, in progress, done or dropped, with what happened at each session. It can also be yours. In Debrief, you say whether you kept your focus; “What has changed” can be copied from the profile to prepare a review.", "23 décembre 2026": "23 December 2026", "Dans la saisie, l'onglet Notes. Facultatif, mais précieux.": "In the entry, the Notes tab. Optional, but valuable.", "Sur Aujourd'hui, « Préparer une séance », ou depuis la fiche d'un client. Note tes focus et ton plan : ils t'attendent dans la saisie, onglet Notes.": "On Today, “Prepare a session”, or from a client's profile. Note your focus and your plan: they wait for you in the entry, Notes tab.", "Dans l'onglet Notes de la saisie (séances et conversations par défaut, réglable dans Paramètres › Suivi des séances) : avant, les accords, tes focus, ton plan, les engagements en cours et ce qui a changé ; pendant, la modélisation ; après, les engagements pris et les pistes à explorer. Un engagement revient à chaque séance jusqu'à ce qu'il soit terminé ou abandonné, avec son histoire. « Préparer la séance », sur Aujourd'hui ou depuis la fiche, ouvre la partie « Avant » de la séance suivante : ce que tu y écris t'attend dans la saisie.": "In the Notes tab of the entry (sessions and conversations by default, adjustable in Settings › Session follow-up): before, the agreements, your focus, your plan, the open commitments and what has changed; during, the modelling; after, the commitments made and the leads to explore. A commitment comes back at every session until it is done or dropped, with its history. “Prepare the session”, on Today or from the profile, opens the “Before” part of the next session: what you write there waits for you in the entry.", "La mise en forme apparaît pendant que tu écris : « # », « ## » ou « ### » puis espace font un titre ; « > » puis espace, un repliable, dont le contenu se met en retrait avec Tab ; « - » puis espace, une liste ; « --- », un séparateur ; Ctrl+B, du gras. Les boutons au-dessus de la zone font la même chose, et ⤢ l'agrandit. Ctrl+Z annule. Le texte gardé dans ton carnet reste un texte simple, lisible partout.": "Formatting shows as you write: “#”, “##” or “###” then space make a heading; “>” then space, a toggle, whose content you indent with Tab; “-” then space, a list; “---”, a separator; Ctrl+B, bold. The buttons above the area do the same, and ⤢ enlarges it. Ctrl+Z undoes. The text kept in your notebook stays plain text, readable anywhere.", "Dans l'onglet Débrief de la saisie : « Réussite, essai, apprentissage » et « Ce qui a été difficile » peuvent être retenus pour la supervision ; « À améliorer » revient dans « Focus à prévoir » de la séance suivante avec la même personne. Dans Progresser › Supervision, tu ajoutes aussi des notes libres ; après la supervision, ce que tu n'as pas gardé va dans les archives, d'où tu peux le restaurer.": "In the Debrief tab of the entry: “Success, experiment, learning” and “What was difficult” can be kept for supervision; “To improve” comes back in “Planned focus” at the next session with the same person. In Progress › Supervision, you can also add free notes; after the supervision, what you did not keep goes to the archive, from which you can restore it.", "À quoi sert la modélisation globale ?": "What is the overall model for?", "C'est un texte par personne, à côté des notes de la séance : fil rouge, croyances, vocabulaire, ressources. Tu le complètes de séance en séance, et chaque séance garde sa version. « Versions » les relit ou les reprend. Rouvrir une ancienne saisie montre la version de l'époque, en lecture : la version actuelle ne bouge pas.": "It is one text per person, next to the session notes: common thread, beliefs, vocabulary, resources. You add to it from session to session, and each session keeps its version. “Versions” reads them again or restores them. Reopening an old entry shows the version from that time, read-only: the current version does not change.", "Que devient une saisie que je ferme sans l'enregistrer ?": "What happens to an entry I close without saving?", "Elle est gardée en brouillon dans ton carnet, chiffrée avec lui si tu as mis un mot de passe. Rouvre la saisie : tout est là. « Effacer le brouillon » la vide. Un brouillon ne compte ni dans tes heures ni dans tes XP.": "It is kept as a draft in your notebook, encrypted with it if you have set a password. Open the entry again: everything is there. “Clear the draft” empties it. A draft counts neither in your hours nor in your XP."});
+/* 4.6.0 : traductions des termes d'anonymisation (complément de I18N_EN, lu aussi par tools/audit_i18n.py) */
+Object.assign(I18N_EN,{
+"Termes": "Terms",
+"Termes de la fiche de": "Terms from the record of",
+", communs à toutes ses séances.": ", shared by all their sessions.",
+"Majuscule seulement : « rose » reste, « Rose » est masqué": "Capital letter only: “rose” stays, “Rose” is masked",
+"Majuscule seulement": "Capital letter only",
+"Formes, séparées par des virgules": "Forms, separated by commas",
+"Vu": "Seen",
+"Retirer": "Remove",
+"· noms propres peut-être oubliés": "· names possibly missed",
+"Mots ignorés": "Ignored words",
+"Ne plus ignorer": "Stop ignoring",
+"Masques proposés": "Suggested masks",
+"Nouveau masque": "New mask",
+"Ajouter à": "Add to",
+"Regrouper avec": "Group with",
+"Regrouper": "Group",
+"Bertrand, Bébert": "Bertrand, Bertie",
+"Bertrand, Bébert = [Manager]": "Bertrand, Bertie = [Manager]",
+"Choisir un masque ou regrouper": "Choose a mask or group",
+"Son nom restera lisible.": "Their name will stay readable.",
+"Même masque que": "Same mask as",
+"est déjà remplacé par": "is already replaced by",
+"Déplacer ici": "Move here",
+"Termes regroupés": "Terms grouped",
+"Terme retiré": "Term removed",
+"Terme déplacé": "Term moved",
+"Terme masqué": "Term masked",
+"Mot ignoré": "Word ignored",
+"Mot de nouveau signalé": "Word flagged again",
+"Recherche…": "Searching…",
+"Aucun texte à examiner.": "No text to check.",
+"Masquer": "Mask",
+"Masquer comme…": "Mask as…",
+"Ignorer": "Ignore",
+"S'écrit presque comme": "Spelled almost like",
+"Afficher les {0} autres": "Show the {0} others",
+"Coller une liste": "Paste a list",
+"Importer des termes": "Import terms",
+"Exporter la table": "Export the table",
+"Une personne ou un lieu par ligne": "One person or place per line",
+"Les formes séparées par des virgules, puis « = » et le masque. Sans « = », un masque est proposé.": "Forms separated by commas, then “=” and the mask. Without “=”, a mask is suggested.",
+"Termes ajoutés": "Terms added",
+"Tous ces termes sont déjà là": "All these terms are already there",
+"Aucun terme reconnu dans cette liste": "No term recognised in this list",
+"Ce fichier est celui d'une autre personne ?": "Is this someone else's file?",
+"Il porte le prénom": "It carries the first name",
+", et tu es dans la fiche de": ", and you are in the record of",
+"Ajouter quand même": "Add anyway",
+"Exporter la table des termes ?": "Export the table of terms?",
+"Ce fichier donne la clé : il dit quel vrai nom se cache derrière chaque masque.": "This file is the key: it says which real name is behind each mask.",
+"Il est écrit en clair, même si ton carnet est chiffré. Range-le dans un endroit protégé, ne l'envoie jamais avec un texte anonymisé, et efface-le dès que tu n'en as plus besoin.": "It is written unencrypted, even if your notebook is encrypted. Store it somewhere protected, never send it along with an anonymised text, and delete it as soon as you no longer need it.",
+"Exporter en clair": "Export unencrypted",
+"termes": "terms",
+"Table exportée en clair": "Table exported unencrypted",
+"Les noms à masquer dans tous ses résumés et transcripts. Le panneau « Anonymiser » de ses séances utilise les mêmes termes.": "The names to mask in all their summaries and transcripts. The “Anonymise” panel of their sessions uses the same terms.",
+"Recherche faite dans ses {0} séances.": "Searched in their {0} sessions.",
+"Recherche faite dans sa séance.": "Searched in their session.",
+"Aucun texte pour l'instant : les noms oubliés seront cherchés ici.": "No text yet: missed names will be searched for here.",
+"{0} séances n'ont pas pu être lues : leurs noms manquent ici.": "{0} sessions could not be read: their names are missing here.",
+"Une séance n'a pas pu être lue : ses noms manquent ici.": "One session could not be read: its names are missing here.",
+"Noms et coordonnées masqués avec les termes de sa fiche. Relis avant de partager.": "Names and contact details masked with the terms from their record. Read it again before sharing.",
+"Compléter les termes": "Complete the terms"
+});
 /* 4.5.0 : traductions des onglets Résumé et Transcript (complément de I18N_EN, lu aussi par tools/audit_i18n.py) */
 Object.assign(I18N_EN,{
 "{0} texte(s) de séance chiffré(s)": "{0} session text(s) encrypted",
@@ -2727,6 +2808,7 @@ function mergeDB(A,B,base,prefA){
    R.globales=mergeList(Array.isArray(R.globales)?R.globales:[],(O.globales||[]).map(mp),'g',()=>true);
    R.brouillons=mergeList(Array.isArray(R.brouillons)?R.brouillons:[],(O.brouillons||[]).map(mp).map(y=>brRemap(y,remap)),'b',()=>true);Object.keys(sup.p).forEach(id=>suPerDel(R,id,''))}
   txMergeFix(R,sup.x);   /* 4.5.0 : textes de séance */
+  anMergeFix(R,N,O,remap);   /* 4.6.0 : termes à anonymiser, réunis terme par terme */
   annMerge(R,O,remap,sup,mergeList);   /* 4.3.0 : orientations */
   SECTIONS.forEach(k=>{if(A[k]===undefined&&B[k]===undefined)return;R[k]=base?m3(base[k],A[k],B[k]):prefA?m3(null,A[k],B[k]):m3(null,N[k],O[k])});
   /* 3.0.0 : transferts d'XP réunis par identifiant (fusion de la section pd), sans faire réapparaître un transfert annulé */
@@ -3089,7 +3171,7 @@ const txPerN=pid=>E().filter(e=>samePid(e.pid,pid)&&e.tx&&(e.tx.r||e.tx.t)).leng
 function txMigrate(d){d.supprimes.x=isObj(d.supprimes.x)?d.supprimes.x:{};if(!d.demo)delete d.demo_textes;
  const fix=o=>{if(o.tx==null)return;const t=o.tx;if(!isObj(t)||!TXN.test(t.id+'.json')){delete o.tx;return}if(t.a&&!(Array.isArray(t.a)&&(t.a=t.a.filter(i=>TXN.test(i+'.json'))).length))delete t.a};
  d.entrees.forEach(fix);d.brouillons.forEach(b=>fix(b.d));
- d.personnes.forEach(p=>{if('anon' in p)p.anon=Array.isArray(p.anon)?p.anon.filter(x=>isObj(x)&&typeof x.t=='string').map(x=>({t:x.t,m:String(x.m??'')})):undefined;if(p.anon===undefined)delete p.anon})}
+ d.personnes.forEach(anMigrate)}   /* 4.6.0 : termes à anonymiser, par entités (07f-termes.js) */
 /* fusion : la référence suit la saisie quel que soit le côté le plus récent ; deux fichiers différents sont gardés tous les deux */
 function txJoin(a,b){if(!isObj(a)||!a.id)return isObj(b)&&b.id?J1(b):undefined;if(!isObj(b)||!b.id)return J1(a);
  const o=[...new Set([...txIds(a),...txIds(b)])].filter(i=>i!==a.id),t={id:a.id,r:!!(a.r||b.r),t:!!(a.t||b.t)};if(o.length)t.a=o;return t}
@@ -3989,11 +4071,11 @@ const siteLink=p=>p?.site?`<a class="site" href="${esc(webUrl(p.site))}" target=
 let PFTAB='sit';
 function openFiche(id,tab,focusSujet){PFID=pById(id)?.id;if(PFID==null)return;PFTAB=tab||'sit';NFF='';qFlag('fiche');if(PFTAB=='notes')qFlag('notes');pfAvMenu(false);renderFiche();$('pfM').classList.add('show');$('pfM').querySelector('.modal').scrollTop=0;pfTL();
  if(focusSujet)setTimeout(()=>{const s=$('pfSujet');s.focus();s.setSelectionRange(s.value.length,s.value.length)},60)}
-function pfTab(k){if(k=='kon'&&$('pfKT').classList.contains('hide')||k=='txt'&&$('pfXT').classList.contains('hide')||k=='pro'&&!MOD('activite'))k='sit';PFTAB=k;if(k=='notes')qFlag('notes');$('pfTabs').querySelectorAll('[data-pt]').forEach(b=>b.classList.toggle('on',b.dataset.pt==k));$('pfM').querySelectorAll('.pftab').forEach(x=>x.classList.toggle('on',x.dataset.pt==k));
+function pfTab(k){if(k=='kon'&&$('pfKT').classList.contains('hide')||k=='txt'&&$('pfXT').classList.contains('hide')||k=='ter'&&$('pfAT').classList.contains('hide')||k=='pro'&&!MOD('activite'))k='sit';PFTAB=k;if(k=='notes')qFlag('notes');$('pfTabs').querySelectorAll('[data-pt]').forEach(b=>b.classList.toggle('on',b.dataset.pt==k));$('pfM').querySelectorAll('.pftab').forEach(x=>x.classList.toggle('on',x.dataset.pt==k));
  /* 4.5.0 : onglet Textes, en pleine hauteur, l'en-tête réduit au nom */
- const x=k=='txt',t=$('pfTitle');$('pfM').querySelector('.modal').classList.toggle('pftx',x);t.toggleAttribute('data-noi18n',x);t.textContent=x?pById(PFID)?.nom||'':TR('Fiche');if(x)ptOpen();else if($('pfM').classList.contains('show'))pfTL()}
+ const x=k=='txt',t=$('pfTitle');$('pfM').querySelector('.modal').classList.toggle('pftx',x);t.toggleAttribute('data-noi18n',x);t.textContent=x?pById(PFID)?.nom||'':TR('Fiche');if(x)ptOpen();else if($('pfM').classList.contains('show'))pfTL();if(k=='ter')teOpen();else teClose()}
 $('pfTabs').querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>pfTab(b.dataset.pt));
-function closeFiche(){pfAvMenu(false);ptClose();$('pfM').classList.remove('show');PFID=null;renderAll()}
+function closeFiche(){pfAvMenu(false);ptClose();teClose();$('pfM').classList.remove('show');PFID=null;renderAll()}
 /* frise de l'en-tête : les échanges avec la personne, sans les débriefs (dessinée à la largeur réelle, une fois la fiche affichée) */
 const pfTLE=pid=>pEntries(pid).filter(e=>e.type!='debrief');
 function pfTL(){const p=pById(PFID);if(!p)return;const L=pfTLE(p.id),nd=pEntries(p.id).length-L.length,w=$('pfTL').clientWidth;
@@ -4042,7 +4124,7 @@ function renderFiche(){const p=pById(PFID);if(!p)return;const mk=()=>{p.maj=new 
  $('pfSum').innerHTML=[[l?dShort(l.date):'—','dernier contact'],[n1(st.h)+' h','de coaching'],[all.filter(e=>e.type=='conversation').length,'conversations'],[all.filter(e=>e.type=='session').length,'sessions'],[st.ca?eur(st.ca):'—','contrat'],[pfTLE(p.id)[0]?dShort(pfTLE(p.id)[0].date):'—','premier contact']].map(([v,k])=>`<div><b>${v}</b>${k}</div>`).join('');
  if($('pfM').classList.contains('show'))pfTL();$('pfAis').innerHTML=aisBlock(all);
  $('pfKT').classList.toggle('hide',!all.some(e=>e.type=='proposition'));
- {const n=ptEn(p.id).length;$('pfXT').classList.toggle('hide',!n);$('pfXN').textContent=n||''}
+ {const n=ptEn(p.id).length;$('pfXT').classList.toggle('hide',!n);$('pfXN').textContent=n||''}$('pfAT').classList.toggle('hide',!teOn(p));
  const K=contractOf(p.id);$('pfKS').classList.toggle('hide',!K);
  /* 3.3.0 : onglet Contrat, toutes les propositions (la plus récente d'abord) ; un clic ouvre la fiche de la saisie */
  const PR=all.filter(e=>e.type=='proposition').reverse(),SC={acceptee:'a',refusee:'r',attente:'w'};
@@ -6064,36 +6146,6 @@ function trParse(txt){const L=String(txt||'').replace(/\r/g,'').split('\n').map(
   if(c.s==null&&!ok&&i&&P[i-1]&&z&&z.h==null){z.x+='\n'+x;return}R.push({...(c.s!=null?{s:c.s}:{}),...(ok?{w:c.w}:{}),x})});return R}
 const hms=v=>[v/3600|0,v%3600/60|0,v%60|0].map((x,i)=>i?pad(x):x).join(':');
 
-/* ---------- anonymiser : règles de Transcrire ----------
-   une seule passe (un masque posé n'est jamais remplacé) ; e-mails, téléphones et liens d'abord, puis les termes, du plus long au plus court,
-   mots entiers, sans tenir compte des accents ni des majuscules ; à égalité, l'écriture exacte l'emporte. Masque vide = garder tel quel. */
-const AW='\\p{L}\\p{M}\\p{N}_',ANC=[['[Email]',`(?<![${AW}.+-])[${AW}.+-]+@[${AW}-]+(?:\\.[${AW}-]+)+(?![${AW}])`],
- ['[Téléphone]',`(?<![${AW}])(?:\\+33[\\s.-]?(?:\\(0\\)\\s?)?|0033[\\s.-]?|0)[1-9](?:[\\s.-]?\\d{2}){4}(?!\\d)`],['[URL]',`(?<![${AW}])(?:https?://|www\\.)[^\\s<>\\])"']*[^\\s<>\\])"'.,;:!?…]`]];
-const ANV={};{for(let i=0xC0;i<0x1F00;i++){if(i==0x250)i=0x1E00;const c=String.fromCharCode(i),b=c.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();if(b.length==1&&/[a-z]/.test(b)&&b!==c.toLowerCase())ANV[b]=(ANV[b]||'')+c}}
-const anPat=t=>[...t.trim().replace(/\s+/g,' ')].map(c=>{if(c==' ')return'\\s+';if(/['’‘]/.test(c))return"['’‘]";const b=c.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();return ANV[b]?`[${b}${ANV[b]}]`:c.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')}).join('');
-const anKey=t=>pli(String(t).trim().replace(/\s+/g,' ')).t;
-function anoT(s,L){s=String(s||'').normalize('NFC').replace(/^# Transcription brute - /,'# '+TR('Transcription anonymisée')+' - ');
- const T=(L||[]).filter(x=>x.t.trim()&&x.m.trim()).map(x=>({k:anKey(x.t.normalize('NFC')),t:x.t.trim().normalize('NFC'),m:x.m.trim()})).sort((a,b)=>b.t.length-a.t.length);
- const re=new RegExp([...ANC.map(c=>`(${c[1]})`),...(T.length?[`((?<![${AW}])(?:${T.map(x=>anPat(x.t)).join('|')})(?![${AW}]))`]:[])].join('|'),'giu');
- return s.replace(re,(m,a,b,c)=>{if(a)return ANC[0][0];if(b)return TR(ANC[1][0]);if(c)return TR(ANC[2][0]);const k=anKey(m);return(T.find(x=>x.t===m)||T.find(x=>x.k===k)||{m}).m})}
-/* mots courants qui portent souvent une majuscule sans être un nom propre */
-const ANCOM=new Set(('coach client cliente madame monsieur mme lundi mardi mercredi jeudi vendredi samedi dimanche janvier fevrier mars avril mai juin juillet aout septembre octobre novembre decembre noel '
- +'bonjour merci oui non bon alors donc voila ouais okay super bref enfin euh bah ben '
- +'monday tuesday wednesday thursday friday saturday sunday january february march april may june july august september october november december christmas yes hello thanks well okay').split(' '));
-/* noms propres peut-être oubliés : majuscule ailleurs qu'en début de phrase ; mots qui se suivent réunis (« Nova Conseil ») ; un nom repéré une fois est compté partout */
-function anSus(s,L){const kn=new Set((L||[]).flatMap(x=>[anKey(x.t),...anKey(x.t).split(' ')])),W='\\p{Lu}[\\p{L}\\p{M}]{2,}(?:-\\p{Lu}[\\p{L}\\p{M}]+)*',C=new Map();
- let b=s.replace(/\[[^\[\]\n]{1,60}\]/g,m=>'\u0001'.repeat(m.length));const no=w=>ANCOM.has(anKey(w))||kn.has(anKey(w)),add=w=>{const V=w.split(' ');while(V.length&&no(V[0]))V.shift();while(V.length&&no(V[V.length-1]))V.pop();if(V.length&&!V.every(no))C.set(anKey(V.join(' ')),V.join(' '))};
- for(const m of b.matchAll(new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])${W}(?: ${W})*`,'gu'))){const p=b.slice(Math.max(0,m.index-12),m.index),q=p.replace(/[ \t\u00a0\u202f«»“”"(*#▾▸•–—-]+$/,'');
-  if(!q||/[.!?:\n…]$/.test(q)||/[«“"]\s*$/.test(p)){const r=m[0].split(' ').slice(1).join(' ');if(r)add(r)}else add(m[0])}
- /* les plus longs d'abord : « Conseil » ne compte pas une deuxième fois ce que « Nova Conseil » a déjà pris */
- return[...C.values()].sort((x,y)=>y.length-x.length).map(w=>{let n=0;b=b.replace(new RegExp(`(?<![${AW}])${w}(?![${AW}])`,'gu'),m=>{n++;return'\u0001'.repeat(m.length)});return{w,n}}).filter(x=>x.n).sort((x,y)=>y.n-x.n||byName(x.w,y.w))}
-/* termes de la personne ; tant qu'elle n'en a pas, son prénom et son nom sont proposés */
-function anTerms(p=S.pid!=null?pById(S.pid):null){if(!p)return J1(SF.anon||[]);if(Array.isArray(p.anon))return J1(p.anon);
- const [a,...z]=p.nom.trim().split(/\s+/),en=LANG==='en';return[...(a?[{t:a,m:en?'[First name]':'[Prénom]'}]:[]),...(z.length?[{t:z.join(' '),m:en?'[Last name]':'[Nom]'}]:[])]}/* i18n-ok : masques, dans la langue du carnet */
-let ANT=null;
-function anSave(now){clearTimeout(ANT);ANT=null;if(!DX||!DX.terCh||!DB)return;const go=()=>{ANT=null;if(!DX||!DX.terCh||!DB)return;DX.terCh=false;const L=J1(DX.ter.filter(x=>x.t.trim())),p=DX.pid!=null?pById(DX.pid):null;
-  if(!p){if(SF)SF.anon=L;return}if(READONLY||JSON.stringify(p.anon)===JSON.stringify(L))return;p.anon=L;p.maj=new Date().toISOString();touch()};now?go():ANT=setTimeout(go,1500)}
-
 /* ---------- textes de la fenêtre ouverte ---------- */
 let DX=null,DXT=null,repo=false;/* repo : liste des repères ouverte, d'une séance à l'autre */
 const dxTx=()=>SF.mode=='edit'?SF.e.tx:S.tx;
@@ -6137,7 +6189,7 @@ async function docCommit(then){if(!DX)await dxLoad();if(!SF||!DX)return;if(DX.st
 /* « Annuler mes modifications » : les textes en attente partent aussi */
 function docUndo(){const t=SF&&dxTx();if(!t||!t.b)return;clearTimeout(DXT);DXT=null;delete t.b;touch();txWrite(t.id,{br:null,bt:null}).catch(()=>{});if(DX&&DX.c)DX.c.br=DX.c.bt=null;Object.values(DOCS).forEach(o=>{o.fl=o.val()})}
 /* fermeture de la fenêtre : plus aucun texte à l'écran ni en mémoire */
-function docReset(){anSave(true);clearTimeout(DXT);DXT=null;DX=null;Object.values(DOCS).forEach(o=>o.wipe())}
+function docReset(){anFlush();clearTimeout(DXT);DXT=null;DX=null;Object.values(DOCS).forEach(o=>o.wipe())}
 addEventListener('beforeunload',ev=>{if(TXW.size||docDirty()){docFlush();ev.preventDefault();ev.returnValue=''}});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden'&&docDirty())docFlush()});
 
@@ -6152,7 +6204,7 @@ function docMake(k,p,o){const root=document.querySelector(`#ov .sfp[data-p="${p}
  ${o.tr?'<div class="tps tv"><div class="frs"><div class="bnd" data-noi18n></div><div class="rail"><input type="range" min="0" step="1" aria-label="Position dans la séance"><div class="reps" data-noi18n></div></div></div><output data-noi18n></output></div>':''}
  <div class="tb te hide"><span class="hint">${o.aide}</span><span style="flex:1"></span><button type="button" class="btn2 no">Annuler</button><button type="button" class="save ok">${o.ok}</button></div>
  <div class="trw">${o.tr?'<div class="ano rpp hide"></div><div class="tr vue" tabindex="0" data-noi18n></div><textarea class="tr sai hide" aria-label="Transcript" placeholder="Colle ici le transcript…" spellcheck="false"></textarea><button type="button" class="rpl hide" title="Ajouter un repère ici" aria-label="Ajouter un repère ici">+</button>':'<div class="bloc"><div class="bt hide"><b>Résumé</b><span class="r"><span class="outils"></span></span></div><div class="vue" data-noi18n></div></div>'}
- <div class="ano anp hide"><b>Anonymiser</b><div class="hint anh"></div><div class="ter"></div><button type="button" class="lk plus">+ Ajouter un terme</button><div class="lab" style="margin:14px 0 5px">À vérifier <span class="lab0">· noms propres peut-être oubliés, clique pour les masquer</span></div><div class="susp"></div><div class="anb"><button type="button" class="btn2 cop">Copier</button><button type="button" class="btn2 sav">Enregistrer sous…</button></div></div></div>`;
+ <div class="ano anp hide"><b>Anonymiser</b><div class="hint anh"></div><div class="ter"></div><div class="anb"><button type="button" class="btn2 cop">Copier</button><button type="button" class="btn2 sav">Enregistrer sous…</button></div></div></div>`;
  const vue=q('.vue'),sai=q('.sai'),PL=q('.rpl');if(!o.tr)vue.setAttribute('aria-label',TR('Résumé'));
  if(o.tr)sai.oninput=docTouch;else{edSetup(vue,{ph:'Colle ou écris le résumé ici…',onChange:()=>{if(D.edit)docTouch()}});edBar(q('.outils'),vue)}
  D.val=()=>o.tr?sai.value:vue.edValue();
@@ -6218,19 +6270,16 @@ function docMake(k,p,o){const root=document.querySelector(`#ov .sfp[data-p="${p}
  /* lecture ⇄ modification */
  D.mode=(on,text)=>{D.edit=on;root.querySelectorAll('.tv').forEach(x=>x.classList.toggle('hide',on));if(o.tr&&on)q('.rpp').classList.add('hide');q('.te').classList.toggle('hide',!on);if(on){anon(false);const v=text!=null?text:src();if(o.tr)sai.value=v;else{vue.edLoad(v);vue.edRO(false)}D.fl=D.val();q('.no').classList.toggle('hide',!src().trim())}
   if(o.tr){vue.classList.toggle('hide',on);sai.classList.toggle('hide',!on);if(!on)sai.value=''}else q('.bt').classList.toggle('hide',!on);if(!on)rend()};
- function anon(on){if(D.anon===on)return;D.anon=on;q('.anp').classList.toggle('hide',!on);q('.ano0').textContent=on?"Revoir l'original":'Anonymiser';q('.ano0').setAttribute('aria-pressed',on);if(on)ter()}
+ function anon(on){if(D.anon===on)return;if(!on)AU?.flush();D.anon=on;q('.anp').classList.toggle('hide',!on);q('.ano0').textContent=on?"Revoir l'original":'Anonymiser';q('.ano0').setAttribute('aria-pressed',on);if(on)ter()}
  q('.q').oninput=()=>{clearTimeout(qT);qT=setTimeout(()=>cherche(),120)};q('.q').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();if(qT&&!H.length)cherche();else vise(e.shiftKey?-1:1)}};q('.up').onclick=()=>vise(-1);q('.dn').onclick=()=>vise(1);
  q('.mod').onclick=()=>{D.mode(true);docsNote();(o.tr?sai:vue).focus();if(o.tr){sai.setSelectionRange(0,0);sai.scrollTop=0}};q('.ok').onclick=()=>docSave(D).then(ok=>{if(ok&&src().trim())toast('Enregistré, en lecture seule')});
  q('.no').onclick=()=>{const go=()=>{const b='b'+k,t=dxTx();clearTimeout(DXT);DXT=null;DX.base[k]=DX.c[k+'m']||'';if(DX.c[b]){DX.c[b]=null;dxMark(t,{b:dxPend(DX.c)});txWrite(t.id,{[b]:null}).catch(e=>{DX&&(DX.werr=e);docsNote()})}D.bk=false;D.mode(false);docsNote()};if(D.val()===src())go();else askBox({t:'Annuler tes modifications ?',h:'Le texte revient à sa version enregistrée.',ok:'Annuler mes modifications',no:'Revenir'},go)};
- /* termes */
- function ter(){const p=S.pid!=null?pById(S.pid):null;if(!DX.ter||DX.pid!==(S.pid??null)){anSave(true);DX.pid=S.pid??null;DX.ter=anTerms()}
-  q('.anh').innerHTML=(p?`<span>Termes gardés dans la fiche de</span> <span data-noi18n>${esc(p.nom.split(/\s+/)[0])}</span><span>, communs au résumé et au transcript, et retenus pour ses prochaines séances.</span>`:'<span>Sans personne liée à la saisie, ces termes ne sont pas retenus.</span>')+' <span>E-mails, téléphones et liens sont masqués d\'office. Un masque vide garde le mot tel quel. L\'original n\'est pas modifié.</span>';
-  const b=q('.ter');b.innerHTML=DX.ter.map((t,n)=>`<div class="an2"><input class="fin" data-n="${n}" data-c="t" value="${esc(t.t)}" aria-label="Terme"><span>→</span><input class="fin" data-n="${n}" data-c="m" value="${esc(t.m)}" aria-label="Remplacé par" placeholder="gardé tel quel"><button type="button" data-x="${n}" aria-label="Retirer">✕</button></div>`).join('');
-  b.querySelectorAll('input').forEach(i=>i.oninput=()=>{DX.ter[+i.dataset.n][i.dataset.c]=i.value;chg(true)});b.querySelectorAll('[data-x]').forEach(z=>z.onclick=()=>{DX.ter.splice(+z.dataset.x,1);ter();chg()});susp()}
- function chg(late){DX.terCh=true;anSave();const f=()=>{rT=null;if(!D.anon||!DX)return;rend(true);susp()};clearTimeout(rT);if(late)rT=setTimeout(f,220);else f()}
- function susp(){const a=anoT(src(),DX.ter),L=anSus(o.tr?trParse(a).filter(x=>x.h==null).map(x=>x.x).join('\n'):a,DX.ter),b=q('.susp');b.innerHTML=L.length?`<span data-noi18n>${L.slice(0,60).map((x,n)=>`<button type="button" class="sus" data-n="${n}">${esc(x.w)} · ${x.n}</button>`).join('')}</span>`:'<span class="hint">Rien de suspect trouvé. Relis quand même avant de partager.</span>';
-  b.querySelectorAll('.sus').forEach(z=>z.onclick=()=>{DX.ter.push({t:L[+z.dataset.n].w,m:'[…]'});ter();chg()})}
- q('.plus').onclick=()=>{DX.ter.push({t:'',m:'[…]'});ter();const I=q('.ter').querySelectorAll('input');I[I.length-2].focus()};
+ /* termes (07f-termes.js) : la fiche de la personne est la seule source ; DX.ter = liste à plat lue par anoT */
+ let AU=null;const au=()=>AU||(AU=anUI(q('.ter'),{h:()=>DX?anWho():null,T:()=>DX&&DX.c&&D.anon?[o.tr?anDoc(src()):{t:src()}]:null,chg:()=>{if(!DX||!D.anon)return;DX.ter=anTerms();clearTimeout(rT);rT=setTimeout(()=>{rT=null;if(D.anon&&DX)rend(true)},60)}}));
+ function ter(){const p=S.pid!=null?pById(S.pid):null;DX.ter=anTerms();DX.pid=S.pid??null;D.sg=anSig();
+  q('.anh').innerHTML=(p?`<span>Termes de la fiche de</span> <span data-noi18n>${esc(p.nom.split(/\s+/)[0])}</span><span>, communs à toutes ses séances.</span>`:'<span>Sans personne liée à la saisie, ces termes ne sont pas retenus.</span>')+' <span>E-mails, téléphones et liens sont masqués d\'office. Un masque vide garde le mot tel quel. L\'original n\'est pas modifié.</span>';
+  au().reset();AU.draw();AU.scan()}
+ const anSig=()=>JSON.stringify([S.pid??null,anTerms()]);
  q('.ano0').onclick=()=>{anon(!D.anon);rend(true)};
  q('.cop').onclick=()=>sfCopy(txt(),'Version anonymisée copiée');
  q('.sav').onclick=async()=>{const n=`${TR(o.f)}-${S.date}.md`,t=txt();if(!window.showSaveFilePicker){download(n,t,'text/markdown');return}
@@ -6239,10 +6288,10 @@ function docMake(k,p,o){const root=document.querySelector(`#ov .sfp[data-p="${p}
  /* état de la fenêtre → écran ; ne refait rien si le texte est déjà là */
  D.draw=()=>{const ok=DX&&DX.st=='ok',b=q('.docst');root.classList.toggle('off',!ok);b.classList.toggle('hide',!!ok);
   if(!ok){D.drawn=false;if(!DX||DX.st=='load'){b.innerHTML='<div class="hint">Lecture du fichier…</div>';return}docErr(b);return}
-  if(D.anon&&DX.pid!==(S.pid??null)){ter();rend(true)}
+  if(D.anon&&D.sg!==anSig()){ter();rend(true)}/* personne changée, ou termes modifiés dans l'autre onglet */
   if(!D.drawn){D.drawn=true;const r=DX.c['b'+k];q('.mod').classList.toggle('hide',READONLY);if(r&&!READONLY){D.mode(true,r.x);D.bk=true;if((r.b||'')!==(DX.base[k]||''))D.bk='x';DX.base[k]=r.b||''}else{D.bk=false;D.mode(!src().trim()&&!READONLY)}docsNote()}
   if(o.tr&&!D.edit){if(!TP.length||TP.every(t=>!t.y)){TP=[];rail()}suit()}};
- D.wipe=()=>{clearTimeout(qT);clearTimeout(rT);D.edit=D.anon=D.drawn=D.busy=false;D.bk=false;D.fl='';U=[];H=[];TO=[];TP=[];dur=0;qi=0;if(o.tr){vue.innerHTML='';sai.value=''}else vue.edLoad('');q('.q').value='';q('.n').textContent='';q('.ter').innerHTML=q('.susp').innerHTML=q('.docst').innerHTML='';q('.anp').classList.add('hide');if(o.tr){PL.remove();q('.rpp').innerHTML='';q('.rpp').classList.add('hide');q('.bnd').innerHTML='';col=false;RB=''}q('.ano0').textContent='Anonymiser';vue.scrollTop=0};
+ D.wipe=()=>{clearTimeout(qT);clearTimeout(rT);D.edit=D.anon=D.drawn=D.busy=false;D.bk=false;D.fl='';U=[];H=[];TO=[];TP=[];dur=0;qi=0;if(o.tr){vue.innerHTML='';sai.value=''}else vue.edLoad('');q('.q').value='';q('.n').textContent='';AU?.wipe();q('.docst').innerHTML='';q('.anp').classList.add('hide');if(o.tr){PL.remove();q('.rpp').innerHTML='';q('.rpp').classList.add('hide');q('.bnd').innerHTML='';col=false;RB=''}q('.ano0').textContent='Anonymiser';vue.scrollTop=0};
  D.note=()=>{const m=[],n=q('.docn');if(DX&&DX.st=='ok'){if(D.edit&&D.bk)m.push(D.bk=='x'?'Modifications non enregistrées reprises. Ce texte a aussi changé ailleurs depuis : compare avant d\'enregistrer.':'Texte non enregistré repris.');
    if(DX.werr&&D.edit)m.push(TR(txSay(DX.werr))+'. '+TR('Ton texte est encore à l\'écran : copie-le avant de fermer.'));if(DX.note)m.push(DX.note);if(D.edit&&txState()=='demo')m.push('Carnet de démonstration : ce que tu écris ici n\'est pas gardé.')}
   n.classList.toggle('hide',!m.length);n.innerHTML=m.map(x=>`<span>${x}</span>`).join('')};
@@ -6262,6 +6311,261 @@ function docErr(b){const e=DX.err,k=TXMSG[e?.k]?e.k:'ecriture',M=TXMSG[k],B=[],t
 docMake('r','p4',{ok:'Enregistrer le résumé',f:'resume-anonymise',aide:"Colle le résumé en Markdown, ou écris-le ici. Enregistré, il passe en lecture seule."});
 docMake('t','p5',{tr:1,ok:'Enregistrer le transcript',f:'transcript-anonymise',aide:"Colle le transcript de Transcrire, puis enregistre-le : il passe en lecture seule."});
 /* =========================================================
+   TERMES D'ANONYMISATION (4.6.0) : modèle de Transcrire. Une entité = un masque et ses formes (« Bertrand », « Bébert » → [Manager]).
+   Une seule source : p.anon, dans la fiche de la personne ; lue et modifiée par l'onglet Termes de la fiche et par le panneau Anonymiser
+   du résumé et du transcript (même composant, anUI). Sans personne liée, les termes vivent dans SF.anon, le temps de la fenêtre.
+   p.anon = {v:2, e:[{m, f:[formes], s?, c?, d}], i:[{t, d}], x:{clé: date}}
+     m = masque ('' = gardé tel quel) ; s = majuscule seulement ; c = la personne elle-même ; d = dernière modification
+     i = mots ignorés (plus jamais proposés) ; x = suppressions, pour la fusion de deux copies (clé d'une forme, ou ~clé d'un mot ignoré).
+   Une forme n'est que dans une entité, accents, majuscules et traits d'union ignorés. Le nom de la personne est toujours présent :
+   il ne se retire pas, il se garde tel quel en vidant son masque. Rien ne part hors du carnet, sauf l'export demandé.
+   ========================================================= */
+
+/* ---------- remplacement ----------
+   une seule passe (un masque posé n'est jamais remplacé) ; e-mails, téléphones et liens d'abord, puis les formes, de la plus longue à la plus courte,
+   mots entiers, sans tenir compte des accents ni des majuscules (sauf « majuscule seulement ») ; à égalité, l'écriture exacte l'emporte. */
+const AW='\\p{L}\\p{M}\\p{N}_',AWT='\\p{L}\\p{M}\\p{N}',ANC=[['[Email]',`(?<![${AW}.+-])[${AW}.+-]+@[${AW}-]+(?:\\.[${AW}-]+)+(?![${AW}])`],
+ ['[Téléphone]',`(?<![${AW}])(?:\\+33[\\s.-]?(?:\\(0\\)\\s?)?|0033[\\s.-]?|0)[1-9](?:[\\s.-]?\\d{2}){4}(?!\\d)`],['[URL]',`(?<![${AW}])(?:[hH][tT][tT][pP][sS]?://|[wW]{3}\\.)[^\\s<>\\])"']*[^\\s<>\\])"'.,;:!?…]`]];
+const ANV={};{for(let i=0xC0;i<0x1F00;i++){if(i==0x250)i=0x1E00;const c=String.fromCharCode(i),b=c.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();if(b.length==1&&/[a-z]/.test(b)&&b!==c.toLowerCase())ANV[b]=(ANV[b]||'')+c}}
+const anKey=t=>pli(String(t).normalize('NFC').replace(/[\s\u2010\u2011-]+/g,' ').trim()).t,anEsc=c=>c.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&');
+/* toutes les écritures d'une lettre ; up : majuscules seulement */
+const anSet=(c,up)=>{const b=c.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase(),L=[...new Set([c,c.toLowerCase(),c.toUpperCase(),...(b.length==1?[b,b.toUpperCase()]:[]),...(ANV[b]||'')])].filter(x=>[...x].length==1&&(!up||x!==x.toLowerCase()));return L.length?`[${L.join('')}]`:anEsc(c)};
+function anPat(t,s){const C=[...String(t).normalize('NFC').replace(/[\s\u2010\u2011-]+/g,' ').trim()];let r='';
+ for(let i=0;i<C.length;i++){const c=C[i],up=!!s&&!i,d=(c+(C[i+1]||'')).toLowerCase(),l=c.toLowerCase();
+  if(c==' ')r+='(?:\\s+|[-\\u2010\\u2011])';else if(/['’‘]/.test(c))r+="['’‘]";/* i18n-ok */
+  else if(l=='œ'||d=='oe'){r+=up?'(?:O[eE]|Œ)':'(?:[oO][eE]|[œŒ])';if(l!='œ')i++}else if(l=='\u00e6'||d=='ae'){r+=up?'(?:A[eE]|\u00c6)':'(?:[aA][eE]|[\u00e6\u00c6])';if(l!='\u00e6')i++}/* i18n-ok */
+  else r+=/\p{L}/u.test(c)?anSet(c,up):anEsc(c)}
+ return r}
+const anUp=s=>/^\P{Ll}/u.test(s),anAlt=L=>`(?<![${AWT}])(?:${L.join('|')})(?![${AWT}])`,ANR=new WeakMap();
+function anRe(L){let r=L&&ANR.get(L);if(r)return r;
+ const T=(L||[]).filter(x=>x.t.trim()&&x.m.trim()).map(x=>({k:anKey(x.t),t:x.t.trim().normalize('NFC'),m:x.m.trim(),s:x.s,n:x.n})).sort((a,b)=>b.t.length-a.t.length);
+ r={T,re:new RegExp([...ANC.map(c=>`(${c[1]})`),...(T.length?[`(${anAlt(T.map(x=>anPat(x.t,x.s)))})`]:[])].join('|'),'gu')};if(L)ANR.set(L,r);return r}
+/* L = liste à plat [{t: forme, m: masque, s?, n?: rang de l'entité}] ; cnt : Map où compter les remplacements par entité */
+function anoT(s,L,cnt){s=String(s||'').normalize('NFC').replace(/^# Transcription brute - /,'# '+TR('Transcription anonymisée')+' - ');const{T,re}=anRe(L);
+ return s.replace(re,(m,a,b,c)=>{if(a)return ANC[0][0];if(b)return TR(ANC[1][0]);if(c)return TR(ANC[2][0]);const k=anKey(m),u=anUp(m);
+  const x=T.find(x=>x.t===m)||T.find(x=>x.k===k&&(!x.s||u))||T.find(x=>x.k===k);if(cnt&&x)cnt.set(x.n,(cnt.get(x.n)||0)+1);return x?x.m:'[…]'})}
+
+/* ---------- noms propres peut-être oubliés ---------- */
+const ANW=s=>new Set(s.split(' '));
+/* mots courants qui portent souvent une majuscule sans être un nom propre */
+const ANCOM=ANW('coach client cliente madame monsieur mme mesdames messieurs docteur professeur maitre lundi mardi mercredi jeudi vendredi samedi dimanche janvier fevrier mars avril mai juin juillet aout septembre octobre novembre decembre noel '
+ +'bonjour salut merci oui non bon alors donc voila ouais ouai okay super bref enfin euh heu hein hum bah ben beh bof ouf tiens allez waouh bravo dommage attention pardon excuse parfait vraiment absolument exactement justement effectivement evidemment entendu juste tres bien mieux '
+ +'elle nous vous ils elles cet cette ces mon ton son mes tes ses notre votre nos vos leur leurs lui dont que qui quoi quand comment pourquoi combien mais puis car aussi pourtant cependant toujours jamais souvent parfois maintenant demain hier matin midi soir nuit apres avant depuis pendant vers les des une aux par pour dans avec sur sous '/* i18n-ok */
+ +'peut etre monday tuesday wednesday thursday friday saturday sunday january february march april may june july august september october november december christmas yes hello thanks well okay the and but this that these those what when where who why how she they you your our their his her');
+/* prénoms qui sont aussi des mots : proposés même s'ils sont souvent écrits en minuscules, en « majuscule seulement » */
+const ANHOM=ANW('claire pierre rose marie marine charlotte madeleine victoire constance florence grace prudence olive blanche celeste aime aimee desire desiree ange jade perle violette capucine garance iris lys lilas dahlia hortense marguerite hermine colombe cerise prune clementine eglantine fleur flore reine aurore ambre opale fidele constant prosper clement modeste honore felicite patience noel pascal martin olivier jean marc romain germain dominique valentin sauveur dauphine franck france juste sage soleil loup lion lou mai margot basile renee gaspard mark will grant hope faith joy dawn');
+const ANLIEU=/(?<![\p{L}])(?:rue|avenue|boulevard|bd|place|quai|parc de|jardin de|ville de|village de|cité de|lycée de|collège de|hôtel de|gare de|street|city of|town of)\s*$/iu;
+/* une lettre d'écart (ajoutée, retirée ou changée) */
+function anLev1(a,b){if(a===b||Math.abs(a.length-b.length)>1)return false;let i=0,j=a.length,k=b.length;while(i<j&&i<k&&a[i]===b[i])i++;while(j>i&&k>i&&a[j-1]===b[k-1]){j--;k--}return j-i<2&&k-i<2}
+/* T = [{t: texte d'origine, w?: noms des intervenants}]. Rend {N: Map entité → occurrences, S: [{w, n, s: aussi vu en minuscules, l: lieu, p: forme connue qui s'écrit presque pareil}]}.
+   Un nom repéré une fois en cours de phrase est compté dans tous les textes. Un générateur : la page respire entre deux textes. */
+function* anScanG(T,L,ign){const N=new Map(),C=new Map(),D=new Map(),low=new Map(),Q=[],W='\\p{Lu}[\\p{L}\\p{M}]{2,}(?:-\\p{Lu}[\\p{L}\\p{M}]+)*',RW=new RegExp(`(?<![${AWT}])${W}(?: ${W})*`,'gu');
+ const hid=[...L.filter(x=>x.t.trim()&&!x.m.trim()).map(x=>x.t),...L.map(x=>x.m.trim()).filter(m=>m&&!/^\[[^\[\]\n]{1,60}\]$/.test(m)),...ign].filter(t=>/[\p{L}\p{N}]/u.test(t)).sort((a,b)=>b.length-a.length),RH=hid.length?new RegExp(anAlt(hid.map(t=>anPat(t))),'gu'):null,z=m=>'\u0001'.repeat(m.length);
+ const cl=t=>{t=t.replace(/\[[^\[\]\n]{1,60}\]/g,z);return RH?t.replace(RH,z):t},no=k=>ANCOM.has(k)||k.split(' ').every(x=>ANCOM.has(x));
+ const add=V=>{V=V.slice();while(V.length&&no(anKey(V[0])))V.shift();while(V.length&&no(anKey(V[V.length-1])))V.pop();if(!V.length)return;const k=V.map(anKey).join('|'),o=C.get(k);if(o)o.c++;else C.set(k,{w:V.join(' '),c:1,n:0,z:V.length})};
+ for(const t of T){const b=cl(anoT(t.t,L,N));
+  for(const m of b.matchAll(RW)){const p=b.slice(Math.max(0,m.index-24),m.index),q=p.replace(/[ \t\u00a0\u202f«»“”"(*#▾▸•–—-]+$/,''),V=m[0].split(' ');Q.push([V.map(anKey),ANLIEU.test(p)]);
+   if(!q||/[.!?:\n…]$/.test(q)||/[«“"]\s*$/.test(p)){D.set(anKey(V[0]),V[0]);if(V.length>1)add(V.slice(1))}else add(V)}
+  const U=new Map();for(const m of b.matchAll(new RegExp(`(?<![${AWT}])\\p{Ll}[\\p{L}\\p{M}]{2,}`,'gu')))U.set(m[0],(U.get(m[0])||0)+1);for(const[w,n]of U){const k=anKey(w);low.set(k,(low.get(k)||0)+n)}
+  /* le nom d'un intervenant n'est jamais un début de phrase */
+  for(const w of t.w||[]){if(TRK.test(pli(w).t))continue;const V=(cl(anoT(w,L)).match(new RegExp(W,'gu'))||[]);if(V.length){add(V);Q.push([V.map(anKey),false])}}
+  yield}
+ const F=L.filter(x=>x.m.trim()).flatMap(x=>anKey(x.t).split(' ').filter(k=>k.length>4).map(k=>[k,x.t])),near=k=>k.length>4?F.find(f=>anLev1(f[0],k))?.[1]:undefined;
+ for(const[k,w]of D)if(!C.has(k)&&!no(k)&&!low.get(k)&&near(k)!==undefined)C.set(k,{w,c:1,n:0,z:1});
+ for(const[k,o]of C){if(o.z>1)continue;const n=low.get(k)||0;if(n>o.c&&!ANHOM.has(k)){C.delete(k);continue}o.s=n>0;o.p=near(k)}
+ const mx=Math.max(1,...[...C.values()].map(o=>o.z));
+ /* les plus longs d'abord : « Conseil » ne compte pas une deuxième fois ce que « Nova Conseil » a déjà pris */
+ for(const[V,li]of Q)for(let i=0;i<V.length;){let j=Math.min(mx,V.length-i),o;for(;j>0&&!(o=C.get(V.slice(i,i+j).join('|')));j--);if(o){o.n++;if(!i&&li)o.l=true}i+=j||1}
+ return{N,S:[...C.values()].filter(o=>o.n).sort((a,b)=>(b.p!==undefined)-(a.p!==undefined)||b.n-a.n||byName(a.w,b.w))}}
+const anScan=(T,L,ign)=>{const g=anScanG(T,L,ign||[]);for(;;){const r=g.next();if(r.done)return r.value}};
+const anSus=(s,L,ign)=>anScan([{t:s}],L||[],ign).S;
+/* transcript → texte et intervenants ; les horodatages n'y sont plus */
+const anDoc=t=>{const P=trParse(t);return{t:P.map(x=>x.h!=null?x.h:x.x).join('\n'),w:[...new Set(P.map(x=>x.w).filter(Boolean))]}};
+
+/* ---------- modèle ---------- */
+const anGen=m=>!/[\p{L}\p{N}]/u.test(m)||/^\W*x+\W*$/i.test(m);/* masque passe-partout, « […] » : ne désigne personne en particulier */
+const anForms=v=>{const S=new Set();return(Array.isArray(v)?v:String(v??'').split(/[,;\n]/)).map(f=>String(f??'').replace(/\s+/g,' ').trim()).filter(f=>{const k=anKey(f);return k&&!S.has(k)&&S.add(k)})};
+/* n'importe quelle valeur → modèle valide ; liste de la 4.5.0 [{t,m}] : une entité par masque (« […] » et masque vide : une par terme). Rend null si rien à garder */
+function anNorm(a){let E=[],I=[],X={};const s=v=>typeof v=='string'?v:'';
+ if(Array.isArray(a)){for(const x of a){if(!isObj(x)||typeof x.t!='string')continue;/* un ancien terme pouvait contenir une virgule : gardé d'un bloc */const f=anForms([x.t]),m=String(x.m??'').trim();if(!f.length)continue;
+   const h=!m||anGen(m)?null:E.find(e=>e.m.toLowerCase()===m.toLowerCase());if(h)h.f.push(...f);else E.push({m,f,d:''})}}
+ else if(isObj(a)){E=(Array.isArray(a.e)?a.e:[]).filter(e=>isObj(e)&&Array.isArray(e.f)).map(e=>({m:s(e.m).trim(),f:anForms(e.f.filter(x=>typeof x=='string')),...(e.s?{s:1}:{}),...(e.c?{c:1}:{}),d:s(e.d)}));
+  I=(Array.isArray(a.i)?a.i:[]).filter(x=>isObj(x)&&typeof x.t=='string'&&anKey(x.t)).map(x=>({t:x.t.trim(),d:s(x.d)}));if(isObj(a.x))for(const k in a.x)if(typeof a.x[k]=='string')X[k]=a.x[k]}
+ else return null;
+ /* une forme dans deux entités : la première la garde, sauf si elle la laissait en clair et que l'autre la masque */
+ const own=new Map();E.forEach(e=>e.f.forEach(f=>{const k=anKey(f),o=own.get(k);if(!o||(!o.m&&e.m))own.set(k,e)}));E.forEach(e=>e.f=anForms(e.f).filter(f=>own.get(anKey(f))===e));E=E.filter(e=>e.f.length);
+ const S=new Set();I=I.filter(x=>{const k=anKey(x.t);return!own.has(k)&&!S.has(k)&&S.add(k)});
+ return{v:2,e:E,i:I,x:X}}
+/* appelé par migrate() : sans perte, et sans effet la deuxième fois */
+function anMigrate(p){if(!('anon' in p))return;const a=anNorm(p.anon);if(a)p.anon=a;else delete p.anon}
+const anHas=(A,k)=>A.e.find(e=>e.f.some(f=>anKey(f)===k));
+/* prénom et nom de la personne : toujours présents dans ses termes (une initiale seule ne désigne personne) */
+const anNoms=h=>{if(h.id==null||!h.nom||h.nom==='Sans nom')return[];const[a,...z]=h.nom.trim().split(/\s+/);return[a,z.join(' ')].filter(x=>(x.match(/\p{L}/gu)||[]).length>1)};
+/* termes à jour d'un porteur (personne, ou SF sans personne) : une copie, à modifier par anEdit */
+function anOf(h){const A=anNorm(J1(h?.anon??null))||{v:2,e:[],i:[],x:{}};if(!h)return A;const N=anNoms(h),miss=N.filter(n=>!anHas(A,anKey(n)));
+ if(miss.length){let c=A.e.find(e=>e.c);if(!c)A.e.unshift(c={m:'[Client]',f:[],c:1,d:''});c.f.push(...miss);if(N.length>1&&miss.length==N.length&&!anHas(A,anKey(N.join(' '))))c.f.push(N.join(' '));A.i=A.i.filter(x=>!anHas(A,anKey(x.t)))}
+ return A}
+const anFlat=A=>A.e.flatMap((e,n)=>e.f.map(t=>({t,m:e.m,n,...(e.s?{s:1}:{})})));
+const anWho=()=>S.pid!=null?pById(S.pid)||SF:SF;
+/* liste à plat pour anoT : ce que lisent le résumé, le transcript et l'onglet Textes */
+const anTerms=(h=anWho())=>anFlat(anOf(h));
+/* seule porte d'écriture : f modifie la copie ; suppressions et dates sont tenues ici. Rend faux si rien n'a changé ou en lecture seule */
+function anEdit(h,f){if(!h)return false;if(READONLY){toast(TXMSG.lecture[0]);return false}const A=anOf(h),av=J1(A),now=new Date().toISOString(),ks=L=>new Set(L.map(anKey));
+ f(A);A.e=A.e.filter(e=>(e.f=anForms(e.f)).length);const K=ks(A.e.flatMap(e=>e.f));A.i=A.i.filter(x=>!K.has(anKey(x.t)));
+ const nd=({d,...e})=>JSON.stringify(e);if(JSON.stringify([A.e.map(nd),A.i.map(x=>x.t)])===JSON.stringify([av.e.map(nd),av.i.map(x=>x.t)]))return false;
+ const O=new Set(av.e.map(nd)),OI=ks(av.i.map(x=>x.t)),KI=ks(A.i.map(x=>x.t));A.e.forEach(e=>{if(!O.has(nd(e)))e.d=now});A.i.forEach(x=>{if(!OI.has(anKey(x.t)))x.d=now});
+ ks(av.e.flatMap(e=>e.f)).forEach(k=>{if(!K.has(k))A.x[k]=now});K.forEach(k=>delete A.x[k]);OI.forEach(k=>{if(!KI.has(k))A.x['~'+k]=now});KI.forEach(k=>delete A.x['~'+k]);
+ h.anon=A;if(h!==SF){h.maj=now;touch()}return true}
+/* revient à l'état av ; ce qui a été ajouté entre-temps (autre fenêtre, autre panneau) reste */
+function anUndo(h,av,ap){return anEdit(h,A=>{const K=new Set([...av.e,...ap.e].flatMap(e=>e.f).map(anKey)),KI=new Set([...av.i,...ap.i].map(x=>anKey(x.t))),plus=A.e.map(e=>({...e,f:e.f.filter(f=>!K.has(anKey(f)))})).filter(e=>e.f.length),pi=A.i.filter(x=>!KI.has(anKey(x.t)));A.e=[...J1(av.e),...plus];A.i=[...J1(av.i),...pi]})}
+
+/* ---------- fusion de deux copies : union, comme merge_json de Transcrire ----------
+   Une forme ne disparaît que si elle a été supprimée exprès après la dernière modification de son entité dans l'autre copie.
+   Masque ou option changés des deux côtés : le plus récent ; même date : celui qui masque. */
+function anMerge(a,b){const N=anNorm(a),O=anNorm(b);if(!N||!O)return N||O;const X={...N.x};for(const k in O.x)if(!(X[k]>O.x[k]))X[k]=O.x[k];
+ const viv=M=>M.e.map(e=>({...e,f:e.f.filter(f=>!(X[anKey(f)]>e.d))})).filter(e=>e.f.length),R={v:2,e:viv(N),i:[],x:X},win=(e,h)=>e.d>h.d||e.d===h.d&&!h.m&&!!e.m;
+ for(const e of viv(O)){let h=R.e.find(r=>r.f.some(f=>e.f.some(g=>anKey(g)===anKey(f))));
+  if(h){if(win(e,h)){h.m=e.m;h.d=e.d;if(e.s)h.s=1;else delete h.s}if(e.c)h.c=1}
+  else{h=!e.m||anGen(e.m)?null:R.e.find(r=>r.m.toLowerCase()===e.m.toLowerCase());if(!h){R.e.push(J1(e));continue}if(!e.s)delete h.s;if(e.d>h.d)h.d=e.d}
+  for(const f of e.f){const o=anHas(R,anKey(f));if(o===h)continue;if(o){if(!(e.d>o.d))continue;o.f=o.f.filter(g=>anKey(g)!==anKey(f))}h.f.push(f)}
+  R.e=R.e.filter(r=>r.f.length)}
+ const S=new Set();for(const x of[...N.i,...O.i]){const k=anKey(x.t);if(S.has(k)||anHas(R,k)||X['~'+k]>x.d)continue;S.add(k);R.i.push({...x})}
+ R.e.forEach(e=>e.f.forEach(f=>delete X[anKey(f)]));return R}
+/* appelé par mergeDB : les termes de chaque personne, quelle que soit la fiche la plus récente */
+function anMergeFix(R,N,O,remap){const g=(D,id)=>(D.personnes||[]).find(x=>String(x.id)===String(id));
+ (O.personnes||[]).forEach(p=>{if(!p.anon)return;const id=remap[p.id]!=null?remap[p.id]:p.id,r=g(R,id),n=g(N,id);if(r&&n){const m=anMerge(n.anon,p.anon);if(m)r.anon=m}})}
+
+/* ---------- masques proposés ---------- */
+const anRoles=()=>LANG==='en'?['Manager','Colleague','Team member','Partner','Child','Parent','Friend','Company','Place','Project']:['Manager','Collègue','Collaborateur','Conjoint·e','Enfant','Parent','Ami·e','Entreprise','Lieu','Projet'];/* i18n-ok : masques, dans la langue du carnet */
+/* un masque libre : [Collègue], puis [Collègue 2] ; « Personne » et « Lieu » se numérotent dès le premier, comme dans Transcrire */
+function anFree(A,b,num){const U=new Set(A.e.map(e=>e.m.toLowerCase()));let m=`[${b}${num?' 1':''}]`;for(let n=2;U.has(m.toLowerCase());n++)m=`[${b} ${n}]`;return m}
+const anNew=(A,l)=>LANG==='en'?anFree(A,l?'Place':'Person',true):anFree(A,l?'Lieu':'Personne',true);/* i18n-ok : masques */
+
+/* ---------- reprendre, sortir : liste collée et JSON de Transcrire ---------- */
+/* une ligne par personne : « Bertrand, Bébert = [Manager] » ; sans « = », le masque est proposé. Rend {e, i, qui} ou null */
+function anParse(t){t=String(t||'').replace(/^\ufeff/,'').trim();
+ if(t[0]=='{'){let d;try{d=JSON.parse(t)}catch(x){return null}if(!isObj(d))return null;const i=(Array.isArray(d.ignores)?d.ignores:[]).filter(x=>typeof x=='string'),qui=String(d.prenom||d.client||'').trim();
+  if(Array.isArray(d.entites))return{e:d.entites.filter(e=>isObj(e)&&Array.isArray(e.formes)).map(e=>({m:String(e.masque??'').trim(),f:anForms(e.formes),...(e.casse_stricte?{s:1}:{}),...(e.role==='client'?{c:1}:{})})).filter(e=>e.f.length),i,qui};
+  if(isObj(d.remplacements)){const st=new Set((Array.isArray(d.casse_stricte)?d.casse_stricte:[]).map(anKey)),A=anNorm(Object.entries(d.remplacements).map(([t,m])=>({t,m})));A.e.forEach(e=>{if(e.f.every(f=>st.has(anKey(f))))e.s=1;if(qui&&e.f.some(f=>anKey(f)===anKey(qui)))e.c=1});return{e:A.e,i,qui}}
+  return null}
+ return{e:t.split(/\r?\n/).map(l=>{const m=l.replace(/^\s*[-*•]\s+/,'').match(/^(.*?)\s*(?:=>|->|→|=|\t)\s*(.*)$/);return{m:m?m[2].trim():null,f:anForms(m?m[1]:l.replace(/^\s*[-*•]\s+/,''))}}).filter(e=>e.f.length),i:[],qui:''}}
+/* ajoute sans rien retirer ; un masque déjà choisi ici reste. Rend {n: formes ajoutées, k: déjà connues} */
+function anAdd(A,P,h){let n=0,k=0;const nm=anNoms(h||{}).map(anKey);
+ for(const e of P.e){let o=(e.c&&A.e.find(x=>x.c||x.f.some(f=>nm.includes(anKey(f)))))||A.e.find(x=>x.f.some(f=>e.f.some(g=>anKey(g)===anKey(f)))),neuf=false;
+  if(o){if(!o.m&&e.m)o.m=e.m}else if(e.m&&!anGen(e.m)&&(o=A.e.find(x=>x.m.toLowerCase()===e.m.toLowerCase()))){if(!e.s)delete o.s}else{o={m:e.m??anNew(A),f:[],...(e.s?{s:1}:{}),d:''};neuf=true}
+  for(const f of e.f){if(anHas(A,anKey(f))||o.f.some(g=>anKey(g)===anKey(f)))k++;else{o.f.push(f);n++}}if(neuf&&o.f.length)A.e.push(o)}
+ for(const t of P.i){const q=anKey(t);if(q&&!anHas(A,q)&&!A.i.some(x=>anKey(x.t)===q)){A.i.push({t:t.trim(),d:''});n++}}return{n,k}}
+/* format 2 de Transcrire : une entité par masque, une par forme quand le masque est vide */
+function anJson(h,N){const A=anOf(h),nm=anNoms(h),pr=nm[0]||String(h.nom||'').trim(),L=[];
+ const cli=e=>!!pr&&e.f.some(f=>anKey(f)===anKey(pr));
+ A.e.map((e,n)=>[e,n]).sort((a,b)=>cli(b[0])-cli(a[0])).forEach(([e,n])=>{const cl=cli(e),z={casse_stricte:!!e.s,occurrences:N?.get(n)||0};if(!e.m&&!cl){e.f.forEach(f=>L.push({masque:'',formes:[f],...z}));return}
+  if(cl){L.unshift({role:'client',masque:'[Client]',formes:[pr,...e.f.filter(f=>anKey(f)!==anKey(pr))],...z});return}
+  const o=L.find(x=>x.masque.toLowerCase()===e.m.toLowerCase());if(o){o.formes.push(...e.f);if(!z.casse_stricte)o.casse_stricte=false;o.occurrences+=z.occurrences}else L.push({masque:e.m,formes:[...e.f],...z})});
+ return{format:2,id:null,prenom:pr,libelle:pr,entites:L,ignores:A.i.map(x=>x.t)}}
+
+/* ---------- le composant : table des termes, « À vérifier », mots ignorés ----------
+   o = {h: porteur, T: textes à examiner ou null, chg: après une modification, full: onglet de la fiche} ; rend {draw, scan, flush, wipe, N}.
+   La table n'est redessinée que si ses lignes changent : le champ où l'on écrit garde le curseur. */
+const ANUI=new Set(),anFlush=()=>ANUI.forEach(u=>u.flush());
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden')anFlush()});
+addEventListener('beforeunload',ev=>{anFlush();if(DB&&!DB.demo&&$('status').classList.contains('busy')){ev.preventDefault();ev.returnValue=''}});
+function anUI(host,o){host.classList.add('ant');host.classList.toggle('full',!!o.full);
+ host.innerHTML=`<div class="ant1"><div class="anh0"><span>Formes, séparées par des virgules</span><span></span><span>Remplacé par</span><span></span><span title="Majuscule seulement : « rose » reste, « Rose » est masqué">Aa</span><span>Vu</span><span></span></div><div class="anl"></div><button type="button" class="lk plus">+ Ajouter un terme</button></div>
+ <div class="ant2"><div class="lab anv">À vérifier <span class="lab0">· noms propres peut-être oubliés</span></div><div class="susp"></div><details class="ign hide"><summary>Mots ignorés <small></small></summary><div></div></details></div>`;
+ const q=s=>host.querySelector(s),B=q('.anl'),Z=q('.susp');let K=[],nw=false,run=0,R=null,tT=null,dn=false,late=[],vus=60;
+ const A=()=>anOf(o.h()),val=v=>v.join(', '),row=n=>[...B.children].find(r=>r.dataset.n==n),of=(M,n)=>K[n]&&M.e.find(e=>e.f.some(f=>K[n].includes(anKey(f))));
+ /* un clic commencé va jusqu'au bout avant qu'on redessine sous lui */
+ host.addEventListener('pointerdown',()=>dn=true);const up=()=>{if(!dn)return;dn=false;const L=late;late=[];if(L.length)setTimeout(()=>{if(B.childElementCount)L.forEach(f=>f())})};addEventListener('pointerup',up);addEventListener('pointercancel',up);
+ const soon=f=>{if(dn)late.push(f);else f()},later=f=>setTimeout(()=>{if(B.childElementCount)soon(f)});/* le champ suivant a pris le curseur : draw() le lui rend */
+ const opts=(M,n,first)=>{const g=M.e.map((e,i)=>[e,i]).filter(([e,i])=>i!==n);return`<option value="">${first}</option><optgroup label="${esc(TR(n==null?'Nouveau masque':'Masques proposés'))}">${[anNew(M),...anRoles().map(r=>anFree(M,r))].map(m=>`<option value="${esc('m'+m)}">${esc(m)}</option>`).join('')}</optgroup>${g.length?`<optgroup label="${esc(TR(n==null?'Ajouter à':'Regrouper avec'))}">${g.map(([e,i])=>`<option value="e${i}">${esc((e.m||TR('gardé tel quel'))+' · '+e.f[0])}</option>`).join('')}</optgroup>`:''}`};
+ const line=(e,n)=>`<div class="anr" data-n="${n}"><input class="fin anf" value="${esc(val(e.f))}" aria-label="Formes, séparées par des virgules" placeholder="Bertrand, Bébert" autocomplete="off" spellcheck="false"><span class="anz">→</span><input class="fin anm" value="${esc(e.m)}" aria-label="Remplacé par" placeholder="gardé tel quel" autocomplete="off" spellcheck="false"><select class="ang" aria-label="Choisir un masque ou regrouper" title="Choisir un masque ou regrouper" data-noi18n></select><button type="button" class="ans" aria-pressed="${!!e.s}" aria-label="Majuscule seulement" title="Majuscule seulement : « rose » reste, « Rose » est masqué">Aa</button><span class="ann" data-noi18n></span><button type="button" class="anx" aria-label="Retirer" title="Retirer">✕</button><div class="anw" role="status"></div></div>`;
+ /* ce qui suit une modification sans toucher aux lignes */
+ function sync(M=A()){K=M.e.map(e=>e.f.map(anKey));const nm=anNoms(o.h()||{}).map(anKey);
+  M.e.forEach((e,n)=>{const r=row(n);if(!r)return;const f=r.querySelector('.anf'),m=r.querySelector('.anm'),ac=document.activeElement,me=K[n].some(k=>nm.includes(k));if(f!==ac)f.value=val(e.f);if(m!==ac)m.value=e.m;f.dataset.v=val(e.f);m.dataset.v=e.m;f.title=val(e.f);
+   r.querySelector('.ans').setAttribute('aria-pressed',!!e.s);r.querySelector('.anx').classList.toggle('hide',me||READONLY);r.querySelector('.ang').innerHTML=opts(M,n,'');
+   const c=R&&R.N?R.N.get(n)||0:null;r.querySelector('.ann').textContent=c==null?'':c?c+'×':'–';r.classList.toggle('zero',c===0);
+   if(!r.dataset.w){const d=e.m&&!anGen(e.m)?M.e.findIndex((x,i)=>i!==n&&x.m.toLowerCase()===e.m.toLowerCase()):-1,w=r.querySelector('.anw');
+    w.innerHTML=!e.m&&me?'<span>Son nom restera lisible.</span>':d>=0&&d<n?`<span>Même masque que</span> <span data-noi18n>${esc(M.e[d].f[0])}</span>. <button type="button" class="lk" data-g="${d}">Regrouper</button>`:'';}});
+  const I=q('.ign');I.classList.toggle('hide',!M.i.length);I.querySelector('small').textContent=M.i.length||'';I.querySelector('div').innerHTML=M.i.map((x,n)=>`<button type="button" class="igb" data-i="${n}" title="Ne plus ignorer" ${READONLY?'disabled':''}><span data-noi18n>${esc(x.t)}</span> ↺</button>`).join('')}
+ function draw(){const M=A(),ac=document.activeElement,r0=ac&&B.contains(ac)?ac.closest('.anr'):null,F=r0&&{n:r0.dataset.n,c:ac.className.split(' ').pop(),v:ac.value,s:ac.selectionStart,e:ac.selectionEnd,nv:ac.dataset.v},N0=nw&&row('new')?['.anf','.anm'].map(c=>row('new').querySelector(c).value):['',''];
+  B.innerHTML=M.e.map(line).join('')+(nw?line({f:[],m:''},'new'):'');if(nw){const r=row('new');r.querySelector('.anf').value=N0[0];r.querySelector('.anm').value=N0[1];r.querySelector('.anm').placeholder=anNew(M);r.querySelector('.ang').innerHTML=opts(M,-1,'')}
+  if(READONLY)B.querySelectorAll('input,select,button').forEach(x=>x.disabled=true);q('.plus').classList.toggle('hide',READONLY);sync(M);
+  if(F){const n=F.to??(F.n=='new'&&!nw?M.e.length-1:F.n),x=row(n)?.querySelector('.'+F.c);if(x){x.focus();if('value' in x&&F.s!=null){x.value=F.v;try{x.setSelectionRange(F.s,F.e)}catch(e){}}}}}
+ const same=()=>B.querySelectorAll('.anr:not([data-n="new"])').length===A().e.length;
+ function after(){if(same())sync();else later(draw);o.chg?.();clearTimeout(tT);tT=setTimeout(scan,150)}
+ /* modification avec « Annuler » */
+ const act=(f,msg)=>{flush();const h=o.h(),av=A();if(!anEdit(h,f)){sync();return false}const ap=A();if(R)R.N=null;if(msg)toast(msg,'Annuler',()=>{if(anUndo(h,av,ap)){soon(draw);o.chg?.();scan()}});draw();o.chg?.();clearTimeout(tT);tT=setTimeout(scan);/* après suspects() */return true};
+ /* enregistre une ligne ; live : pendant la frappe (rien n'est retiré). Une forme déjà prise reste où elle est : on le dit, avec le moyen de la déplacer */
+ function put(r,live){const n=r.dataset.n,fi=r.querySelector('.anf'),mi=r.querySelector('.anm'),h=o.h();if(!h||READONLY)return;const F=anForms(fi.value),m=mi.value.replace(/\s+/g,' ').trim();
+  if(n!='new'&&fi.value===fi.dataset.v&&mi.value===mi.dataset.v)return;if(!F.length&&(live||n=='new'))return;
+  const M=A(),e=n=='new'?null:of(M,+n);if(n!='new'&&!e){soon(draw);return}
+  const pris=F.map(f=>[f,anHas(M,anKey(f))]).filter(([f,x])=>x&&x!==e),L=F.filter(f=>!pris.some(p=>p[0]===f));let done=false;
+  if(n=='new'){if(L.length){nw=false;done=anEdit(h,Y=>Y.e.push({m:m||anNew(Y),f:L,...(r.querySelector('.ans').getAttribute('aria-pressed')=='true'?{s:1}:{})}))}}
+  else done=anEdit(h,Y=>{const y=of(Y,+n);if(L.length||!pris.length)y.f=L;y.m=m});
+  const w=r.querySelector('.anw');if(pris.length){r.dataset.w=1;const x=pris[0][1];w.innerHTML=`<span data-noi18n>« ${esc(pris[0][0])} »</span> <span>est déjà remplacé par</span> <span data-noi18n>${esc(x.m||TR('gardé tel quel'))}</span>. <button type="button" class="lk" data-mv="${esc(pris[0][0])}">Déplacer ici</button>${e||L.length?`<button type="button" class="lk" data-rg="${esc(pris[0][0])}">Regrouper</button>`:''}`}else delete r.dataset.w;
+  if(done){if(pris.length&&n=='new'){const t=w.innerHTML;later(()=>{draw();const z=row(A().e.length-1);if(z){z.dataset.w=1;z.querySelector('.anw').innerHTML=t}});o.chg?.();scan()}else after()}else if(!pris.length&&!live)sync()}
+ function flush(){B.querySelectorAll('.anr').forEach(r=>put(r))}
+ B.addEventListener('input',e=>{const r=e.target.closest('.anr');if(!r||e.target.tagName!='INPUT')return;clearTimeout(r.t);r.t=setTimeout(()=>{if(r.isConnected)put(r,true)},700)});
+ B.addEventListener('change',e=>{const r=e.target.closest('.anr'),t=e.target;if(!r)return;if(t.tagName=='INPUT'){clearTimeout(r.t);put(r);return}const v=t.value,n=r.dataset.n;t.value='';if(!v)return;
+  if(v[0]=='m'){r.querySelector('.anm').value=v.slice(1);put(r);return}
+  if(n=='new'){const F=anForms(r.querySelector('.anf').value);if(!F.length)return;nw=false;r.querySelector('.anf').value='';act(M=>{const d=M.e[+v.slice(1)];F.forEach(f=>{if(!anHas(M,anKey(f)))d.f.push(f)})},'Termes regroupés');return}
+  grp(+n,+v.slice(1))});
+ /* la ligne n rejoint l'entité d : son masque devient celui de d */
+ const grp=(n,d)=>act(M=>{const a=M.e[n],b=M.e[d];if(!a||!b||a===b)return;b.f.push(...a.f);if(!a.s)delete b.s;if(a.c)b.c=1;M.e.splice(n,1)},'Termes regroupés');
+ B.addEventListener('click',e=>{const b=e.target.closest('button'),r=b?.closest('.anr');if(!r)return;const n=r.dataset.n;
+  if(b.matches('.ans')){const v=b.getAttribute('aria-pressed')!='true';if(n=='new'){b.setAttribute('aria-pressed',v);return}flush();if(anEdit(o.h(),M=>{const y=of(M,+n);if(v)y.s=1;else delete y.s}))after();return}
+  if(b.matches('.anx')){if(n=='new'){nw=false;draw();return}if(act(M=>{const y=of(M,+n);M.e.splice(M.e.indexOf(y),1)},'Terme retiré'))(row(Math.min(+n,K.length-1))?.querySelector('.anf')||q('.plus')).focus();return}
+  if(b.dataset.g!=null){grp(+n,+b.dataset.g);return}
+  const w=b.dataset.mv??b.dataset.rg;if(w!=null){const k=anKey(w),F=anForms(r.querySelector('.anf').value),m=r.querySelector('.anm').value.trim(),mv=b.dataset.mv!=null;delete r.dataset.w;nw=nw&&n!='new';
+   act(M=>{const x=anHas(M,k);let y=n=='new'?null:of(M,+n);if(!x||x===y)return;if(mv){x.f=x.f.filter(f=>anKey(f)!==k);if(y)y.f.push(w);else M.e.push({m:m||anNew(M),f:[w]})}else if(y){x.f.push(...y.f);if(!y.s)delete x.s;if(y.c)x.c=1;M.e.splice(M.e.indexOf(y),1)}},mv?'Terme déplacé':'Termes regroupés')}});
+ q('.plus').onclick=()=>{flush();nw=true;draw();row('new').querySelector('.anf').focus()};
+ /* à vérifier */
+ function suspects(){const M=A(),S=R?R.S:null;let h;if(!S)h=`<span class="hint">${o.T()?'Recherche…':'Aucun texte à examiner.'}</span>`;
+  else if(!S.length)h='<span class="hint">Rien de suspect trouvé. Relis quand même avant de partager.</span>';
+  else h=S.slice(0,vus).map((x,n)=>{return`<div class="anq" data-n="${n}"><button type="button" class="sus" ${READONLY?'disabled':''} title="Masquer"><span data-noi18n>${esc(x.w)} · ${x.n}</span></button>${READONLY?'':`<select class="fin anc" aria-label="Masquer comme…" data-noi18n>${opts(M,null,esc(TR('Masquer comme…')))}</select><button type="button" class="lk ig">Ignorer</button>`}${x.p!==undefined?`<small><span>S'écrit presque comme</span> <span data-noi18n>${esc(x.p)}</span></small>`:''}</div>`}).join('')+(S.length>vus?`<button type="button" class="lk pl">Afficher les ${S.length-vus} autres</button>`:'');
+  if(Z.innerHTML!==h&&Z.dataset.h!==h){Z.dataset.h=h;Z.innerHTML=h}}
+ const next=n=>{const L=Z.querySelectorAll('.anq');(L[Math.min(n,L.length-1)]?.querySelector('.sus')||q('.plus')).focus()};
+ const sus=(n,f,msg)=>{const x=R?.S[n];if(!x)return;if(act(M=>f(M,x),msg)){R.S.splice(n,1);suspects();next(n)}};
+ const masque=(M,x,m)=>M.e.push({m,f:[x.w],...(x.s?{s:1}:{})});
+ Z.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.matches('.pl')){vus+=200;suspects();return}const n=+b.closest('.anq').dataset.n;
+  if(b.matches('.ig'))sus(n,(M,x)=>M.i.push({t:x.w,d:''}),'Mot ignoré');else sus(n,(M,x)=>masque(M,x,anNew(M,x.l)),'Terme masqué')});
+ Z.addEventListener('change',e=>{const v=e.target.value,n=+e.target.closest('.anq').dataset.n;if(!v)return;/* un mot aussi écrit en minuscules, ajouté à une entité : l'option de l'entité décide */
+  sus(n,(M,x)=>v[0]=='m'?masque(M,x,v.slice(1)):M.e[+v.slice(1)]?.f.push(x.w),'Terme masqué')});
+ q('.ign').addEventListener('click',e=>{const b=e.target.closest('.igb');if(b)act(M=>M.i.splice(+b.dataset.i,1),'Mot de nouveau signalé')});
+ /* compte et cherche, sans figer la page */
+ async function scan(){clearTimeout(tT);const t=++run,T=o.T();if(!T){R=null;soon(()=>{sync();suspects()});return}const M=A(),g=anScanG(T,anFlat(M),M.i.map(x=>x.t));let t0=performance.now(),r;
+  while(!(r=g.next()).done)if(performance.now()-t0>30){await new Promise(z=>setTimeout(z));if(t!==run)return;t0=performance.now()}
+  if(t!==run)return;R=r.value;soon(()=>{if(t!==run)return;if(same())sync();else draw();suspects()})}
+ const U={draw(){if(o.h()){draw();suspects()}},scan,flush(){if(B.childElementCount&&o.h())flush()},reset(){R=null;vus=60},N:()=>R?.N,wipe(){run++;clearTimeout(tT);late=[];nw=false;R=null;K=[];vus=60;B.innerHTML=Z.innerHTML='';delete Z.dataset.h;q('.ign div').innerHTML='';q('.ign').open=false;q('.ign').classList.add('hide')},act};
+ ANUI.add(U);return U}
+
+/* ---------- onglet Termes de la fiche ----------
+   TE = {pid, T: textes de toutes ses séances | null, bad: séances illisibles} ; les textes ne restent en mémoire que l'onglet ouvert. */
+let TE=null,TEU=null;
+const teOn=p=>!!p.anon||pEntries(p.id).some(e=>SUIVI(e.type))||!!ptEn(p.id).length;
+function teUI(){if(TEU)return;const r=$('pfTe');r.innerHTML=`<div class="hint teh"></div><div class="tet"></div><div class="tef"><button type="button" class="btn2 tec">Coller une liste</button><button type="button" class="btn2 tei">Importer des termes</button><button type="button" class="btn2 tee">Exporter la table</button><input type="file" accept=".json,application/json" class="hide"></div>
+ <div class="tel hide"><label class="pflab">Une personne ou un lieu par ligne<textarea class="fin" rows="6" spellcheck="false" placeholder="Bertrand, Bébert = [Manager]"></textarea></label><div class="hint">Les formes séparées par des virgules, puis « = » et le masque. Sans « = », un masque est proposé.</div><div class="teb"><button type="button" class="btn2 ten">Annuler</button><button type="button" class="save tea">Ajouter</button></div></div>`;
+ const q=s=>r.querySelector(s),h=()=>TE&&pById(TE.pid),pop=v=>{q('.tel').classList.toggle('hide',!v);if(v)q('.tel textarea').focus();else q('.tel textarea').value=''};
+ TEU=anUI(q('.tet'),{full:1,h,T:()=>TE?.T||null});
+ const add=P=>{let r0=null;TEU.act(M=>{r0=anAdd(M,P,h())},'Termes ajoutés');if(r0&&!r0.n)toast('Tous ces termes sont déjà là')};
+ q('.tec').onclick=()=>pop(q('.tel').classList.contains('hide'));q('.ten').onclick=()=>{pop(false);q('.tec').focus()};
+ q('.tea').onclick=()=>{const P=anParse(q('.tel textarea').value);if(!P||!P.e.length&&!P.i.length){toast('Aucun terme reconnu dans cette liste');return}pop(false);add(P)};
+ q('.tei').onclick=()=>q('input[type=file]').click();
+ q('input[type=file]').onchange=async e=>{const f=e.target.files[0],pid=TE?.pid;e.target.value='';if(!f)return;let P=null;try{P=anParse(await f.text())}catch(x){}if(!TE||TE.pid!==pid)return;if(!P||!P.e.length&&!P.i.length){toast('Fichier JSON non reconnu');return}
+  const p=h(),ok=!P.qui||anNoms(p).some(n=>anKey(n)===anKey(P.qui))||anKey(p.nom)===anKey(P.qui);if(ok){add(P);return}
+  askBox({t:"Ce fichier est celui d'une autre personne ?",h:`<span>Il porte le prénom</span> <b data-noi18n>${esc(P.qui)}</b><span>, et tu es dans la fiche de</span> <b data-noi18n>${esc(p.nom)}</b>.`,ok:'Ajouter quand même',no:'Revenir'},()=>{if(TE&&TE.pid===pid)add(P)})};
+ q('.tee').onclick=()=>{anFlush();const p=h(),t=JSON.stringify(anJson(p,TEU.N()),null,2)+'\n';
+  askBox({t:'Exporter la table des termes ?',h:'<b>Ce fichier donne la clé : il dit quel vrai nom se cache derrière chaque masque.</b><br><span>Il est écrit en clair, même si ton carnet est chiffré. Range-le dans un endroit protégé, ne l\'envoie jamais avec un texte anonymisé, et efface-le dès que tu n\'en as plus besoin.</span>',ok:'Exporter en clair',no:'Annuler'},async()=>{
+   const n=`${TR('termes')}-${today()}.json`;if(!window.showSaveFilePicker){download(n,t,'application/json');return}let f;try{f=await showSaveFilePicker({suggestedName:n,types:[{description:'JSON',accept:{'application/json':['.json']}}]})}catch(e){if(e.name!='AbortError')download(n,t,'application/json');return}
+   try{const w=await f.createWritable();await w.write(t);await w.close();toast('Table exportée en clair')}catch(e){toast(TXMSG.ecriture[0])}})}}
+async function teOpen(){teUI();const pid=PFID,r=$('pfTe'),q=s=>r.querySelector(s),st=txState(),p=pById(pid);if(!TE||TE.pid!==pid){teClose();TE={pid,T:null,bad:0}}const V=TE,k=V.k=(V.k||0)+1,L=ptEn(pid);
+ q('.tec').classList.toggle('hide',READONLY);q('.tei').classList.toggle('hide',READONLY);
+ const say=x=>{const n=V.T?L.length-V.bad:0;q('.teh').innerHTML=`<span>Les noms à masquer dans tous ses résumés et transcripts. Le panneau « Anonymiser » de ses séances utilise les mêmes termes.</span> ${x||(V.T?`<span>${n>1?`Recherche faite dans ses ${n} séances.`:n?'Recherche faite dans sa séance.':'Aucun texte pour l\'instant : les noms oubliés seront cherchés ici.'}</span>`:'')}${V.bad?` <b>${V.bad>1?`${V.bad} séances n'ont pas pu être lues : leurs noms manquent ici.`:'Une séance n\'a pas pu être lue : ses noms manquent ici.'}</b>`:''}`};
+ const bad=L.length&&st!='ok'&&st!='demo';say(bad?`<b>${TXMSG[st][0]}.</b>`:!V.T&&L.length?'<span>Lecture des fichiers…</span>':'');TEU.draw();if(bad){V.T=null;TEU.scan();return}
+ const T=[];let ko=0;for(const e of L){try{const c=(await txLoad(e.tx)).c,t=(e.com||'').split('\n')[0];if(c.r.trim())T.push({t:c.r});if(c.t.trim())T.push(anDoc(c.t));T.push({t:[t,...c.p.map(x=>x[1])].join('\n')})}catch(x){ko++}if(TE!==V||V.k!==k)return}
+ V.T=T;V.bad=ko;say();TEU.scan()}
+function teClose(){if(!TEU){TE=null;return}TEU.flush();TE=null;TEU.wipe();const t=$('pfTe').querySelector('.tel');t.classList.add('hide');t.querySelector('textarea').value=''}
+/* =========================================================
    ONGLET TEXTES DE LA FICHE PERSONNE (4.5.0) : tous ses résumés ou tous ses transcripts, à la suite.
    Liste des séances à gauche, recherche dans toutes, copie d'un coup. Lecture seule : « Ouvrir » mène à la saisie.
    PT = {pid, L:[{e, c|err, U}], H: occurrences, …} ; les textes ne restent en mémoire que fiche ouverte. Les séances sont dessinées
@@ -6272,7 +6576,7 @@ const PTBL='.nl,li,summary,.nh1,.nh2,.nh3',ptEn=pid=>pEntries(pid).filter(e=>e.t
 (()=>{const root=$('pfTx'),q=s=>root.querySelector(s);let qT=null,auto=0,run=0,sig='';
  root.innerHTML=`<div class="docst hide"></div><div class="tb tv"><input class="fin q" type="search" placeholder="Rechercher dans toutes ses séances…" title="Sans tenir compte des accents ni des majuscules" autocomplete="off"><span class="n" aria-live="polite"></span><button type="button" class="btn2 up" aria-label="Occurrence précédente">↑</button><button type="button" class="btn2 dn" aria-label="Occurrence suivante">↓</button>
  <div class="ptseg"><button type="button" data-k="r"><span>Résumés</span><i></i></button><button type="button" data-k="t"><span>Transcripts</span><i></i></button></div><span style="flex:1"></span><button type="button" class="btn2 ano0" aria-pressed="false">Anonymiser</button><button type="button" class="save ptc"></button></div>
- <div class="docn hide"><span>Noms et coordonnées masqués avec les termes de sa fiche. Pour les compléter, ouvre une séance, puis Anonymiser. Relis avant de partager.</span></div>
+ <div class="docn hide"><span>Noms et coordonnées masqués avec les termes de sa fiche. Relis avant de partager.</span> <button type="button" class="lk ptt">Compléter les termes</button></div>
  <select class="fin ptm" aria-label="Aller à une séance" data-noi18n></select>
  <div class="trw"><nav class="ptl" aria-label="Séances"><div class="pth"><label><input type="checkbox" class="pta"> <span>À copier</span></label><button type="button" class="lk pto"></button></div><div class="pti"></div></nav><div class="tr ptv" tabindex="0"></div></div>`;
  const vue=q('.ptv'),per=()=>pById(PT.pid),txt=(s,k=PTK)=>s.c?.[k]||'',has=(s,k=PTK)=>!!txt(s,k).trim(),ti=s=>{const t=(s.e.com||'').split('\n')[0].trim();return PT.ano?anoT(t,PT.ter):t},
@@ -6324,6 +6628,7 @@ const PTBL='.nl,li,summary,.nh1,.nh2,.nh3',ptEn=pid=>pEntries(pid).filter(e=>e.t
  root.querySelectorAll('.ptseg button').forEach(b=>b.onclick=()=>{if(PTK==b.dataset.k)return;PTK=b.dataset.k;PT.H=[];PT.qi=0;draw();find(true)});
  q('.ano0').onclick=()=>{PT.ano=!PT.ano;PT.ter=anTerms(per());ano();PT.H=[];draw(vue.scrollTop-secs()[PT.cur].offsetTop);find(true)};
  function ano(){const b=q('.ano0');b.textContent=PT.ano?"Revoir l'original":'Anonymiser';b.setAttribute('aria-pressed',!!PT.ano);root.querySelectorAll(':scope>.docn').forEach(x=>x.classList.toggle('hide',!PT.ano))}
+ q('.ptt').onclick=()=>pfTab('ter');
  q('.ptc').onclick=()=>{const S=sel(),n=S.length;if(!n)return;sfCopy(S.map(s=>`# ${[dn(s.e.date),ty(s),ti(s)].filter(Boolean).join(' · ')}\n\n${(PT.ano?U(s).t:txt(s)).trim()}`).join('\n\n\n'),PTK=='r'?(n>1?`${n} résumés copiés`:'Résumé copié'):n>1?`${n} transcripts copiés`:'Transcript copié')};
  /* ouvre ou rafraîchit l'onglet ; la place dans le texte est gardée */
  ptOpen=async()=>{const pid=PFID;if(!PT||PT.pid!==pid){ptClose();PT={pid,L:null,H:[],off:new Set(),cur:0,qi:0,ano:false}}const P=PT,st=txState(),b=q('.docst'),bad=st!='ok'&&st!='demo',d=P.L&&secs()[P.cur]?vue.scrollTop-secs()[P.cur].offsetTop:0,tk=P.tk=(P.tk||0)+1;

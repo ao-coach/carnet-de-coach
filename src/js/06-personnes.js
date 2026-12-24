@@ -227,11 +227,11 @@ const siteLink=p=>p?.site?`<a class="site" href="${esc(webUrl(p.site))}" target=
 let PFTAB='sit';
 function openFiche(id,tab,focusSujet){PFID=pById(id)?.id;if(PFID==null)return;PFTAB=tab||'sit';NFF='';qFlag('fiche');if(PFTAB=='notes')qFlag('notes');pfAvMenu(false);renderFiche();$('pfM').classList.add('show');$('pfM').querySelector('.modal').scrollTop=0;pfTL();
  if(focusSujet)setTimeout(()=>{const s=$('pfSujet');s.focus();s.setSelectionRange(s.value.length,s.value.length)},60)}
-function pfTab(k){if(k=='kon'&&$('pfKT').classList.contains('hide')||k=='txt'&&$('pfXT').classList.contains('hide')||k=='pro'&&!MOD('activite'))k='sit';PFTAB=k;if(k=='notes')qFlag('notes');$('pfTabs').querySelectorAll('[data-pt]').forEach(b=>b.classList.toggle('on',b.dataset.pt==k));$('pfM').querySelectorAll('.pftab').forEach(x=>x.classList.toggle('on',x.dataset.pt==k));
+function pfTab(k){if(k=='kon'&&$('pfKT').classList.contains('hide')||k=='txt'&&$('pfXT').classList.contains('hide')||k=='ter'&&$('pfAT').classList.contains('hide')||k=='pro'&&!MOD('activite'))k='sit';PFTAB=k;if(k=='notes')qFlag('notes');$('pfTabs').querySelectorAll('[data-pt]').forEach(b=>b.classList.toggle('on',b.dataset.pt==k));$('pfM').querySelectorAll('.pftab').forEach(x=>x.classList.toggle('on',x.dataset.pt==k));
  /* 4.5.0 : onglet Textes, en pleine hauteur, l'en-tête réduit au nom */
- const x=k=='txt',t=$('pfTitle');$('pfM').querySelector('.modal').classList.toggle('pftx',x);t.toggleAttribute('data-noi18n',x);t.textContent=x?pById(PFID)?.nom||'':TR('Fiche');if(x)ptOpen();else if($('pfM').classList.contains('show'))pfTL()}
+ const x=k=='txt',t=$('pfTitle');$('pfM').querySelector('.modal').classList.toggle('pftx',x);t.toggleAttribute('data-noi18n',x);t.textContent=x?pById(PFID)?.nom||'':TR('Fiche');if(x)ptOpen();else if($('pfM').classList.contains('show'))pfTL();if(k=='ter')teOpen();else teClose()}
 $('pfTabs').querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>pfTab(b.dataset.pt));
-function closeFiche(){pfAvMenu(false);ptClose();$('pfM').classList.remove('show');PFID=null;renderAll()}
+function closeFiche(){pfAvMenu(false);ptClose();teClose();$('pfM').classList.remove('show');PFID=null;renderAll()}
 /* frise de l'en-tête : les échanges avec la personne, sans les débriefs (dessinée à la largeur réelle, une fois la fiche affichée) */
 const pfTLE=pid=>pEntries(pid).filter(e=>e.type!='debrief');
 function pfTL(){const p=pById(PFID);if(!p)return;const L=pfTLE(p.id),nd=pEntries(p.id).length-L.length,w=$('pfTL').clientWidth;
@@ -280,7 +280,7 @@ function renderFiche(){const p=pById(PFID);if(!p)return;const mk=()=>{p.maj=new 
  $('pfSum').innerHTML=[[l?dShort(l.date):'—','dernier contact'],[n1(st.h)+' h','de coaching'],[all.filter(e=>e.type=='conversation').length,'conversations'],[all.filter(e=>e.type=='session').length,'sessions'],[st.ca?eur(st.ca):'—','contrat'],[pfTLE(p.id)[0]?dShort(pfTLE(p.id)[0].date):'—','premier contact']].map(([v,k])=>`<div><b>${v}</b>${k}</div>`).join('');
  if($('pfM').classList.contains('show'))pfTL();$('pfAis').innerHTML=aisBlock(all);
  $('pfKT').classList.toggle('hide',!all.some(e=>e.type=='proposition'));
- {const n=ptEn(p.id).length;$('pfXT').classList.toggle('hide',!n);$('pfXN').textContent=n||''}
+ {const n=ptEn(p.id).length;$('pfXT').classList.toggle('hide',!n);$('pfXN').textContent=n||''}$('pfAT').classList.toggle('hide',!teOn(p));
  const K=contractOf(p.id);$('pfKS').classList.toggle('hide',!K);
  /* 3.3.0 : onglet Contrat, toutes les propositions (la plus récente d'abord) ; un clic ouvre la fiche de la saisie */
  const PR=all.filter(e=>e.type=='proposition').reverse(),SC={acceptee:'a',refusee:'r',attente:'w'};

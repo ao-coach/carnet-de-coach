@@ -26,36 +26,6 @@ function trParse(txt){const L=String(txt||'').replace(/\r/g,'').split('\n').map(
   if(c.s==null&&!ok&&i&&P[i-1]&&z&&z.h==null){z.x+='\n'+x;return}R.push({...(c.s!=null?{s:c.s}:{}),...(ok?{w:c.w}:{}),x})});return R}
 const hms=v=>[v/3600|0,v%3600/60|0,v%60|0].map((x,i)=>i?pad(x):x).join(':');
 
-/* ---------- anonymiser : règles de Transcrire ----------
-   une seule passe (un masque posé n'est jamais remplacé) ; e-mails, téléphones et liens d'abord, puis les termes, du plus long au plus court,
-   mots entiers, sans tenir compte des accents ni des majuscules ; à égalité, l'écriture exacte l'emporte. Masque vide = garder tel quel. */
-const AW='\\p{L}\\p{M}\\p{N}_',ANC=[['[Email]',`(?<![${AW}.+-])[${AW}.+-]+@[${AW}-]+(?:\\.[${AW}-]+)+(?![${AW}])`],
- ['[Téléphone]',`(?<![${AW}])(?:\\+33[\\s.-]?(?:\\(0\\)\\s?)?|0033[\\s.-]?|0)[1-9](?:[\\s.-]?\\d{2}){4}(?!\\d)`],['[URL]',`(?<![${AW}])(?:https?://|www\\.)[^\\s<>\\])"']*[^\\s<>\\])"'.,;:!?…]`]];
-const ANV={};{for(let i=0xC0;i<0x1F00;i++){if(i==0x250)i=0x1E00;const c=String.fromCharCode(i),b=c.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();if(b.length==1&&/[a-z]/.test(b)&&b!==c.toLowerCase())ANV[b]=(ANV[b]||'')+c}}
-const anPat=t=>[...t.trim().replace(/\s+/g,' ')].map(c=>{if(c==' ')return'\\s+';if(/['’‘]/.test(c))return"['’‘]";const b=c.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();return ANV[b]?`[${b}${ANV[b]}]`:c.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')}).join('');
-const anKey=t=>pli(String(t).trim().replace(/\s+/g,' ')).t;
-function anoT(s,L){s=String(s||'').normalize('NFC').replace(/^# Transcription brute - /,'# '+TR('Transcription anonymisée')+' - ');
- const T=(L||[]).filter(x=>x.t.trim()&&x.m.trim()).map(x=>({k:anKey(x.t.normalize('NFC')),t:x.t.trim().normalize('NFC'),m:x.m.trim()})).sort((a,b)=>b.t.length-a.t.length);
- const re=new RegExp([...ANC.map(c=>`(${c[1]})`),...(T.length?[`((?<![${AW}])(?:${T.map(x=>anPat(x.t)).join('|')})(?![${AW}]))`]:[])].join('|'),'giu');
- return s.replace(re,(m,a,b,c)=>{if(a)return ANC[0][0];if(b)return TR(ANC[1][0]);if(c)return TR(ANC[2][0]);const k=anKey(m);return(T.find(x=>x.t===m)||T.find(x=>x.k===k)||{m}).m})}
-/* mots courants qui portent souvent une majuscule sans être un nom propre */
-const ANCOM=new Set(('coach client cliente madame monsieur mme lundi mardi mercredi jeudi vendredi samedi dimanche janvier fevrier mars avril mai juin juillet aout septembre octobre novembre decembre noel '
- +'bonjour merci oui non bon alors donc voila ouais okay super bref enfin euh bah ben '
- +'monday tuesday wednesday thursday friday saturday sunday january february march april may june july august september october november december christmas yes hello thanks well okay').split(' '));
-/* noms propres peut-être oubliés : majuscule ailleurs qu'en début de phrase ; mots qui se suivent réunis (« Nova Conseil ») ; un nom repéré une fois est compté partout */
-function anSus(s,L){const kn=new Set((L||[]).flatMap(x=>[anKey(x.t),...anKey(x.t).split(' ')])),W='\\p{Lu}[\\p{L}\\p{M}]{2,}(?:-\\p{Lu}[\\p{L}\\p{M}]+)*',C=new Map();
- let b=s.replace(/\[[^\[\]\n]{1,60}\]/g,m=>'\u0001'.repeat(m.length));const no=w=>ANCOM.has(anKey(w))||kn.has(anKey(w)),add=w=>{const V=w.split(' ');while(V.length&&no(V[0]))V.shift();while(V.length&&no(V[V.length-1]))V.pop();if(V.length&&!V.every(no))C.set(anKey(V.join(' ')),V.join(' '))};
- for(const m of b.matchAll(new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])${W}(?: ${W})*`,'gu'))){const p=b.slice(Math.max(0,m.index-12),m.index),q=p.replace(/[ \t\u00a0\u202f«»“”"(*#▾▸•–—-]+$/,'');
-  if(!q||/[.!?:\n…]$/.test(q)||/[«“"]\s*$/.test(p)){const r=m[0].split(' ').slice(1).join(' ');if(r)add(r)}else add(m[0])}
- /* les plus longs d'abord : « Conseil » ne compte pas une deuxième fois ce que « Nova Conseil » a déjà pris */
- return[...C.values()].sort((x,y)=>y.length-x.length).map(w=>{let n=0;b=b.replace(new RegExp(`(?<![${AW}])${w}(?![${AW}])`,'gu'),m=>{n++;return'\u0001'.repeat(m.length)});return{w,n}}).filter(x=>x.n).sort((x,y)=>y.n-x.n||byName(x.w,y.w))}
-/* termes de la personne ; tant qu'elle n'en a pas, son prénom et son nom sont proposés */
-function anTerms(p=S.pid!=null?pById(S.pid):null){if(!p)return J1(SF.anon||[]);if(Array.isArray(p.anon))return J1(p.anon);
- const [a,...z]=p.nom.trim().split(/\s+/),en=LANG==='en';return[...(a?[{t:a,m:en?'[First name]':'[Prénom]'}]:[]),...(z.length?[{t:z.join(' '),m:en?'[Last name]':'[Nom]'}]:[])]}/* i18n-ok : masques, dans la langue du carnet */
-let ANT=null;
-function anSave(now){clearTimeout(ANT);ANT=null;if(!DX||!DX.terCh||!DB)return;const go=()=>{ANT=null;if(!DX||!DX.terCh||!DB)return;DX.terCh=false;const L=J1(DX.ter.filter(x=>x.t.trim())),p=DX.pid!=null?pById(DX.pid):null;
-  if(!p){if(SF)SF.anon=L;return}if(READONLY||JSON.stringify(p.anon)===JSON.stringify(L))return;p.anon=L;p.maj=new Date().toISOString();touch()};now?go():ANT=setTimeout(go,1500)}
-
 /* ---------- textes de la fenêtre ouverte ---------- */
 let DX=null,DXT=null,repo=false;/* repo : liste des repères ouverte, d'une séance à l'autre */
 const dxTx=()=>SF.mode=='edit'?SF.e.tx:S.tx;
@@ -99,7 +69,7 @@ async function docCommit(then){if(!DX)await dxLoad();if(!SF||!DX)return;if(DX.st
 /* « Annuler mes modifications » : les textes en attente partent aussi */
 function docUndo(){const t=SF&&dxTx();if(!t||!t.b)return;clearTimeout(DXT);DXT=null;delete t.b;touch();txWrite(t.id,{br:null,bt:null}).catch(()=>{});if(DX&&DX.c)DX.c.br=DX.c.bt=null;Object.values(DOCS).forEach(o=>{o.fl=o.val()})}
 /* fermeture de la fenêtre : plus aucun texte à l'écran ni en mémoire */
-function docReset(){anSave(true);clearTimeout(DXT);DXT=null;DX=null;Object.values(DOCS).forEach(o=>o.wipe())}
+function docReset(){anFlush();clearTimeout(DXT);DXT=null;DX=null;Object.values(DOCS).forEach(o=>o.wipe())}
 addEventListener('beforeunload',ev=>{if(TXW.size||docDirty()){docFlush();ev.preventDefault();ev.returnValue=''}});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden'&&docDirty())docFlush()});
 
@@ -114,7 +84,7 @@ function docMake(k,p,o){const root=document.querySelector(`#ov .sfp[data-p="${p}
  ${o.tr?'<div class="tps tv"><div class="frs"><div class="bnd" data-noi18n></div><div class="rail"><input type="range" min="0" step="1" aria-label="Position dans la séance"><div class="reps" data-noi18n></div></div></div><output data-noi18n></output></div>':''}
  <div class="tb te hide"><span class="hint">${o.aide}</span><span style="flex:1"></span><button type="button" class="btn2 no">Annuler</button><button type="button" class="save ok">${o.ok}</button></div>
  <div class="trw">${o.tr?'<div class="ano rpp hide"></div><div class="tr vue" tabindex="0" data-noi18n></div><textarea class="tr sai hide" aria-label="Transcript" placeholder="Colle ici le transcript…" spellcheck="false"></textarea><button type="button" class="rpl hide" title="Ajouter un repère ici" aria-label="Ajouter un repère ici">+</button>':'<div class="bloc"><div class="bt hide"><b>Résumé</b><span class="r"><span class="outils"></span></span></div><div class="vue" data-noi18n></div></div>'}
- <div class="ano anp hide"><b>Anonymiser</b><div class="hint anh"></div><div class="ter"></div><button type="button" class="lk plus">+ Ajouter un terme</button><div class="lab" style="margin:14px 0 5px">À vérifier <span class="lab0">· noms propres peut-être oubliés, clique pour les masquer</span></div><div class="susp"></div><div class="anb"><button type="button" class="btn2 cop">Copier</button><button type="button" class="btn2 sav">Enregistrer sous…</button></div></div></div>`;
+ <div class="ano anp hide"><b>Anonymiser</b><div class="hint anh"></div><div class="ter"></div><div class="anb"><button type="button" class="btn2 cop">Copier</button><button type="button" class="btn2 sav">Enregistrer sous…</button></div></div></div>`;
  const vue=q('.vue'),sai=q('.sai'),PL=q('.rpl');if(!o.tr)vue.setAttribute('aria-label',TR('Résumé'));
  if(o.tr)sai.oninput=docTouch;else{edSetup(vue,{ph:'Colle ou écris le résumé ici…',onChange:()=>{if(D.edit)docTouch()}});edBar(q('.outils'),vue)}
  D.val=()=>o.tr?sai.value:vue.edValue();
@@ -180,19 +150,16 @@ function docMake(k,p,o){const root=document.querySelector(`#ov .sfp[data-p="${p}
  /* lecture ⇄ modification */
  D.mode=(on,text)=>{D.edit=on;root.querySelectorAll('.tv').forEach(x=>x.classList.toggle('hide',on));if(o.tr&&on)q('.rpp').classList.add('hide');q('.te').classList.toggle('hide',!on);if(on){anon(false);const v=text!=null?text:src();if(o.tr)sai.value=v;else{vue.edLoad(v);vue.edRO(false)}D.fl=D.val();q('.no').classList.toggle('hide',!src().trim())}
   if(o.tr){vue.classList.toggle('hide',on);sai.classList.toggle('hide',!on);if(!on)sai.value=''}else q('.bt').classList.toggle('hide',!on);if(!on)rend()};
- function anon(on){if(D.anon===on)return;D.anon=on;q('.anp').classList.toggle('hide',!on);q('.ano0').textContent=on?"Revoir l'original":'Anonymiser';q('.ano0').setAttribute('aria-pressed',on);if(on)ter()}
+ function anon(on){if(D.anon===on)return;if(!on)AU?.flush();D.anon=on;q('.anp').classList.toggle('hide',!on);q('.ano0').textContent=on?"Revoir l'original":'Anonymiser';q('.ano0').setAttribute('aria-pressed',on);if(on)ter()}
  q('.q').oninput=()=>{clearTimeout(qT);qT=setTimeout(()=>cherche(),120)};q('.q').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();if(qT&&!H.length)cherche();else vise(e.shiftKey?-1:1)}};q('.up').onclick=()=>vise(-1);q('.dn').onclick=()=>vise(1);
  q('.mod').onclick=()=>{D.mode(true);docsNote();(o.tr?sai:vue).focus();if(o.tr){sai.setSelectionRange(0,0);sai.scrollTop=0}};q('.ok').onclick=()=>docSave(D).then(ok=>{if(ok&&src().trim())toast('Enregistré, en lecture seule')});
  q('.no').onclick=()=>{const go=()=>{const b='b'+k,t=dxTx();clearTimeout(DXT);DXT=null;DX.base[k]=DX.c[k+'m']||'';if(DX.c[b]){DX.c[b]=null;dxMark(t,{b:dxPend(DX.c)});txWrite(t.id,{[b]:null}).catch(e=>{DX&&(DX.werr=e);docsNote()})}D.bk=false;D.mode(false);docsNote()};if(D.val()===src())go();else askBox({t:'Annuler tes modifications ?',h:'Le texte revient à sa version enregistrée.',ok:'Annuler mes modifications',no:'Revenir'},go)};
- /* termes */
- function ter(){const p=S.pid!=null?pById(S.pid):null;if(!DX.ter||DX.pid!==(S.pid??null)){anSave(true);DX.pid=S.pid??null;DX.ter=anTerms()}
-  q('.anh').innerHTML=(p?`<span>Termes gardés dans la fiche de</span> <span data-noi18n>${esc(p.nom.split(/\s+/)[0])}</span><span>, communs au résumé et au transcript, et retenus pour ses prochaines séances.</span>`:'<span>Sans personne liée à la saisie, ces termes ne sont pas retenus.</span>')+' <span>E-mails, téléphones et liens sont masqués d\'office. Un masque vide garde le mot tel quel. L\'original n\'est pas modifié.</span>';
-  const b=q('.ter');b.innerHTML=DX.ter.map((t,n)=>`<div class="an2"><input class="fin" data-n="${n}" data-c="t" value="${esc(t.t)}" aria-label="Terme"><span>→</span><input class="fin" data-n="${n}" data-c="m" value="${esc(t.m)}" aria-label="Remplacé par" placeholder="gardé tel quel"><button type="button" data-x="${n}" aria-label="Retirer">✕</button></div>`).join('');
-  b.querySelectorAll('input').forEach(i=>i.oninput=()=>{DX.ter[+i.dataset.n][i.dataset.c]=i.value;chg(true)});b.querySelectorAll('[data-x]').forEach(z=>z.onclick=()=>{DX.ter.splice(+z.dataset.x,1);ter();chg()});susp()}
- function chg(late){DX.terCh=true;anSave();const f=()=>{rT=null;if(!D.anon||!DX)return;rend(true);susp()};clearTimeout(rT);if(late)rT=setTimeout(f,220);else f()}
- function susp(){const a=anoT(src(),DX.ter),L=anSus(o.tr?trParse(a).filter(x=>x.h==null).map(x=>x.x).join('\n'):a,DX.ter),b=q('.susp');b.innerHTML=L.length?`<span data-noi18n>${L.slice(0,60).map((x,n)=>`<button type="button" class="sus" data-n="${n}">${esc(x.w)} · ${x.n}</button>`).join('')}</span>`:'<span class="hint">Rien de suspect trouvé. Relis quand même avant de partager.</span>';
-  b.querySelectorAll('.sus').forEach(z=>z.onclick=()=>{DX.ter.push({t:L[+z.dataset.n].w,m:'[…]'});ter();chg()})}
- q('.plus').onclick=()=>{DX.ter.push({t:'',m:'[…]'});ter();const I=q('.ter').querySelectorAll('input');I[I.length-2].focus()};
+ /* termes (07f-termes.js) : la fiche de la personne est la seule source ; DX.ter = liste à plat lue par anoT */
+ let AU=null;const au=()=>AU||(AU=anUI(q('.ter'),{h:()=>DX?anWho():null,T:()=>DX&&DX.c&&D.anon?[o.tr?anDoc(src()):{t:src()}]:null,chg:()=>{if(!DX||!D.anon)return;DX.ter=anTerms();clearTimeout(rT);rT=setTimeout(()=>{rT=null;if(D.anon&&DX)rend(true)},60)}}));
+ function ter(){const p=S.pid!=null?pById(S.pid):null;DX.ter=anTerms();DX.pid=S.pid??null;D.sg=anSig();
+  q('.anh').innerHTML=(p?`<span>Termes de la fiche de</span> <span data-noi18n>${esc(p.nom.split(/\s+/)[0])}</span><span>, communs à toutes ses séances.</span>`:'<span>Sans personne liée à la saisie, ces termes ne sont pas retenus.</span>')+' <span>E-mails, téléphones et liens sont masqués d\'office. Un masque vide garde le mot tel quel. L\'original n\'est pas modifié.</span>';
+  au().reset();AU.draw();AU.scan()}
+ const anSig=()=>JSON.stringify([S.pid??null,anTerms()]);
  q('.ano0').onclick=()=>{anon(!D.anon);rend(true)};
  q('.cop').onclick=()=>sfCopy(txt(),'Version anonymisée copiée');
  q('.sav').onclick=async()=>{const n=`${TR(o.f)}-${S.date}.md`,t=txt();if(!window.showSaveFilePicker){download(n,t,'text/markdown');return}
@@ -201,10 +168,10 @@ function docMake(k,p,o){const root=document.querySelector(`#ov .sfp[data-p="${p}
  /* état de la fenêtre → écran ; ne refait rien si le texte est déjà là */
  D.draw=()=>{const ok=DX&&DX.st=='ok',b=q('.docst');root.classList.toggle('off',!ok);b.classList.toggle('hide',!!ok);
   if(!ok){D.drawn=false;if(!DX||DX.st=='load'){b.innerHTML='<div class="hint">Lecture du fichier…</div>';return}docErr(b);return}
-  if(D.anon&&DX.pid!==(S.pid??null)){ter();rend(true)}
+  if(D.anon&&D.sg!==anSig()){ter();rend(true)}/* personne changée, ou termes modifiés dans l'autre onglet */
   if(!D.drawn){D.drawn=true;const r=DX.c['b'+k];q('.mod').classList.toggle('hide',READONLY);if(r&&!READONLY){D.mode(true,r.x);D.bk=true;if((r.b||'')!==(DX.base[k]||''))D.bk='x';DX.base[k]=r.b||''}else{D.bk=false;D.mode(!src().trim()&&!READONLY)}docsNote()}
   if(o.tr&&!D.edit){if(!TP.length||TP.every(t=>!t.y)){TP=[];rail()}suit()}};
- D.wipe=()=>{clearTimeout(qT);clearTimeout(rT);D.edit=D.anon=D.drawn=D.busy=false;D.bk=false;D.fl='';U=[];H=[];TO=[];TP=[];dur=0;qi=0;if(o.tr){vue.innerHTML='';sai.value=''}else vue.edLoad('');q('.q').value='';q('.n').textContent='';q('.ter').innerHTML=q('.susp').innerHTML=q('.docst').innerHTML='';q('.anp').classList.add('hide');if(o.tr){PL.remove();q('.rpp').innerHTML='';q('.rpp').classList.add('hide');q('.bnd').innerHTML='';col=false;RB=''}q('.ano0').textContent='Anonymiser';vue.scrollTop=0};
+ D.wipe=()=>{clearTimeout(qT);clearTimeout(rT);D.edit=D.anon=D.drawn=D.busy=false;D.bk=false;D.fl='';U=[];H=[];TO=[];TP=[];dur=0;qi=0;if(o.tr){vue.innerHTML='';sai.value=''}else vue.edLoad('');q('.q').value='';q('.n').textContent='';AU?.wipe();q('.docst').innerHTML='';q('.anp').classList.add('hide');if(o.tr){PL.remove();q('.rpp').innerHTML='';q('.rpp').classList.add('hide');q('.bnd').innerHTML='';col=false;RB=''}q('.ano0').textContent='Anonymiser';vue.scrollTop=0};
  D.note=()=>{const m=[],n=q('.docn');if(DX&&DX.st=='ok'){if(D.edit&&D.bk)m.push(D.bk=='x'?'Modifications non enregistrées reprises. Ce texte a aussi changé ailleurs depuis : compare avant d\'enregistrer.':'Texte non enregistré repris.');
    if(DX.werr&&D.edit)m.push(TR(txSay(DX.werr))+'. '+TR('Ton texte est encore à l\'écran : copie-le avant de fermer.'));if(DX.note)m.push(DX.note);if(D.edit&&txState()=='demo')m.push('Carnet de démonstration : ce que tu écris ici n\'est pas gardé.')}
   n.classList.toggle('hide',!m.length);n.innerHTML=m.map(x=>`<span>${x}</span>`).join('')};
