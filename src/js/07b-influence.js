@@ -15,7 +15,9 @@ function infMigrate(d){const I=isObj(d.influence)?d.influence:{};
  I.els=I.els.filter(e=>isObj(e)&&e.id!=null&&String(e.l||'').trim()).map(e=>({...e,k:e.k=='vak'?'vak':'txt'}));
  I.der=(Array.isArray(I.der)?I.der:[]).map(String).slice(-5);
  if(I.aff==null)I.aff=true;I.aff=!!I.aff;if(I.mid===undefined)I.mid=null;
- d.influence=I}
+ d.influence=I;
+ /* 4.3.1 : histoires écrites déjà enregistrées (reconnues à leur texte d'origine) : hors heures ; durée et XP inchangés */
+ (d.entrees||[]).forEach(e=>{if(e&&e.hh==null&&e.type=='entrainement'&&e.inf!=null&&/^(Histoire écrite|Story written) ?: /.test(e.com||''))e.hh=true})}/* i18n-ok : textes enregistrés */
 /* après la fusion section par section (m3) : rien ne revient de ce qui a été supprimé ; compteurs et éléments comptés en XP au plus haut */
 function infMergeFix(R,A,B,sup){const all=[...(A?.items||[]),...(B?.items||[])].filter(isObj);
  R.items=(Array.isArray(R.items)?R.items:[]).filter(x=>isObj(x)&&!sup[String(x.id)]);
@@ -88,15 +90,16 @@ function infSave(){const S=INFE;if(!S)return;const val=i=>($(i)?.value||'').trim
  const xp=S.t=='h'?infXpWritten(x):0;
  infClose();touch();renderAll();toast(`${INF_T[S.t]} enregistrée${xp?` · +${xp} XP`:''}`)}
 /* ---------- XP d'entraînement : une saisie « Entraînement » (pratique délibérée, 10 min = 1 XP) ----------
-   Histoire écrite : 10 min par élément rempli pour la première fois (1 XP chacun) ; x.xpEl garde les éléments déjà comptés, jamais recomptés
+   Histoire écrite : 10 min par élément rempli pour la première fois (1 XP chacun) ; x.xpEl garde les éléments déjà comptés, jamais recomptés ;
+   e.hh : ces minutes donnent des XP mais ne comptent pas dans les heures (4.3.1)
    (modifier, vider puis remplir à nouveau ne rapporte rien). Histoire racontée : durée choisie, 5 min par défaut (1 XP).
    Les XP vont à la compétence INF().mid si le module ② est affiché ; sinon ils attendent dans « XP à répartir ». */
 const infMets=()=>mActive().filter(m=>!m.fc);
 const infMid=()=>{const m=INF().mid;return m!=null&&infMets().some(x=>String(x.id)===String(m))?String(m):null};
-function infEntry(dur,com,iid){const e={id:nextId(E()),maj:new Date().toISOString(),date:today(),type:'entrainement',dur:Math.max(0,Math.round(+dur||0)),pid:null,com,inf:String(iid)};
+function infEntry(dur,com,iid,hh){const e={id:nextId(E()),maj:new Date().toISOString(),date:today(),type:'entrainement',dur:Math.max(0,Math.round(+dur||0)),pid:null,com,inf:String(iid),...(hh?{hh:true}:{})};
  const mid=infMid(),B=xpBudget(e);if(MOD('competences')&&mid&&B>0)e.xp={[mid]:B};E().push(e);return B}
 function infXpWritten(x){const N=infEls().filter(e=>infFill(x,e)&&!x.xpEl.includes(String(e.id))).map(e=>String(e.id));if(!N.length)return 0;
- x.xpEl=[...x.xpEl,...N];return infEntry(N.length*10,(LANG==='en'?'Story written: ':'Histoire écrite : ')+(x.ti||''),x.id)}/* i18n-ok : texte de la saisie, enregistré dans la langue du carnet */
+ x.xpEl=[...x.xpEl,...N];return infEntry(N.length*10,(LANG==='en'?'Story written: ':'Histoire écrite : ')+(x.ti||''),x.id,true)}/* i18n-ok : texte de la saisie, enregistré dans la langue du carnet */
 function infMetSel(id){const M=infMets(),m=infMid();return `<select id="${id}"><option value="">${MOD('competences')?'À répartir plus tard':'XP à répartir'}</option>${M.map(x=>`<option value="${esc(x.id)}" ${String(x.id)===m?'selected':''}>${esc(x.l)}</option>`).join('')}</select>`}
 const INF_CMP='Langage d\'influence';
 function infCmpNew(){const C=CFG(),M=C.metriques,ex=M.find(m=>!m.fc&&fold(m.l)===fold(INF_CMP));if(ex){ex.actif=true;return String(ex.id)}

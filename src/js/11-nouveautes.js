@@ -3,7 +3,7 @@
    À chaque publication : APP_VERSION +1, mettre à jour APP_SEMVER, et ajouter une entrée ici (v = APP_VERSION, s = APP_SEMVER).
    ========================================================= */
 const NEWS=[
- {v:72,s:'4.5.0',d:'23 décembre 2026',items:[
+ {v:72,s:'4.5.0',d:'24 décembre 2026',items:[
   {t:"Le résumé et le transcript dans la saisie",p:"Deux onglets de plus pour les séances et les conversations. Colle le texte, enregistre : il passe en lecture seule. La recherche ignore accents et majuscules, et le curseur du transcript mène à un moment de la séance."},
   {t:"Des repères pour retrouver les grands temps",p:"Passe sur une réplique du transcript et clique sur +, ou colle une liste préparée par ton LLM. Les repères s'affichent en bande au-dessus du curseur : un clic mène au passage."},
   {t:"Tous les textes d'une personne au même endroit",p:"L'onglet Textes de sa fiche réunit ses résumés ou ses transcripts, à la suite. Cherche un mot dans toutes ses séances, passe de l'une à l'autre avec la liste, copie tout d'un coup, daté et titré."},
@@ -14,6 +14,11 @@ const NEWS=[
   {t:"Des notes mises en forme pendant que tu écris",p:"« # » puis espace fait un titre, « > » un repliable, « --- » un séparateur, et le résultat s'affiche aussitôt : plus d'aperçu à ouvrir. Tes anciennes notes restent telles quelles. Un brouillon se garde tout seul dans ton carnet, chiffré avec lui."},
   {t:"Une modélisation globale par personne",p:"À côté des notes de la séance, un texte qui suit la personne d'une séance à l'autre. Chaque séance garde sa version : « Versions » permet de la relire ou de la reprendre."},
   {t:"Des engagements suivis et un retour sur tes focus",p:"Un engagement est non démarré, en cours, terminé ou abandonné, avec ce qui s'est passé à chaque séance. Il peut aussi être le tien. Dans Débrief, tu dis si tes focus ont été tenus ; « Ce qui a changé » se copie depuis la fiche pour préparer un bilan."}]},
+ {v:70,s:'4.3.1',d:'24 décembre 2026',items:[
+  {t:"Une note mène à sa saisie",p:"Dans la fiche d'une personne, onglet Notes, clique sur la date d'un échange : la fiche de la saisie s'ouvre par-dessus. En la fermant, tu retrouves la fiche de la personne, à jour et au même endroit."},
+  {t:"Des fenêtres plus fluides",p:"Les fenêtres s'ouvrent et se ferment sans saccade, surtout avec un gros carnet : plus de flou derrière elles, et la page n'est refaite que si quelque chose a changé."},
+  {t:"Engagements et pistes ouverts sur la fiche",p:"L'onglet Situation montre ce qui reste ouvert avec la personne, même archivée. Les anciens clients ne sont plus proposés dans « Préparer une séance », et supprimer une personne annonce ce qui sera effacé."},
+  {t:"Les histoires écrites hors des heures",p:"Une histoire écrite dans Langage d'influence garde ses XP, mais ses minutes ne comptent plus dans tes heures de pratique, y compris pour celles déjà enregistrées. Ton total peut donc baisser un peu. Une histoire racontée compte toujours."}]},
  {v:69,s:'4.3.0',d:'16 décembre 2026',items:[
   {t:"Un annuaire des professionnels",p:"Dans la fiche d'une personne, l'onglet Pro : ses métiers, ses approches, ses thématiques et tes affinités. Relations › Personnes › Annuaire retrouve vers qui orienter, par thématique, approche ou métier ; depuis la fiche d'un client, « Vers qui orienter ? » coche ses problématiques."},
   {t:"Des orientations comptées",p:"Note chaque personne que tu orientes vers un professionnel, et celles qu'il t'envoie : datées, comptées dans les deux sens, visibles dans la frise des fiches et dans l'indicateur « Orientations »."},
@@ -251,7 +256,7 @@ function initFolds(){document.querySelectorAll('.card.fold').forEach(c=>{if(c.da
 function foldSums(){if(!DB)return;const C=CFG(),set=(id,t)=>{const el=document.querySelector('#'+id+' .fsum');if(el)el.textContent=t||''};
  const A=DB.actions.filter(a=>a.s=='encours'),late=A.filter(a=>a.d&&a.d<today()).length;
  set('actCard',`${A.length} en cours${late?` · ${late} en retard`:''}`);
- try{const D=kctx(),v=KPIDEF.target.v(D);set('objCard',`${$('qSel')?.selectedOptions[0]?.text||''} · cibles du trimestre : ${v[0]} ${String(v[1]).replace(/<[^>]+>/g,'')}`)}catch(e){}
+ try{const D=kctx(),v=KPIDEF.target.v(D);set('objCard',[$('qSel')?.selectedOptions[0]?.text,`cibles du trimestre : ${v[0]} ${String(v[1]).replace(/<[^>]+>/g,'')}`].filter(Boolean).join(' · '))}catch(e){}
  set('setIdent',[C.nom,C.outil].filter(Boolean).join(' · '));
  set('setLook',`${C.logo?'logo':'sans logo'} · ${C.bandeau?'bandeau':'sans bandeau'} · ${C.couleursAuto?'palette':'couleurs personnalisées'}`);
  set('setSec',DEKK?`chiffré · verrouillage ${DB.prefs.autolock?'après '+DB.prefs.autolock+' min':'manuel'}`:'non chiffré');

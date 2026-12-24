@@ -252,7 +252,7 @@ function hautsFaits(){const A=AV(),v={ses:avN('ses'),h:avN('h'),pers:0,cli:0,ca:
   if(COACH.includes(e.type)){v.h+=(e.dur||0)/60;if(e.pid!=null){P.add(e.pid);v.pers=persA+P.size}
    const w=weekKey(e.date);if(!Wk.has(w)){Wk.add(w);let n=0,k=w;while(Wk.has(k)){n++;k=addDays(k,-7)}v.wk=Math.max(v.wk,n)}}
   if(e.type=='session')v.ses++;
-  if(DELIB.includes(e.type))v.delib+=(e.dur||0)/60;
+  if(DELIB.includes(e.type))v.delib+=hDur(e)/60;
   if(e.type=='supervision')v.sup++;
   if(e.type=='invitation')v.inv++;
   if((e.type=='invitation'&&e.non)||(e.type=='proposition'&&e.statut=='refusee'))v.non++;
