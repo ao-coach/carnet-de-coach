@@ -181,8 +181,12 @@ document.addEventListener('keydown',e=>{if(e.key!='Escape')return;
  if($('prsM').classList.contains('show')){e.preventDefault();e.stopImmediatePropagation();closePrep()}},true);
 /* bouton de la fiche personne : personne qui a déjà eu une séance suivie, ou client en cours */
 function prsBtn(p){const b=$('pfPrep');if(!b)return;const on=!!p&&MOD('coacher')&&!p.archive&&(seEntries(p.id).length>0||stageOf(p)=='client');b.classList.toggle('hide',!on);if(on)b.onclick=()=>openPrep(p.id)}
-/* carte d'Aujourd'hui : clients en cours, celui vu il y a le plus longtemps d'abord */
-function renderTdSea(){const c=$('tdSea');if(!c)return;const P=MOD('coacher')?DB.personnes.filter(p=>!p.archive&&(stageOf(p)=='client'||(seEntries(p.id).length&&suOpen(p.id,'eng').length+suOpen(p.id,'piste').length))):[];
+/* 4.3.1 : fiche personne, onglet Situation : engagements et pistes encore ouverts (lecture seule, même pour une personne archivée) */
+function renderFicheSu(p){const b=$('pfSuC');if(!b)return;const L=MOD('coacher')?[...suOpen(p.id,'eng'),...suOpen(p.id,'piste')]:[];b.classList.toggle('hide',!L.length);
+ b.innerHTML=L.length?`<div class="pflab2">Engagements et pistes ouverts</div>`+L.map(x=>`<div class="pdq"><span><b class="sek">${SULAB[x.k]}</b> <span data-noi18n>${esc(x.t)}</span>${x.le?`<small class="sele">le ${dShort(x.le)}</small>`:''}</span></div>`).join(''):''}
+/* carte d'Aujourd'hui : clients en cours, puis personnes suivies avec un élément ouvert ; celui vu il y a le plus longtemps d'abord.
+   4.3.1 : pas les anciens clients (accompagnement terminé, sans suite) ; leurs éléments ouverts se voient sur leur fiche */
+function renderTdSea(){const c=$('tdSea');if(!c)return;const P=MOD('coacher')?DB.personnes.filter(p=>!p.archive&&(stageOf(p)=='client'||(!['termine','perdu'].includes(stageOf(p))&&seEntries(p.id).length&&suOpen(p.id,'eng').length+suOpen(p.id,'piste').length))):[];
  c.classList.toggle('hide',!P.length);if(!P.length){c.innerHTML='';return}
  const R=P.map(p=>{const L=seEntries(p.id);return{p,d:L.length?L[L.length-1].date:'',n:suOpen(p.id,'eng').length,q:suOpen(p.id,'piste').length}}).sort((a,b)=>a.d.localeCompare(b.d)||byName(a.p.nom,b.p.nom));
  c.innerHTML=`<h2>Préparer une séance</h2>`+R.slice(0,5).map(r=>`<button type="button" class="tdse" data-prp="${esc(r.p.id)}"><b data-noi18n>${esc(r.p.nom)}</b><span><span>${r.d?`dernière séance le ${dShort(r.d)}`:'pas encore de séance'}</span>${r.n?` · <span>${pl(r.n,'engagement')}</span>`:''}${r.q?` · <span>${pl(r.q,'piste')}</span>`:''}</span></button>`).join('')+(R.length>5?`<div class="hint" style="margin:6px 0 0">Les autres : depuis leur fiche, « Préparer la séance ».</div>`:'');
